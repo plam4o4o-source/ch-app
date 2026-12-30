@@ -46,6 +46,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
+import org.chyavorec.app.push.PushTopicSync
 import org.chyavorec.app.ui.components.AppAlertDialog
 import org.chyavorec.app.R
 import org.chyavorec.app.di.AppContainerOwner
@@ -98,6 +99,7 @@ fun rememberNotificationPermission(): NotificationPermissionRequester {
         if (access == NotificationAccess.GRANTED && container != null) {
             scope.launch {
                 runCatching { MessagePollWorker.schedule(app, container) }.logFailure("permission.schedule-poll")
+                runCatching { PushTopicSync.syncOrSchedule(app, container) }.logFailure("permission.push-topics")
                 runCatching { DayNoticeWork.run(app, container) }.logFailure("permission.day-notice")
             }
         }

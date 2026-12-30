@@ -31,12 +31,15 @@ class YavoraAiService(
     userAgent: String,
     private val baseUrl: String,
     io: CoroutineDispatcher = Dispatchers.IO,
+    private val attestation: RequestAttestation = RequestAttestation.None,
 ) : YavoraAi {
-    private val asking = YavoraHttp(client, userAgent, io, ASK_TIMEOUT_SECONDS)
+    private val asking = YavoraHttp(client, userAgent, io, ASK_TIMEOUT_SECONDS, attestation)
     private val checking = YavoraHttp(client, userAgent, io, READY_TIMEOUT_SECONDS)
     private val endpoint = baseUrl.trimEnd('/') + PATH
 
     override suspend fun ready(): YavoraReady = try {
+        // Екранът е отворен — токенът се подготвя, за да не чака първият въпрос.
+        attestation.warm()
         checking.get(endpoint) { r ->
             val o = if (r.code == 200) YavoraHttp.parse(YavoraHttp.bounded(r, MAX_READY_BYTES).readUtf8()) else null
             YavoraReady(bggpt = o?.flag("ready") == true, claude = o?.flag("claude") == true)

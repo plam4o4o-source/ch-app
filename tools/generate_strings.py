@@ -928,7 +928,7 @@ S = {
 "settings_oled": ("Черно (OLED)", "Black (OLED)"),
 "settings_oled_desc": ("Чисто черен фон в тъмната тема — пести батерия на OLED екрани", "Pure black background in the dark theme — saves battery on OLED screens"),
 "language_system": ("Както системата", "System default"),
-"notifications_intro": ("Известията се подготвят на самия телефон — без рекламни или проследяващи услуги.", "Notifications are prepared on the phone itself — no advertising or tracking services."),
+"notifications_intro": ("Личните известия се подготвят на самия телефон. Нищо рекламно и без проследяване.", "Personal notifications are prepared on the phone itself. No advertising and no tracking."),
 "notifications_loans_na": ("Ще работи, когато библиотечната система предостави онлайн достъп.", "Will work once the library system offers online access."),
 "notifications_library_desc": ("Книги от „Искам да прочета“, които отново са на рафта", "Books from “Want to read” that are back on the shelf"),
 # Седмичен преглед „Тази седмица в Яворец“ и напомняне „Утре: …“ (Настройки › Известия).
@@ -954,7 +954,7 @@ S = {
 "notifications_rationale_later": ("Не сега", "Not now"),
 "reminder_set_at": ("Ще получиш напомняне на %1$s.", "You’ll get a reminder on %1$s."),
 "reminder_blocked": ("Известията за събития са изключени — напомнянето няма да се покаже.", "Event notifications are turned off — the reminder won’t be shown."),
-"notifications_push_note": ("Сървърни (push) известия ще бъдат добавени, когато читалището въведе сървър за тях. Дотогава приложението проверява за новини и срокове периодично.", "Server (push) notifications will be added once the community centre sets up a server for them. Until then the app checks for news and due dates periodically."),
+"notifications_push_note": ("Когато читалището изпрати известие, през деня то обикновено идва веднага, а нощното — след 8:00. Освен това приложението само проверява сайта за новини — около веднъж на час през деня.", "When the centre sends a notice, during the day it usually arrives right away, and one from the night after 8:00. The app also checks the website for news itself — about once an hour during the day."),
 "channel_group_my_library": ("Моята библиотека", "My library"),
 "channel_group_centre": ("Читалището", "Community centre"),
 "channel_group_app": ("Приложението", "The app"),
@@ -1031,6 +1031,8 @@ S = {
 "messages_personal_notification_title": ("Лично съобщение от библиотеката", "Personal message from the library"),
 "more_messages_desc": ("Съобщения и покани от читалището", "Announcements and invitations from the community centre"),
 "notif_new_article": ("Нова публикация", "New post"),
+"notif_new_event": ("Ново събитие", "New event"),
+"notif_push_test": ("Проба: %1$s", "Test: %1$s"),
 "notif_due_soon": ("Наближава срок за връщане", "Due date approaching"),
 "notif_due_today": ("Днес е срокът за връщане", "Due back today"),
 # Вълна 25 „hours“: срок в почивен ден (%1$s — „в петък“ от open_days_on; %2$s — ден, %3$s — час).
@@ -1211,6 +1213,12 @@ S = {
 "diagnostics_cleared": ("Дневникът е изчистен", "The log has been cleared"),
 "diagnostics_share_subject": ("Диагностика — Читалище Яворец", "Diagnostics — Chitalishte Yavorets"),
 "perf_title": ("Бързодействие", "Performance"),
+"push_title": ("Известия от читалището", "Notices from the centre"),
+"push_topics": ("Този телефон получава веднага: %1$s.", "This phone receives instantly: %1$s."),
+"push_none": ("Този телефон още не е записан за незабавни известия. Новините идват с редовната проверка на сайта.", "This phone isn’t signed up for instant notices yet. News arrives with the regular check of the website."),
+"push_topic_test": ("пробни известия", "test notices"),
+"push_test_device": ("Тестово устройство", "Test device"),
+"push_test_device_desc": ("Само за служители: получава и пробните известия, преди да се пратят на всички", "Staff only: also receives test notices before they are sent to everyone"),
 "perf_intro": ("Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни.", "Start-up times and screen smoothness measured on this phone — screen names only, no personal data."),
 "perf_empty": ("Още няма измервания.", "No measurements yet."),
 "perf_cold": ("Студен старт · %1$d", "Cold start · %1$d"),
@@ -1241,7 +1249,7 @@ S = {
 }
 S.update(_W27_POLISH)
 
-PRIVACY_BG = """Последна актуализация: 25 декември 2026 г.
+PRIVACY_BG = """Последна актуализация: 30 декември 2026 г.
 
 # Кой обработва данните
 
@@ -1261,7 +1269,7 @@ PRIVACY_BG = """Последна актуализация: 25 декември 2
 
 Обновления: версията, инсталирана извън Google Play, проверява за нова версия във файла update.json в GitHub (github.com) и изтегля новата версия оттам. Изпраща се само обикновена заявка (IP адресът е видим за GitHub); не се изпращат лични данни. Автоматичното обновяване се изключва от „Настройки › Обновления“. Версията от Google Play се обновява от Google Play.
 
-Данни само на устройството: настройки (тема, език, известия), запазени новини, напомняния за събития, история на търсенията и кеширано публично съдържание за офлайн работа. Те не напускат устройството и не се архивират в облака. Последната книга, отворена от публичния каталог, става пряк път към нея при задържане на иконата на приложението; той също е само на телефона и се маха при „Изход“ и „Изчисти временните данни“. Приложението пази и локален дневник на грешките само на устройството; той включва и времена на стартиране и плавност на екраните, без лични данни, и напуска устройството единствено ако го споделиш ти („Настройки › Информация › Диагностика“).
+Данни само на устройството: настройки (тема, език, известия), запазени новини, напомняния за събития, история на търсенията и кеширано публично съдържание за офлайн работа. Те не напускат устройството и не се архивират в облака; единствено избраните видове известия се отразяват в темите, за които телефонът е записан (виж „Известия“). Последната книга, отворена от публичния каталог, става пряк път към нея при задържане на иконата на приложението; той също е само на телефона и се маха при „Изход“ и „Изчисти временните данни“. Приложението пази и локален дневник на грешките само на устройството; той включва и времена на стартиране и плавност на екраните, без лични данни, и напуска устройството единствено ако го споделиш ти („Настройки › Информация › Диагностика“).
 
 „Искам да прочета“: списъкът с отбелязаните книги (и дали да ти кажем, когато някоя е на рафта) се пази само на устройството — наличността се сравнява с публичния каталог на телефона, без да се изпраща кои книги са отбелязани; изходът не го изтрива, а „Изчисти списъка“ (в самия списък) и деинсталирането — да. Ако за някоя книга е включено „Кажи ми, когато е на рафта“, наличността се проверява и във фонов режим: около веднъж на 6 часа приложението тегли публичния каталог katalog.json от GitHub (raw.githubusercontent.com или cdn.jsdelivr.net), без да изпраща списъка (само при включени известия „Отново на рафта“ и докато приложението е отваряно в последните 14 дни).
 
@@ -1301,6 +1309,8 @@ BgGPT в ЯВОРА (по избор): ако приемеш условията 
 
 Claude в ЯВОРА (по избор, за лица на поне 18 години): когато Claude е включен на сайта на читалището и приемеш условията му, на въпросите отговаря изкуственият интелект Claude на Anthropic (Anthropic Ireland, Limited) — с бутона „Попитай Claude“ или, докато е включено „Claude се включва сам“, когато ЯВОРА няма точен отговор. Който е на 14–17 години или не желае Claude, избира „Само BgGPT“. До сървъра на читалището се изпращат същите данни, както при BgGPT, а той изпраща на Anthropic въпроса, до два предишни въпроса и откъси от публикуваното на сайта, но не и IP адреса ти. Ако отговорът не е на сайта, темата се търси в Уикипедия, а при нужда и в интернет чрез търсачката на Anthropic — с кратка заявка, а не със самия въпрос. Данните се съхраняват в САЩ, а обработката може да става и в други държави извън ЕС; предаването е по стандартните договорни клаузи на Европейския съюз. Anthropic пази въпросите и отговорите до 30 дни (по-дълго при нарушение на правилата за ползване или по закон) и не обучава модела с тях. Когато Claude не е достъпен, отговаря BgGPT при условията по-горе. Лични данни във въпроса и тук се спират още на телефона. Изключването и оттеглянето на съгласието са както при BgGPT и важат за двата. За да следи разходите, сайтът пази само общ брой отговори и използван обем текст по дни, без данни за теб.
 
+Проверка на приложението: когато питаш изкуствения интелект в ЯВОРА или докладваш отговор, към заявката се добавя краткотраен технически знак от Google (Firebase App Check с Play Integrity), че тя идва от истинското приложение — защита от злоупотреба и излишни разходи. За целта Google проверява приложението и телефона; знакът не съдържа въпроса, името или картата ти, а сървърът на читалището не го записва — отбелязва само дали проверката е успешна. Без него (например на телефон без Google Play) заявката се изпраща по обичайния начин.
+
 Докладване на отговор: ако докладваш отговор на изкуствения интелект („Докладвай отговора“), до сървъра на читалището се изпращат само въпросът, отговорът, откъде е той (сайта, Уикипедия или интернет), дали го е написал Claude, или BgGPT, и причината, която избереш. Докладът се получава като писмо в пощата на читалището, изпратено през услугата Resend, без твоя IP адрес, и се изтрива до шест месеца след преглеждането му. Ако сървърът не приема доклади, приложението предлага писмо със същото съдържание до читалището — преглеждаш го и го изпращаш ти, от своето приложение за имейл.
 
 Честитки, шевици и преки пътища: личният ред на честитката не се пази; шевиците, които извезваш, се пазят само на телефона (до 8 и една чернова) и излизат от него само като картинка, ако ги споделиш; прекият път на началния екран е на телефона и носи заглавие на книга или събитие само ако сам го добавиш.
@@ -1311,7 +1321,9 @@ Claude в ЯВОРА (по избор, за лица на поне 18 годин
 
 # Известия
 
-Известията се подготвят на устройството (периодична проверка за нови публикации, съобщения, срокове и наличност на книгите от „Искам да прочета“). Не се използват сървъри за push известия. Незадължителният седмичен преглед „Тази седмица в Яворец“ се съставя на телефона от публичните събития, новини и каталог. Известията за празници и имени дни (сутринта в 8:00) се подготвят на телефона по календара в приложението и вече свалените местни празници от сайта — без интернет и без да се изпращат данни. Имената, които добавиш в „Само за моите хора“, остават само на телефона; изходът не ги изтрива, а „Изчисти списъка“ (под самия списък) и деинсталирането — да. Когато заключеният екран е настроен да скрива чувствително съдържание, личните известия (за срокове на заети книги, за изтичаща читателска карта, лични съобщения, книги от „Искам да прочета“, върнати на рафта, и имени дни на имена от твоя списък) показват там само общ текст (напр. „Наближава срок за връщане на книга“) — без заглавия и съдържание. Тази настройка е в системните настройки на телефона (известия на заключен екран); при показване на цялото съдържание се виждат и заглавията.
+Новите публикации, новите събития и съобщенията от читалището могат да пристигат веднага чрез услугата Firebase Cloud Messaging на Google. Докато известията са разрешени, телефонът се регистрира в Google с технически номер на инсталацията (Firebase Installation ID), който не разкрива кой си, и се записва за темите, включени в „Настройки › Известия“: новини, събития, съобщения. За доставката Google обработва този номер, избраните теми, версията на приложението, общи технически данни (модел и марка на телефона, версия на Android, откъде е инсталирано приложението) и IP адреса на връзката. Самото известие носи само публичното заглавие, кратък публичен текст и номера на публикацията (за съобщение само до членове — единствено номера му); никога имена, номера на карти, ПИН, заемания или разговори с ЯВОРА. Читалището не получава номера на инсталацията и не знае кой е записан. Ако изключиш и трите вида или забраниш известията, приложението маха регистрацията при следващото си отваряне. Без тази услуга, както и във версиите на приложението до 1.2.66, новите публикации и съобщения се откриват само с периодична проверка на сайта.
+
+Всички останали известия се подготвят на устройството: сроковете, читателската карта, личните съобщения и наличността на книгите от „Искам да прочета“. Незадължителният седмичен преглед „Тази седмица в Яворец“ се съставя на телефона от публичните събития, новини и каталог. Известията за празници и имени дни (сутринта в 8:00) се подготвят на телефона по календара в приложението и вече свалените местни празници от сайта — без интернет и без да се изпращат данни. Имената, които добавиш в „Само за моите хора“, остават само на телефона; изходът не ги изтрива, а „Изчисти списъка“ (под самия списък) и деинсталирането — да. Когато заключеният екран е настроен да скрива чувствително съдържание, личните известия (за срокове на заети книги, за изтичаща читателска карта, лични съобщения, книги от „Искам да прочета“, върнати на рафта, и имени дни на имена от твоя списък) показват там само общ текст (напр. „Наближава срок за връщане на книга“) — без заглавия и съдържание. Тази настройка е в системните настройки на телефона (известия на заключен екран); при показване на цялото съдържание се виждат и заглавията.
 
 # Твоите права
 
@@ -1325,7 +1337,7 @@ Claude в ЯВОРА (по избор, за лица на поне 18 годин
 
 При промяна на тази политика новата версия се публикува в приложението и в сайта на читалището."""
 
-PRIVACY_EN = """Last updated: 25 December 2026
+PRIVACY_EN = """Last updated: 30 December 2026
 
 # Who processes the data
 
@@ -1345,7 +1357,7 @@ Personal messages from the library: after signing in, if the centre’s server s
 
 Updates: the version installed outside Google Play checks for a new version in the update.json file on GitHub (github.com) and downloads it from there. Only a plain request is sent (GitHub sees the IP address); no personal data is sent. Automatic updates can be turned off in “Settings › Updates”. The Google Play version is updated by Google Play.
 
-Data kept only on the device: settings (theme, language, notifications), saved news, event reminders, search history and cached public content for offline use. It never leaves the device and is not backed up to the cloud. The last book you opened from the public catalogue becomes a shortcut to it when you long-press the app icon; it also stays on the phone and is removed by “Sign out” and “Clear temporary data”. The app also keeps a local error log on the device only; it also includes start-up times and screen smoothness, without personal data, and leaves the device only if you share it yourself (“Settings › Information › Diagnostics”).
+Data kept only on the device: settings (theme, language, notifications), saved news, event reminders, search history and cached public content for offline use. It never leaves the device and is not backed up to the cloud; only the kinds of notifications you choose are reflected in the topics the phone is signed up for (see “Notifications”). The last book you opened from the public catalogue becomes a shortcut to it when you long-press the app icon; it also stays on the phone and is removed by “Sign out” and “Clear temporary data”. The app also keeps a local error log on the device only; it also includes start-up times and screen smoothness, without personal data, and leaves the device only if you share it yourself (“Settings › Information › Diagnostics”).
 
 “Want to read”: the list of books you mark (and whether to tell you when one is on the shelf) is kept only on the device — availability is compared with the public catalogue on the phone, without sending which books are marked; signing out does not delete it, while “Clear list” (in the list itself) and uninstalling do. If “Notify me when it’s on the shelf” is on for a book, availability is also checked in the background: about once every 6 hours the app downloads the public katalog.json from GitHub (raw.githubusercontent.com or cdn.jsdelivr.net), without sending the list (only while “Back on the shelf” notifications are on and the app has been opened in the last 14 days).
 
@@ -1385,6 +1397,8 @@ BgGPT in YAVORA (optional): if you accept the service’s terms (for people aged
 
 Claude in YAVORA (optional, for people aged at least 18): when Claude is switched on for the centre’s website and you accept its terms, questions are answered by the artificial intelligence Claude by Anthropic (Anthropic Ireland, Limited) — with the “Ask Claude” button or, while “Claude steps in by itself” is on, when YAVORA has no exact answer. Anyone aged 14–17, or who doesn’t want Claude, chooses “BgGPT only”. The centre’s server receives the same data as with BgGPT and sends Anthropic the question, up to two earlier questions and excerpts from what is published on the website, but not your IP address. If the answer isn’t on the website, the topic is looked up in Wikipedia and, if needed, on the internet with Anthropic’s search — with a short query, not the question itself. The data is stored in the USA, and processing may also take place in other countries outside the EU; the transfer is under the European Union’s standard contractual clauses. Anthropic keeps questions and answers for up to 30 days (longer if its usage rules are broken or the law requires it) and does not train the model on them. When Claude isn’t available, BgGPT answers under the conditions above. Personal data in a question is stopped on the phone here too. Turning it off and withdrawing consent work as with BgGPT and apply to both. To keep track of costs, the website stores only the total number of answers and the amount of text used per day, with no data about you.
 
+App check: when you ask the artificial intelligence in YAVORA or report an answer, the request carries a short-lived technical token from Google (Firebase App Check with Play Integrity) showing that it comes from the genuine app — protection against abuse and needless costs. For this, Google checks the app and the phone; the token does not contain your question, name or card, and the centre’s server does not store it — it only notes whether the check succeeded. Without it (for example on a phone without Google Play) the request is sent as usual.
+
 Reporting an answer: if you report an artificial intelligence answer (“Report this answer”), only the question, the answer, where it came from (the website, Wikipedia or the internet), whether Claude or BgGPT wrote it and the reason you choose are sent to the centre’s server. The report arrives as an e-mail in the centre’s mailbox, delivered by the Resend service, without your IP address, and is deleted within six months of being reviewed. If the server doesn’t accept reports, the app offers an e-mail with the same content to the centre — you review it and send it yourself, from your own e-mail app.
 
 Greeting cards, embroidery and shortcuts: the personal line of a greeting card is not stored; the patterns you embroider are kept only on the phone (up to 8 and one draft) and leave it only as an image if you share them; a home-screen shortcut lives on the phone and carries a book or event title only if you add it yourself.
@@ -1395,7 +1409,9 @@ Due date in the calendar: if you choose “To calendar” for a borrowed book, i
 
 # Notifications
 
-Notifications are prepared on the device (periodic checks for new posts, messages, due dates and the availability of “Want to read” books). No push notification servers are used. The optional weekly digest “This week in Yavorets” is put together on the phone from the public events, news and catalogue. Holiday and name day notifications (at 8:00 in the morning) are prepared on the phone from the calendar in the app and the local holidays already downloaded from the website — without the internet and without sending any data. The names you add under “Only for my people” stay on the phone only; signing out does not delete them, but “Clear list” (under the list itself) and uninstalling do. When the lock screen is set to hide sensitive content, personal notifications (about due dates, an expiring reader card, personal messages, “Want to read” books back on the shelf and name days of names from your list) show only a generic text there (e.g. “A library book is due soon”) — no titles or content. This is chosen in the phone’s system settings (notifications on the lock screen); when all content is shown, titles are visible too.
+New posts, new events and messages from the centre can arrive instantly through Google’s Firebase Cloud Messaging service. While notifications are allowed, the phone registers with Google under a technical installation number (Firebase Installation ID) that does not reveal who you are, and signs up for the topics switched on in “Settings › Notifications”: news, events, messages. To deliver them, Google processes this number, the chosen topics, the app version, general technical data (phone model and brand, Android version, where the app was installed from) and the IP address of the connection. The notification itself carries only the public title, a short public text and the number of the post (for a members-only message, just its number); never names, card numbers, PINs, loans or conversations with YAVORA. The centre does not receive the installation number and does not know who has signed up. If you switch off all three kinds or block notifications, the app removes the registration the next time it is opened. Without this service, and in app versions up to 1.2.66, new posts and messages are found only by a periodic check of the website.
+
+All other notifications are prepared on the device: due dates, the reader card, personal messages and the availability of “Want to read” books. The optional weekly digest “This week in Yavorets” is put together on the phone from the public events, news and catalogue. Holiday and name day notifications (at 8:00 in the morning) are prepared on the phone from the calendar in the app and the local holidays already downloaded from the website — without the internet and without sending any data. The names you add under “Only for my people” stay on the phone only; signing out does not delete them, but “Clear list” (under the list itself) and uninstalling do. When the lock screen is set to hide sensitive content, personal notifications (about due dates, an expiring reader card, personal messages, “Want to read” books back on the shelf and name days of names from your list) show only a generic text there (e.g. “A library book is due soon”) — no titles or content. This is chosen in the phone’s system settings (notifications on the lock screen); when all content is shown, titles are visible too.
 
 # Your rights
 
@@ -1469,7 +1485,15 @@ News, events, photos, documents and pages — straight from the data published b
 
 No ads, no tracking, no behavioural analytics. Personal data on the device is stored encrypted."""
 
-S["privacy_body"] = (PRIVACY_BG, PRIVACY_EN)
+# Един низ в Android не може да е над 32 767 байта (UTF-8) — aapt2 тихо го заменя със „STRING_TOO_LARGE“.
+# Затова политиката е в две части (втората започва от „Известия“), а генераторът спира при дълъг низ (виж края).
+def split_at(text, heading):
+    head, tail = text.split("\n\n" + heading + "\n", 1)
+    return head, heading + "\n" + tail
+
+privacy_bg, privacy_en = split_at(PRIVACY_BG, "# Известия"), split_at(PRIVACY_EN, "# Notifications")
+S["privacy_body"] = (privacy_bg[0], privacy_en[0])
+S["privacy_body_more"] = (privacy_bg[1], privacy_en[1])
 S["terms_body"] = (TERMS_BG, TERMS_EN)
 S["about_body"] = (ABOUT_BG, ABOUT_EN)
 
@@ -1544,7 +1568,7 @@ _W29_EVENTS = {
 "reminder_events_switch_off": ("Напомнянията за събития са изключени в Настройки › Известия.", "Event reminders are turned off in Settings › Notifications."),
 "reminder_events_switch_on": ("Включи", "Turn on"),
 # Описанието на превключвателя „Събития“ в Настройки › Известия (каналът на системата си има свое).
-"settings_events_switch_desc": ("Напомнянията, зададени със звънчето на събитие", "Reminders you set with the bell on an event"),
+"settings_events_switch_desc": ("Нови събития и напомнянията, зададени със звънчето", "New events and the reminders you set with the bell"),
 "pin_event_gone": ("Събитието вече не е в календара", "This event is no longer in the calendar"),
 }
 # Вълна 30 „ui“: „⋮“ на ред от „Искам да прочета“ — с името на книгата (TalkBack: всички бутони
@@ -2418,6 +2442,9 @@ if dups:
 
 keys = set(subprocess.run("grep -rhoE 'R\\.string\\.[a-zA-Z0-9_]+' app/src | sed 's/R.string.//' | sort -u", shell=True, capture_output=True, text=True).stdout.split())
 keys.discard('app_name')
+too_long = [k for k, v in S.items() if max(len(t.encode("utf-8")) for t in v) > 32000]
+if too_long:
+    raise SystemExit("Твърде дълъг низ (над 32 000 байта — aapt2 го реже): " + ", ".join(too_long))
 missing = keys - set(S)
 extra = set(S) - keys
 print("missing:", sorted(missing))

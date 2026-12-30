@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import org.chyavorec.app.push.PushTopicSync
 import org.chyavorec.app.data.local.AppSettings
 import org.chyavorec.app.diagnostics.AppPerf
 import org.chyavorec.app.messages.MessagePollWorker
@@ -141,6 +142,8 @@ class MainActivity : ComponentActivity() {
             // да са пуснати или спрени от системата) и наваксване на изпуснатото — след първите кадри.
             delay(DAY_NOTICE_DELAY_MS)
             runCatching { DayNoticeWork.run(applicationContext, container) }.logFailure("startup.day-notice")
+            // Темите във Firebase — според настройките и разрешението (обикновено само сравнение, без мрежа).
+            runCatching { PushTopicSync.syncOrSchedule(applicationContext, container) }.logFailure("startup.push-topics")
         }
     }
 

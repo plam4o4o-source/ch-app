@@ -118,6 +118,8 @@ import org.chyavorec.domain.model.Loan
 import org.chyavorec.domain.model.LoanReminderPlan
 import org.chyavorec.domain.model.LoanReminderSync
 import org.chyavorec.domain.model.OpeningHours
+import org.chyavorec.app.push.PushTransport
+import org.chyavorec.data.yavora.RequestAttestation
 import org.chyavorec.domain.repository.PayloadCache
 import org.chyavorec.domain.service.AuthenticationService
 import org.chyavorec.domain.service.MembershipService
@@ -157,6 +159,8 @@ class AppContainer(
     unlockOverride: DeviceUnlock? = null,
     /** Само за тестове: ЯВОРА с фалшив BgGPT и готови отговори — без никаква заявка. */
     yavoraOverride: YavoraParts? = null,
+    /** Само за тестове: доставката на известия без Firebase. */
+    pushOverride: PushTransport? = null,
 ) {
     private val cipher: BytesCipher by lazy { cipherOverride ?: KeystoreBytesCipher() }
 
@@ -179,6 +183,11 @@ class AppContainer(
         FileDownloader(documentsHttp, File(context.cacheDir, "documents"), allowedUrl = { TrustedLinks.isSiteUrl(it.toString(), config.siteBaseUrl) })
     }
     val connectivity by lazy { ConnectivityObserver(context) }
+
+    /** Известията от читалището през Firebase (само в prod; в dev и без Firebase — [PushTransport.None]). */
+    val push: PushTransport by lazy { pushOverride ?: if (config.isProduction) FlavorServices.push(context) else PushTransport.None }
+    /** App Check за заявките на ЯВОРА — допълнителна защита, без нея всичко работи. */
+    val attestation: RequestAttestation by lazy { if (config.isProduction) FlavorServices.attestation(context) else RequestAttestation.None }
 
     val settings by lazy { SettingsStore(context) }
     /** Потребителските данни (любими, напомняния) — с миграции, никога с изтриване ([AppDatabase.create]). */
@@ -402,7 +411,7 @@ class AppContainer(
      */
     private val yavoraParts by lazy {
         yavoraOverride ?: YavoraParts(
-            ai = YavoraAiService(okHttp, userAgent, config.siteBaseUrl),
+            ai = YavoraAiService(okHttp, userAgent, config.siteBaseUrl, attestation = attestation),
             brain = YavoraLocalBrain(
                 quickAnswers = { siteRepository.cachedQuickAnswers() ?: siteRepository.quickAnswers() },
                 siteDocs = { siteRepository.cachedSearchIndex() ?: (siteRepository.searchIndex(false) as? Outcome.Success)?.value?.data.orEmpty() },
@@ -411,7 +420,7 @@ class AppContainer(
                 catalog = { catalogRepository.lookupSearcher()?.data },
                 clock = clock,
             ),
-            reports = YavoraReportService(okHttp, userAgent, config.siteBaseUrl),
+            reports = YavoraReportService(okHttp, userAgent, config.siteBaseUrl, attestation = attestation),
         )
     }
     /** Разговорът с ЯВОРА — в паметта на приложението: оцелява при смяна на екрана и завъртане, не се записва. */

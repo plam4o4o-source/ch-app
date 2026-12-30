@@ -94,7 +94,7 @@ private fun LegalScreen(title: String, body: String, siteSection: SiteSection, o
 
 @Composable
 fun PrivacyScreen(onBack: () -> Unit, navigate: (String) -> Unit) =
-    LegalScreen(stringResource(R.string.privacy_title), stringResource(R.string.privacy_body), SiteSection.PRIVACY, onBack, navigate)
+    LegalScreen(stringResource(R.string.privacy_title), stringResource(R.string.privacy_body) + "\n\n" + stringResource(R.string.privacy_body_more), SiteSection.PRIVACY, onBack, navigate)
 
 @Composable
 fun TermsScreen(onBack: () -> Unit, navigate: (String) -> Unit) =

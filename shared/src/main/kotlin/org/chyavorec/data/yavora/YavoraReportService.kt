@@ -18,8 +18,9 @@ class YavoraReportService(
     userAgent: String,
     baseUrl: String,
     io: CoroutineDispatcher = Dispatchers.IO,
+    attestation: RequestAttestation = RequestAttestation.None,
 ) : YavoraReports {
-    private val http = YavoraHttp(client, userAgent, io, TIMEOUT_SECONDS)
+    private val http = YavoraHttp(client, userAgent, io, TIMEOUT_SECONDS, attestation)
     private val endpoint = baseUrl.trimEnd('/') + PATH
 
     override suspend fun send(report: YavoraReport): YavoraReportResult {

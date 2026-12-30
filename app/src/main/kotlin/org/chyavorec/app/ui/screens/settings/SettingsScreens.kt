@@ -1,5 +1,6 @@
 package org.chyavorec.app.ui.screens.settings
 
+import org.chyavorec.app.push.PushTopicSync
 import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.GroupLabel
 import org.chyavorec.app.ui.components.LargeTitleTopBar
@@ -802,16 +803,23 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
                 enable(it, { v ->
                     c.settings.setNotifyMessages(v)
                     runCatching { MessagePollWorker.schedule(context.applicationContext, c) }.logFailure("settings.schedule-poll")
+                    runCatching { PushTopicSync.syncOrSchedule(context.applicationContext, c) }.logFailure("settings.push-topics")
                 })
             }
             SwitchItem(stringResource(R.string.channel_news), stringResource(R.string.channel_news_desc), s.notifyNews) {
                 enable(it, { v ->
                     c.settings.setNotifyNews(v)
                     runCatching { MessagePollWorker.schedule(context.applicationContext, c) }.logFailure("settings.schedule-poll")
+                    runCatching { PushTopicSync.syncOrSchedule(context.applicationContext, c) }.logFailure("settings.push-topics")
                 })
             }
             // „Събития“ спира и звънчетата на събитията, и живото известие (Android 16) — виж EventReminderWorker.
-            SwitchItem(stringResource(R.string.channel_events), stringResource(R.string.settings_events_switch_desc), s.notifyEvents) { enable(it, { v -> c.settings.setNotifyEvents(v) }) }
+            SwitchItem(stringResource(R.string.channel_events), stringResource(R.string.settings_events_switch_desc), s.notifyEvents) { 
+                enable(it, { v ->
+                    c.settings.setNotifyEvents(v)
+                    runCatching { PushTopicSync.syncOrSchedule(context.applicationContext, c) }.logFailure("settings.push-topics")
+                })
+             }
             SwitchItem(
                 stringResource(R.string.channel_loans),
                 if (loansSupported.value == false) stringResource(R.string.notifications_loans_na) else stringResource(R.string.channel_loans_desc),

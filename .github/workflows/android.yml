@@ -302,6 +302,16 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
+      # Клиентската настройка на Firebase (docs/PUSH.md) не е в хранилището: тайната GOOGLE_SERVICES_JSON
+      # съдържа целия файл google-services.json. Без нея build-ът минава, но без незабавни известия.
+      - name: Firebase config
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          F=app/src/prod/google-services.json
+          if [ ! -f "$F" ] && [ -n "$GOOGLE_SERVICES_JSON" ]; then printf '%s' "$GOOGLE_SERVICES_JSON" > "$F"; fi
+          [ -f "$F" ] || echo "::warning::Без google-services.json — този build е без известия през Firebase"
+
       # Подписване. Истинският upload ключ (GitHub Secrets) се ползва САМО в main — при push
       # и при ръчно пускане от main. Работните клонове (claude/**, wave*/**) и pull request-ите
       # винаги подписват с временен ключ ci-test (валиден 1 ден; проверява само, че подписаният
@@ -366,6 +376,18 @@ jobs:
               echo "::error::Play AAB dex contains self-update code: $pattern"; exit 1
             fi
           done
+          # Firebase: само Cloud Messaging и App Check с Play Integrity (docs/PUSH.md). Debug Provider на App
+          # Check, Analytics и рекламният идентификатор нямат място в издание.
+          for pattern in 'Lcom/google/firebase/appcheck/debug/' 'Lcom/google/firebase/analytics/FirebaseAnalytics;' 'Lcom/google/android/gms/ads/identifier/'; do
+            if grep -l -a -F "$pattern" "$DEX"/base/dex/*.dex; then
+              echo "::error::Play AAB dex contains $pattern"; exit 1
+            fi
+          done
+          if grep -n 'com.google.android.gms.permission.AD_ID\|AppMeasurement\|DebugAppCheck' "$M"; then
+            echo "::error::Analytics, advertising ID or the App Check debug provider in the Play manifest"; exit 1
+          fi
+          grep -q 'org.chyavorec.app.push.PushService' "$M" || { echo "::error::PushService missing from the Play manifest"; exit 1; }
+          grep -A1 'firebase_messaging_auto_init_enabled' "$M" | grep -q 'false' || { echo "::error::FCM auto-init must stay off"; exit 1; }
           rm -rf "$DEX"
           echo "Play AAB dex OK (no self-update code)"
           # Изискването на Play за DEX: R8 (shrinking, optimization, obfuscation) и mapping файлът в

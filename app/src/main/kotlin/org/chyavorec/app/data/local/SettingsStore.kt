@@ -1,5 +1,7 @@
 package org.chyavorec.app.data.local
 
+import org.chyavorec.app.push.PushState
+import org.chyavorec.domain.model.PushTopic
 import android.content.Context
 import android.util.Log
 import androidx.datastore.core.DataStore
@@ -110,6 +112,10 @@ const val OTHER_CARD_HINT_MEMBER = "member"
 const val OTHER_CARD_HINT_READER = "reader"
 
 private const val MAX_MESSAGE_IDS = 300
+/** Последните показани изпращания от Firebase. */
+private const val MAX_PUSH_IDS = 100
+/** Регистрацията във Firebase е махната (без теми). */
+private const val PUSH_OFF = "off"
 private const val MAX_PENDING_READS = 100
 private const val MAX_TOMORROW_KEYS = 60
 /** Същият като [org.chyavorec.domain.model.Inbox.PERSONAL_PREFIX]. */
@@ -140,6 +146,11 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
         val snoozedUntil = longPreferencesKey("snoozed_update_until")
         val pendingWhatsNew = stringPreferencesKey("pending_whats_new")
         val notifyMessages = booleanPreferencesKey("notify_messages")
+        val pushTest = booleanPreferencesKey("push_test_device")
+        val pushTopics = stringPreferencesKey("push_topics")
+        val pushTopicsAt = longPreferencesKey("push_topics_at")
+        val pushRegistration = stringPreferencesKey("push_registration")
+        val pushHandled = stringPreferencesKey("push_handled")
         val readMessages = stringSetPreferencesKey("read_messages")
         val notifiedMessages = stringSetPreferencesKey("notified_messages")
         val messagesInitialized = booleanPreferencesKey("messages_initialized")
@@ -347,6 +358,44 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
     suspend fun addReadMessages(ids: Collection<String>) = context.dataStore.edit {
         it[Keys.readMessages] = (it[Keys.readMessages].orEmpty() + ids).toList().takeLast(MAX_MESSAGE_IDS).toSet()
     }
+
+    /** „Тестово устройство“ („Диагностика“): получава и пробните известия от админ панела. */
+    val pushTestFlow: Flow<Boolean> = context.dataStore.data.map { it[Keys.pushTest] ?: false }
+    suspend fun pushTest(): Boolean = pushTestFlow.first()
+    suspend fun setPushTest(on: Boolean) = context.dataStore.edit { it[Keys.pushTest] = on }
+
+    /** Направеното във Firebase ([org.chyavorec.app.push.PushTopicSync]); `null` — никога или след нова регистрация. */
+    suspend fun pushTopics(): PushState? {
+        val p = context.dataStore.data.first()
+        val raw = p[Keys.pushTopics] ?: return null
+        val ids = raw.removePrefix(PUSH_OFF).split(',').toSet()
+        return PushState(PushTopic.entries.filter { it.id in ids }.toSet(), registered = !raw.startsWith(PUSH_OFF), at = p[Keys.pushTopicsAt] ?: 0L)
+    }
+    suspend fun setPushTopics(state: PushState?, atMillis: Long) = context.dataStore.edit { p ->
+        if (state == null) {
+            p.remove(Keys.pushTopics)
+            p.remove(Keys.pushTopicsAt)
+        } else {
+            p[Keys.pushTopics] = if (state.registered) state.topics.joinToString(",") { it.id } else PUSH_OFF
+            p[Keys.pushTopicsAt] = atMillis
+        }
+    }
+
+    /** Отпечатък на регистрацията във Firebase — да се познае сменената. */
+    suspend fun pushRegistration(): String? = context.dataStore.data.first()[Keys.pushRegistration]
+    suspend fun setPushRegistration(mark: String) = context.dataStore.edit { it[Keys.pushRegistration] = mark }
+
+    /** Отбелязва изпращането като показано. @return false — вече е било (повторен опит на сървъра или на FCM). */
+    suspend fun claimPush(sendId: String): Boolean {
+        var fresh = false
+        context.dataStore.edit { p ->
+            val seen = p[Keys.pushHandled]?.split('\n')?.filter { it.isNotEmpty() }.orEmpty()
+            fresh = sendId !in seen
+            if (fresh) p[Keys.pushHandled] = (seen + sendId).takeLast(MAX_PUSH_IDS).joinToString("\n")
+        }
+        return fresh
+    }
+
     suspend fun notifiedMessageIds(): Set<String> = context.dataStore.data.first()[Keys.notifiedMessages].orEmpty()
     /**
      * Добавя [ids] към известените (обединение, не замяна — съобщение, временно липсващо във файла,

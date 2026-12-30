@@ -58,6 +58,11 @@ import org.chyavorec.app.ui.components.EmptyView
 import org.chyavorec.app.ui.theme.AppSpacing
 import org.chyavorec.app.util.Intents
 import org.chyavorec.core.DiagnosticEntry
+import org.chyavorec.core.logFailure
+import org.chyavorec.app.push.PushState
+import org.chyavorec.app.push.PushTopicSync
+import org.chyavorec.domain.model.PushTopic
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import java.time.Instant
 import java.time.format.DateTimeFormatter
 
@@ -131,6 +136,7 @@ fun DiagnosticsScreen(onBack: () -> Unit) {
                 }
             }
             item { PerfSection(perf, profile) }
+            if (c.push.available) item { PushSection() }
             if (entries.isEmpty()) {
                 // Празното състояние — като на всички екрани (илюстрация + заглавие).
                 item { EmptyView(stringResource(R.string.diagnostics_empty), icon = Icons.Outlined.TaskAlt) }
@@ -145,6 +151,50 @@ fun DiagnosticsScreen(onBack: () -> Unit) {
                 items(entries) { e -> EntryCard(e, c.clock.zone()) }
                 // При празен дневник лентата е под илюстрацията — втора не слагаме.
                 item { PageEndMark() }
+            }
+        }
+    }
+}
+
+/**
+ * „Известия от читалището“: за кои теми е абониран телефонът и „Тестово устройство“ — получава и
+ * пробните известия от админ панела на сайта (темата „test“), преди да се пратят на всички.
+ */
+@Composable
+internal fun PushSection(modifier: Modifier = Modifier) {
+    val c = LocalAppContainer.current
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val test by c.settings.pushTestFlow.collectAsStateWithLifecycle(initialValue = false)
+    var busy by remember { mutableStateOf(false) }
+    var state by remember { mutableStateOf<PushState?>(null) }
+    LaunchedEffect(busy, test) { state = c.settings.pushTopics() }
+    AppCard(modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                stringResource(R.string.push_title),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.semantics { heading() },
+            )
+            val names = state?.topics.orEmpty().map {
+                when (it) {
+                    PushTopic.NEWS -> stringResource(R.string.channel_news)
+                    PushTopic.EVENTS -> stringResource(R.string.channel_events)
+                    PushTopic.ANNOUNCEMENTS -> stringResource(R.string.channel_messages)
+                    PushTopic.TEST -> stringResource(R.string.push_topic_test)
+                }
+            }
+            Text(
+                if (names.isEmpty()) stringResource(R.string.push_none) else stringResource(R.string.push_topics, names.joinToString(", ")),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            SwitchItem(stringResource(R.string.push_test_device), stringResource(R.string.push_test_device_desc), test, enabled = !busy) { on ->
+                busy = true
+                scope.launch {
+                    c.settings.setPushTest(on)
+                    runCatching { PushTopicSync.syncOrSchedule(context.applicationContext, c) }.logFailure("diagnostics.push-topics")
+                    busy = false
+                }
             }
         }
     }

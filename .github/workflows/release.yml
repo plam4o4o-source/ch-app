@@ -176,6 +176,21 @@ jobs:
             exit 1
           fi
 
+      # Клиентската настройка на Firebase (docs/PUSH.md) не е в хранилището: тайната GOOGLE_SERVICES_JSON
+      # съдържа целия файл google-services.json. Без нея build-ът минава, но без незабавни известия.
+      - name: Firebase config
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+          ALLOW_DEBUG_KEY: ${{ inputs.allow_debug_key }}
+        run: |
+          F=app/src/prod/google-services.json
+          if [ ! -f "$F" ] && [ -n "$GOOGLE_SERVICES_JSON" ]; then printf '%s' "$GOOGLE_SERVICES_JSON" > "$F"; fi
+          # Издание без Firebase тихо би спряло незабавните известия на всички — затова тук спираме.
+          if ! jq -e '.project_info.project_id == "chitalishte-yavorec" and any(.client[]; .client_info.android_client_info.package_name == "org.chyavorec.app")' "$F" > /dev/null 2>&1; then
+            if [ "$ALLOW_DEBUG_KEY" = "true" ]; then echo "::warning::Без Firebase (само за тест)"; exit 0; fi
+            echo "::error::Липсва годен google-services.json. Добави го като тайна GOOGLE_SERVICES_JSON (Settings → Secrets and variables → Actions)."; exit 1
+          fi
+
       # Тестовете и lint вече са минали в Android CI („checks“: shared тестовете,
       # testProdDebugUnitTest, lintProdRelease и още) — ако commit-ът за издаване (HEAD след
       # checkout, напр. commit-ът с профила от auto-release.yml) има зелен „checks“ от GitHub

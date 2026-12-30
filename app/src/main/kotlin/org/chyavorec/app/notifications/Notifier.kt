@@ -83,6 +83,8 @@ object NotificationIds {
     const val DAY_NOTICE = 530
     /** „Читателската карта изтича“ — едно; второто (7 дни преди датата) подменя първото. */
     const val READER_CARD = 540
+    /** Пробно известие от админ панела (само на „Тестово устройство“). */
+    const val PUSH_TEST = 550
     const val UPDATE = 700
     /** Хода на изтеглянето на нова версия ([org.chyavorec.app.update.UpdateDownloadWorker]); резултатът е под [UPDATE]. */
     const val UPDATE_PROGRESS = 701

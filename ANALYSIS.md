@@ -223,7 +223,7 @@ GitHub: `plam4o4o-source/yavorec-katalog`.
 | ZXing + CameraX | Code 39 баркод и QR за картата; разчитане на ISBN, инвентарен номер и QR в скенера (на устройството) |
 | minSdk 26 (Android 8.0) | adaptive икони, java.time, Keystore AES-GCM; >97% от устройствата |
 | targetSdk / compileSdk 37 | изискване на Google Play към 2026 г. |
-| Без Firebase | няма backend за push; без проследяване и без google-services.json |
+| Без Firebase (до 1.2.66) | нямаше backend за push; след това — само Cloud Messaging и App Check, виж docs/PUSH.md |
 
 ---
 

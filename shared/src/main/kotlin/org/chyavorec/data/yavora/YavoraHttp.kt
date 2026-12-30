@@ -30,7 +30,13 @@ import java.util.concurrent.TimeUnit
  * отговорите не остават на диска), без пренасочване и без повторно изпращане на POST. Нищо не се
  * записва в дневника — нито въпрос, нито отговор, нито текстът на грешката.
  */
-internal class YavoraHttp(client: OkHttpClient, private val userAgent: String, private val io: CoroutineDispatcher, timeoutSeconds: Long) {
+internal class YavoraHttp(
+    client: OkHttpClient,
+    private val userAgent: String,
+    private val io: CoroutineDispatcher,
+    timeoutSeconds: Long,
+    private val attestation: RequestAttestation = RequestAttestation.None,
+) {
     private val http = client.newBuilder()
         .cache(null)
         .callTimeout(timeoutSeconds, TimeUnit.SECONDS)
@@ -56,6 +62,8 @@ internal class YavoraHttp(client: OkHttpClient, private val userAgent: String, p
             // Без компресиране: редовете на потока идват веднага, а размерът на прочетеното е истинският.
             .header("Accept-Encoding", "identity")
             .header("X-Yavora-App", "1")
+            // Допълнителна защита: без токен (стара система, без Google Play, без връзка) заявката тръгва както преди.
+            .apply { attestation.token()?.let { header(APP_CHECK_HEADER, it) } }
             .post(OneShotJson(json.toString().toByteArray(Charsets.UTF_8)))
             .build(),
         read,
@@ -89,6 +97,8 @@ internal class YavoraHttp(client: OkHttpClient, private val userAgent: String, p
     class TooLargeException : IOException("reply too large")
 
     companion object {
+        /** Официалната заглавка на Firebase App Check. */
+        const val APP_CHECK_HEADER = "X-Firebase-AppCheck"
         private val JSON = "application/json".toMediaType()
         private val json = Json { ignoreUnknownKeys = true }
 

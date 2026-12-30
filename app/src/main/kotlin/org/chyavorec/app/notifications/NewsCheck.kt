@@ -13,13 +13,33 @@ import org.chyavorec.domain.model.NewArticles
  * Нова новина на сайта → известие. Вика се от честата проверка ([org.chyavorec.app.messages.MessagePollWorker],
  * на ~1 ч. през деня) и от общата фонова задача ([PeriodicSyncWorker], на ~12 ч. — за приложение, което не е
  * отваряно отдавна). Двете споделят времето на последната проверка ([STEP]) и едно заключване, затова
- * новината се обявява веднъж.
+ * новината се обявява веднъж. Новина, дошла през Firebase, минава през същото „видяно“ ([announcePush]).
  */
 internal object NewsCheck {
     /** Стъпката в [org.chyavorec.app.data.local.SettingsStore.lastSyncStep]. */
     const val STEP = "news"
 
     private val lock = Mutex()
+
+    /**
+     * Новина [id], пратена от читалището през Firebase: [show] я показва, ако проверката не я е обявила вече
+     * (или [resend] — изрично повторена). Записва се преди показването — следващата проверка я прескача.
+     * @return дали е показана.
+     */
+    suspend fun announcePush(c: AppContainer, id: String, resend: Boolean, show: suspend () -> Unit): Boolean = lock.withLock {
+        val seen = c.settings.seenNewsIds()
+        val last = c.settings.current().lastNewsId
+        if (!resend && (seen?.contains(id) ?: (last == id))) return@withLock false
+        when {
+            seen != null -> c.settings.setSeenNewsIds((listOf(id) + seen.filterNot { it == id }).take(NewArticles.MAX_SEEN))
+            // Запис от стара версия (само най-новата): тази вече е най-новата.
+            last != null -> c.settings.setLastNewsId(id)
+            // Още няма проверка: първата само ще запомни всичко, и тази — без известие.
+            else -> Unit
+        }
+        show()
+        true
+    }
 
     /**
      * Проверява, ако [isDue] (по времето на последната проверка) още важи под заключването.

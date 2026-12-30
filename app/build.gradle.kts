@@ -9,6 +9,8 @@ plugins {
     alias(libs.plugins.room)
     // Baseline/Startup профил, генериран от :baselineprofile (виж блока baselineProfile по-долу).
     alias(libs.plugins.baselineprofile)
+    // Firebase: чете app/src/prod/google-services.json (само prod — виж googleServices по-долу).
+    alias(libs.plugins.google.services)
 }
 
 /*
@@ -211,6 +213,15 @@ android {
     }
 }
 
+/*
+ * Firebase е само в prod (org.chyavorec.app): файлът app/src/prod/google-services.json. За dev
+ * (org.chyavorec.app.dev) няма регистрирано приложение — задачата му не спира build-а. Без файла в prod
+ * build-ът минава без известия през Firebase, но release.yml отказва издание без него (docs/PUSH.md).
+ */
+googleServices {
+    missingGoogleServicesStrategy = com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy.IGNORE
+}
+
 androidComponents {
     // Play build има смисъл само за production.
     beforeVariants { v ->
@@ -230,6 +241,11 @@ androidComponents {
                 "UPDATE_MANIFEST_URL",
                 com.android.build.api.variant.BuildConfigField("String", updateManifestUrl.quoted(), "update.json на последното GitHub Release"),
             )
+        }
+        // App Check: официалният Debug Provider — само в prodDebug; всички останали prod build-ове (GitHub,
+        // Google Play, измерванията) — Play Integrity. Кодът и библиотеката за debug не стигат до издание.
+        if (v.flavorName == "prod") {
+            v.sources.kotlin?.addStaticSourceDirectory(if (v.buildType == "debug") "$projectDir/src/appCheckDebug/kotlin" else "$projectDir/src/appCheckPlay/kotlin")
         }
         // Самообновяване от GitHub Releases: само в prodRelease (APK за директно инсталиране).
         val selfUpdate = v.buildType == "release" && v.flavorName == "prod"
@@ -371,6 +387,9 @@ tasks.withType<Test>().configureEach {
 // Тест, който виси: името му и thread dump след 5 мин, вместо да чака края на задачата в CI.
 apply(from = rootProject.file("gradle/test-timeout.gradle.kts"))
 
+// Зависимости само за prodDebug — AGP създава конфигурацията по-късно, затова се заявява тук.
+val prodDebugImplementation: Configuration = configurations.create("prodDebugImplementation")
+
 dependencies {
     implementation("org.chyavorec:shared")
 
@@ -425,6 +444,13 @@ dependencies {
     // Скенер на баркодове (ISBN / инвентарен номер): прозорецът и камерата са на Google Play
     // услугите — приложението получава само разчетения код (без разрешение за камера).
     implementation(libs.play.services.code.scanner)
+
+    // Firebase (безплатният план, само prod): известията от читалището и App Check. Без Analytics,
+    // Firestore, Authentication, Storage и реклами — CI проверява манифеста (android.yml).
+    "prodImplementation"(platform(libs.firebase.bom))
+    "prodImplementation"(libs.firebase.messaging)
+    "prodImplementation"(libs.firebase.appcheck.playintegrity)
+    prodDebugImplementation(libs.firebase.appcheck.debug)
 
     testImplementation(kotlin("test"))
     testImplementation(libs.junit)

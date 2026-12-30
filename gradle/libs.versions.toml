@@ -24,6 +24,9 @@ lottie = "6.7.1"
 zxing = "3.6.0"
 # Скенерът на баркодове на Google (Google Play услуги) — без камера и разпознаване в APK-а.
 codeScanner = "16.1.0"
+# Firebase (само prod): известията от читалището (Cloud Messaging) и App Check. Без Analytics.
+firebaseBom = "35.3.0"
+googleServices = "4.6.0"
 palette = "1.1.0"
 # Форми и превръщане между тях (RoundedPolygon/Morph): розетката на избрания раздел.
 graphicsShapes = "1.1.0"
@@ -76,6 +79,10 @@ androidx-graphics-shapes = { module = "androidx.graphics:graphics-shapes", versi
 androidx-credentials = { module = "androidx.credentials:credentials", version.ref = "credentials" }
 # Под Android 14 Credential Manager работи през Google Play услугите.
 androidx-credentials-play-services-auth = { module = "androidx.credentials:credentials-play-services-auth", version.ref = "credentials" }
+firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
+firebase-messaging = { module = "com.google.firebase:firebase-messaging" }
+firebase-appcheck-playintegrity = { module = "com.google.firebase:firebase-appcheck-playintegrity" }
+firebase-appcheck-debug = { module = "com.google.firebase:firebase-appcheck-debug" }
 androidx-profileinstaller = { module = "androidx.profileinstaller:profileinstaller", version.ref = "profileinstaller" }
 androidx-metrics-performance = { module = "androidx.metrics:metrics-performance", version.ref = "metricsPerformance" }
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
@@ -102,6 +109,7 @@ androidx-test-uiautomator = { module = "androidx.test.uiautomator:uiautomator", 
 androidx-benchmark-macro-junit4 = { module = "androidx.benchmark:benchmark-macro-junit4", version.ref = "benchmark" }
 
 [plugins]
+google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
 android-application = { id = "com.android.application", version.ref = "agp" }
 android-test = { id = "com.android.test", version.ref = "agp" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

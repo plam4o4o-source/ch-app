@@ -325,6 +325,42 @@ class YavoraServicesTest {
         assertFalse(cache.urls().hasNext())
     }
 
+    // ── App Check ──
+
+    @Test fun theAppCheckTokenIsSentOnlyWhenThereIsOne() {
+        val client = OkHttpClient()
+        val base = server.url("/").toString()
+        var token: String? = "app.check.token"
+        var warmed = 0
+        val proof = object : RequestAttestation {
+            override suspend fun token() = token
+            override fun warm() { warmed++ }
+        }
+        val ai = YavoraAiService(client, "ChApp/1.0", base, attestation = proof)
+        val reports = YavoraReportService(client, "ChApp/1.0", base, attestation = proof)
+        fun send() {
+            server.enqueue(json("""{"found":false}"""))
+            runBlocking { ai.ask(q, emptyList(), YavoraEngine.BGGPT) {} }
+            server.enqueue(json("""{"ok":true}"""))
+            runBlocking { reports.send(YavoraReport(YavoraReportReason.WRONG, q, "Отговор", YavoraOrigin.WIKI)) }
+        }
+        send()
+        repeat(2) { assertEquals("app.check.token", server.takeRequest().getHeader("X-Firebase-AppCheck")) }
+        // Без токен (без Google Play, без връзка) — същата заявка като досега.
+        token = null
+        send()
+        repeat(2) {
+            val r = server.takeRequest()
+            assertNull(r.getHeader("X-Firebase-AppCheck"))
+            assertEquals("1", r.getHeader("X-Yavora-App"))
+        }
+        // Проверката кой е включен не носи токен, само го подготвя.
+        server.enqueue(json("""{"ready":true}"""))
+        runBlocking { ai.ready() }
+        assertNull(server.takeRequest().getHeader("X-Firebase-AppCheck"))
+        assertEquals(1, warmed)
+    }
+
     // ── докладите ──
 
     private fun report(question: String = q, reason: YavoraReportReason = YavoraReportReason.WRONG, origin: YavoraOrigin = YavoraOrigin.WIKI) =

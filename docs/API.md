@@ -318,7 +318,7 @@ http(s) адрес. Ключ `i` (ISBN) се чете, ако InvLib започ�
 | `POST /v1/me/loans/{loanId}/renew` | → `200` + обновеният `LoanDto` | `loans.renewals`, `settings.extensions_count`, `extension_days` |
 | `GET /v1/books/{inv}/availability` | `{ "inv":156, "status":"available|on_loan|unavailable", "dueOn": "2026-10-03" }` | `books.status`, `inventory`, `loans` |
 | `DELETE /v1/me` | → `202` (искане за изтриване по чл. 17 ОРЗД) | обработва се от библиотекаря |
-| `POST /v1/me/devices` | `{ "fcmToken": "…" }` (бъдещи push известия) | нова таблица |
+| `POST /v1/me/devices` | `{ "fcmToken": "…" }` (незаето: известията от сайта вървят по теми, без списък с устройства — [PUSH.md](PUSH.md)) | нова таблица |
 
 ### 3.10a Допълнителни маршрути (само при съответния ключ в capabilities)
 

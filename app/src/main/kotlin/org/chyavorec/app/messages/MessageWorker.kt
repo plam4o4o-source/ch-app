@@ -20,8 +20,8 @@ import org.chyavorec.domain.model.MessagePriority
  * Известия за нови съобщения от читалището — общите от сайта и, при влязъл
  * читател, личните от библиотеката. Общите (важни и обикновени) се проверяват
  * адаптивно — от ~1 ч. до ~6 ч. ([MessagePollWorker]); личните — от общата фонова задача
- * ([PeriodicSyncWorker]) и при отваряне на приложението. Push сървър няма (без
- * Firebase/проследяване), затова приложението само пита сайта. Всяко съобщение
+ * ([PeriodicSyncWorker]) и при отваряне на приложението. Общите идват и веднага през Firebase
+ * ([announcePush]); личните — никога, за тях приложението само пита сървъра. Всяко съобщение
  * дава известие най-много веднъж; при първото пускане старите съобщения не се
  * показват като известия. Докосването на известие отваря съобщенията, превъртени до
  * самото съобщение ([DeepLinks.message]).
@@ -37,6 +37,18 @@ object MessageWorker {
 
     /** Едно опресняване + известяване наведнъж в процеса (WorkManager върви в същия процес). */
     private val lock = Mutex()
+
+    /**
+     * Общо съобщение [id], пратено от читалището през Firebase: [show] го показва, ако не е вече известено или
+     * прочетено (или [resend] — изрично повторено). Записва се преди показването.
+     * @return дали е показано.
+     */
+    suspend fun announcePush(c: AppContainer, id: String, resend: Boolean, show: suspend () -> Unit): Boolean = lock.withLock {
+        if (!resend && (id in c.settings.notifiedMessageIds() || id in c.settings.readMessageIdsNow())) return@withLock false
+        c.settings.setNotifiedMessages(setOf(id))
+        show()
+        true
+    }
 
     /**
      * Опреснява съобщенията (общите и, при вход, личните) и показва известия за

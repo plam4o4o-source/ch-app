@@ -21,9 +21,11 @@ class PrivacyPolicyTest {
 
     private fun check() {
         val app = ApplicationProvider.getApplicationContext<Application>()
-        val shown = lines(app.getString(R.string.privacy_body))
+        val shown = lines(app.getString(R.string.privacy_body) + "\n\n" + app.getString(R.string.privacy_body_more))
         assertTrue(shown.size > 30)
         assertEquals(emptyList(), shown.filterNot { it in published })
+        // Нищо от публикуваното не липсва (политиката е в две части заради ограничението на aapt2).
+        assertTrue(published.any { shown.last() == it } && shown.any { "Firebase Cloud Messaging" in it })
     }
 
     @Config(qualifiers = "bg")
