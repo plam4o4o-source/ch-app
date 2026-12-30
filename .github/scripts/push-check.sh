@@ -26,6 +26,16 @@ ok() { if "${@:2}"; then say "OK    $1"; else say "ГРЕШКА $1"; titles | se
 no() { ! has "$1"; }
 one() { [ "$(titles | grep -cF "$1")" = 1 ] && titles | grep -F "$1" | grep -qE '^ *1 '; }
 
+tap() {
+  adb shell uiautomator dump /sdcard/u.xml > /dev/null 2>&1; adb pull /sdcard/u.xml "out/$2.xml" > /dev/null 2>&1
+  python3 - "$1" "out/$2.xml" <<'PY'
+import re,sys
+s=open(sys.argv[2],encoding='utf8').read()
+for m in re.finditer(r'<node[^>]*text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',s):
+    if m.group(1).startswith(sys.argv[1]): print((int(m[2])+int(m[4]))//2,(int(m[3])+int(m[5]))//2); break
+PY
+}
+
 if [ "$API" -ge 33 ]; then
   adb shell am start -W -n $P/.MainActivity > /dev/null; sleep 6
   WAIT=6 send message denied-1 d1 "Отказано разрешение" "не бива да се вижда" --es priority high
@@ -33,7 +43,7 @@ if [ "$API" -ge 33 ]; then
   adb shell pm grant $P android.permission.POST_NOTIFICATIONS
 fi
 adb logcat -c
-adb shell am start -W -n $P/.MainActivity | tr -d '\r' | grep TotalTime | tee -a out/results.txt; sleep 15; shot 1-open
+adb shell am start -W -n $P/.MainActivity | tr -d '\r' | grep TotalTime | tee -a out/results.txt; sleep 15; XY=$(tap "Пропусни" skip); say "начално представяне: [$XY]"; [ -n "$XY" ] && adb shell input tap $XY; sleep 8; shot 1-open
 send message fg-1 s1 "Отворено приложение" "Проба на преден план" --es priority high
 ok "на преден план" one "Отворено приложение"
 adb shell input keyevent HOME; sleep 2
@@ -54,15 +64,6 @@ ok "23:30 — спешното веднага" one "Спешно съобщен�
 adb shell dumpsys jobscheduler $P 2>/dev/null | tr -d '\r' | grep -iE "Minimum latency|delay" | sort | uniq | head -5 | sed 's/^/        /' | tee -a out/results.txt
 adb shell cmd statusbar expand-notifications; sleep 4; shot 2-shade
 # докосване на новината: свиваме, оставяме само нея и отваряме
-tap() {
-  adb shell uiautomator dump /sdcard/u.xml > /dev/null 2>&1; adb pull /sdcard/u.xml "out/$2.xml" > /dev/null 2>&1
-  python3 - "$1" "out/$2.xml" <<'PY'
-import re,sys
-s=open(sys.argv[2],encoding='utf8').read()
-for m in re.finditer(r'<node[^>]*text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',s):
-    if m.group(1).startswith(sys.argv[1]): print((int(m[2])+int(m[4]))//2,(int(m[3])+int(m[5]))//2); break
-PY
-}
 # чист списък, приложението е спряно, само новината → докосване
 clock "$(date +%m%d)1205"; adb shell cmd statusbar collapse; adb shell service call notification 1 > /dev/null; stop_app
 send news "$ID" s9 "$TITLE" "Проба" --es resend 1
