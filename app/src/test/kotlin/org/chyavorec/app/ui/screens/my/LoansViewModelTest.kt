@@ -21,6 +21,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import java.time.Instant
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
@@ -66,13 +68,17 @@ class LoansViewModelTest {
     }
 
     @Test fun renewReplacesOnlyThatLoanAndIgnoresDoubleTap() {
+        // Отговорът чака второто натискане: иначе бърз отговор между двете прави от тях две отделни заявки.
+        val tapped = CountDownLatch(1)
         backend.routes["$api/v1/me/loans/L1/renew"] = {
+            tapped.await(10, TimeUnit.SECONDS)
             MockResponse().setResponseCode(202).setBody("""{"loanId":"L1","inv":1,"title":"Под игото","dateDue":"2026-10-20","canRenew":true,"renewPending":true}""")
         }
         val vm = loaded()
         val loan = vm.state.value.data!!.first { it.loanId == "L1" }
         vm.renew(loan)
         vm.renew(loan)
+        tapped.countDown()
         until { vm.renewResult.value != null && vm.renewing.value.isEmpty() }
         assertEquals(1, backend.count("$api/v1/me/loans/L1/renew"))
         val list: List<Loan> = vm.state.value.data!!

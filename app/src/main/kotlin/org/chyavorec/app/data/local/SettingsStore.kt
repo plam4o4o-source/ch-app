@@ -9,13 +9,16 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
-import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.MutablePreferences
+import androidx.datastore.preferences.core.edit as editInCallersContext
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -35,6 +38,14 @@ private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
     name = "settings",
     corruptionHandler = resetOnCorruption("settings"),
 )
+
+/**
+ * Записите вървят един след друг, а всеки се изпълнява в контекста на извикалия го. Тръгнал от главната нишка запис би
+ * задържал всички след него, докато тя е заета (или завинаги, ако опашката ѝ бъде изчистена — в тестовете). Затова
+ * промяната се прави в нишката на DataStore; редът на записите остава (Unconfined не прескача през друга нишка).
+ */
+private suspend fun DataStore<Preferences>.edit(change: suspend (MutablePreferences) -> Unit): Preferences =
+    withContext(Dispatchers.Unconfined) { editInCallersContext(change) }
 
 /** За всеки DataStore с Preferences в приложението (настройките, състоянието на уиджета). */
 internal fun resetOnCorruption(name: String): ReplaceFileCorruptionHandler<Preferences> = ReplaceFileCorruptionHandler { e ->
