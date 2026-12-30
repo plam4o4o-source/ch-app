@@ -1,0 +1,18 @@
+API 36 · Wed Dec 30 12:00:00 UTC 2026
+OK    без разрешение — без известие
+TotalTime: 0
+OK    на преден план
+OK    във фон — новина
+OK    повторена доставка — пак едно
+процес след спирането: []
+OK    спрян процес — събитие
+OK    пробно на обикновен телефон — без известие
+OK    23:30 — отложено
+OK    23:30 — спешното веднага
+              Minimum latency: +1h59m59s195ms
+              Minimum latency: +5h59m59s993ms
+              Minimum latency: +8h29m56s876ms
+            Required constraints: BATTERY_NOT_LOW TIMING_DELAY CONNECTIVITY FLEXIBILITY [0x90200002]
+            Required constraints: TIMING_DELAY FLEXIBILITY [0x80200000]
+ГРЕШКА докосването
+сривове: 0 0
