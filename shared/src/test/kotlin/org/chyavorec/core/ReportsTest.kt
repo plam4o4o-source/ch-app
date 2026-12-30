@@ -31,7 +31,9 @@ class ReportsTest {
         assertContentEquals(e.stackTrace, c.stackTrace)
         assertIs<IllegalArgumentException>(c.cause)
         val all = generateSequence<Throwable>(c) { it.cause }.joinToString("|") { it.message.orEmpty() }
-        for (secret in listOf("1234567", "0000", "4321")) assertFalse(secret in all, all)
+        for (secret in listOf("1234567", "0000", "4321", "/api")) assertFalse(secret in all, all)
+        assertTrue("https://chyavorec.org/…" in all, all)
+        assertSame(c, SafeThrowable.clean(c), "второ почистване не променя нищо")
     }
 
     @Test fun `вид без текстов конструктор остава с името си`() {

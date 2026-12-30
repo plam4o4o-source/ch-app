@@ -287,8 +287,11 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
     private suspend fun watchTelemetry() {
         val telemetry = container.telemetry
         if (!telemetry.available) return
+        var first = true
         container.settings.settings.map { it.shareCrashes to it.sharePerformance }.distinctUntilChanged().collect { (crashes, performance) ->
-            if (!crashes && !performance && uiStarted.get()) delay(KEEP_POLL_DELAY_MS)
+            // Само при старта: отказът по-късно важи веднага, иначе затворено междувременно приложение би изпратило още.
+            if (first && !crashes && !performance && uiStarted.get()) delay(KEEP_POLL_DELAY_MS)
+            first = false
             AppTelemetry.configure(telemetry, crashes, performance)
         }
     }

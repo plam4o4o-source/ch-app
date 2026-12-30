@@ -6,7 +6,7 @@ import java.util.IdentityHashMap
 
 /**
  * Грешка за отчет извън телефона: същият вид и същият стек, а съобщенията — през [DiagnosticSanitizer]
- * (без номера, адреси с параметри, имена и текст от данните). Ако няма какво да се чисти, е самата тя.
+ * (без номера, имена, текст от данните и пътя на адресите). Ако няма какво да се чисти, е самата тя.
  */
 object SafeThrowable {
     /** Заместител, когато видът на грешката не може да се създаде наново — той е в съобщението. */
@@ -24,6 +24,8 @@ object SafeThrowable {
         }
     }
 
+    private fun outgoing(message: String?): String = DiagnosticSanitizer.text(message, paths = false)
+
     private fun seen(): MutableSet<Throwable> = Collections.newSetFromMap(IdentityHashMap())
 
     private fun isClean(error: Throwable): Boolean {
@@ -31,7 +33,7 @@ object SafeThrowable {
         var t: Throwable? = error
         while (t != null && seen.add(t)) {
             val raw = t.message
-            if (!raw.isNullOrEmpty() && DiagnosticSanitizer.text(raw) != raw) return false
+            if (!raw.isNullOrEmpty() && outgoing(raw) != raw) return false
             // Прибавените грешки (suppressed) също стигат до отчета.
             if (t.suppressed.isNotEmpty()) return false
             t = t.cause
@@ -41,7 +43,7 @@ object SafeThrowable {
 
     private fun copy(t: Throwable, depth: Int, seen: MutableSet<Throwable>): Throwable {
         seen += t
-        val message = DiagnosticSanitizer.text(t.message)
+        val message = outgoing(t.message)
         val out = sameKind(t, message) ?: Cleaned("${t.javaClass.name}: $message")
         out.stackTrace = t.stackTrace
         val cause = t.cause?.takeIf { it !in seen && depth < MAX_DEPTH }

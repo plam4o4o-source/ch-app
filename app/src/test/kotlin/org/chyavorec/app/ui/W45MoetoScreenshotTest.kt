@@ -48,6 +48,9 @@ import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.async
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.MockResponse
 import org.chyavorec.app.FakeMemberBridge
@@ -321,7 +324,10 @@ class W45MoetoScreenshotTest {
         waitUntil { nodes(hasText("Профил") and isSelectable()) == 0 }
         // С членската карта „Моето“ остава пълно, но без раздели: за тях „изход“ е само читателският.
         if (member) waitFor("Докосни за QR кода")
-        signIn()
+        // Извън главната нишка: изходът още може да довършва на нея, а двата чакат един и същ запис.
+        val login = CoroutineScope(Dispatchers.IO).async { container.authRepository.login("0042", "1234".toCharArray(), remember = false) }
+        waitUntil { login.isCompleted }
+        assertIs<Outcome.Success<Unit>>(runBlocking { login.await() })
         waitUntil { nodes(hasText("Профил") and isSelectable()) > 0 }
         compose.onAllNodes(hasText("Днес") and isSelectable()).onFirst().assertIsSelected()
     }
