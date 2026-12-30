@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [26, 30, 33, 36]
+        api: [26, 33, 36]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -37,7 +37,7 @@ jobs:
           J
             echo "REAL=0" >> "$GITHUB_ENV"
           fi
-      - run: bash .github/scripts/gradle-retry.sh ./gradlew --no-daemon :app:assembleProdDebug
+      - run: bash .github/scripts/gradle-retry.sh ./gradlew --no-daemon :app:assembleProdDebug :app:assembleProdDebugAndroidTest
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -55,23 +55,19 @@ jobs:
           disk-size: 6000M
           disable-animations: true
           emulator-options: -no-window -no-snapshot -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
-          script: bash .github/scripts/push-check.sh ${{ matrix.api }}
+          script: bash .github/scripts/push-real.sh ${{ matrix.api }}; cp out/results.txt out/real.txt; test ${{ matrix.api }} != 33 || bash .github/scripts/push-check.sh 33
       - name: Results
         if: always()
-        run: cat out/results.txt || echo "няма резултати"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
-        with:
-          name: push-${{ matrix.api }}
-          path: out
+        run: rm -f out/raw.txt out/logcat.txt; cat out/real.txt out/results.txt || echo "няма резултати"
       - name: Publish to emulator-results
         if: always()
+        timeout-minutes: 3
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           for i in 1 2 3 4 5; do
-            rm -rf res; git clone -q --depth 1 -b emulator-results "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" res
-            mkdir -p res/w46push/${{ matrix.api }}; cp out/*.png out/results.txt out/*.xml res/w46push/${{ matrix.api }}/ || true
+            rm -rf res; timeout 60 git clone -q --depth 1 -b emulator-results "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" res
+            mkdir -p res/w46push/${{ matrix.api }}; cp out/*.png out/*.txt out/*.xml res/w46push/${{ matrix.api }}/ || true
             cd res; git add -A; git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "W46 push check API ${{ matrix.api }}"
             git push -q && exit 0; cd ..; sleep $((RANDOM % 8 + 2))
           done
