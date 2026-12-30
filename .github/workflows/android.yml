@@ -377,8 +377,9 @@ jobs:
             fi
           done
           # Firebase (docs/PUSH.md, docs/FIREBASE.md): Debug Provider на App Check, Analytics, рекламният
-          # идентификатор и пробите на сривовете нямат място в издание.
-          for pattern in 'Lcom/google/firebase/appcheck/debug/' 'Lcom/google/firebase/analytics/FirebaseAnalytics;' 'Lcom/google/android/gms/ads/identifier/' 'org.chyavorec.app.firebase.CrashTestReceiver' 'Lorg/chyavorec/app/firebase/CrashTestReceiver;'; do
+          # идентификатор и пробите на сривовете нямат място в издание. „heap dump“ — Crashlytics 21.1+ качва снимка на
+          # цялата памет; затова версията е закована в gradle/libs.versions.toml.
+          for pattern in 'Lcom/google/firebase/appcheck/debug/' 'Lcom/google/firebase/analytics/FirebaseAnalytics;' 'Lcom/google/android/gms/ads/identifier/' 'org.chyavorec.app.firebase.CrashTestReceiver' 'Lorg/chyavorec/app/firebase/CrashTestReceiver;' 'uploading heap dump' 'X-Goog-Upload-'; do
             if grep -l -a -F "$pattern" "$DEX"/base/dex/*.dex; then
               echo "::error::Play AAB dex contains $pattern"; exit 1
             fi

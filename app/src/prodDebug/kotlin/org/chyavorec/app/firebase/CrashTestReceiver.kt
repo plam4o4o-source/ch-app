@@ -25,12 +25,12 @@ class CrashTestReceiver : BroadcastReceiver() {
             "withdraw" -> runBlocking { c.settings.setShareCrashes(false); c.settings.setSharePerformance(false) }
             "nonfatal" -> Diagnostics.record("test.nonfatal", IllegalStateException(TEXT))
             "crash" -> Handler(Looper.getMainLooper()).post { throw IllegalStateException(TEXT) }
-            "anr" -> Handler(Looper.getMainLooper()).post { Thread.sleep(ANR_MS) }
+            "anr" -> Thread.sleep(ANR_MS) // самото събитие не приключва: системата го отчита след 10 секунди (-f 0x10000000)
         }
     }
 
     private companion object {
         const val TEXT = "Проба на отчетите: карта 1234567, https://chyavorec.org/api/test?pin=0000"
-        const val ANR_MS = 30_000L
+        const val ANR_MS = 45_000L
     }
 }

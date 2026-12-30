@@ -13,6 +13,10 @@ Firebase проект `chitalishte-yavorec`, безплатният план Spa
   отваряне — `NonFatalFilter`.
 - `SafeThrowable` подменя текста на грешката, преди да напусне телефона: без числа, адреси и имена. Няма потребителски
   номер, логове и собствени ключове освен мястото в кода.
+- **Версията на Crashlytics е закована на 21.0.1**, под тази от BoM. От 21.1.0 при недостиг на памет (Android 17+)
+  библиотеката качва снимка на цялата памет на приложението, а в нея може да има номер на карта или разговор с ЯВОРА. Ключът
+  за това е само на сървъра на Google. CI спира издание с този код, а Dependabot не вдига версията. Вдига се ръчно, ако
+  Google даде изключване в приложението.
 - Измерванията са малко: старт (`app_cold_start`, `app_warm_start`), каталог, новини, събития, ЯВОРА, насечени екрани
   (`ui_jank`, само при значимо забавяне) и заявките към сайта. Плъгинът на Firebase Performance **не** се ползва: той би
   записвал истинските адреси. `NetworkLabel` ги свежда до предварително изброени шаблони; останалите заявки не се мерят.
@@ -28,7 +32,7 @@ Firebase проект `chitalishte-yavorec`, безплатният план Spa
 
 ```
 adb shell am broadcast -n org.chyavorec.app/.firebase.CrashTestReceiver --es kind consent
-adb shell am broadcast -n org.chyavorec.app/.firebase.CrashTestReceiver --es kind nonfatal   # или crash, anr
+adb shell am broadcast -n org.chyavorec.app/.firebase.CrashTestReceiver --es kind nonfatal   # или crash; anr иска и -f 0x10000000
 adb shell am broadcast -n org.chyavorec.app/.firebase.CrashTestReceiver --es kind withdraw
 ```
 
