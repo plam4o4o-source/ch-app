@@ -1,5 +1,6 @@
 API 26 · Wed Dec 30 12:00:00 UTC 2026
-TotalTime: 1152
+TotalTime: 1610
+начално представяне: [266 76]
 OK    на преден план
 OK    във фон — новина
 OK    повторена доставка — пак едно
@@ -8,10 +9,10 @@ OK    спрян процес — събитие
 OK    пробно на обикновен телефон — без известие
 OK    23:30 — отложено
 OK    23:30 — спешното веднага
-              Minimum latency: +1h59m59s468ms
-              Minimum latency: +5h59m59s972ms
-              Minimum latency: +8h29m56s910ms
+              Minimum latency: +1h59m59s301ms
+              Minimum latency: +5h59m59s956ms
+              Minimum latency: +8h29m56s874ms
             Required constraints: BATTERY_NOT_LOW TIMING_DELAY CONNECTIVITY
             Required constraints: TIMING_DELAY
-ГРЕШКА докосването
+OK    докосването отваря новината
 сривове: 0 0
