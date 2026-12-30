@@ -427,6 +427,11 @@ jobs:
             echo "::error::extractNativeLibs=false with compressed .so — the APK would not install"; exit 1
           fi
           echo "Native libraries compressed; extractNativeLibs OK"
+          # Настройката на Firebase наистина е влязла (без нея известията тихо не работят). Номерът на приложението не е тайна.
+          if [ -f app/src/prod/google-services.json ]; then
+            "$AAPT2" dump resources "$APK" | grep -A1 'string/google_app_id' | grep -q '1:427054285486:android:' || { echo "::error::Firebase config missing from the GitHub APK"; exit 1; }
+            echo "Firebase config OK"
+          fi
           # Шрифтовете — некомпресирани (mmap направо от APK-а; noCompress в app/build.gradle.kts).
           unzip -v "$APK" '*.ttf' | grep -E '\.ttf$'
           if unzip -v "$APK" '*.ttf' | grep -E '\.ttf$' | grep -vq ' Stored '; then

@@ -13,6 +13,20 @@
 (без имена на файлове и технически подробности). Новият раздел — най-отгоре.
 -->
 
+## 1.2.67
+
+### bg
+- Известие за нова новина, ново събитие или съобщение от читалището идва още през деня, когато излезе.
+- Нощем телефонът мълчи: каквото излезе след 21:00, идва след 8:00 сутринта.
+- Докосни известието и ще отвориш направо публикацията.
+- Политиката за поверителност описва точно какво обработва Google при известията.
+
+### en
+- A notice about a new post, event or message from the community centre arrives the same day it is published.
+- Quiet at night: anything published after 21:00 arrives after 8:00 in the morning.
+- Tap the notice to open the post itself.
+- The privacy policy explains exactly what Google processes for notifications.
+
 ## 1.2.65
 
 ### bg
