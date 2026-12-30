@@ -110,6 +110,18 @@ jobs:
           fi
           IFS=. read -r MA MI PA <<< "${LAST#v}"
           V="$MA.$MI.$((PA + 1))"
+          # Ред „Release-Version: X.Y.Z“ в съобщението на commit след последния tag — издание с точно този
+          # по-висок номер, когато следващият е зает от чернова, качена само за тестовия канал. Черновата
+          # остава непокътната, а поискано преди този commit „Release-Draft“ вече не важи.
+          SINCE="$LAST"
+          ASKED=$(git log -1 --format=%H --extended-regexp --grep='^Release-Version: [0-9]+\.[0-9]+\.[0-9]+$' "$LAST..$REF" 2>/dev/null || true)
+          if [ -n "$ASKED" ]; then
+            W=$(git log -1 --format=%B "$ASKED" | sed -nE 's/^Release-Version: ([0-9]+\.[0-9]+\.[0-9]+)$/\1/p' | tail -1)
+            if [ "$(printf '%s\n' "$V" "$W" | sort -V | tail -1)" = "$W" ]; then
+              V="$W"
+              SINCE="$ASKED^"
+            fi
+          fi
           echo "Ново издание: v$V (след $LAST)"
           # Само зависимости? (1) всички commit-и са от Dependabot, или (2) от файловете на
           # приложението (APP_PATHS) са пипнати само каталогът на версиите и Gradle wrapper-ът.
@@ -128,7 +140,7 @@ jobs:
           # Първо за тестовия канал в Google Play: ред „Release-Draft: true“ в съобщението на commit след
           # последното издание. Черновата не се вижда в GitHub и не се предлага за самообновяване;
           # след успешна проба се публикува ръчно (docs/RELEASE.md).
-          if grep -qx 'Release-Draft: true' <<< "$(git log --format=%B "$LAST..$REF" 2>/dev/null)"; then
+          if grep -qx 'Release-Draft: true' <<< "$(git log --format=%B "$SINCE..$REF" 2>/dev/null)"; then
             DRAFT=true
             echo "Поискана е чернова (Release-Draft: true) — изданието се публикува ръчно след пробата."
           fi
