@@ -1,0 +1,63 @@
+# Временно (клон debug/w46-shots): екрани за phdigital.eu от версия 1.2.68, с известие. Съобщенията се подават локално
+# (root broadcast към приемника на Firebase) — нищо не се праща през Google и до никого.
+name: Debug W46 shots
+on:
+  push:
+    branches: ["debug/w46-shots"]
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [33, 36]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - name: Config
+        run: |
+          cat > app/src/prod/google-services.json <<'J'
+          {"project_info":{"project_number":"1","project_id":"fake-project","storage_bucket":"fake"},"client":[{"client_info":{"mobilesdk_app_id":"1:1:android:0000000000000001","android_client_info":{"package_name":"org.chyavorec.app"}},"oauth_client":[],"api_key":[{"current_key":"fake-key"}],"services":{"appinvite_service":{"other_platform_oauth_client":[]}}}],"configuration_version":"1"}
+          J
+      - run: bash .github/scripts/gradle-retry.sh ./gradlew --no-daemon :app:assembleProdDebug
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          pkill -f KotlinCompileDaemon || true
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        continue-on-error: true
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          cores: 4
+          disk-size: 6000M
+          disable-animations: true
+          emulator-options: -no-window -no-snapshot -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: bash .github/scripts/site-shots.sh ${{ matrix.api }}
+      - name: Publish to emulator-results
+        if: always()
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat out/results.txt || true
+          for i in 1 2 3 4 5; do
+            rm -rf res; timeout 60 git clone -q --depth 1 -b emulator-results "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" res
+            mkdir -p res/w46shots/${{ matrix.api }}; cp out/*.png out/*.txt res/w46shots/${{ matrix.api }}/ || true
+            cd res; git add -A; git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "W46 site shots API ${{ matrix.api }}"
+            git push -q && exit 0; cd ..; sleep $((RANDOM % 8 + 2))
+          done
