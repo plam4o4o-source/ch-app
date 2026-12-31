@@ -48,16 +48,13 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -no-snapshot -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
           script: bash .github/scripts/site-shots.sh ${{ matrix.api }}
-      - name: Publish to emulator-results
+      - name: Publish
         if: always()
         timeout-minutes: 3
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cat out/results.txt || true
-          for i in 1 2 3 4 5; do
-            rm -rf res; timeout 60 git clone -q --depth 1 -b emulator-results "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" res
-            mkdir -p res/w46shots/${{ matrix.api }}; cp out/*.png out/*.txt res/w46shots/${{ matrix.api }}/ || true
-            cd res; git add -A; git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "W46 site shots API ${{ matrix.api }}"
-            git push -q && exit 0; cd ..; sleep $((RANDOM % 8 + 2))
-          done
+          mkdir res; cp out/*.png out/*.txt res/; cd res; git init -q
+          git add -A; git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Екрани от 1.2.68, API ${{ matrix.api }}"
+          git push -q -f "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" HEAD:refs/heads/debug/w46-shots-out-${{ matrix.api }}
