@@ -32,6 +32,7 @@ import org.chyavorec.app.R
 import org.chyavorec.app.data.local.ReaderFontSize
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.appFontScale
+import org.chyavorec.app.ui.rememberAppSettings
 import org.chyavorec.app.ui.theme.AppSpacing
 
 /**
@@ -54,7 +55,7 @@ fun ReaderModeButton(onClick: () -> Unit) {
 /** Обвива съдържание с мащаба на шрифта и максималната ширина от настройките. */
 @Composable
 fun ReaderContent(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    val settings by LocalAppContainer.current.settings.settings.collectAsStateWithLifecycle(initialValue = null)
+    val settings = rememberAppSettings()
     val size = settings?.readerFontSize ?: ReaderFontSize.M
     val maxWidth = if (settings?.readerNarrow == true) 480.dp else 600.dp
     val density = LocalDensity.current

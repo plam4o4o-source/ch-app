@@ -142,7 +142,7 @@ abstract class W42NavTestBase {
     /** Размерът на прозореца на приложението (dp); `null` — целият екран на теста. Сгъването го сменя. */
     protected var window by mutableStateOf<DpSize?>(null)
 
-    protected fun launch(mode: ThemeMode = ThemeMode.LIGHT, fontScale: Float = 1f, deepLink: String? = null, online: Boolean = true, environment: String = "test") {
+    protected fun launch(mode: ThemeMode = ThemeMode.LIGHT, fontScale: Float = 1f, deepLink: String? = null, online: Boolean = true, environment: String = "test", settings: AppSettings = AppSettings(onboardingDone = true, introShown = true)) {
         // С връзка — без лентата „Няма интернет връзка“.
         val cm = ApplicationProvider.getApplicationContext<Application>().getSystemService(ConnectivityManager::class.java)
         val caps = ShadowNetworkCapabilities.newInstance()
@@ -173,7 +173,7 @@ abstract class W42NavTestBase {
                 // Едно и също място в композицията — смяната на размера не губи състоянието (както при сгъване).
                 Box(if (size == null) Modifier else Modifier.requiredSize(size), contentAlignment = Alignment.TopStart) {
                     ChitalishteTheme(mode = mode) {
-                        ChitalishteRoot(container, AppSettings(onboardingDone = true, introShown = true), MutableStateFlow(deepLink), showIntro = false)
+                        ChitalishteRoot(container, settings, MutableStateFlow(deepLink), showIntro = false)
                     }
                 }
             }

@@ -13,6 +13,7 @@ import org.chyavorec.app.ui.components.LottieSpec
 import org.chyavorec.app.ui.components.AppLottie
 import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.showAnimated
+import org.chyavorec.app.ui.rememberAppSettings
 import org.chyavorec.app.ui.theme.AppSpacing
 import org.chyavorec.domain.model.BookStatus
 import org.chyavorec.app.ui.theme.LocalExtendedColors
@@ -327,7 +328,7 @@ fun CatalogScreen(navigate: (String) -> Unit) {
     }
     // Изглед „списък“/„полица“ — пази се в настройките.
     val container = LocalAppContainer.current
-    val settings by container.settings.settings.collectAsStateWithLifecycle(initialValue = null)
+    val settings = rememberAppSettings()
     val shelf = settings?.catalogShelf ?: false
     val scope = rememberCoroutineScope()
     val reduced = rememberReducedMotion()

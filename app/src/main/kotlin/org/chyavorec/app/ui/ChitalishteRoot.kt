@@ -260,6 +260,7 @@ fun ChitalishteRoot(
     CompositionLocalProvider(
         LocalDensity provides scaled,
         LocalAppContainer provides container,
+        LocalAppSettings provides settings,
         LocalReducedMotion provides observeReducedMotion(),
         LocalTouchExploration provides observeTouchExploration(),
         LocalOnlineCovers provides settings.coversOnline,

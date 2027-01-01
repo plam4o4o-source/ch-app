@@ -1,9 +1,12 @@
 package org.chyavorec.app.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -11,6 +14,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
+import org.chyavorec.app.data.local.AppSettings
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.ui.components.ScreenState
 import org.chyavorec.app.ui.screens.my.AccountViewModel
@@ -20,6 +24,20 @@ import org.chyavorec.core.AppError
 import org.chyavorec.data.repository.CapabilitiesStatus
 
 val LocalAppContainer = staticCompositionLocalOf<AppContainer> { error("AppContainer не е подаден") }
+
+/** Вече прочетените настройки — подава ги коренът; `null` — екран извън него (виж [rememberAppSettings]). */
+val LocalAppSettings = compositionLocalOf<AppSettings?> { null }
+
+/**
+ * Настройките още в първия кадър на екрана. Ново четене на място започва с `null` и екранът се строи два пъти:
+ * каталогът на рафтове минаваше през списъка, а статията — през друг размер на буквите.
+ */
+@Composable
+fun rememberAppSettings(): AppSettings? {
+    val known = LocalAppSettings.current
+    val settings by LocalAppContainer.current.settings.settings.collectAsStateWithLifecycle(initialValue = known)
+    return settings
+}
 
 /** ViewModel със зависимости от [AppContainer] (ръчно DI, без рефлексия). */
 @Composable

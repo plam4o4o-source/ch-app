@@ -5,6 +5,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
@@ -23,7 +24,9 @@ import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.RecordedRequest
+import org.chyavorec.app.data.local.AppSettings
 import org.chyavorec.app.data.local.CelebrationStore
+import org.chyavorec.app.data.local.SettingsStore
 import org.chyavorec.app.ui.components.FIRST_BOOK_TAG
 import org.chyavorec.app.ui.screens.catalog.CatalogSearchRequest
 import org.chyavorec.app.ui.screens.catalog.CatalogSearchRequests
@@ -131,6 +134,38 @@ class W44FirstCatalogueTest : W42NavTestBase() {
         click(tabMatcher("Каталог"))
         compose.waitUntil(20_000) { nodes(scrubber).isNotEmpty() }
         settle()
+    }
+
+    /** Изглед „Полица“: при връщане от книга рафтовете са на екрана още в първия кадър — без миг със скелета или списъка. */
+    @Test fun shelfViewIsThereFromTheFirstFrame() {
+        val app = ApplicationProvider.getApplicationContext<Application>()
+        val stored = SettingsStore(app)
+        runBlocking { stored.setCatalogShelf(true) }
+        try {
+            launch(environment = "first-book", settings = AppSettings(onboardingDone = true, introShown = true, catalogShelf = true))
+            click(tabMatcher("Каталог"))
+            val spine = hasContentDescription("12 -те вятъра", substring = true) and hasClickAction()
+            click(spine)
+            waitFor("Сигнатура")
+            compose.mainClock.autoAdvance = false
+            compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+            // Ред от списъка носи заглавието като текст, гръбчето на рафта — само като описание.
+            val row = hasText("12 -те вятъра", substring = true) and hasClickAction()
+            var shown = 0
+            repeat(40) { frame ->
+                compose.mainClock.advanceTimeByFrame()
+                assertTrue(nodes(row).isEmpty(), "списък в кадър $frame")
+                // Полето за търсене е знакът, че екранът на каталога е построен.
+                if (nodes(hasSetTextAction()).isNotEmpty()) {
+                    assertTrue(nodes(spine).isNotEmpty(), "каталог без рафтове в кадър $frame")
+                    shown++
+                }
+            }
+            assertTrue(shown > 0, "полицата не се е върнала")
+        } finally {
+            compose.mainClock.autoAdvance = true
+            runBlocking { stored.setCatalogShelf(false) }
+        }
     }
 
     @Test fun nightLook() = catalogShot("w44-book-51-parvo-otvaryane-dark", ThemeMode.DARK)
