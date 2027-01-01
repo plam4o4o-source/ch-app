@@ -120,6 +120,7 @@ import org.chyavorec.app.ui.components.SiteImage
 import org.chyavorec.app.ui.components.SkeletonBox
 import org.chyavorec.app.ui.components.SkeletonCards
 import org.chyavorec.app.ui.components.StateContent
+import org.chyavorec.app.ui.components.StayAtTop
 import org.chyavorec.app.ui.components.rememberTabContentReady
 import org.chyavorec.app.ui.components.SyncBanner
 import org.chyavorec.app.ui.components.TabReselectEffect
@@ -274,6 +275,7 @@ fun NewsListScreen(navigate: (String) -> Unit, segmentState: SavedStateHandle? =
                     BoxWithConstraints(Modifier.fillMaxSize()) {
                         val columns = listColumns(maxWidth, windowWidth(), windowHeight())
                         KeepNewsPlace(columns > 1, listState, gridState)
+                        StayAtTop(list.firstOrNull()?.id, listState, gridState)
                         if (columns > 1) {
                             NewsGrid(
                                 list, featured, favoriteIds, columns, maxWidth, gridState,

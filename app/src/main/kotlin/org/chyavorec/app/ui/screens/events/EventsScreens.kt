@@ -109,6 +109,7 @@ import org.chyavorec.app.ui.components.showAnimated
 import org.chyavorec.app.ui.components.windowWidth
 import org.chyavorec.app.ui.components.SkeletonList
 import org.chyavorec.app.ui.components.StateContent
+import org.chyavorec.app.ui.components.StayAtTop
 import org.chyavorec.app.ui.components.SyncBanner
 import org.chyavorec.app.ui.components.TabReselectEffect
 import org.chyavorec.app.ui.components.rememberSuccessFeedback
@@ -431,6 +432,7 @@ fun EventsContent(
                         EventsState(ui, vm) { list ->
                             // По месеци: заглавката на месеца стои залепена горе, докато се превърта през него.
                             val groups = remember(list, ui.today) { EventMonths.group(list, ui.today) }
+                            StayAtTop(groups.firstOrNull()?.let { it.month ?: it.events.first().id }, listState)
                             // На таблет списъкът не се разтяга по цялата ширина (до 720 dp, в средата).
                             HideBottomBarOnScroll(listState)
                             LazyColumn(
