@@ -44,6 +44,7 @@ import org.chyavorec.app.ui.components.OrnamentFrame
 import org.chyavorec.app.ui.components.Season
 import org.chyavorec.app.ui.components.HolidayGreeting
 import org.chyavorec.app.ui.components.ScreenGutter
+import org.chyavorec.app.ui.components.rememberPersonalAreaOpen
 import org.chyavorec.app.ui.components.windowHeight
 import org.chyavorec.app.ui.components.windowWidth
 import androidx.compose.ui.draw.blur
@@ -54,6 +55,7 @@ import org.chyavorec.app.ui.components.HolidaySky
 import org.chyavorec.app.ui.components.rememberDayDecor
 import org.chyavorec.app.ui.components.rememberToday
 import kotlinx.coroutines.flow.map
+import org.chyavorec.app.ui.screens.my.LockedLoanCard
 import org.chyavorec.app.ui.theme.AppSpacing
 import org.chyavorec.domain.occasion.FestiveDay
 import org.chyavorec.domain.occasion.FestiveDays
@@ -301,6 +303,8 @@ fun HomeScreen(navigate: (String) -> Unit, openExternal: (String) -> Unit = {}, 
     // При показан поздрав празникът за деня е ред в него, а не отделен ред под търсенето.
     val greetingShown = isGreetingShown(decor, dismissedGreeting, today)
     val loanSummary = rememberLoanSummary()
+    // „Искай отключване за личните екрани“: срокът и препоръките по прочетеното също са лични.
+    val personalOpen = rememberPersonalAreaOpen()
     val notices = rememberRemoteNotices()
     // „Отворено сега“ до новите книги — на читалището (от запазените контакти) с кратко за библиотеката,
     // ако е с други часове (само от кеша/вграденото — без мрежа при старт).
@@ -399,7 +403,9 @@ fun HomeScreen(navigate: (String) -> Unit, openExternal: (String) -> Unit = {}, 
             // „Следващ срок / Просрочено“ — само за влязъл читател със заети книги (от кеша, без мрежа).
             loanSummary?.let { s ->
                 item("loans") {
-                    LoanDueCard(s, onClick = { navigate(Routes.LOANS) }, modifier = Modifier.animateItem().padding(horizontal = 16.dp, vertical = 6.dp))
+                    val card = Modifier.animateItem().padding(horizontal = 16.dp, vertical = 6.dp)
+                    if (personalOpen) LoanDueCard(s, onClick = { navigate(Routes.LOANS) }, modifier = card)
+                    else LockedLoanCard(onClick = { navigate(Routes.LOANS) }, modifier = card)
                 }
             }
             // Докато празникът се зарежда, редът е запазен (с датата) — не се вмъква после над рафтовете.
@@ -499,17 +505,19 @@ fun HomeScreen(navigate: (String) -> Unit, openExternal: (String) -> Unit = {}, 
             }
             // „За теб“: по историята на влезлия читател, иначе „Най-четени и нови“. Изчислява се
             // във ViewModel-а след първия кадър — затова се появява плавно (animateItem).
-            if (state.forYou.isNotEmpty()) {
+            val byHistory = state.forYouPersonal && personalOpen
+            val forYou = if (state.forYouPersonal && !personalOpen) state.forEveryone else state.forYou
+            if (forYou.isNotEmpty()) {
                 item("for-you-h") {
                     // Препоръките — с червейчето книгояд вдясно (върху реда, не под него).
                     org.chyavorec.app.ui.components.BookwormSectionHeader(
                         stringResource(R.string.home_for_you),
-                        label = stringResource(if (state.forYouPersonal) R.string.home_for_you_personal else R.string.home_for_you_popular),
+                        label = stringResource(if (byHistory) R.string.home_for_you_personal else R.string.home_for_you_popular),
                         modifier = Modifier.animateItem().padding(top = 24.dp, bottom = 8.dp),
                     )
                 }
                 // Подбрано по историята на читателя — без корици от Open Library (PersonalCovers).
-                item("for-you") { PersonalCovers { BookRow(state.forYou, Modifier.animateItem()) { navigate(Routes.book(it.inv, personal = true)) } } }
+                item("for-you") { PersonalCovers { BookRow(forYou, Modifier.animateItem()) { navigate(Routes.book(it.inv, personal = true)) } } }
             }
             state.shelves.distinctBy { it.first }.forEach { (name, books) ->
                 item("shelf-$name") {

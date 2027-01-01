@@ -95,6 +95,7 @@ import org.chyavorec.app.ui.components.sharedBoundsKey
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.screens.member.MEMBER_CARD_KEY
 import org.chyavorec.app.ui.screens.member.MemberCardFace
+import org.chyavorec.app.ui.screens.member.MemberCardLockedFace
 import org.chyavorec.app.ui.screens.member.formatAmount
 import org.chyavorec.app.ui.theme.AppMotion
 import org.chyavorec.app.ui.theme.LocalExtendedColors
@@ -420,6 +421,7 @@ internal fun MemberWalletCard(
     modifier: Modifier = Modifier,
     onSwap: (() -> Unit)? = null,
     dot: Boolean = false,
+    locked: Boolean = false,
 ) {
     // Колкото самата карта ([MemberCardFace]) — по-голямото заобляне би отрязало ъглите ѝ.
     val shape = MaterialTheme.shapes.medium
@@ -432,7 +434,9 @@ internal fun MemberWalletCard(
     }
     Box(modifier.fillMaxWidth().padding(horizontal = ScreenGutter).then(touch)) {
         val card = ui.card
-        if (card != null) {
+        if (locked) {
+            MemberCardLockedFace(if (front) Modifier.sharedBoundsKey(MEMBER_CARD_KEY) else Modifier)
+        } else if (card != null) {
             // Само предната карта е „жива“ (отблясък по наклона) и „прелита“ в екрана си; задната — без сензор и шейдър.
             val tilt = if (front && !rememberReducedMotion()) rememberTilt() else null
             MemberCardFace(card, if (front) Modifier.sharedBoundsKey(MEMBER_CARD_KEY) else Modifier, tilt = tilt)

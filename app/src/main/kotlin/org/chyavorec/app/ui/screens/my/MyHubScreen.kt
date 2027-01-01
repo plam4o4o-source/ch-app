@@ -56,6 +56,7 @@ import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.SecureScreen
 import org.chyavorec.app.ui.components.TabReselectEffect
 import org.chyavorec.app.ui.components.rememberIsTouchExplorationEnabled
+import org.chyavorec.app.ui.components.rememberPersonalAreaOpen
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.components.rememberToday
 import org.chyavorec.app.ui.components.swipeIsNotATap
@@ -85,6 +86,8 @@ fun accountViewModel(): AccountViewModel = appViewModel(key = "account") { Accou
  * ([HubTabRow], вълна 42); без вход в библиотеката съдържанието е кратко и е без раздели. Само с
  * едната карта — тя и нейното съдържание (и покана за другата); без нито една — трите врати
  * ([GuestDoors]). Служителят с проверка вижда най-горе „Сканирай карта“ — за всеки раздел.
+ * При „Искай отключване за личните екрани“ и заключена зона картите са без данни, а под тях е само „Отключи“
+ * ([HubLocked]): името, номерът, баркодът и сроковете са същите като на екраните зад отключването.
  * Картите се появяват една след друга само при първото отваряне за деня ([hubEntrance]), а
  * дърпането надолу опреснява профила и заетите книги ([MyHubRefreshBox]).
  */
@@ -102,6 +105,7 @@ fun MyHubScreen(navigate: (String) -> Unit) {
     // Читател на библиотеката (с вход или с въведена карта) и член на читалището — поотделно.
     val hasLibrary = signedIn || selfCard != null
     val hasMember = member.signedIn
+    val locked = (hasLibrary || hasMember) && !rememberPersonalAreaOpen()
     // Номерата на картите не бива да остават в „Скорошни“ и в снимки.
     if (hasLibrary || hasMember) SecureScreen()
     // Ако при първото зареждане сървърът не е отговорил, входът би останал скрит —
@@ -179,7 +183,12 @@ fun MyHubScreen(navigate: (String) -> Unit) {
                             }
                             val onOpen = if (!wallet || front) ({ navigate(Routes.CARD) }) else swap
                             val sharedKey = if (!wallet || front) LIBRARY_CARD_KEY else null
-                            if (signedIn) {
+                            if (locked) {
+                                ReaderHeaderCard(
+                                    name = null, number = null, barcode = null, loading = false,
+                                    onOpen = onOpen, modifier = cardModifier, sharedKey = sharedKey, locked = true,
+                                )
+                            } else if (signedIn) {
                                 val p = profile.data
                                 ReaderHeaderCard(
                                     name = p?.fullName,
@@ -201,6 +210,8 @@ fun MyHubScreen(navigate: (String) -> Unit) {
                             }
                         }
                         val openMemberCard = { navigate(Routes.MEMBER_CARD) }
+                        // Неплатеният внос също е лично.
+                        val duesUnpaid = member.duesUnpaid && !locked
                         when {
                             wallet -> {
                                 CardWallet(
@@ -208,18 +219,18 @@ fun MyHubScreen(navigate: (String) -> Unit) {
                                     onSwap = swap,
                                     library = { front -> libraryCard(front, Modifier) },
                                     member = { front ->
-                                        MemberWalletCard(member, front, onOpen = openMemberCard, onSwap = swap, dot = !front && member.duesUnpaid)
+                                        MemberWalletCard(member, front, onOpen = openMemberCard, onSwap = swap, dot = !front && duesUnpaid, locked = locked)
                                     },
                                     modifier = mini.cards.hubEntrance(entrance, 0),
                                 )
                                 WalletSwitch(
-                                    memberFront = memberFront, duesUnpaid = member.duesUnpaid, duesNote = memberDuesText(member),
+                                    memberFront = memberFront, duesUnpaid = duesUnpaid, duesNote = if (locked) null else memberDuesText(member),
                                     swapped = swapped, onSelect = showFront, modifier = Modifier.hubEntrance(entrance, 1),
                                 )
                             }
                             hasLibrary -> libraryCard(true, mini.cards.swipeIsNotATap().hubEntrance(entrance, 0))
                             hasMember -> Column(mini.cards.swipeIsNotATap().hubEntrance(entrance, 0), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                MemberWalletCard(member, front = true, onOpen = openMemberCard)
+                                MemberWalletCard(member, front = true, onOpen = openMemberCard, locked = locked)
                                 MemberQrHint(onOpen = openMemberCard)
                             }
                             // Без вход никъде: трите врати (след като е ясно, че няма и членски вход — без мигване).
@@ -232,7 +243,14 @@ fun MyHubScreen(navigate: (String) -> Unit) {
                         }
 
                         // Влязъл читател — трите раздела под картите; без вход в библиотеката съдържанието е кратко.
-                        if (signedIn) {
+                        if (locked) {
+                            HubLocked(Modifier.hubEntrance(entrance, 1))
+                            // Отворените и досега без отключване — списъкът на телефона и известията.
+                            HubRowGroup(
+                                listOf(HubRow(FolkIcons.Bookmark, stringResource(R.string.want_title), null) { navigate(Routes.WANT_TO_READ) }, notificationsRow(navigate)),
+                                Modifier.hubEntrance(entrance, 2),
+                            )
+                        } else if (signedIn) {
                             PrepareReadingTab()
                             HubTabRow(
                                 tabs.tab, mini,
@@ -313,6 +331,7 @@ fun MyHubScreen(navigate: (String) -> Unit) {
                 HubMiniCard(
                     mini, member = showMember,
                     name = when {
+                        locked -> null
                         showMember -> member.card?.fullName
                         signedIn -> profile.data?.fullName
                         else -> selfCard?.holderName

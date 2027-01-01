@@ -25,6 +25,7 @@ import androidx.compose.material.icons.automirrored.outlined.Login
 import androidx.compose.material.icons.outlined.Badge
 import androidx.compose.material.icons.outlined.EventAvailable
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.Badge
@@ -51,6 +52,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -79,6 +81,7 @@ import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.cardBorder
 import org.chyavorec.app.ui.components.darkTopHighlight
 import org.chyavorec.app.ui.components.nightCloth
+import org.chyavorec.app.ui.components.rememberUnlock
 import org.chyavorec.app.ui.components.sharedBoundsKey
 import org.chyavorec.app.ui.theme.AppSpacing
 import org.chyavorec.app.ui.theme.Brand
@@ -99,7 +102,8 @@ import org.chyavorec.data.repository.CapabilitiesStatus
  * и шевица по ъглите ([OrnamentFrame]), емблемата, името, номерът и малък баркод (валидността е в
  * етикета под картата — [LibraryValidityLabel], с едно изречение вместо отделно „Активно“). Цялата
  * е бутон към картата с баркода (Routes.CARD) и „прелита“ в нея ([sharedKey] = [LIBRARY_CARD_KEY]).
- * [name] — `null`, докато профилът се зарежда ([loading]) или ако не се е заредил ([onRetry]).
+ * [name] — `null`, докато профилът се зарежда ([loading]) или ако не се е заредил ([onRetry]). [locked] — личните
+ * екрани са заключени: на мястото на името, номера и баркода е [HiddenDetails].
  * Мащабът на шрифта вътре е до 1.3× (като на картата) — по-нататък текстът се пренася.
  */
 @Composable
@@ -112,6 +116,7 @@ internal fun ReaderHeaderCard(
     modifier: Modifier = Modifier,
     onRetry: (() -> Unit)? = null,
     sharedKey: String? = LIBRARY_CARD_KEY,
+    locked: Boolean = false,
 ) {
     val shape = MaterialTheme.shapes.medium
     val openLabel = stringResource(R.string.card_show)
@@ -148,6 +153,7 @@ internal fun ReaderHeaderCard(
                 Row(verticalAlignment = Alignment.Bottom) {
                     Column(Modifier.weight(1f)) {
                         when {
+                            locked -> HiddenDetails(Brand.Parchment)
                             name != null -> Text(
                                 name.ifBlank { "—" }, color = Brand.Parchment, fontFamily = Cormorant, fontSize = 26.sp,
                                 lineHeight = 28.sp, maxLines = 2, overflow = TextOverflow.Ellipsis,
@@ -157,7 +163,7 @@ internal fun ReaderHeaderCard(
                             }
                             loading -> Text(stringResource(R.string.loading), color = Brand.Parchment.copy(alpha = 0.8f), style = MaterialTheme.typography.titleMedium)
                         }
-                        number?.let {
+                        number?.takeIf { !locked }?.let {
                             Text(
                                 stringResource(R.string.reader_number, it), color = Brand.GoldLight,
                                 style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(top = 2.dp),
@@ -165,7 +171,7 @@ internal fun ReaderHeaderCard(
                         }
                     }
                     // Малкият баркод — като на истинската карта (само рисунка: картата с баркода е отвътре).
-                    val code = remember(barcode) { barcode?.takeIf { Barcodes.code39(it) != null } }
+                    val code = remember(barcode, locked) { barcode?.takeIf { !locked && Barcodes.code39(it) != null } }
                     if (code != null) {
                         Spacer(Modifier.width(12.dp))
                         Surface(color = Color.White, shape = MaterialTheme.shapes.extraSmall, modifier = Modifier.clearAndSetSemantics { }) {
@@ -174,6 +180,39 @@ internal fun ReaderHeaderCard(
                     }
                 }
             }
+        }
+    }
+}
+
+/** На мястото на името и номера върху картата, докато личните екрани са заключени. */
+@Composable
+internal fun HiddenDetails(color: Color, modifier: Modifier = Modifier) {
+    Row(modifier.heightIn(min = 30.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(Icons.Outlined.Lock, contentDescription = null, tint = color, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(8.dp))
+        Text(stringResource(R.string.unlock_hidden), color = color, style = MaterialTheme.typography.titleSmall)
+    }
+}
+
+/**
+ * „Моето“ при заключени лични екрани: вместо трите раздела — какво е скрито и „Отключи“. Проверката не
+ * излиза сама: разделът се отваря и само на минаване, а отказът пак би довел тук.
+ */
+@Composable
+internal fun HubLocked(modifier: Modifier = Modifier) {
+    val unlock = rememberUnlock()
+    AppCard(modifier.fillMaxWidth().padding(horizontal = ScreenGutter)) {
+        Column(Modifier.fillMaxWidth().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Icon(Icons.Outlined.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(32.dp))
+            Text(
+                stringResource(R.string.unlock_hub_title), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center,
+                modifier = Modifier.semantics { heading() },
+            )
+            Text(
+                stringResource(R.string.unlock_hub_desc), style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
+            )
+            AppButton(onClick = unlock, modifier = Modifier.padding(top = 4.dp)) { Text(stringResource(R.string.action_unlock)) }
         }
     }
 }

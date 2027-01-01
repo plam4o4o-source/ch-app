@@ -57,6 +57,8 @@ data class HomeUiState(
     val forYou: List<CatalogBook> = emptyList(),
     /** `true` — по историята на читателя; иначе „Най-четени и нови“. */
     val forYouPersonal: Boolean = false,
+    /** Общият подбор — той е на „За теб“, докато личните екрани са заключени (препоръките издават историята). */
+    val forEveryone: List<CatalogBook> = emptyList(),
     val catalogCount: Int? = null,
     val catalogGenerated: String? = null,
     val feast: DailyFeast? = null,
@@ -329,7 +331,7 @@ class HomeViewModel(
         }
         val general = withContext(Dispatchers.Default) { ForYouPicks.general(s.picks, s.shelves.map { it.books }, exclude = onHome) }
         val personal = if (a is AuthState.SignedIn) personalPicks(a.readerId, general, onHome)?.takeIf { it.isNotEmpty() } else null
-        _state.update { it.copy(forYou = personal ?: general, forYouPersonal = personal != null) }
+        _state.update { it.copy(forYou = personal ?: general, forYouPersonal = personal != null, forEveryone = general) }
     }
 
     /**

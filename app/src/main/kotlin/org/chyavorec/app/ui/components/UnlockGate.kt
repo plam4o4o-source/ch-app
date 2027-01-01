@@ -13,6 +13,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -22,7 +23,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.LocalAppContainer
 
@@ -39,6 +42,26 @@ fun rememberPersonalAreaOpen(): Boolean {
     val container = LocalAppContainer.current
     val unlocked by container.personalUnlock.unlocked.collectAsState()
     return !LocalRequireUnlock.current || unlocked || !container.deviceUnlock.available()
+}
+
+/** Отключва личната зона със заключването на телефона — по натискане (напр. „Отключи“ в „Моето“). */
+@Composable
+fun rememberUnlock(): () -> Unit {
+    val container = LocalAppContainer.current
+    val activity = LocalActivity.current ?: LocalContext.current
+    val title = stringResource(R.string.unlock_prompt_title)
+    val subtitle = stringResource(R.string.unlock_prompt_subtitle)
+    val scope = rememberCoroutineScope()
+    return remember(container, activity, title, subtitle, scope) {
+        var asking: Job? = null
+        val ask: () -> Unit = {
+            // Второ докосване, докато системният прозорец се отваря, не го иска пак.
+            if (asking?.isActive != true) {
+                asking = scope.launch { if (container.deviceUnlock.authenticate(activity, title, subtitle)) container.personalUnlock.unlock() }
+            }
+        }
+        ask
+    }
 }
 
 /**

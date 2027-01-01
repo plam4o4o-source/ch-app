@@ -3,6 +3,7 @@ package org.chyavorec.app.ui.screens.my
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextStyle
@@ -262,6 +263,33 @@ fun LoanDueCard(
             if (days != null) {
                 Spacer(Modifier.width(8.dp))
                 DueDaysNumeral(days, if (summary is LoanSummary.NextDue) dueNumeralColor(summary.status) else accent)
+            }
+            Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+/**
+ * Картата на „Начало“ при заключени лични екрани: без книгата, срока и броя — и без червеното на просрочената.
+ * Води към „Моите книги“, където се иска отключването.
+ */
+@Composable
+internal fun LockedLoanCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val shape = MaterialTheme.shapes.medium
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        shape = shape,
+        modifier = modifier.fillMaxWidth().heightIn(min = 48.dp).clip(shape)
+            .clickable(onClickLabel = stringResource(R.string.home_loans_open), role = Role.Button, onClick = onClick)
+            .semantics(mergeDescendants = true) {},
+    ) {
+        Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Outlined.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(stringResource(R.string.my_books), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                Text(stringResource(R.string.mycard_widget_locked), style = MaterialTheme.typography.titleMedium)
             }
             Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }

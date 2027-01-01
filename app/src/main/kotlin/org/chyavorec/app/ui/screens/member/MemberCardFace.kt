@@ -79,6 +79,7 @@ import org.chyavorec.app.ui.components.QrCodeView
 import org.chyavorec.app.ui.components.ShevitsaStrip
 import org.chyavorec.app.ui.components.addShevitsaMotif
 import org.chyavorec.app.ui.components.rememberReducedMotion
+import org.chyavorec.app.ui.screens.my.HiddenDetails
 import org.chyavorec.app.ui.screens.my.Tilt
 import org.chyavorec.app.ui.screens.my.rememberTilt
 import org.chyavorec.app.ui.screens.my.wakesTilt
@@ -164,24 +165,7 @@ internal fun MemberCardFace(
     val status = stringResource(if (card.isActive) R.string.member_status_active else R.string.member_status_inactive)
     val description = listOfNotNull(title, organization, card.fullName, number, kind, since, status).joinToString(". ")
     MemberCardFrame(modifier.clearAndSetSemantics { contentDescription = description }, tilt) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Emblem(36.dp)
-            Spacer(Modifier.width(10.dp))
-            Column(Modifier.weight(1f)) {
-                Text(
-                    title.uppercase(), color = MemberCardColors.GoldLight, style = MaterialTheme.typography.labelSmall,
-                    letterSpacing = 1.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    organization, color = MemberCardColors.Parchment, fontFamily = Cormorant, fontSize = 17.sp, lineHeight = 20.sp,
-                    maxLines = 2, overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
-        Spacer(Modifier.height(10.dp))
-        // Розетките (а не ромбовете на читателската карта) — знакът на членската.
-        ShevitsaStrip(ShevitsaMotif.ROSETTE, MemberCardColors.Gold.copy(alpha = 0.85f), Modifier.fillMaxWidth().height(12.dp))
-        Spacer(Modifier.height(12.dp))
+        MemberCardHeader(title, organization)
         // Розетките са в свободното място до пропорциите на картата — не я правят по-висока.
         MemberYearsEmbroidery(rememberMemberSince(card.since)?.years, Modifier.weight(1f).fillMaxWidth(), stitching)
         Text(card.fullName.ifBlank { "—" }, color = MemberCardColors.Parchment, fontFamily = Cormorant, fontSize = 26.sp, lineHeight = 30.sp)
@@ -197,6 +181,42 @@ internal fun MemberCardFace(
             kind?.let { MemberCardChip(null, it) }
             MemberCardChip(if (card.isActive) Icons.Outlined.CheckCircle else Icons.Outlined.ErrorOutline, status)
         }
+    }
+}
+
+/** Гербът, „Членска карта“ и читалището, а под тях — лентата с розетки. */
+@Composable
+private fun MemberCardHeader(title: String, organization: String) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Emblem(36.dp)
+        Spacer(Modifier.width(10.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                title.uppercase(), color = MemberCardColors.GoldLight, style = MaterialTheme.typography.labelSmall,
+                letterSpacing = 1.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                organization, color = MemberCardColors.Parchment, fontFamily = Cormorant, fontSize = 17.sp, lineHeight = 20.sp,
+                maxLines = 2, overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+    Spacer(Modifier.height(10.dp))
+    // Розетките (а не ромбовете на читателската карта) — знакът на членската.
+    ShevitsaStrip(ShevitsaMotif.ROSETTE, MemberCardColors.Gold.copy(alpha = 0.85f), Modifier.fillMaxWidth().height(12.dp))
+    Spacer(Modifier.height(12.dp))
+}
+
+/** Лицето при заключени лични екрани: същата карта без името, номера, годините, вида и статуса ([HiddenDetails]). */
+@Composable
+internal fun MemberCardLockedFace(modifier: Modifier = Modifier) {
+    val title = stringResource(R.string.member_card_title)
+    val organization = stringResource(R.string.org_short)
+    val description = listOf(title, organization, stringResource(R.string.unlock_hidden)).joinToString(". ")
+    MemberCardFrame(modifier.clearAndSetSemantics { contentDescription = description }, tilt = null) {
+        MemberCardHeader(title, organization)
+        Spacer(Modifier.weight(1f))
+        HiddenDetails(MemberCardColors.Parchment)
     }
 }
 

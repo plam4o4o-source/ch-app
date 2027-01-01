@@ -1424,6 +1424,9 @@
     <string name="udc_9">Geography. History</string>
     <string name="udc_none">No section</string>
     <string name="ui_language">en</string>
+    <string name="unlock_hidden">Personal details are hidden</string>
+    <string name="unlock_hub_desc">Your name, number, due dates and history appear after a fingerprint, face or your phone’s PIN.</string>
+    <string name="unlock_hub_title">Personal screens are locked</string>
     <string name="unlock_locked_desc">Unlock it with your fingerprint, face or the phone’s PIN.</string>
     <string name="unlock_locked_title">This personal screen is locked</string>
     <string name="unlock_prompt_subtitle">Library card, loans, history and messages</string>

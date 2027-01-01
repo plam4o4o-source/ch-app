@@ -306,7 +306,7 @@ private val topLevelRoutes = TopTab.entries.map { it.route }.toSet()
 /** Екраните зад „Искай отключване за личните екрани“ (виж UnlockGate). */
 private val personalRoutes = setOf(
     Routes.CARD, Routes.CARD_FULL, Routes.LOANS, Routes.HISTORY, Routes.YEAR, Routes.MESSAGES, Routes.MESSAGE,
-    Routes.MEMBER_CARD, Routes.MEMBER_DUES, Routes.MEMBER_VERIFY,
+    Routes.MEMBER_CARD, Routes.MEMBER_DUES, Routes.MEMBER_VERIFY, Routes.PROFILE, Routes.MEMBERSHIP,
 )
 
 /** Най-едрият мащаб на шрифта: нелинейните таблици на Android стигат до 2×, над него заглавията „избухват“. */
@@ -908,7 +908,7 @@ private fun AppNavHost(
         screen(Routes.LOGIN) {
             LoginScreen(back, onLoggedIn = { nav.popBackStack(); nav.navigateTab(Routes.MY) }, onAddCard = { nav.popBackStack(); nav.navigate(Routes.CARD) })
         }
-        screen(Routes.PROFILE) { ProfileScreen(back) }
+        screen(Routes.PROFILE) { UnlockGate(leavePersonal) { ProfileScreen(back) } }
         screen(Routes.CARD) {
             UnlockGate(leavePersonal) { CardScreen(back, onFullscreen = { nav.navigate(Routes.CARD_FULL) }, onLogin = { nav.navigate(Routes.LOGIN) }) }
         }
@@ -937,7 +937,10 @@ private fun AppNavHost(
         }
         // Данни на членове на екрана — зад отключването, както картата.
         screen(Routes.MEMBER_VERIFY) { UnlockGate(leavePersonal) { VerifierScreen(back) } }
-        screen(Routes.MEMBERSHIP) { MembershipScreen(back, onLogin = { nav.navigate(Routes.LOGIN) }, onJoin = { navigate(Routes.JOIN) }) }
+        // Без вход тук е поканата „Стани член“ — няма какво да се заключва.
+        screen(Routes.MEMBERSHIP) {
+            UnlockGate(leavePersonal, required = signedIn) { MembershipScreen(back, onLogin = { nav.navigate(Routes.LOGIN) }, onJoin = { navigate(Routes.JOIN) }) }
+        }
         screen(Routes.NOTIFICATIONS) { NotificationSettingsScreen(back) }
         screen(Routes.ACTIVITIES) { ActivitiesScreen(back, navigate, openExternal) }
         screen(Routes.ABOUT_CHITALISHTE) { AboutChitalishteScreen(back, navigate, openLink) }

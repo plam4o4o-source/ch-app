@@ -1424,6 +1424,9 @@
     <string name="udc_9">География. История</string>
     <string name="udc_none">Без раздел</string>
     <string name="ui_language">bg</string>
+    <string name="unlock_hidden">Личните данни са скрити</string>
+    <string name="unlock_hub_desc">Името, номерът, сроковете и историята се показват след пръстов отпечатък, лице или ПИН-а на телефона.</string>
+    <string name="unlock_hub_title">Личните екрани са заключени</string>
     <string name="unlock_locked_desc">Отключи го с пръстов отпечатък, лице или ПИН-а на телефона.</string>
     <string name="unlock_locked_title">Личният екран е заключен</string>
     <string name="unlock_prompt_subtitle">Читателска карта, заемания, история и съобщения</string>
