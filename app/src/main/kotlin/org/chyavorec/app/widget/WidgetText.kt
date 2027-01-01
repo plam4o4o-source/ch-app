@@ -1,11 +1,12 @@
 package org.chyavorec.app.widget
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Paint
 import android.graphics.Typeface
+import android.graphics.text.LineBreaker
 import android.os.Build
-import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
 import android.util.TypedValue
@@ -15,10 +16,14 @@ import kotlin.math.ceil
  * Колко място заема текстът в уиджетите при размера на шрифта, избран на телефона (всичко е в dp).
  *
  * Мери се със системния шрифт: началният екран рисува RemoteViews в ограничен контекст и не зарежда шрифтовете на
- * приложението, а системният е по-широк от тях — сметнатото с нашите се реже на телефона.
+ * приложението, а системният е по-широк от тях — сметнатото с нашите се реже на телефона. Взима се от системната тема,
+ * както го взима и самият надпис: производителят може да го е сменил (Pixel, Samsung).
  */
 internal class WidgetText(context: Context) {
     private val metrics = context.resources.displayMetrics
+
+    private val family: String? = context.obtainStyledAttributes(android.R.style.TextAppearance_DeviceDefault, intArrayOf(android.R.attr.fontFamily))
+        .run { getString(0).also { recycle() } }
 
     /** „Удебелен текст“ на системата (Android 12+): и обикновените надписи са удебелени — по-широки. */
     private val heavy = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
@@ -51,7 +56,7 @@ internal class WidgetText(context: Context) {
     fun size(sp: Float, share: Float = 1f): Float = ceil(px(sp)) / metrics.density * share
 
     private fun paint(size: Float, bold: Boolean) = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-        typeface = if (bold || heavy) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
+        typeface = Typeface.create(family, if (bold || heavy) Typeface.BOLD else Typeface.NORMAL)
         textSize = size * metrics.density
     }
 
@@ -66,9 +71,10 @@ internal class WidgetText(context: Context) {
     }
 
     /** На колко реда се пренася [text] в [width] — както го пренася TextView (с изравняване на редовете, не „докато се събира“). */
+    @SuppressLint("InlinedApi") // стойността влиза в кода при компилиране; същата е и в Layout до Android 9
     fun lines(text: String, size: Float, width: Float, bold: Boolean = false): Int =
         StaticLayout.Builder.obtain(text, 0, text.length, paint(size, bold), (width * metrics.density).toInt().coerceAtLeast(1))
-            .setBreakStrategy(Layout.BREAK_STRATEGY_HIGH_QUALITY).build().lineCount
+            .setBreakStrategy(LineBreaker.BREAK_STRATEGY_HIGH_QUALITY).build().lineCount
 
     /**
      * Най-голямата големина до [size], при която [text] е на един ред в [width]; не под [min]. Ширината на знаците се
