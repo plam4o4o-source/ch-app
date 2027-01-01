@@ -13,6 +13,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.lifecycle.compose.LifecycleEventEffect
 import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.AppIconButton
+import org.chyavorec.app.ui.components.CounterColumns
 import org.chyavorec.app.ui.components.PersonalCovers
 import org.chyavorec.app.ui.components.bookCoverShared
 import androidx.compose.animation.core.Animatable
@@ -1114,20 +1115,19 @@ private fun StatsRow(yearsSinceFounding: Int, catalogCount: Int?, eventsThisMont
         // Докато настройката се чете (обикновено вече е прочетена), редът заема мястото си, но е невидим.
         val countUp = rememberCountUpToday()
         key(countUp) {
-            Row(
-                Modifier.padding(vertical = 18.dp, horizontal = 8.dp).graphicsLayer { alpha = if (countUp == null) 0f else 1f },
-                horizontalArrangement = Arrangement.SpaceEvenly,
+            CounterColumns(
+                Modifier.fillMaxWidth().padding(vertical = 18.dp, horizontal = 8.dp).graphicsLayer { alpha = if (countUp == null) 0f else 1f },
             ) {
                 val animate = countUp == true
                 // „Години история“ отваря „Лентата на времето“.
                 Box(
-                    Modifier.weight(1f).heightIn(min = 48.dp).clip(MaterialTheme.shapes.small)
+                    Modifier.heightIn(min = 48.dp).clip(MaterialTheme.shapes.small)
                         .clickable(onClickLabel = stringResource(R.string.timeline_open), role = Role.Button, onClick = onYears),
                     contentAlignment = Alignment.Center,
                 ) { AnimatedCounter(yearsSinceFounding, stringResource(R.string.stat_years), animate = animate) }
-                catalogCount?.takeIf { it > 0 }?.let { AnimatedCounter(it, pluralStringResource(R.plurals.stat_books, it), Modifier.weight(1f), animate = animate) }
+                catalogCount?.takeIf { it > 0 }?.let { AnimatedCounter(it, pluralStringResource(R.plurals.stat_books, it), animate = animate) }
                 // Събитията в следващите 30 дни (виж HomeViewModel.withEvents); без такива — без брояч.
-                eventsThisMonth?.takeIf { it > 0 }?.let { AnimatedCounter(it, pluralStringResource(R.plurals.stat_events, it), Modifier.weight(1f), animate = animate) }
+                eventsThisMonth?.takeIf { it > 0 }?.let { AnimatedCounter(it, pluralStringResource(R.plurals.stat_events, it), animate = animate) }
             }
         }
     }

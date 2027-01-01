@@ -267,10 +267,12 @@ fun EmbroideryScaffold(
     ) { padding ->
         BoxWithConstraints(Modifier.padding(padding).fillMaxSize()) {
             val wide = maxWidth >= 720.dp
+            // Платното е квадрат в колона, която не се превърта — не по-високо от екрана (легнал телефон).
+            val canvas = minOf(520.dp, maxHeight - 32.dp)
             if (wide) {
                 Row(Modifier.fillMaxSize().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                     Box(Modifier.weight(1f).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-                        StitchCanvasWithKnot(editor, completed, Modifier.widthIn(max = 520.dp).fillMaxWidth())
+                        StitchCanvasWithKnot(editor, completed, Modifier.widthIn(max = canvas).fillMaxWidth())
                     }
                     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                         EmbroideryControls(editor, onSave, onOpenMine, onShare)

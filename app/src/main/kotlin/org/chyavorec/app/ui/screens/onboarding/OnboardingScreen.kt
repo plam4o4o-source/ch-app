@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -58,6 +59,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
@@ -69,6 +71,9 @@ import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppOutlinedButton
 import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.LottieSpec
+import org.chyavorec.app.ui.components.isCompactMessageHeight
+import org.chyavorec.app.ui.components.windowHeight
+import org.chyavorec.app.ui.components.windowWidth
 import org.chyavorec.app.ui.screens.settings.NotificationAccess
 import org.chyavorec.app.ui.screens.settings.rememberNotificationPermission
 import org.chyavorec.app.ui.screens.settings.textScaleLabel
@@ -80,6 +85,9 @@ import org.chyavorec.app.ui.theme.SystemBarIcons
 
 /** Страниците: добре дошли (какво предлага приложението), настройки, вход/карта. */
 private const val PAGES = 3
+
+/** От тази ширина в нисък прозорец рисунката и думите са една до друга ([ArtAndText]). */
+private val ArtBesideTextWidth = 600.dp
 
 /**
  * Кратко представяне при първо стартиране (3 екрана): какво предлага приложението; размер на
@@ -115,51 +123,89 @@ fun OnboardingScreen(onFinish: (link: String?) -> Unit) {
     Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Brand.Ink, Color(0xFF2E1612), Brand.Burgundy)))) {
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
             OnboardingRibbon(Modifier.padding(top = 6.dp))
-            Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = { onFinish(null) }, colors = ButtonDefaults.textButtonColors(contentColor = Brand.GoldLight)) { Text(stringResource(R.string.onb_skip)) }
+            val dots: @Composable () -> Unit = {
+                ThreadDots(PAGES, position = { pager.currentPage + pager.currentPageOffsetFraction }, current = pager.currentPage)
+            }
+            // Нисък прозорец (легнал телефон, разделен екран): нишката е до „Пропусни“, а бутоните — един до друг.
+            // Иначе лентите заемат почти всичко и от страницата се виждат 60–80 dp ([ArtAndText] — рисунката и думите).
+            val compact = isCompactMessageHeight(windowHeight())
+            Box(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = if (compact) 0.dp else 8.dp)) {
+                if (compact) Box(Modifier.align(Alignment.Center)) { dots() }
+                TextButton(
+                    onClick = { onFinish(null) }, colors = ButtonDefaults.textButtonColors(contentColor = Brand.GoldLight),
+                    modifier = Modifier.align(Alignment.CenterEnd),
+                ) { Text(stringResource(R.string.onb_skip)) }
             }
             HorizontalPager(pager, modifier = Modifier.weight(1f)) { page ->
                 val offset = ((pager.currentPage - page) + pager.currentPageOffsetFraction).absoluteValue
                 BoxWithConstraints(Modifier.fillMaxSize().graphicsLayer { alpha = 1f - offset.coerceIn(0f, 1f) * 0.6f; translationX = offset * 60f }) {
                     Column(
                         // Поне височината на страницата (съдържанието е центрирано), а ако не се събира — превърта се.
-                        Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = maxHeight).padding(if (large) 24.dp else 32.dp),
+                        Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = maxHeight)
+                            .padding(horizontal = if (large) 24.dp else 32.dp, vertical = if (compact) 8.dp else if (large) 24.dp else 32.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {
                         // Сцената тръгва, щом страницата стане текуща (веднъж), а дотогава стои на първия кадър.
                         val current = pager.currentPage == page
                         when (page) {
-                            0 -> WelcomePage(large, titleStyle, current)
-                            1 -> SettingsPage(large, titleStyle, current)
-                            else -> SignInPage(large, titleStyle, current)
+                            0 -> WelcomePage(large || compact, titleStyle, current)
+                            1 -> SettingsPage(large || compact, titleStyle, current)
+                            else -> SignInPage(large || compact, titleStyle, current)
                         }
                     }
                 }
             }
             // Нишка между три възела вместо точки: следва плъзгането и не иска прекомпозиция.
-            Box(Modifier.fillMaxWidth().padding(bottom = 12.dp), contentAlignment = Alignment.Center) {
-                ThreadDots(PAGES, position = { pager.currentPage + pager.currentPageOffsetFraction }, current = pager.currentPage)
-            }
+            if (!compact) Box(Modifier.fillMaxWidth().padding(bottom = 12.dp), contentAlignment = Alignment.Center) { dots() }
             // Фонът е винаги тъмен (мастило → бордо), независимо от темата: бутоните са в злато
             // с мастило (8.1:1), а не основният цвят на темата (в светла — #785A10 върху бордо, 1.76:1).
             val primaryColors = ButtonDefaults.buttonColors(containerColor = Brand.Gold, contentColor = Brand.Ink)
             val outlinedColors = ButtonDefaults.outlinedButtonColors(contentColor = Brand.Parchment)
             val outlinedBorder = BorderStroke(1.dp, Brand.Gold)
-            Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            val buttons: @Composable (Modifier) -> Unit = { m ->
                 if (pager.currentPage < PAGES - 1) {
-                    AppButton(onClick = { scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } }, colors = primaryColors, modifier = Modifier.fillMaxWidth(), prominent = true) {
+                    AppButton(onClick = { scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } }, colors = primaryColors, modifier = m, prominent = true) {
                         Text(stringResource(R.string.onb_next), textAlign = TextAlign.Center)
                     }
                 } else {
-                    AppButton(onClick = { onFinish(if (loginOff) "my/card" else "login") }, colors = primaryColors, modifier = Modifier.fillMaxWidth(), prominent = true) {
+                    AppButton(onClick = { onFinish(if (loginOff) "my/card" else "login") }, colors = primaryColors, modifier = m, prominent = true) {
                         Text(stringResource(if (loginOff) R.string.action_add_card else R.string.onb_login), textAlign = TextAlign.Center)
                     }
-                    AppOutlinedButton(onClick = { onFinish(null) }, colors = outlinedColors, border = outlinedBorder, modifier = Modifier.fillMaxWidth(), prominent = true) {
+                    AppOutlinedButton(onClick = { onFinish(null) }, colors = outlinedColors, border = outlinedBorder, modifier = m, prominent = true) {
                         Text(stringResource(if (loginOff) R.string.onb_continue else R.string.onb_guest), textAlign = TextAlign.Center)
                     }
                 }
             }
+            if (compact) {
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically,
+                ) { buttons(Modifier.weight(1f)) }
+            } else {
+                Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { buttons(Modifier.fillMaxWidth()) }
+            }
+        }
+    }
+}
+
+/**
+ * Рисунката и думите на страницата: една под друга, а на легнал телефон — една до друга, та заглавието да се вижда
+ * веднага, а не след превъртане.
+ */
+@Composable
+private fun ArtAndText(gap: Dp, art: @Composable ColumnScope.() -> Unit, text: @Composable ColumnScope.() -> Unit) {
+    if (isCompactMessageHeight(windowHeight()) && windowWidth() >= ArtBesideTextWidth) {
+        // Горните им краища са наравно: при дълъг текст рисунката не слиза под ръба на страницата.
+        Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+            Column(Modifier.weight(0.4f), horizontalAlignment = Alignment.CenterHorizontally, content = art)
+            Column(Modifier.weight(0.6f), horizontalAlignment = Alignment.CenterHorizontally, content = text)
+        }
+    } else {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            art()
+            Spacer(Modifier.height(gap))
+            text()
         }
     }
 }
@@ -181,21 +227,23 @@ private fun PageText(text: String) {
 /** Добре дошли: новини и събития, каталогът с „Искам да прочета“, читателската карта. */
 @Composable
 private fun WelcomePage(large: Boolean, titleStyle: TextStyle, current: Boolean) {
-    // Вратата на читалището се отваря и отвътре блика светлина.
-    OnboardingScene(LottieSpec.ONBOARDING_DOOR, current, Modifier.size(if (large) 140.dp else 200.dp))
-    Spacer(Modifier.height(if (large) 12.dp else 20.dp))
-    PageTitle(stringResource(R.string.onb_welcome_title), titleStyle)
-    Text(
-        stringResource(R.string.app_subtitle), style = MaterialTheme.typography.titleMedium, color = Brand.GoldLight,
-        textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp),
-    )
-    Spacer(Modifier.height(12.dp))
-    PageText(stringResource(R.string.onb_welcome_text))
-    Spacer(Modifier.height(if (large) 20.dp else 28.dp))
-    Column(Modifier.widthIn(max = 480.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Feature(Icons.Outlined.Event, R.string.onb_news_title, R.string.onb_news_text, large)
-        Feature(Icons.AutoMirrored.Outlined.MenuBook, R.string.onb_catalog_title, R.string.onb_catalog_text, large)
-        Feature(Icons.Outlined.Badge, R.string.onb_card_title, R.string.onb_card_text, large)
+    ArtAndText(gap = if (large) 12.dp else 20.dp, art = {
+        // Вратата на читалището се отваря и отвътре блика светлина.
+        OnboardingScene(LottieSpec.ONBOARDING_DOOR, current, Modifier.size(if (large) 140.dp else 200.dp))
+    }) {
+        PageTitle(stringResource(R.string.onb_welcome_title), titleStyle)
+        Text(
+            stringResource(R.string.app_subtitle), style = MaterialTheme.typography.titleMedium, color = Brand.GoldLight,
+            textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp),
+        )
+        Spacer(Modifier.height(12.dp))
+        PageText(stringResource(R.string.onb_welcome_text))
+        Spacer(Modifier.height(if (large) 20.dp else 28.dp))
+        Column(Modifier.widthIn(max = 480.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Feature(Icons.Outlined.Event, R.string.onb_news_title, R.string.onb_news_text, large)
+            Feature(Icons.AutoMirrored.Outlined.MenuBook, R.string.onb_catalog_title, R.string.onb_catalog_text, large)
+            Feature(Icons.Outlined.Badge, R.string.onb_card_title, R.string.onb_card_text, large)
+        }
     }
 }
 
@@ -227,64 +275,66 @@ private fun SettingsPage(large: Boolean, titleStyle: TextStyle, current: Boolean
     val permission = rememberNotificationPermission()
     var access by remember { mutableStateOf(if (Notifier.canNotify(context)) NotificationAccess.GRANTED else null) }
 
-    // Книга излита от рафта и се разтваря пред теб — четенето по твой вкус.
-    OnboardingScene(LottieSpec.ONBOARDING_BOOK, current, Modifier.size(if (large) 96.dp else 136.dp))
-    Spacer(Modifier.height(if (large) 16.dp else 24.dp))
-    PageTitle(stringResource(R.string.onb_settings_title), titleStyle)
-    Spacer(Modifier.height(12.dp))
-    PageText(stringResource(R.string.onb_settings_text))
-    Spacer(Modifier.height(if (large) 20.dp else 28.dp))
-    Column(Modifier.widthIn(max = 480.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        SectionTitle(stringResource(R.string.settings_text_size))
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-            modifier = Modifier.fillMaxWidth().selectableGroup(),
-        ) {
-            TextScale.entries.forEach { scale ->
-                val selected = scale == textScale
-                FilterChip(
-                    selected = selected,
-                    onClick = { scope.launch { container.settings.setTextScale(scale) } },
-                    label = { Text(textScaleLabel(scale)) },
-                    colors = FilterChipDefaults.filterChipColors(
-                        containerColor = Color.Transparent, labelColor = Brand.Parchment,
-                        selectedContainerColor = Brand.Gold, selectedLabelColor = Brand.Ink,
-                    ),
-                    border = FilterChipDefaults.filterChipBorder(
-                        enabled = true, selected = selected, borderColor = Brand.Gold, selectedBorderColor = Brand.Gold,
-                    ),
+    ArtAndText(gap = if (large) 16.dp else 24.dp, art = {
+        // Книга излита от рафта и се разтваря пред теб — четенето по твой вкус.
+        OnboardingScene(LottieSpec.ONBOARDING_BOOK, current, Modifier.size(if (large) 96.dp else 136.dp))
+    }) {
+        PageTitle(stringResource(R.string.onb_settings_title), titleStyle)
+        Spacer(Modifier.height(12.dp))
+        PageText(stringResource(R.string.onb_settings_text))
+        Spacer(Modifier.height(if (large) 20.dp else 28.dp))
+        Column(Modifier.widthIn(max = 480.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            SectionTitle(stringResource(R.string.settings_text_size))
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                modifier = Modifier.fillMaxWidth().selectableGroup(),
+            ) {
+                TextScale.entries.forEach { scale ->
+                    val selected = scale == textScale
+                    FilterChip(
+                        selected = selected,
+                        onClick = { scope.launch { container.settings.setTextScale(scale) } },
+                        label = { Text(textScaleLabel(scale)) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            containerColor = Color.Transparent, labelColor = Brand.Parchment,
+                            selectedContainerColor = Brand.Gold, selectedLabelColor = Brand.Ink,
+                        ),
+                        border = FilterChipDefaults.filterChipBorder(
+                            enabled = true, selected = selected, borderColor = Brand.Gold, selectedBorderColor = Brand.Gold,
+                        ),
+                    )
+                }
+            }
+            Spacer(Modifier.height(20.dp))
+            SectionTitle(stringResource(R.string.settings_notifications))
+            Text(
+                stringResource(R.string.onb_notif_text), style = MaterialTheme.typography.bodyMedium,
+                color = Brand.Parchment.copy(alpha = 0.82f), textAlign = TextAlign.Center,
+            )
+            Spacer(Modifier.height(12.dp))
+            val result = access
+            if (result == null) {
+                AppOutlinedButton(
+                    onClick = {
+                        permission.requestWithResult { answer ->
+                            access = answer
+                            // Отговорено тук — главният екран не пита отново.
+                            scope.launch { container.settings.setNotificationPermissionAsked() }
+                        }
+                    },
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = Brand.Parchment),
+                    border = BorderStroke(1.dp, Brand.Gold),
+                ) {
+                    ButtonIcon(Icons.Outlined.NotificationsActive)
+                    Text(stringResource(R.string.onb_notif_allow), textAlign = TextAlign.Center)
+                }
+            } else {
+                Text(
+                    stringResource(if (result == NotificationAccess.GRANTED) R.string.onb_notif_on else R.string.onb_notif_off),
+                    style = MaterialTheme.typography.bodyMedium, color = Brand.GoldLight, textAlign = TextAlign.Center,
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                 )
             }
-        }
-        Spacer(Modifier.height(20.dp))
-        SectionTitle(stringResource(R.string.settings_notifications))
-        Text(
-            stringResource(R.string.onb_notif_text), style = MaterialTheme.typography.bodyMedium,
-            color = Brand.Parchment.copy(alpha = 0.82f), textAlign = TextAlign.Center,
-        )
-        Spacer(Modifier.height(12.dp))
-        val result = access
-        if (result == null) {
-            AppOutlinedButton(
-                onClick = {
-                    permission.requestWithResult { answer ->
-                        access = answer
-                        // Отговорено тук — главният екран не пита отново.
-                        scope.launch { container.settings.setNotificationPermissionAsked() }
-                    }
-                },
-                colors = ButtonDefaults.outlinedButtonColors(contentColor = Brand.Parchment),
-                border = BorderStroke(1.dp, Brand.Gold),
-            ) {
-                ButtonIcon(Icons.Outlined.NotificationsActive)
-                Text(stringResource(R.string.onb_notif_allow), textAlign = TextAlign.Center)
-            }
-        } else {
-            Text(
-                stringResource(if (result == NotificationAccess.GRANTED) R.string.onb_notif_on else R.string.onb_notif_off),
-                style = MaterialTheme.typography.bodyMedium, color = Brand.GoldLight, textAlign = TextAlign.Center,
-                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-            )
         }
     }
 }
@@ -300,13 +350,15 @@ private fun SectionTitle(text: String) {
 /** Вход с читателските данни или читателската карта (бутоните са отдолу). */
 @Composable
 private fun SignInPage(large: Boolean, titleStyle: TextStyle, current: Boolean) {
-    // Хорото пристъпва в кръг — читалището е хората му.
-    OnboardingScene(LottieSpec.ONBOARDING_HORO, current, Modifier.size(width = if (large) 140.dp else 180.dp, height = if (large) 84.dp else 108.dp))
-    Spacer(Modifier.height(if (large) 4.dp else 8.dp))
-    // Примерна карта с шевицата и фолиото — както ще изглежда в телефона; наклони телефона и блести.
-    SampleCard(large)
-    Spacer(Modifier.height(if (large) 20.dp else 28.dp))
-    PageTitle(stringResource(R.string.onb_signin_title), titleStyle)
-    Spacer(Modifier.height(16.dp))
-    PageText(stringResource(R.string.onb_signin_text))
+    ArtAndText(gap = if (large) 20.dp else 28.dp, art = {
+        // Хорото пристъпва в кръг — читалището е хората му.
+        OnboardingScene(LottieSpec.ONBOARDING_HORO, current, Modifier.size(width = if (large) 140.dp else 180.dp, height = if (large) 84.dp else 108.dp))
+        Spacer(Modifier.height(if (large) 4.dp else 8.dp))
+        // Примерна карта с шевицата и фолиото — както ще изглежда в телефона; наклони телефона и блести.
+        SampleCard(large)
+    }) {
+        PageTitle(stringResource(R.string.onb_signin_title), titleStyle)
+        Spacer(Modifier.height(16.dp))
+        PageText(stringResource(R.string.onb_signin_text))
+    }
 }

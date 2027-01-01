@@ -15,11 +15,14 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -294,6 +297,40 @@ class LargeFontScreenshotTest {
         waitFor("Добави читателска карта")
         shot("55-font2-onboarding-last")
     }
+
+    /**
+     * Легнал телефон: лентите отгоре и отдолу оставят поне една трета от екрана за самата страница, а заглавието ѝ се
+     * вижда веднага — рисунката е до него, не над него.
+     */
+    private fun onboardingInLandscape(fontScale: Float, name: String) {
+        launch(fontScale = fontScale, settings = AppSettings(onboardingDone = false, introShown = true))
+        waitFor("Напред")
+        val px = compose.density.density
+        for ((i, title) in listOf("Читалище Яворец", "Удобно за теб", "Вход и читателска карта").withIndex()) {
+            if (i > 0) {
+                click("Напред")
+                compose.mainClock.advanceTimeBy(1_500)
+            }
+            compose.waitForIdle()
+            val heading = compose.onAllNodes(hasText(title) and SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading)).onFirst().fetchSemanticsNode()
+            assertTrue(heading.boundsInRoot.height >= heading.size.height - 1, "„$title“ се вижда само ${heading.boundsInRoot} от ${heading.size}")
+            val page = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange) and hasAnyDescendant(hasText(title)))
+                .onFirst().fetchSemanticsNode().boundsInRoot
+            assertTrue(page.height / px >= 120f, "от страницата „$title“ се виждат ${page.height / px} dp")
+            shot("$name-${i + 1}")
+        }
+        val skip = compose.onAllNodes(hasText("Пропусни") and hasClickAction()).onFirst().fetchSemanticsNode()
+        assertTrue(skip.touchBoundsInRoot.height >= 48 * px - 1, "„Пропусни“: ${skip.touchBoundsInRoot}")
+    }
+
+    @Config(qualifiers = "bg-w800dp-h360dp-land-xhdpi")
+    @Test fun onboardingLandscape() = onboardingInLandscape(1f, "w48-onboarding-landscape")
+
+    @Config(qualifiers = "bg-w800dp-h360dp-land-xhdpi")
+    @Test fun onboardingLandscapeLarge() = onboardingInLandscape(1.3f, "w48-onboarding-landscape-font13")
+
+    @Config(qualifiers = "bg-w800dp-h360dp-land-xhdpi")
+    @Test fun onboardingLandscapeLargest() = onboardingInLandscape(2f, "w48-onboarding-landscape-font200")
 
     /**
      * „Контакти“ (вградените данни) при шрифт 2×: кратките бутони не се събират на един ред — един

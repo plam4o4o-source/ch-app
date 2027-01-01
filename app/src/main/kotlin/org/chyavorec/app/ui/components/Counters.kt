@@ -12,12 +12,15 @@ import androidx.compose.runtime.key
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
 import kotlin.math.floor
 import androidx.compose.animation.core.tween
 import androidx.compose.ui.platform.LocalContext
@@ -162,6 +165,28 @@ fun AnimatedCounter(value: Int, label: String, modifier: Modifier = Modifier, an
     ) {
         OdometerNumber(value, MaterialTheme.typography.headlineLarge, LocalExtendedColors.current.gold, animateIn = animate && !reduced, reduced = reduced)
         Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+    }
+}
+
+/**
+ * Броячи ([AnimatedCounter]) в колони с равна ширина; щом най-дългата дума или числото на някой не се събира в своята
+ * (едър текст, тесен екран), са един под друг — иначе „следващите“ се къса насред думата.
+ */
+@Composable
+fun CounterColumns(modifier: Modifier = Modifier, content: @Composable () -> Unit) = Layout(content, modifier) { items, constraints ->
+    val width = constraints.maxWidth
+    val column = width / items.size.coerceAtLeast(1)
+    val stacked = items.any { it.minIntrinsicWidth(Constraints.Infinity) > column }
+    val each = Constraints.fixedWidth(if (stacked) width else column)
+    val placed = items.map { it.measure(each) }
+    val gap = if (stacked) 14.dp.roundToPx() else 0
+    val height = if (stacked) placed.sumOf { it.height } + gap * (placed.size - 1).coerceAtLeast(0) else placed.maxOfOrNull { it.height } ?: 0
+    layout(width, height) {
+        var at = 0
+        placed.forEach { p ->
+            if (stacked) p.placeRelative(0, at) else p.placeRelative(at, 0)
+            at += if (stacked) p.height + gap else column
+        }
     }
 }
 
