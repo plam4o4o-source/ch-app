@@ -1,4 +1,5 @@
-"""Общото за сценариите на емулатор (audit.py, compare.py): adb, екранът, запазените данни и мрежата през малко прокси."""
+"""Общото за сценариите на емулатор (audit.py, bell.py, compare.py): adb, екранът, запазените данни и мрежата през малко прокси."""
+import glob
 import os
 import re
 import select
@@ -130,6 +131,19 @@ def swipe_down(times=1, ms=350):
         time.sleep(0.9)
 
 
+def reach(words, timeout=40):
+    """Чака [words]; не се ли виждат (малък екран), превърта до тях. Връща и дали е трябвало."""
+    n = wait(words, timeout)
+    for _ in range(3):
+        if n:
+            return n, False
+        swipe_up()
+        n = find(words)
+        if n:
+            return n, True
+    return None, True
+
+
 def scroll_to(words, swipes=6, part=False):
     for i in range(swipes + 1):
         n = find(words, part=part)
@@ -154,6 +168,18 @@ def tab(words):
     return False
 
 
+def apk(version):
+    """„previous“ — предишното издание, иначе новото (до него може да стои и пробният вариант)."""
+    found = glob.glob("apks/previous/*.apk" if version == "previous" else "apks/*prod-release*.apk")
+    assert len(found) == 1, found
+    return found[0]
+
+
+def install(version, *flags):
+    out = run("adb", "install", "-r", *flags, apk(version), timeout=240)
+    assert "Success" in out, out
+
+
 def activity():
     return sh(f"cmd package resolve-activity --brief -c android.intent.category.LAUNCHER {PKG} | tail -1").strip()
 
@@ -171,6 +197,34 @@ def pid():
 
 def on_screen():
     return PKG in sh("dumpsys activity activities | grep -E 'ResumedActivity|mFocusedApp' | head -3")
+
+
+def tasks():
+    """Картите на приложението в „Последни приложения“ — ред за всяка задача (подробният списък под него ги повтаря)."""
+    return [" ".join(x.split()) for x in re.findall(
+        rf"^\s*\* Recent #\d+: (.*(?:A=(?:\d+:)?{re.escape(PKG)}|I={re.escape(PKG)}/\S+)(?:[ }}].*)?)$", sh("dumpsys activity recents"), re.M)]
+
+
+def notices():
+    """Известията на приложението в лентата: (заглавие, текст)."""
+    out = []
+    for one in sh("dumpsys notification --noredact", timeout=60).split("NotificationRecord(")[1:]:
+        if f"pkg={PKG} " in one[:200]:
+            got = dict(re.findall(r"android\.(title|text)=\w+ \((.*)\)", one))
+            if got:
+                out.append((got.get("title", ""), got.get("text", "")))
+    return out
+
+
+def jobs():
+    """Поставените задачи на приложението в системата."""
+    return [x.strip() for x in re.findall(rf"^\s*JOB .*{re.escape(PKG)}/.*$", sh("dumpsys jobscheduler", timeout=60), re.M)]
+
+
+def alarms():
+    """Поставените аларми: „вид етикет“."""
+    return [" ".join(x) for x in re.findall(
+        rf"(RTC_WAKEUP|ELAPSED_WAKEUP|RTC|ELAPSED) #\d+: Alarm\{{[^}}\n]*{re.escape(PKG)}\}}\s*\n?\s*(?:tag=(\S+))?", sh("dumpsys alarm", timeout=60))]
 
 
 def welcome():

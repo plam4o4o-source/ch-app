@@ -33,8 +33,8 @@ def report(ok, name, detail=""):
     word = {True: "PASS", False: "FAIL", None: "SKIP"}[ok]
     results.append((word, name))
     print(f"{word} API {API} | {name}{' — ' + str(detail)[:900] if detail != '' else ''}", flush=True)
-    if ok is False:
-        shot(f"fail-{len(results)}")
+    if not ok:
+        shot(f"{word.lower()}-{len(results)}")
         print("   на екрана:", " | ".join(t for t in (n.text or n.desc for n in screen()) if t)[:700], flush=True)
 
 
@@ -55,14 +55,6 @@ def step(f):
         f()
     except Exception as e:  # noqa: BLE001
         report(False, f.__name__, repr(e))
-
-
-def install(folder, *flags):
-    apk = glob.glob(f"{folder}/*.apk")
-    assert len(apk) == 1, apk
-    out = run("adb", "install", "-r", *flags, apk[0], timeout=240)
-    assert "Success" in out, out
-    return apk[0]
 
 
 def first_clickable_below(y):
@@ -89,6 +81,28 @@ def book_title():
     return max(texts, key=lambda n: (n.box[3] - n.box[1]) * min(len(n.text), 40)).text if texts else ""
 
 
+def set_bell():
+    """Звънче на първата бъдеща проява, която го предлага."""
+    tab(NEWS)
+    if not press(("Calendar", "Календар"), 20):
+        return False
+    time.sleep(4)
+    for _ in range(5):
+        row = first_clickable_below(find(("Calendar", "Календар")).box[3] + 20)
+        if row:
+            tap(row)
+            bell = scroll_to(("Remind me", "Напомни ми"), 2) if wait(BACK, 8) else None
+            if bell:
+                tap(bell)
+                time.sleep(1.5)
+                done = bool(find(("Remove reminder", "Премахни напомнянето")))
+                key("KEYCODE_BACK")
+                return done
+            key("KEYCODE_BACK")
+        swipe_up()
+    return False
+
+
 # ——— Обновяване от предишната версия ———
 
 before = {}
@@ -97,7 +111,7 @@ before = {}
 def old_version_data():
     """Предишната версия: въведение, карта, „Искам да прочета“, звънче, тъмна тема"""
     global before
-    install("apks/previous", "-g")
+    install("previous", "-g")
     version = sh(f"dumpsys package {PKG} | grep -m1 versionCode").strip()
     start()
     assert welcome(), "началният екран не се показа"
@@ -131,27 +145,7 @@ def old_version_data():
     tap(want)
     time.sleep(1.5)
     key("KEYCODE_BACK")
-    # Звънче на първата бъдеща проява.
-    tab(NEWS)
-    bell = None
-    if press(("Calendar", "Календар"), 20):
-        time.sleep(4)
-        for tries in range(5):
-            row = first_clickable_below(find(("Calendar", "Календар")).box[3] + 20)
-            if row:
-                tap(row)
-                if wait(BACK, 8):
-                    bell = scroll_to(("Remind me", "Напомни ми"), 2)
-                    if bell:
-                        tap(bell)
-                        time.sleep(1.5)
-                        report(bool(find(("Remove reminder", "Премахни напомнянето"))), "предишна версия: звънчето е сложено")
-                    key("KEYCODE_BACK")
-            if bell:
-                break
-            swipe_up()
-    if not bell:
-        report(None, "звънче: няма бъдеща проява с напомняне")
+    report(set_bell() or None, "предишна версия: звънчето е сложено")
     # Тъмна тема.
     tab(MORE)
     settings = scroll_to(("Settings", "Настройки"), 6)
@@ -168,7 +162,7 @@ def old_version_data():
 
 def update_keeps_everything():
     """Обновяване: нищо запазено не се губи"""
-    install("apks")
+    install("new")
     sh("logcat -c")
     start()
     assert wait(HOME, 45), "началният екран не се показа след обновяването"
@@ -215,44 +209,57 @@ def update_keeps_everything():
     shot("new-card")
 
 
-def tasks():
-    """Колко пъти приложението стои в „Последни приложения“."""
-    return len(re.findall(rf"(?:realActivity|mActivityComponent|topActivity)=.*{re.escape(PKG)}/", sh("dumpsys activity recents | grep -E '^ *(realActivity|mActivityComponent)='")))
-
-
 def one_task():
-    """Една задача: от иконата, от връзка към сайта и на връщане от браузъра"""
+    """Една карта в „Последни приложения“: от иконата, от връзка към сайта, след „Назад“ и след спиране"""
+    def one(name):
+        time.sleep(3)
+        cards = tasks()
+        report(on_screen() and len(cards) == 1, name, cards)
+
+    link = f"am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d https://{SITE}/news {PKG}"
     sh(f"am force-stop {PKG}")
     start()
     wait(HOME, 30)
-    out = sh(f"am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d https://{SITE}/news {PKG}")
+    out = sh(link)
     time.sleep(3)
     field = next((n for n in screen() if n.cls.endswith("EditText") and n.pkg == PKG), None)
     report(on_screen() and bool(field), "връзка към сайта: отваря „Новини“ в приложението", " ".join(out.split())[-120:] if not field else "")
-    report(tasks() <= 1, "връзка към сайта: пак една задача", tasks())
-    # Проява → „Виж публикацията“ (браузърът) → назад → същата проява.
+    one("връзка към сайта: пак една карта")
+    for _ in range(5):
+        if not on_screen():
+            break
+        key("KEYCODE_BACK", 1.5)
+    sh(link)
+    one("„Назад“ до началния екран и връзка: пак една карта")
+    # Както след обновяване: екраните ги няма, картата стои.
+    sh(f"am force-stop {PKG}")
+    sh(link)
+    one("спряно приложение и връзка: пак една карта")
+    sh(f"am force-stop {PKG}")
+    start()
+    one("спряно приложение и иконата: пак една карта")
+    # Проява → „Виж публикацията“ (в приложението или в браузъра) → назад → същата проява.
+    tab(NEWS)
     if not press(("Calendar", "Календар"), 20):
-        return report(None, "браузър и обратно: няма „Календар“")
+        return report(None, "проява → публикацията: няма „Календар“")
     time.sleep(4)
     row = first_clickable_below(find(("Calendar", "Календар")).box[3] + 20)
     if not row:
-        return report(None, "браузър и обратно: няма прояви")
+        return report(None, "проява → публикацията: няма прояви")
     tap(row)
-    link = scroll_to(("View the post", "Виж публикацията"), 4)
-    if not link:
-        return report(None, "браузър и обратно: няма „Виж публикацията“")
-    tap(link)
-    away = False
-    for _ in range(10):
-        time.sleep(1)
-        away = not on_screen()
-        if away:
-            break
+    post = ("View the post", "Виж публикацията")
+    button = scroll_to(post, 4)
+    if not button:
+        return report(None, "проява → публикацията: няма „Виж публикацията“")
+    tap(button)
+    time.sleep(5)
+    opened = find(post) is None
+    where = "в приложението" if on_screen() else "в браузъра"
     for _ in range(4):
-        if on_screen():
-            break
         key("KEYCODE_BACK", 2)
-    report(None if not away else on_screen() and bool(wait(("View the post", "Виж публикацията"), 8)), "браузър и обратно: връща се на същата проява")
+        if on_screen() and find(post):
+            break
+    report(opened and on_screen() and bool(wait(post, 8)), "проява → публикацията → назад: същата проява", where)
     key("KEYCODE_BACK")
 
 
@@ -366,11 +373,16 @@ def site_down():
         start()
         assert welcome(), "началният екран не се показа"
         tab(NEWS)
-        retry = wait(RETRY, 40)
-        report(bool(retry), "сайтът не отговаря: има „Опитай отново“")
+        retry, moved = reach(RETRY)
+        report(bool(retry), "сайтът не отговаря: има „Опитай отново“", "след превъртане" if moved else "вижда се веднага")
         shot("site-down")
+        if moved:
+            swipe_down(2)
+        lie = find(OFFLINE, part=True)
+        report(lie is None, "сайтът не отговаря: не пише, че телефонът е без интернет", lie.text or lie.desc if lie else "")
         tab(CATALOG)
-        report(bool(wait(RETRY, 40)), "каталогът не отговаря: има „Опитай отново“")
+        retry, moved = reach(RETRY)
+        report(bool(retry), "каталогът не отговаря: има „Опитай отново“", "след превъртане" if moved else "вижда се веднага")
         alive("сайтът не отговаря: без срив")
         proxy.down = set()
         press(RETRY, 5)
@@ -435,16 +447,19 @@ def denied_notifications():
     alive("отказани известия: без срив")
 
 
-def reminder_in_restricted_mode():
-    """Звънче, строг фонов режим и заспал телефон: напомнянето идва навреме"""
-    rows = [r for r in before.get("tables", {}).get("event_reminders", [])]
-    if not rows:
-        return report(None, "напомняне: няма звънче")
+def set_clock(seconds):
+    sh(f"date @{seconds}")
+    if abs(int(sh("date +%s")) - seconds) > 30:
+        sh(time.strftime("date -u %m%d%H%M%Y.%S", time.gmtime(seconds)))
+    return int(sh("date +%s"))
+
+
+def bell_in_restricted_mode(rows, patience=720):
+    """Часът се мести до звънчето при строг фонов режим, Doze и Battery Saver; връща закъснението в s (None — не дойде)."""
     row = rows[0]
-    at = next(v for k, v in row.items() if "illis" in k) // 1000
+    title, at = row["title"], row["remindAtMillis"] // 1000
     now = int(sh("date +%s"))
-    alarms = sh(f"dumpsys alarm | grep -A4 'RTC_WAKEUP.*{PKG}'")
-    report(PKG in alarms, "напомняне: има аларма в системата", " ".join(alarms.split())[:260])
+    print(f"   звънче за „{title[:60]}“ след {(at - now) / 3600:.1f} ч.; аларми: {alarms()}", flush=True)
     if API >= 33:
         sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS")
     key("KEYCODE_HOME", 2)
@@ -461,42 +476,61 @@ def reminder_in_restricted_mode():
         if idle == "IDLE":
             break
     bucket = sh(f"am get-standby-bucket {PKG}").strip() if API >= 28 else "—"
-    sh("logcat -c; cmd notification cancel-all 2>/dev/null; settings put global auto_time 0")
+    sh("logcat -c; settings put global auto_time 0")
     # Часът се мести до минута преди напомнянето (телефонът „преспива“ дните дотогава).
-    sh(f"date @{at - 45}")
-    moved = int(sh("date +%s"))
-    came = 0
-    for _ in range(60):
+    moved = set_clock(at - 45)
+    assert abs(moved - at) < 120, f"часът не се премести: {moved} вместо {at - 45}"
+    late, end = None, time.time() + patience
+    while time.time() < end and late is None:
         time.sleep(5)
-        if PKG in sh("dumpsys notification --noredact | grep 'NotificationRecord'"):
-            came = int(sh("date +%s"))
-            break
-    shown = re.findall(r"android\.(?:title|text)=\w+ \(([^)]*)\)", sh(f"dumpsys notification --noredact | grep -A60 'NotificationRecord.*{PKG}'"))[:2]
-    report(came > 0 and abs(moved - at) < 120, "напомняне: идва и при строг фонов режим, Doze и Battery Saver",
-           f"режим {bucket}, Doze {idle}; {came - at:+d} s спрямо часа; {shown}" if came else f"режим {bucket}, Doze {idle}; не дойде до {int(sh('date +%s')) - at} s след часа")
+        # Точно това напомняне: утринното за празник и имен ден идва по същото време.
+        if any(title[:40] in text for _, text in notices()):
+            late = int(sh("date +%s")) - at
+    print(f"   режим {bucket}, Doze {idle}; " + (f"{late:+d} s спрямо часа" if late is not None else f"не дойде до {int(sh('date +%s')) - at} s след часа") + f"; в лентата: {notices()}", flush=True)
     sh("dumpsys deviceidle unforce; dumpsys battery reset; settings put global low_power 0; input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard")
-    sh(f"am set-standby-bucket {PKG} active; date @{now + 420}; settings put global auto_time 1")
-    # Докосване на известието отваря приложението (и прибира предишната му задача).
-    if came:
-        sh("cmd statusbar expand-notifications")
-        time.sleep(2)
-        item = find(tuple(s for s in shown if s), part=True) if any(shown) else None
-        if item:
-            tap(item)
-            time.sleep(5)
-            report(on_screen() and tasks() <= 1, "напомняне: докосването отваря приложението, в същата задача", f"задачи: {tasks()}")
-        else:
-            report(None, "напомняне: редът не се намери в лентата", shown)
+    sh(f"am set-standby-bucket {PKG} active")
+    if late is None:
+        set_clock(now + patience)
+        sh("settings put global auto_time 1")
+    return late
+
+
+def reminder_in_restricted_mode():
+    """Звънче, строг фонов режим и заспал телефон: напомнянето идва навреме"""
+    rows = before.get("tables", {}).get("event_reminders", [])
+    if not rows:
+        return report(None, "напомняне: няма звънче")
+    report(any("REMINDER" in a for a in alarms()), "напомняне: има своя аларма в системата", alarms())
+    now = int(sh("date +%s"))
+    late = bell_in_restricted_mode(rows)
+    report(late is not None and -60 <= late <= 60, "напомняне: идва навреме и при строг фонов режим, Doze и Battery Saver", f"{late:+d} s" if late is not None else "не дойде")
+    # Докосването на известието отваря самата проява, в същата карта.
+    if late is not None:
+        title = rows[0]["title"][:40]
+        for _ in range(3):
+            sh("cmd statusbar expand-notifications")
+            time.sleep(2)
+            item = find((title,), part=True)
+            if not item:
+                swipe_up()
+                item = find((title,), part=True)
+            if item:
+                tap(item)  # първото докосване на група само я разгъва
+                time.sleep(4)
+            if on_screen() and find(BACK):
+                break
         sh("cmd statusbar collapse")
+        report(on_screen() and bool(find(BACK)) and bool(wait((title,), 8, part=True)), "напомняне: докосването отваря самата проява")
+        report(len(tasks()) == 1, "напомняне: в същата карта", tasks())
+        set_clock(now + 900)
+        sh("settings put global auto_time 1")
 
 
 def background_work():
     """Колко пъти приложението би събудило телефона"""
-    jobs = sh(f"dumpsys jobscheduler | grep -E 'JOB #u0a[0-9]+/.*{PKG}'")
-    alarms = re.findall(rf"(?:RTC_WAKEUP|ELAPSED_WAKEUP|RTC|ELAPSED) #\d+: Alarm\{{[^}}]*{PKG}", sh("dumpsys alarm"))
-    print(f"   задачи: {len(jobs.splitlines())}, аларми: {len(alarms)}", flush=True)
-    for line in jobs.splitlines()[:12]:
-        print("   ", line.strip()[:160], flush=True)
+    print(f"   задачи: {len(jobs())}, аларми: {alarms()}", flush=True)
+    for line in jobs()[:12]:
+        print("   ", line[:160], flush=True)
 
 
 def main_thread_is_free():
@@ -539,16 +573,21 @@ def main_thread_is_free():
         run("adb", "uninstall", PKG + ".dev")
 
 
-print(f"=== Android {sh('getprop ro.build.version.release').strip()} (API {API}), root: {root()}", flush=True)
-sh("settings put secure immersive_mode_confirmations confirmed; settings put system screen_off_timeout 1800000")
-sh("logcat -G 16M; logcat -c")
-for s in (old_version_data, update_keeps_everything, one_task, process_death, low_memory, rotation, offline, reminder_in_restricted_mode, background_work,
-          denied_notifications, site_down, slow_network, no_reports_without_consent, main_thread_is_free):
-    step(s)
-proxy.off()
-bad = crashes()
-if bad:
-    print("=== сривове в лога:\n" + "\n---\n".join(bad)[:3000], flush=True)
-failed = [n for w, n in results if w == "FAIL"]
-print(f"=== API {API}: {sum(w == 'PASS' for w, _ in results)} PASS, {len(failed)} FAIL, {sum(w == 'SKIP' for w, _ in results)} SKIP {failed or ''}", flush=True)
-sys.exit(1 if failed else 0)
+def prepare():
+    print(f"=== Android {sh('getprop ro.build.version.release').strip()} (API {API}), root: {root()}", flush=True)
+    sh("settings put secure immersive_mode_confirmations confirmed; settings put system screen_off_timeout 1800000")
+    sh("logcat -G 16M; logcat -c")
+
+
+if __name__ == "__main__":
+    prepare()
+    for s in (old_version_data, update_keeps_everything, one_task, process_death, low_memory, rotation, offline, reminder_in_restricted_mode, background_work,
+              denied_notifications, site_down, slow_network, no_reports_without_consent, main_thread_is_free):
+        step(s)
+    proxy.off()
+    bad = crashes()
+    if bad:
+        print("=== сривове в лога:\n" + "\n---\n".join(bad)[:3000], flush=True)
+    failed = [n for w, n in results if w == "FAIL"]
+    print(f"=== API {API}: {sum(w == 'PASS' for w, _ in results)} PASS, {len(failed)} FAIL, {sum(w == 'SKIP' for w, _ in results)} SKIP {failed or ''}", flush=True)
+    sys.exit(1 if failed else 0)

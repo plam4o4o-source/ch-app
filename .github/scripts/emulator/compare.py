@@ -7,7 +7,6 @@
 сглобени на една машина, с един ключ и с профила си (speed-profile, както след инсталиране от Google Play).
 Числата са за сравнение помежду им — на истински телефон са други. $1 — версията на Android.
 """
-import glob
 import json
 import re
 import statistics
@@ -18,7 +17,6 @@ from emu import *  # noqa: F403
 
 API = int(sys.argv[1].split(".")[0]) if len(sys.argv) > 1 else 36  # и „37.0“
 ROUNDS = ("previous", "new", "new", "previous")
-APK = {"previous": "apks/previous", "new": "apks"}
 COLD, WARM, HOT, IDLE = 10, 8, 8, 20
 # Име → (надпис, единица, по-малкото е по-добро)
 METRICS = {
@@ -37,7 +35,7 @@ METRICS = {
     "app_mb": ("инсталирано приложение", "MB"), "data_mb": ("данни и кеш след пускането", "MB"),
     "alarms": ("поставени аларми", "бр."), "jobs": ("поставени задачи", "бр."),
 }
-got = {v: {m: [] for m in METRICS} for v in APK}
+got = {v: {m: [] for m in METRICS} for v in dict.fromkeys(ROUNDS)}
 hosts = {}
 
 
@@ -78,11 +76,8 @@ def cold(version):
 
 
 def one(version, proxy):
-    apk = glob.glob(f"{APK[version]}/*.apk")
-    assert len(apk) == 1, apk
     run("adb", "uninstall", PKG)
-    out = run("adb", "install", "-g", apk[0], timeout=240)
-    assert "Success" in out, out
+    install(version, "-g")
     # Първо пускане: всичко се тегли за пръв път.
     proxy.on()
     proxy.reset()
@@ -113,8 +108,8 @@ def one(version, proxy):
     add(version, "data_mb", int(sh(f"du -sk {DATA}").split()[0]) / 1024)
     where = sh(f"pm path {PKG} | head -1").strip().removeprefix("package:").rsplit("/", 1)[0]
     add(version, "app_mb", int(sh(f"du -sk {where}").split()[0]) / 1024)
-    add(version, "alarms", len(re.findall(rf"(?:RTC_WAKEUP|ELAPSED_WAKEUP|RTC|ELAPSED) #\d+: Alarm\{{[^}}]*{PKG}", sh("dumpsys alarm"))))
-    add(version, "jobs", len(re.findall(rf"JOB #\S+/.*{PKG}/", sh("dumpsys jobscheduler"))))
+    add(version, "alarms", len(alarms()))
+    add(version, "jobs", len(jobs()))
     print(f"   {version}: {compiled}; {proxy.table()}", flush=True)
     # Старт.
     for _ in range(COLD):
