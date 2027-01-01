@@ -328,6 +328,42 @@ class CachingTest {
         assertNull(res.cached())
     }
 
+    /** Местна промяна (напр. „чака библиотеката“) не е синхронизация: и след рестарт времето е на последната истинска. */
+    @Test fun localChangeKeepsTheSyncTimeAcrossRestart() = runTest {
+        val cache = InMemoryPayloadCache { clock.now().toEpochMilli() }
+        fun resource() = CachedResource(cache, "k", ListSerializer(String.serializer()), clock, minRefreshMillis = 0)
+        val r = resource()
+        r.load(force = true) { Outcome.Success(listOf("a")) }
+        val synced = clock.now()
+        clock.advanceSeconds(6 * 3600)
+        r.updateCached { it + "b" }
+        assertEquals(synced, r.cached()!!.syncedAt)
+        val again = resource().cached()!!
+        assertEquals(listOf("a", "b"), again.data)
+        assertEquals(synced, again.syncedAt, "след рестарт промяната изглежда като нова синхронизация")
+    }
+
+    /** Пълен диск: каталогът не се записва, но и не се тегли целият при всяко опресняване. */
+    @Test fun fullDiskDoesNotRedownloadTheCatalogEveryTime() = runTest {
+        val inner = InMemoryPayloadCache { clock.now().toEpochMilli() }
+        val full = object : PayloadCache by inner {
+            override suspend fun writeBytes(key: String, bytes: ByteArray) {
+                if (key == "catalog:katalog.json") throw java.io.IOException("ENOSPC")
+                inner.writeBytes(key, bytes)
+            }
+        }
+        val svc = ConditionalCatalog()
+        val repo = CatalogRepository(svc, full, clock)
+        assertTrue(repo.refreshHomeSummary(force = false) is Outcome.Success)
+        clock.advanceSeconds(60)
+        val again = repo.refreshHomeSummary(force = false) as Outcome.Success
+        assertEquals(60, again.value.data.count)
+        assertEquals(1, svc.fetches, "целият каталог се тегли отново след минута")
+        clock.advanceSeconds(3600)
+        repo.refreshHomeSummary(force = false)
+        assertEquals(2, svc.fetches, "след прозореца се проверява пак")
+    }
+
     @Test fun cachedResourceSkipsRewritingUnchangedContent() = runTest {
         val cache = InMemoryPayloadCache { clock.now().toEpochMilli() }
         val res = CachedResource(cache, "k", ListSerializer(String.serializer()), clock, 60_000)

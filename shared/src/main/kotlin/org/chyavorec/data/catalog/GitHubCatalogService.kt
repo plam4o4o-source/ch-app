@@ -116,7 +116,7 @@ class GitHubCatalogService(
     private suspend fun fetchFrom(list: List<String>, known: CatalogValidators?): Pair<Outcome<CatalogFetch>, Boolean> {
         var notFound = 0
         var lastError: AppError = AppError.Network
-        for (url in list) {
+        for ((i, url) in list.withIndex()) {
             val headers = buildMap {
                 // no-store: без копие в HTTP кеша (файлът вече е на диска); заявката отива до сървъра.
                 put("Cache-Control", "no-store")
@@ -138,7 +138,13 @@ class GitHubCatalogService(
                             else CatalogFetch.Changed(body.bytes, KatalogParser.parse(body.bytes), hash, body.etag, url)
                         }
                     }
-                    parsed.onSuccess { return Outcome.Success(it) to false }
+                    val fetched = parsed.getOrNull()
+                    if (fetched != null) {
+                        // Резервният адрес (CDN) може да държи старо копие: по-старото не заменя кеша. Остава грешката
+                        // на първия; от него самия се приема и по-стар каталог (нарочно върнат).
+                        if (i > 0 && fetched is CatalogFetch.Changed && isOlder(fetched.snapshot.generatedOn, known?.generatedOn)) continue
+                        return Outcome.Success(fetched) to false
+                    }
                     // Повреден/сменен katalog.json — причината остава в локалния дневник.
                     parsed.onFailure { Diagnostics.record("catalog.download", it) }
                     lastError = AppError.Parse("katalog.json")

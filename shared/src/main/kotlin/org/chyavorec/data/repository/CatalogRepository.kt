@@ -144,6 +144,11 @@ class CatalogRepository(
     /** Кога каталогът е потвърден от мрежата за последно (epoch ms). */
     private var lastFetchMillis: Long? = null
     private var fetchedAtLoaded = false
+    /**
+     * Кога свежият каталог е приет само в паметта, защото файлът не се е записал (пълен диск); `null` — записан е.
+     * Без хеш и ETag следващата заявка тегли всичко, затова до края на [CATALOG_FRESH] не се пита пак.
+     */
+    private var unsavedAt: Long? = null
     /** Последният неприет (рязко по-малък) каталог — [CatalogShrinkGuard]. */
     private var shrunk: ShrunkCatalog? = null
     private var shrunkLoaded = false
@@ -312,6 +317,7 @@ class CatalogRepository(
         metaLoaded = false
         lastFetchMillis = null
         fetchedAtLoaded = false
+        unsavedAt = null
         shrunk = null
         shrunkLoaded = false
         freshness = null
@@ -332,6 +338,11 @@ class CatalogRepository(
             val now = clock.now().toEpochMilli()
             if (!force && m != null && last != null && now - last in 0 until CATALOG_FRESH && ensureLoaded(want)) {
                 markSynced(Instant.ofEpochMilli(last))
+                return Outcome.Success(Unit)
+            }
+            val unsaved = unsavedAt
+            if (!force && unsaved != null && now - unsaved in 0 until CATALOG_FRESH && unsavedCovers(want)) {
+                markSynced(Instant.ofEpochMilli(unsaved))
                 return Outcome.Success(Unit)
             }
             // Неприет каталог, видян току-що: файлът не се тегли пак при всяко отваряне (ETag-ът му не се помни).
@@ -432,6 +443,12 @@ class CatalogRepository(
         return result
     }
 
+    /** Под [mutex]. Незаписаният на диска свеж каталог ([unsavedAt]) още ли е в паметта — за [want]. */
+    private suspend fun unsavedCovers(want: Want): Boolean = when (want) {
+        Want.SUMMARY -> summary != null
+        Want.ENGINE, Want.SEARCH -> inMemorySnapshot() != null && ensureLoaded(want)
+    }
+
     private suspend fun ensureLoaded(want: Want): Boolean = when (want) {
         Want.ENGINE -> (current ?: loadFromDisk()) != null
         Want.SUMMARY -> (summary ?: loadSummaryFromDisk()) != null
@@ -475,12 +492,17 @@ class CatalogRepository(
         val rawSaved = runCatching { cache.writeBytes(KEY, f.raw) }.logFailure("catalog.save").isSuccess
         val s = withContext(work) { CatalogSearchEngine.homeSummary(f.snapshot) }
         saveSummary(s)
-        if (rawSaved) saveMeta(CatalogMeta(f.hash, f.etag, f.etagUrl, f.snapshot.generatedOn)) else {
+        val at = clock.now()
+        if (rawSaved) {
+            saveMeta(CatalogMeta(f.hash, f.etag, f.etagUrl, f.snapshot.generatedOn))
+            saveFetchedAt(at.toEpochMilli())
+            unsavedAt = null
+        } else {
+            // На диска остава предишният файл с неговото време — то не бива да се представя за току-що сваляно.
             meta = null
             runCatching { cache.remove(META_KEY) }
+            unsavedAt = at.toEpochMilli()
         }
-        val at = clock.now()
-        saveFetchedAt(at.toEpochMilli())
         freshness = Synced(Unit, at)
         lastSnapshot = SoftReference(f.snapshot)
         summary = Synced(s, at)
@@ -705,9 +727,9 @@ class CatalogRepository(
         val ready = lastSnapshot?.get()
         val engine: CatalogSearchEngine
         val savedAt: Long
-        if (ready != null && m != null) {
+        if (ready != null && (m != null || unsavedAt != null)) {
             engine = withContext(work) { CatalogSearchEngine(ready) }
-            savedAt = fetchedAt ?: clock.now().toEpochMilli()
+            savedAt = unsavedAt ?: fetchedAt ?: clock.now().toEpochMilli()
         } else {
             val payload = runCatching { cache.readBytes(KEY) }.getOrNull() ?: return null
             val loaded = withContext(work) {

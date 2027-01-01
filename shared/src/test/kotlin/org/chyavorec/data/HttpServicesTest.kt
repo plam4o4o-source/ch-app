@@ -90,6 +90,19 @@ class HttpServicesTest {
         assertEquals(3, server.requestCount)
     }
 
+    /** Първият адрес отказва (429), а вторият (CDN) още държи вчерашния каталог — остава кешираният, по-нов. */
+    @Test fun olderCopyFromTheSecondSourceDoesNotReplaceNewerCache() = runTest {
+        val svc = GitHubCatalogService(http, listOf(url("/k/raw"), url("/k/cdn")))
+        server.enqueue(MockResponse().setResponseCode(429))
+        server.enqueue(MockResponse().setBody(TestUtil.resource("katalog-sample.json")))
+        val r = svc.fetchCatalogConditional(CatalogValidators(hash = "cached", generatedOn = "2026-10-01"))
+        assertIs<AppError.RateLimited>((r as Outcome.Failure).error)
+        // Първият адрес се приема винаги — и нарочно върнат по-стар каталог стига до телефоните.
+        server.enqueue(MockResponse().setBody(TestUtil.resource("katalog-sample.json")))
+        val first = svc.fetchCatalogConditional(CatalogValidators(hash = "cached", generatedOn = "2026-10-01"))
+        assertIs<CatalogFetch.Changed>((first as Outcome.Success).value)
+    }
+
     @Test fun catalogLegacyNotOlderThanCacheIsAccepted() = runTest {
         repeat(2) {
             server.enqueue(MockResponse().setResponseCode(404))
