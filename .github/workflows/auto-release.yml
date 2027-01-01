@@ -102,11 +102,15 @@ jobs:
           # wrapper-ът и конфигурацията на Compose компилатора (app/proguard-rules.pro е в app).
           APP_PATHS="app shared gradle gradlew gradlew.bat build.gradle.kts settings.gradle.kts gradle.properties compose-stability.conf"
           # Само обновен профил за бързо стартиране (baseline-profile.yml го слива сам) не е
-          # причина за нова версия — влиза в следващото истинско издание.
-          NOT_PROFILE=":(exclude)app/src/main/generated/baselineProfiles"
+          # причина за нова версия — влиза в следващото истинско издание. Тестовете също: те не са в
+          # приложението (поправен тест не бива да издава версия без промяна за хората).
+          NOT_APP=(
+            ":(exclude)app/src/main/generated/baselineProfiles"
+            ":(exclude)app/src/test" ":(exclude)app/src/androidTest" ":(exclude)shared/src/test"
+          )
           if git rev-parse -q --verify "refs/tags/$LAST" >/dev/null && \
-             git diff --quiet "$LAST" "$REF" -- $APP_PATHS "$NOT_PROFILE"; then
-            echo "Няма промени по приложението след $LAST (освен профила за бърз старт) — без издание."
+             git diff --quiet "$LAST" "$REF" -- $APP_PATHS "${NOT_APP[@]}"; then
+            echo "Няма промени по приложението след $LAST (освен профила за бърз старт и тестовете) — без издание."
             echo "release=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -132,7 +136,7 @@ jobs:
           DRAFT=false
           if git rev-parse -q --verify "refs/tags/$LAST" >/dev/null; then
             AUTHORS=$(git log --no-merges --format='%an' "$LAST..$REF" | sort -u)
-            OTHER_FILES=$(git diff --name-only "$LAST" "$REF" -- $APP_PATHS "$NOT_PROFILE" | \
+            OTHER_FILES=$(git diff --name-only "$LAST" "$REF" -- $APP_PATHS "${NOT_APP[@]}" | \
               grep -Ev '^(gradle/libs\.versions\.toml|gradle/wrapper/[^/]+|gradlew|gradlew\.bat)$' || true)
             if [ "$AUTHORS" = "dependabot[bot]" ] || [ -z "$OTHER_FILES" ]; then
               DRAFT=true
@@ -155,7 +159,7 @@ jobs:
               --jq ".[] | select(.draft and .tag_name == \"v$V\") | .target_commitish" 2>/dev/null | head -1 || true)
             if [ -n "$DRAFT_SHA" ] && git rev-parse -q --verify "$DRAFT_SHA^{commit}" >/dev/null && \
                git merge-base --is-ancestor "$DRAFT_SHA" "$REF" && \
-               git diff --quiet "$DRAFT_SHA" "$REF" -- $APP_PATHS "$NOT_PROFILE"; then
+               git diff --quiet "$DRAFT_SHA" "$REF" -- $APP_PATHS "${NOT_APP[@]}"; then
               echo "Черновата v$V вече е от същия код на приложението (${DRAFT_SHA::7}) — без нов build."
               echo "release=false" >> "$GITHUB_OUTPUT"
               exit 0
@@ -202,7 +206,7 @@ jobs:
   # емулаторът никога не спира издание. Ако междувременно в main е влязъл друг commit — без издание
   # тук (издава следващото, по-ново пускане). Без двойно издание и без цикъл: commit-ът с профила
   # пуска Android CI → Auto release, но планът му вижда tag-а на същия commit или само профил
-  # след последния tag (NOT_PROFILE) — без издание; профилът вече е свеж, т.е. не се пуска пак.
+  # след последния tag (NOT_APP) — без издание; профилът вече е свеж, т.е. не се пуска пак.
   resolve:
     needs: [plan, baseline]
     if: >-

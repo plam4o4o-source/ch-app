@@ -6,6 +6,7 @@ import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
+import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -63,7 +64,9 @@ class ShareReportsSettingTest {
         switch(R.string.settings_share_performance).assertIsNotSelected()
         crashes.performClick()
         compose.waitUntil(10_000) { runBlocking { container.settings.current().shareCrashes } }
-        compose.waitForIdle()
+        // Записаното стига до екрана отделно (Flow от DataStore) — изчаква се и самият превключвател.
+        val shown = hasText(app.getString(R.string.settings_share_crashes)) and isSelectable() and isSelected()
+        compose.waitUntil(10_000) { compose.onAllNodes(shown).fetchSemanticsNodes().isNotEmpty() }
         crashes.assertIsSelected()
         switch(R.string.settings_share_performance).assertIsNotSelected()
         assertEquals(false, runBlocking { container.settings.current().sharePerformance })
