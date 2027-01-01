@@ -7,23 +7,15 @@ import android.content.IntentFilter
 import android.os.Build
 import androidx.annotation.VisibleForTesting
 import androidx.core.content.ContextCompat
-import androidx.work.WorkManager
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.async
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.shareIn
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -31,8 +23,6 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
-import coil3.SingletonImageLoader
-import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import org.chyavorec.app.AppConfig
 import org.chyavorec.app.data.local.AppDatabase
 import org.chyavorec.app.data.local.CatalogDatabase
@@ -40,7 +30,6 @@ import org.chyavorec.app.data.local.CelebrationStore
 import org.chyavorec.app.data.local.DataStoreThrottleStore
 import org.chyavorec.app.data.local.FilePayloadCache
 import org.chyavorec.app.data.local.FileUnreadableSessionCounter
-import org.chyavorec.app.data.local.KeptDiary
 import org.chyavorec.app.data.local.MemberMomentsStore
 import org.chyavorec.app.data.local.ReadingGoalStore
 import org.chyavorec.app.data.local.RoomCatalogIndexStore
@@ -62,15 +51,9 @@ import org.chyavorec.app.network.ConnectivityObserver
 import org.chyavorec.app.network.NetworkModule
 import org.chyavorec.app.network.NetworkModule.onlyTo
 import org.chyavorec.app.notifications.LoanReminderScheduler
-import org.chyavorec.app.notifications.Notifier
-import org.chyavorec.app.notifications.ReminderAlarm
 import org.chyavorec.app.notifications.ReminderScheduler
-import org.chyavorec.app.notifications.RenewActionWorker
-import org.chyavorec.app.notifications.RenewOutcomeNotifier
-import org.chyavorec.app.ui.navigation.AppShortcuts
 import org.chyavorec.app.ui.screens.my.ReadingYearMemo
 import org.chyavorec.app.ui.screens.yavora.YavoraController
-import org.chyavorec.app.ui.share.ShareFiles
 import org.chyavorec.app.update.SelfUpdate
 import org.chyavorec.app.update.SelfUpdates
 import org.chyavorec.app.widget.WidgetUpdater
@@ -78,7 +61,6 @@ import org.chyavorec.app.messages.MessageCenter
 import org.chyavorec.core.AppClock
 import org.chyavorec.core.Diagnostics
 import org.chyavorec.core.Outcome
-import org.chyavorec.core.logFailure
 import org.chyavorec.core.reconnections
 import org.chyavorec.core.SystemClock
 import org.chyavorec.core.TrustedLinks
@@ -96,7 +78,6 @@ import org.chyavorec.data.repository.QuizQuestionsRepository
 import org.chyavorec.data.repository.TimelineRepository
 import org.chyavorec.data.site.SiteExtrasService
 import org.chyavorec.data.repository.AuthRepository
-import org.chyavorec.data.repository.AuthState
 import org.chyavorec.data.repository.CatalogRepository
 import org.chyavorec.data.repository.EventsRepository
 import org.chyavorec.data.repository.LibraryRepository
@@ -119,9 +100,6 @@ import org.chyavorec.data.yavora.YavoraReportService
 import org.chyavorec.data.yavora.YavoraReports
 import org.chyavorec.domain.model.Contacts
 import org.chyavorec.domain.model.Loan
-import org.chyavorec.domain.model.LoanReminderPlan
-import org.chyavorec.domain.model.LoanReminderSync
-import org.chyavorec.domain.model.LoanReminderTimes
 import org.chyavorec.domain.model.OpeningHours
 import org.chyavorec.app.diagnostics.Telemetry
 import org.chyavorec.app.push.PushTransport
@@ -135,7 +113,6 @@ import org.chyavorec.domain.service.MembershipService
 import org.chyavorec.domain.service.ReaderService
 import java.io.File
 import java.util.concurrent.TimeUnit
-import java.util.concurrent.atomic.AtomicBoolean
 
 /** Трите читателски услуги — от една и съща реализация. */
 data class ReaderServices(
@@ -223,10 +200,10 @@ class AppContainer(
     /**
      * Шифрован кеш за читателските данни. Помни адресите на личните изображения (корици на
      * заетите книги, снимката в профила): при изчистването му (изход, нов читател, старт без
-     * сесия) от кеша на изображенията се махат само те ([evictPersonalImages]).
+     * сесия) от кеша на изображенията се махат само те ([AppCaches.evictPersonalImages]).
      */
     val readerCache: PayloadCache by lazy {
-        PersonalImageTrackingCache(FilePayloadCache(File(context.noBackupFilesDir, "cache/reader"), cipher), ::evictPersonalImages)
+        PersonalImageTrackingCache(FilePayloadCache(File(context.noBackupFilesDir, "cache/reader"), cipher), caches::evictPersonalImages)
     }
 
     /**
@@ -362,7 +339,7 @@ class AppContainer(
             unreadableCounter = FileUnreadableSessionCounter(File(context.noBackupFilesDir, "secure/session.unreadable")),
             // Анулирането на сесията на моста след „Изход“ не чака екрана и не спира с него.
             revokeScope = appScope,
-        ).also(::onAuthCreated)
+        ).also { readerWatcher.onAuthCreated(it) }
     }
     /** „Моята читателска година“, изчислена в „Моето“ — историята се отваря от нея веднага; при смяна на читателя се забравя. */
     val readingYears by lazy { ReadingYearMemo().also { memo -> authRepository.addReaderResetListener(memo::clear) } }
@@ -462,6 +439,11 @@ class AppContainer(
         YavoraController(yavoraParts.ai, yavoraParts.brain, yavoraParts.reports, settings, CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate))
     }
 
+    /** Забравя разговора с ЯВОРА, ако изобщо е имало такъв в този процес. */
+    internal suspend fun resetYavora() {
+        if (yavoraTalk.isInitialized()) withContext(Dispatchers.Main) { yavora.reset() }
+    }
+
     val messagesRepository by lazy { MessagesRepository(siteService, publicCache, clock) }
     /** Лични съобщения от библиотеката — в шифрования читателски кеш (изтрива се при изход). */
     val readerMessagesRepository by lazy {
@@ -478,11 +460,24 @@ class AppContainer(
     /** Самообновяване от GitHub Releases; в Google Play build-а — празно (виж [SelfUpdate]). */
     val updater: SelfUpdate by lazy { SelfUpdates.create(context, okHttp, http, config, settings, clock) }
 
-    val reminders by lazy { ReminderScheduler(context, database.reminders(), clock, onChanged = ::planReminderAlarm) }
+    val reminders by lazy { ReminderScheduler(context, database.reminders(), clock, onChanged = { loanReminderSync.planAlarm() }) }
     val loanReminders by lazy { LoanReminderScheduler(context, clock) }
 
     /** Последно записаните в кеша заемания (`null` = още няма запис в този процес). */
     private val storedLoans = MutableStateFlow<List<Loan>?>(null)
+
+    private val caches = AppCaches(context, this)
+    private val loanReminderSync = LoanReminderSyncer(context, this, storedLoans)
+    private val readerWatcher = ReaderSessionWatcher(context, this, storedLoans, loanReminderSync, caches)
+
+    /** Какво следва от входа и изхода на читателя ([ReaderSessionWatcher]) — включва го Application, веднъж. */
+    fun watchReader() = readerWatcher.arm()
+
+    /** Ръчният „Изход“ от „Моето“; [keepDiary] — читателският дневник остава за следващия вход на същия читател. */
+    suspend fun signOut(keepDiary: Boolean) = readerWatcher.signOut(keepDiary)
+
+    /** „Изчисти временните данни“ от „Настройки“ ([AppCaches.clearPublic]). */
+    suspend fun clearPublicCache() = caches.clearPublic()
 
     /** Обхватът на процеса: работа, която не бива да спира със смяната на екрана (напр. запис в дневника). */
     val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -519,19 +514,6 @@ class AppContainer(
     private fun processForeground(): Flow<Boolean> =
         ProcessLifecycleOwner.get().lifecycle.currentStateFlow.map { it.isAtLeast(Lifecycle.State.STARTED) }
 
-    /** Application е включило наблюдателите ([watchReader]); тестовите контейнери — не. */
-    private var readerWatchArmed = false
-    /** Вече създаденото [authRepository] (под [readerWatchLock]). */
-    private var createdAuth: AuthRepository? = null
-    private var readerWatchStarted = false
-    private val readerWatchLock = Any()
-
-    /** Вика се от инициализацията на [authRepository]. */
-    private fun onAuthCreated(auth: AuthRepository) = synchronized(readerWatchLock) {
-        createdAuth = auth
-        if (readerWatchArmed) startReaderWatchers(auth)
-    }
-
     /**
      * Изход на члена (и отказано подновяване) или вход на друг: „вече показаното“ за картата
      * ([memberMoments]) се забравя — следващият вижда своите печати и розетки.
@@ -550,383 +532,12 @@ class AppContainer(
     }
 
     /**
-     * Наблюдателите на входа/изхода ([watchSignOut], [watchLoanReminders]) — включва ги
-     * Application веднъж, но те тръгват едва със създаването на [authRepository]. Фоново
-     * събуждане, което не стига до читателските данни (напр. проверката за съобщения от
-     * сайта), не създава хранилището на сесията и не пипа Keystore-а. Състоянието на входа
-     * не може да се промени без [authRepository], така че нищо не се пропуска; при старт на
-     * интерфейса то се създава веднага (ChitalishteApp.onUiStart).
-     */
-    fun watchReader() = synchronized(readerWatchLock) {
-        readerWatchArmed = true
-        createdAuth?.let { startReaderWatchers(it) }
-    }
-
-    /** Само под [readerWatchLock]. */
-    private fun startReaderWatchers(auth: AuthRepository) {
-        if (readerWatchStarted) return
-        readerWatchStarted = true
-        watchSignOut(auth)
-        watchLoanReminders(auth)
-        watchRenewOutcomes(auth)
-        watchLoansForCardWidget()
-        watchUnavailableSession(auth)
-    }
-
-    /**
-     * Временно нечетима сесия ([AuthState.Unavailable], Keystore) — нови опити във фон през
-     * нарастващи паузи ([AuthRepository.retryRestore]); при успех — вход без нов вход от читателя.
-     */
-    private fun watchUnavailableSession(auth: AuthRepository) {
-        appScope.launch {
-            auth.state.collectLatest { s ->
-                if (s != AuthState.Unavailable) return@collectLatest
-                try {
-                    auth.retryRestore()
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    Diagnostics.record("auth.retry-restore", e)
-                }
-            }
-        }
-    }
-
-    /**
-     * Отговорът на библиотеката на заявка за удължаване → известие ([RenewOutcomeNotifier]) —
-     * при всеки запис на заеманията в кеша (опресняване на екрана, `/v1/me/all`, фоновата задача).
-     * Една след друга (collect, не collectLatest): прекъсната проверка не бива да повтори известие.
-     */
-    private fun watchRenewOutcomes(auth: AuthRepository) {
-        appScope.launch {
-            storedLoans.filterNotNull().collect { loans ->
-                if (auth.state.value !is AuthState.SignedIn) return@collect
-                try {
-                    RenewOutcomeNotifier.check(context, this@AppContainer, loans)
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    Diagnostics.record("loans.renew-outcomes", e)
-                }
-            }
-        }
-    }
-
-    /**
-     * Най-близкият срок в уиджета „Моята карта“ следва всеки запис на заеманията в кеша — и от
-     * `/v1/me/all`, и след удължаване (без копие на началния екран не прави нищо).
-     */
-    private fun watchLoansForCardWidget() {
-        appScope.launch {
-            storedLoans.filterNotNull().collect { runCatching { WidgetUpdater.refreshCards(context) }.logFailure("widget.card") }
-        }
-    }
-
-    /**
-     * Изборът от потвърждението на ръчния „Изход“ ([signOut]): читателският дневник остава на
-     * телефона. Взима се (и се нулира) от наблюдателя при прехода към изход. Изходът, който не е по желание
-     * на читателя ([AuthRepository.sessionExpired]), пази дневника и без този избор.
-     */
-    private val keepDiaryOnSignOut = AtomicBoolean(false)
-
-    /**
-     * Ръчният „Изход“ от „Моето“. [keepDiary] — читателят е махнал отметката „Изтрий и бележките
-     * от читателския дневник“: дневникът остава за следващ вход на същия читател ([KeptDiary]).
-     * Не чака мрежата: мостът научава за изхода във фона ([AuthRepository.logout]). Изборът се записва преди
-     * изхода — спре ли процесът по средата, следващият старт знае дали дневникът остава и чий е.
-     */
-    suspend fun signOut(keepDiary: Boolean) {
-        val reader = (authRepository.state.value as? AuthState.SignedIn)?.readerId
-        keepDiaryOnSignOut.set(keepDiary)
-        if (reader != null) {
-            runCatching { settings.setKeptDiaryOwner(if (keepDiary) KeptDiary.ownerKey(reader) else null) }.logFailure("signout.diary")
-        }
-        try {
-            authRepository.logout()
-        } finally {
-            // Изходът не е станал (напр. вече е бил излязъл) — изборът не бива да остане за
-            // следващ, принудителен изход. Станал ли е, наблюдателят го е взел или ще го вземе.
-            if (authRepository.state.value !is AuthState.SignedOut) {
-                keepDiaryOnSignOut.set(false)
-                if (keepDiary) runCatching { settings.setKeptDiaryOwner(null) }.logFailure("signout.diary")
-            }
-        }
-    }
-
-    /**
-     * При ВСЕКИ преход от вход към изход — ръчен изход или принудителен (отказано
-     * подновяване на сесията) — изчиства личните следи ([clearReaderTraces]). Също при старт
-     * без сесия, ако предишният процес е имал вход („не ме помни“ и спрян процес — следващият
-     * на същия телефон не бива да види нищо), и при вход на друг читател без изход между двата.
-     * Временно нечетима сесия ([AuthState.Unavailable]) НЕ е изход — нищо не се изчиства; нов вход
-     * на нейно място — само ако не е на същия читател. Читателският дневник и целта остават при ръчния
-     * изход с махната отметка ([signOut]) и когато сесията е прекратена не от читателя (изтекла, отказана,
-     * нечетима) — копие няма и писаното от него не бива да изчезва без негово решение. Остават само за
-     * същия читател: без вход не се показват, а вход на друг ги изтрива.
-     */
-    private fun watchSignOut(auth: AuthRepository) {
-        appScope.launch { runCatching { evictLegacyReaderHttpCache() }.logFailure("signout.http-cache") }
-        appScope.launch {
-            var wasSignedIn = false
-            var previous: AuthState? = null
-            // Последният влязъл читател — чий е оставеният при изхода дневник.
-            var reader: String? = null
-            auth.state.collect { s ->
-                val before = previous
-                previous = s
-                if (s is AuthState.SignedIn) {
-                    // Изборът при изхода важи само за прехода към изход, който го последва.
-                    keepDiaryOnSignOut.set(false)
-                    reader = s.readerId
-                    // Дневникът, оставен при изход от друг читател, не е за този.
-                    runCatching {
-                        val kept = settings.keptDiaryOwner()
-                        if (kept != null) {
-                            if (KeptDiary.clearOnSignIn(kept, s.readerId)) database.readingDiary().clear()
-                            settings.setKeptDiaryOwner(null)
-                        }
-                    }.logFailure("signin.kept-diary")
-                    // Целта за годината, оставена с дневника от друг читател, също не е за този.
-                    runCatching { readingGoals.signIn(s.readerId) }.logFailure("signin.reading-goal")
-                    // Unavailable може и да не е видяно (StateFlow пропуска междинни стойности).
-                    val replaced = before !is AuthState.SignedIn && auth.loginReplacedUnreadable &&
-                        runCatching { settings.tracesOwner() }.getOrNull() != KeptDiary.ownerKey(s.readerId)
-                    if ((before is AuthState.SignedIn && before.readerId != s.readerId) || replaced) clearReaderTraces()
-                    // Само при истински вход (SignedOut → SignedIn) или прочетена най-после сесия.
-                    // Възстановената при студен старт (Unknown → SignedIn) не променя уиджета.
-                    if (before is AuthState.SignedOut || before is AuthState.Unavailable) WidgetUpdater.refresh(context)
-                    wasSignedIn = true
-                    runCatching { settings.setReaderTraces(true, KeptDiary.ownerKey(s.readerId)) }.logFailure("signin.traces")
-                } else if (s is AuthState.SignedOut) {
-                    val traces = wasSignedIn || runCatching { settings.readerTraces() }.getOrDefault(false)
-                    wasSignedIn = false
-                    val of = reader
-                    reader = null
-                    // Дневникът остава само ако се знае чий е.
-                    val owner = when {
-                        // Ръчният изход с махната отметка или сесия, прекратена не от читателя.
-                        keepDiaryOnSignOut.getAndSet(false) || auth.sessionExpired.value ->
-                            of?.let(KeptDiary::ownerKey) ?: runCatching { settings.tracesOwner() }.getOrNull()
-                        // Нов процес: предишният е спрял по средата на „Изход“, но изборът „остава“ е записан ([signOut]).
-                        of == null -> runCatching { settings.keptDiaryOwner() }.getOrNull()
-                        else -> null
-                    }
-                    if (traces) clearReaderTraces(keepDiaryFor = owner, keepGoalFor = of)
-                }
-            }
-        }
-    }
-
-    /**
-     * Личните следи на излезлия читател: съобщенията в паметта, историята на търсенето и
-     * следите от известията (DataStore), читателският дневник, напомнянията за срок и чакащите
-     * „Удължи“, показаните лични известия, прекият път „последната книга“ и отговорите на моста в
-     * HTTP кеша. Шифрованият читателски кеш и сесията се трият в
-     * [AuthRepository] — заедно с личните изображения (снимка в профила, корици на заети
-     * книги; [readerCache], [evictPersonalImages]); останалите изображения остават.
-     * [keepDiaryFor] — отпечатъкът на читателя, чийто дневник остава за следващия му вход ([KeptDiary]); `null` — трие се.
-     * [keepGoalFor] — читателят, чиято цел остава с дневника (`null` — не се знае; целта сама помни чия е).
-     */
-    private suspend fun clearReaderTraces(keepDiaryFor: String? = null, keepGoalFor: String? = null) {
-        // Първо началният екран: „Моята карта“ веднага спира да показва срока на излезлия читател.
-        runCatching { WidgetUpdater.refreshCards(context) }.logFailure("signout.widget")
-        // Личните съобщения изчезват веднага и от паметта (кешът им е в readerCache).
-        runCatching { messages.clearPersonal() }.logFailure("signout.messages")
-        runCatching { settings.clearPersonal() }.logFailure("signout.settings")
-        runCatching { celebrations.clearReader() }.logFailure("signout.celebrations")
-        // Читателският дневник (оценки и бележки) върви с историята на четенето — трие се при
-        // изход, освен ако остава за същия читател (тогава се помни чий е).
-        // Не се ли запише чий е, дневникът не остава (иначе би го видял и следващият читател).
-        val kept = keepDiaryFor != null &&
-            runCatching { settings.setKeptDiaryOwner(keepDiaryFor) }.logFailure("signout.diary").isSuccess
-        if (!kept) {
-            runCatching { database.readingDiary().clear() }.logFailure("signout.diary")
-            runCatching { settings.setKeptDiaryOwner(null) }.logFailure("signout.diary")
-        }
-        // Целта за годината — като дневника: остава само с него.
-        if (!kept || keepGoalFor != null) {
-            runCatching { readingGoals.signOut(keptFor = keepGoalFor.takeIf { kept }) }.logFailure("signout.reading-goal")
-        }
-        // Напомнянията за срок на предишния читател — отменени, списъкът му — забравен.
-        storedLoans.value = null
-        runCatching { loanReminders.cancelAll() }.logFailure("signout.reminders")
-        // Чакащите „Удължи“ от известията — нито заявка от чуждо име, нито известие след изхода.
-        runCatching { RenewActionWorker.cancelAll(context) }.logFailure("signout.renew-actions")
-        // Отменените задачи пазят заглавието на книгата и читателя още около ден — и те се махат.
-        runCatching { WorkManager.getInstance(context).pruneWork() }.logFailure("signout.work")
-        // Разговорът с ЯВОРА — въпросите му са следа, като историята на търсенето (съгласието за BgGPT остава).
-        runCatching { if (yavoraTalk.isInitialized()) withContext(Dispatchers.Main) { yavora.reset() } }.logFailure("signout.yavora")
-        // „Последната книга“ на иконата — следа от разглеждането, като историята на търсенето.
-        runCatching { AppShortcuts.removeLastBook(context) }.logFailure("signout.shortcut")
-        // Вече показаните известия за заемания и лични съобщения.
-        runCatching { Notifier.cancelPersonal(context) }.logFailure("signout.notifications")
-        runCatching { evictReaderApiFromHttpCache() }.logFailure("signout.http-cache")
-        // Споделените картинки — слайдовете от „Моята читателска година“ са лични.
-        runCatching { withContext(Dispatchers.IO) { ShareFiles.clear(context) } }.logFailure("signout.share")
-        // Локалният дневник на грешките остава: без лични данни е (записите се изчистват при
-        // запис), а при принудителен изход в него е и причината — изтриването би я загубило.
-        runCatching { settings.setReaderTraces(false) }
-        // Уиджетът не бива да показва заглавия на книги след изход.
-        runCatching { WidgetUpdater.refresh(context) }
-    }
-
-    /**
-     * Еднократно: отговорите на моста, кеширани от по-стари версии (преди собствения клиент без
-     * кеш и `no-store`), се изтриват от HTTP кеша на [okHttp].
-     */
-    private suspend fun evictLegacyReaderHttpCache() {
-        if (settings.readerHttpCacheEvicted()) return
-        evictReaderApiFromHttpCache()
-        settings.setReaderHttpCacheEvicted()
-    }
-
-    /** Изтрива от HTTP кеша на [okHttp] всички записи за адреса на моста (InvLib API). */
-    private suspend fun evictReaderApiFromHttpCache() = withContext(Dispatchers.IO) {
-        val host = config.inflibApiUrl.toHttpUrlOrNull()?.host ?: return@withContext
-        val cache = okHttp.cache ?: return@withContext
-        val urls = cache.urls()
-        while (urls.hasNext()) {
-            if (urls.next().toHttpUrlOrNull()?.host == host) urls.remove()
-        }
-    }
-
-    /** Кешът на изображенията (Coil) — паметта и дискът. През Coil, а не с изтриване на папката: дисковият кеш е отворен. */
-    private suspend fun clearImageCaches() = withContext(Dispatchers.IO) {
-        runCatching {
-            val images = SingletonImageLoader.get(context)
-            images.memoryCache?.clear()
-            images.diskCache?.clear()
-        }
-        Unit
-    }
-
-    /**
-     * Само личните изображения ([urls]) — от паметта и от диска на Coil. Ключът и в двата е
-     * самият адрес (Coil 3: UriKeyer / NetworkFetcher без собствен ключ); в паметта има по
-     * запис за всеки размер, затова се махат всички ключове с този адрес.
-     */
-    private suspend fun evictPersonalImages(urls: Set<String>) = withContext(Dispatchers.IO) {
-        val images = SingletonImageLoader.get(context)
-        images.memoryCache?.let { memory -> memory.keys.filter { it.key in urls }.forEach { memory.remove(it) } }
-        images.diskCache?.let { disk -> urls.forEach { disk.remove(it) } }
-        Unit
-    }
-
-    /**
-     * Напомнянията за срок на заемане — едно място, едно след друго (без надпревара
-     * между стар и нов списък): при всеки запис на заеманията в кеша (екраните и фоновата
-     * задача), при старт (от кеша) и при включване на известията — пренасрочване;
-     * при изход или изключени известия за срокове — отмяна на всички.
-     *
-     * Пренасрочва се САМО разликата спрямо запомнения план ([LoanReminderSync]): при
-     * непроменени заемания (обикновеният старт на процеса, вкл. всяко фоново събуждане)
-     * нищо не се пипа — освен веднъж след обновяване на приложението (планът е от друга
-     * версия: [SettingsStore.loanReminderPlanVersion]). Докато върви напомняне (LoanReminderWorker) — изчакване: неговото
-     * restore()/опресняване не бива да подменя (REPLACE) самото него.
-     * Тръгва веднъж, със създаването на [authRepository] ([watchReader]).
-     */
-    private fun watchLoanReminders(auth: AuthRepository) {
-        appScope.launch {
-            val signedIn = auth.state.map {
-                when (it) {
-                    is AuthState.SignedIn -> true
-                    AuthState.SignedOut -> false
-                    // Неизвестно или временно нечетима сесия — напомнянията остават.
-                    AuthState.Unknown, AuthState.Unavailable -> null
-                }
-            }.distinctUntilChanged()
-            val enabled = settings.settings.map { it.notifyLoans }.distinctUntilChanged()
-            // collectLatest: по-нов списък отменя още чакащото прилагане на стария.
-            combine(storedLoans, enabled, signedIn) { loans, on, inside -> Triple(loans, on, inside) }.collectLatest { (loans, on, inside) ->
-                try {
-                    syncLoanReminders(loans, on, inside)
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    // Следващата промяна (или старт) опитва отново — планът не е записан.
-                    Diagnostics.record("loans.reminders", e)
-                }
-            }
-        }
-    }
-
-    private suspend fun syncLoanReminders(loans: List<Loan>?, on: Boolean, inside: Boolean?) {
-        when {
-            // Сесията още не е проверена — нищо не се променя.
-            inside == null -> Unit
-            !on || !inside -> {
-                // Празен план = нищо не е планирано; отмяна само ако може да има нещо.
-                if (settings.loanReminderPlan()?.isEmpty() != true) {
-                    loanReminders.cancelAll()
-                    settings.setLoanReminderPlan(emptySet(), config.versionCode)
-                    planReminderAlarm()
-                }
-            }
-            else -> {
-                val list = loans ?: libraryRepository.cachedLoans()?.data ?: return
-                LoanReminderScheduler.awaitIdle()
-                val previous = settings.loanReminderPlan()
-                // Работното време на библиотеката мени часа само при необичайни часове (виж LoanReminderPlan.remindTime).
-                val hours = libraryHours()
-                val hoursKey = LoanReminderPlan.hoursKey(hours)
-                val diff = LoanReminderSync.diff(previous, list, hoursKey)
-                // След обновяване — всички наново: вече поставените задачи пазят настройките на
-                // старата версия (напр. паузата между опитите). Без двойни известия: вече
-                // показаното пази дневникът (LoanReminderWorker), вървящото — awaitIdle().
-                val sameVersion = settings.loanReminderPlanVersion() == config.versionCode
-                val changes = if (sameVersion) diff else diff.copy(schedule = list.distinctBy { it.loanId })
-                if (sameVersion && changes.isEmpty && previous != null) return
-                loanReminders.applyChanges(changes, hours)
-                settings.setLoanReminderPlan(LoanReminderSync.entries(list, hoursKey), config.versionCode, LoanReminderTimes.of(list, clock.now(), hours))
-                planReminderAlarm()
-            }
-        }
-    }
-
-    /** Напомнянията са се променили — алармата се мести към най-близкото. Отделно: прекъсната промяна не я отменя. */
-    private fun planReminderAlarm() {
-        appScope.launch { runCatching { ReminderAlarm.plan(context, this@AppContainer) }.logFailure("reminder.plan") }
-    }
-
-    /**
      * Опреснява уиджета във фон (на ниво приложение, не на екрана) — напр. след
      * успешно зареждане на заеманията. Грешките се пренебрегват.
      */
     fun refreshWidget() {
         appScope.launch { runCatching { WidgetUpdater.refresh(context) } }
     }
-
-    /**
-     * „Изчисти временните данни“ — само публичните данни: новините, събитията, страниците, каталогът
-     * (katalog.json с хеша/ETag-а, обобщението и „За теб“, индексът в базата), HTTP кешът,
-     * изображенията (и кориците), свалените PDF документи, картинките за споделяне и прекият път „последната книга“. Сесията, картата, запазените новини, „Искам да прочета“,
-     * напомнянията, историята и настройките остават.
-     *
-     * Върви на ниво приложение и без отмяна: излизането от „Настройки“ по средата не оставя
-     * наполовина изчистен кеш (напр. празен индекс с търсачка към него до рестарт) —
-     * екранът само чака края, за да покаже резултата. Второ натискане, докато тече, чака същото.
-     */
-    suspend fun clearPublicCache() {
-        val job = synchronized(this) {
-            clearing?.takeIf { it.isActive } ?: appScope.async(Dispatchers.IO) {
-                withContext(NonCancellable) {
-                    // Първо каталогът: спира попълването на индекса и забравя състоянието в паметта.
-                    runCatching { catalogRepository.clear() }.logFailure("cache.catalog")
-                    runCatching { publicCache.clear() }.logFailure("cache.public")
-                    runCatching { okHttp.cache?.evictAll() }
-                    runCatching { documents.clear() }.logFailure("cache.documents")
-                    runCatching { newspaper.clear() }.logFailure("cache.newspaper")
-                    runCatching { ShareFiles.clear(context) }.logFailure("cache.share")
-                    runCatching { org.chyavorec.app.ui.screens.donate.DonationPhotos.clear(context) }.logFailure("cache.donate")
-                    runCatching { AppShortcuts.removeLastBook(context) }.logFailure("cache.shortcut")
-                    clearImageCaches()
-                }
-            }.also { clearing = it }
-        }
-        job.await()
-    }
-
-    @Volatile private var clearing: Deferred<Unit>? = null
 }
 
 /** Кодът на читалището в моста за членската карта (`/api/members/{код}/…`; и в AAD на CHM2 кодовете). */
