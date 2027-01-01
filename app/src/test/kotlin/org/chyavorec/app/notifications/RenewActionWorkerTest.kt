@@ -130,7 +130,10 @@ class RenewActionWorkerTest {
         signIn()
         backend.loans(loan())
         app.container.libraryRepository.loans(force = true)
-        backend.routes[renewPath] = { MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST) }
+        // При HTTP/2 тестовият сървър прекъсва наистина само по средата на отговора.
+        backend.routes[renewPath] = {
+            MockResponse().setResponseCode(202).setBody(loan(pending = true)).setSocketPolicy(SocketPolicy.DISCONNECT_DURING_RESPONSE_BODY)
+        }
         assertIs<ListenableWorker.Result.Retry>(run(reader = "R1"))
         backend.json(renewPath, """{"error":"pending"}""", code = 409)
         assertIs<ListenableWorker.Result.Success>(run(attempt = 1, reader = "R1"))
