@@ -51,8 +51,11 @@ internal data class WidgetState(
 ) {
     val hasLoans: Boolean get() = loansTotal != null && groups.isNotEmpty()
 
-    /** За заключения екран: само събитията — без брой книги и срокове (виж [WidgetViews.forWidget]). */
-    fun forKeyguard() = copy(loansTotal = null, groups = emptyList(), signedOut = false)
+    /**
+     * Само събитията — без брой книги и срокове (и без покана за вход): на заключения екран ([WidgetViews.forWidget])
+     * и при „Искай отключване за личните екрани“ ([WidgetUpdater]).
+     */
+    fun withoutLoans() = copy(loansTotal = null, groups = emptyList(), signedOut = false)
 }
 
 /** Без вход и без предстоящи събития. */

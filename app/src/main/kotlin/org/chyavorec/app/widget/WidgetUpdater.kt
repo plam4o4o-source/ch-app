@@ -18,7 +18,6 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.job
@@ -106,10 +105,18 @@ object WidgetUpdater {
             load(SETTINGS_TIMEOUT_MS, "widget.settings") { c.settings.settings.first().dynamicColor } == true
 
     /**
+     * „Искай отключване за личните екрани“ — тогава и на началния екран няма брой книги и срокове;
+     * `null` — не се прочете (заеманията са неизвестни: остава показаното, както при тях самите).
+     */
+    private suspend fun personalLocked(c: AppContainer): Boolean? =
+        load(SETTINGS_TIMEOUT_MS, "widget.settings") { c.settings.settings.first().requireUnlock }
+
+    /**
      * Чете данните и обновява копията [ids]. Ако заеманията не се прочетат (сесията временно
      * не се чете, срокът изтече) — остава показаното досега; само при [fallback] (ново копие,
      * обновено приложение, рестарт — старият изглед може да липсва или да не е валиден) се
-     * показва каквото е известно, без заемания. Без кеш на събитията те се теглят във фон
+     * показва каквото е известно, без заемания. При „Искай отключване за личните екрани“ е само
+     * със събитията ([WidgetState.withoutLoans]). Без кеш на събитията те се теглят във фон
      * ([fetchEvents]) и уиджетът се опреснява след това; дотогава вместо тях няма нищо, а не
      * „Няма предстоящи събития“.
      */
@@ -127,9 +134,10 @@ object WidgetUpdater {
                 if (fallback) EmptyWidgetState else return@withLock
             } else {
                 val dynamic = dynamicColors(c)
+                val locked = personalLocked(c)
                 val (events, loans, hours) = coroutineScope {
                     val e = async { load(EVENTS_TIMEOUT_MS, "widget.events") { loadWidgetEvents(c) } }
-                    val l = async { load(LOANS_TIMEOUT_MS, "widget.loans") { loadWidgetLoans(c) } }
+                    val l = async { if (locked == false) load(LOANS_TIMEOUT_MS, "widget.loans") { loadWidgetLoans(c) } else null }
                     // Работното време на читалището (редът е под името му) — от запазените контакти или вграденото (без мрежа).
                     val h = async { load(SETTINGS_TIMEOUT_MS, "widget.hours") { c.centreHours() } }
                     Triple(e.await(), l.await(), h.await())
@@ -141,6 +149,7 @@ object WidgetUpdater {
                 refreshAt = WidgetStatusAlarm.nextRefresh(hours, now)
                 val signedOut = c.authRepository.state.value == AuthState.SignedOut
                 when {
+                    locked == true -> widgetState(text, events, emptyList(), today, dynamic, open).withoutLoans()
                     loans != null -> widgetState(text, events, loans, today, dynamic, open, signedOut)
                     fallback -> widgetState(text, events, emptyList(), today, dynamic, open, signedOut)
                     else -> {
@@ -240,19 +249,26 @@ object WidgetUpdater {
 
     /**
      * „Моята карта“ следва и това, за което няма друг повод за опресняване: вход и изход с членската
-     * карта, запазване или премахване на въведената карта и „Искай отключване за личните екрани“.
-     * Първото състояние се пропуска — при старта уиджетите и без това се опресняват ([onUiStart]).
+     * карта, запазване или премахване на въведената карта и „Искай отключване за личните екрани“ (то скрива
+     * сроковете и от „Читалище Яворец“). Първото състояние се пропуска — при старта уиджетите и без това се
+     * опресняват ([onUiStart]).
      */
     suspend fun watchCards(context: Context, c: AppContainer) {
         c.memberCardRepository.ensureLoaded()
+        var shown: Boolean? = null
         combine(
             c.memberCardRepository.session.map { it != null },
             c.selfCardRepository.card.map { it != null },
             c.settings.settings.map { it.requireUnlock },
         ) { member, saved, locked -> Triple(member, saved, locked) }
             .distinctUntilChanged()
-            .drop(1)
-            .collect { runCatching { refreshCards(context, fallback = true) }.logFailure("widget.card") }
+            .collect { (_, _, locked) ->
+                val before = shown
+                shown = locked
+                if (before == null) return@collect
+                runCatching { refreshCards(context, fallback = true) }.logFailure("widget.card")
+                if (before != locked) runCatching { refreshMain(context) }.logFailure("widget.refresh")
+            }
     }
 
     /** Последното копие на „Моята карта“ е махнато — без аларма и без помнен облик. */

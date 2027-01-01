@@ -19,7 +19,12 @@ import android.widget.RemoteViews
 import android.widget.TextView
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import okhttp3.mockwebserver.MockResponse
 import org.chyavorec.app.FlakyKeystoreCipher
 import org.chyavorec.app.MainActivity
@@ -529,7 +534,7 @@ class ChitalishteWidgetTest {
         assertFalse(apply(WidgetViews.build(app, signedOutState().copy(signedOut = false), WidgetViews.FullWideSize)).visible(R.id.widget_guest))
         assertFalse(apply(WidgetViews.build(app, signedOutState(), WidgetViews.WideSize)).visible(R.id.widget_guest))
         // Заключен екран — без покана.
-        assertFalse(signedOutState().forKeyguard().signedOut)
+        assertFalse(signedOutState().withoutLoans().signedOut)
     }
 
     /** „Книга на деня“ расте с плочката: по-висока — по-едра корица, по-едро заглавие на повече редове. */
@@ -624,6 +629,34 @@ class ChitalishteWidgetTest {
     }
 
     private fun shown(id: Int) = shadowOf(AppWidgetManager.getInstance(app)).getViewFor(id).texts()
+
+    /** „Искай отключване за личните екрани“ — броят и сроковете ги няма и на началния екран; сменя се сам. */
+    @Test fun requiredUnlockHidesTheDueDates() = runBlocking<Unit> {
+        val id = signedInWidget()
+        val settings = app.container.settings
+        settings.setRequireUnlock(false)
+        WidgetUpdater.refresh(app)
+        assertTrue("след 3 дни" in shown(id), shown(id).toString())
+        val watch = launch(Dispatchers.Default) { WidgetUpdater.watchCards(app, app.container) }
+        try {
+            // Наблюдението е тръгнало (първото състояние се пропуска).
+            delay(500)
+            settings.setRequireUnlock(true)
+            withTimeout(10_000) { while (shown(id).any { "след" in it || "20.10" in it || "книг" in it }) delay(50) }
+            WidgetUpdater.refresh(app)
+            val locked = shown(id)
+            assertTrue(locked.none { "след" in it || "20.10" in it || "книг" in it || "Вход" in it }, locked.toString())
+            // И новото копие (обновено приложение, рестарт) — без тях.
+            ChitalishteWidgetReceiver().onUpdate(app, AppWidgetManager.getInstance(app), intArrayOf(id))
+            WidgetUpdater.awaitIdle()
+            assertTrue(shown(id).none { "след" in it || "книг" in it }, shown(id).toString())
+            settings.setRequireUnlock(false)
+            withTimeout(10_000) { while ("след 3 дни" !in shown(id)) delay(50) }
+        } finally {
+            settings.setRequireUnlock(false)
+            watch.cancelAndJoin()
+        }
+    }
 
     @Test fun unreadableSessionKeepsShownLoans() = runBlocking<Unit> {
         val cipher = FlakyKeystoreCipher(broken = false)
@@ -829,14 +862,14 @@ class ChitalishteWidgetTest {
         assertTrue(WidgetViews.isKeyguard(keyguardOptions()))
         assertFalse(WidgetViews.isKeyguard(Bundle()))
         assertFalse(WidgetViews.isKeyguard(null))
-        assertFalse(signedInState().forKeyguard().hasLoans)
+        assertFalse(signedInState().withoutLoans().hasLoans)
     }
 
     @Config(sdk = [34])
     @Test fun lockScreenViewsOnAndroid12PlusHaveNoLoansInAnySize() {
         assertNotNull(WidgetViews.forWidget(app, signedInState(), keyguardOptions()))
         for (size in listOf(WidgetViews.SmallSize, WidgetViews.FullWideSize, WidgetViews.FullWideTallSize)) {
-            val v = apply(WidgetViews.build(app, signedInState().forKeyguard(), size))
+            val v = apply(WidgetViews.build(app, signedInState().withoutLoans(), size))
             assertTrue(v.texts().none { "връщане" in it || "след" in it }, v.texts().toString())
         }
     }

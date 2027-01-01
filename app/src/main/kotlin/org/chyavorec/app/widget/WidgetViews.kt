@@ -66,7 +66,7 @@ internal object WidgetViews {
     /** Изгледът за копие с опции [options] (AppWidgetManager.getAppWidgetOptions). */
     fun forWidget(context: Context, shown: WidgetState, options: Bundle?): RemoteViews {
         // Заключен екран: само следващото събитие — срокове и брой заети книги не бива да се четат без отключване.
-        val state = if (isKeyguard(options)) shown.forKeyguard() else shown
+        val state = if (isKeyguard(options)) shown.withoutLoans() else shown
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             return RemoteViews(Sizes.associateWith { build(context, state, it) })
         }
