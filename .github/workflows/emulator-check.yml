@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       api:
-        description: "Версии на Android (API) като JSON списък, напр. [36] или [26, 30, 36]"
+        description: "Версии на Android (API) като JSON списък, напр. [36] или [26, 30, 36]; Android 17 — в кавички: [\"37.0\"]"
         default: "[36]"
       script:
         description: "Сценарий от хранилището"

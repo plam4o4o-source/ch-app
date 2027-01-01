@@ -17,7 +17,7 @@ import time
 import emu
 from emu import *  # noqa: F403
 
-API = int(sys.argv[1]) if len(sys.argv) > 1 else 36
+API = int(sys.argv[1].split(".")[0]) if len(sys.argv) > 1 else 36  # и „37.0“
 CARD = "BP2026"
 SITE = "chyavorec.org"
 # Отчетите за сривове и за бързина са само при съгласие, а статистика и реклами няма изобщо.
