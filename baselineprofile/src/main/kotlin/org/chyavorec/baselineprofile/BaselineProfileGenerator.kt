@@ -55,6 +55,7 @@ class BaselineProfileGenerator {
         optional("want to read") { wantToReadJourney() }
         optional("my") { myGuestJourney() }
         optional("more") { moreJourney() }
+        optional("more screens") { moreScreensJourney() }
         optional("gallery") { galleryJourney() }
         optional("newspaper") { newspaperJourney() }
         optional("timeline") { timelineJourney() }

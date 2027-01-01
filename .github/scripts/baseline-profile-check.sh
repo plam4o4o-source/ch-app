@@ -50,6 +50,11 @@ INFO=(
   "ShareImages|ShareImagesKt"
   "CardFoil|screens/my/CardFoil"
   "LivingShevitsa|LivingShevitsaKt"
+  # ЯВОРА, „Стани член“, страниците за читалището и настройките — само отваряне и превъртане.
+  "YavoraScreen|YavoraScreenKt"
+  "JoinScreen|JoinScreenKt"
+  "SiteScreens|ui/screens/site/"
+  "SettingsScreen|SettingsScreensKt(;->|\\$)SettingsScreen"
   # Новите екрани от „Още“ и листът на събитие: съдържанието им идва от сайта.
   "NewspaperList|NewspaperScreensKt(;->|\\$)NewspaperList"
   "NewspaperReader|NewspaperScreensKt(;->|\\$)NewspaperReaderScreen"

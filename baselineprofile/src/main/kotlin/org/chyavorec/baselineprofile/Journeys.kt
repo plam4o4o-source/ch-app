@@ -87,6 +87,13 @@ private val NEWSPAPER = exactly("Старият вестник", "The old newspa
 private val TIMELINE = exactly("Лента на времето", "Timeline")
 private val QUIZ = exactly("Познай Яворец", "Yavorets quiz")
 private val EMBROIDERY = exactly("Извези шевица", "Embroider a pattern")
+/** Останалите входове в „Още“ ([moreScreensJourney]). */
+private val YAVORA = exactly("Попитай ЯВОРА", "Ask YAVORA")
+private val JOIN = exactly("Стани член", "Become a member")
+private val CONTACTS = exactly("Контакти", "Contacts")
+private val ACTIVITIES = exactly("Дейности", "Activities")
+private val ABOUT_US = exactly("За читалището", "About us")
+private val SETTINGS = exactly("Настройки", "Settings")
 /** Страницата на статия от вестника (contentDescription на листа) и „Следваща страница“. */
 private val PAPER_PAGE = containing("Щипни или докосни двукратно", "Pinch or double-tap to zoom")
 private val NEXT_PAGE = exactly("Следваща страница", "Next page")
@@ -764,6 +771,24 @@ fun MacrobenchmarkScope.quizJourney() {
         swipeDown()
     } finally {
         backToTab()
+    }
+}
+
+/**
+ * Екраните от „Още“ без собствен път — само отваряне и превъртане: ЯВОРА (без въпрос), „Стани член“ (нищо не се пише и
+ * не се изпраща), „Контакти“, „Дейности“, „За читалището“ и „Настройки“ (нищо не се сменя).
+ */
+fun MacrobenchmarkScope.moreScreensJourney() {
+    val screens = listOf(YAVORA to "yavora", JOIN to "join", CONTACTS to "contacts", ACTIVITIES to "activities", ABOUT_US to "about us", SETTINGS to "settings")
+    for ((label, what) in screens) {
+        try {
+            if (!openMoreTile(label, what)) continue
+            Thread.sleep(1_500)
+            repeat(2) { swipeUp() }
+            swipeDown()
+        } finally {
+            backToTab()
+        }
     }
 }
 
