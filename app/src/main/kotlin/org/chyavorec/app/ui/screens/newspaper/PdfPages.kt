@@ -47,6 +47,20 @@ object PdfRenderPlan {
     }
 }
 
+/**
+ * [open] на [io]. Отменен ли е чакащият точно докато файлът се отваря (четецът вече е затворен), withContext хвърля и
+ * готовото се губи — затова се затваря тук, а не чак когато системата го намери.
+ */
+internal suspend fun <T : Closeable> closedIfAbandoned(io: CoroutineDispatcher, open: () -> T): T {
+    var opened: T? = null
+    try {
+        return withContext(io) { open().also { opened = it } }
+    } catch (e: CancellationException) {
+        opened?.close()
+        throw e
+    }
+}
+
 /** Страниците на отворен PDF; една страница наведнъж (PdfRenderer не е безопасен за нишки). */
 interface PdfPages : Closeable {
     val pageCount: Int
@@ -138,7 +152,7 @@ class PlatformPdfPages private constructor(
 
     companion object {
         /** Отваря [file]; блокиращо — извън главната нишка. */
-        suspend fun open(file: File, io: CoroutineDispatcher = Dispatchers.IO): PlatformPdfPages = withContext(io) {
+        suspend fun open(file: File, io: CoroutineDispatcher = Dispatchers.IO): PlatformPdfPages = closedIfAbandoned(io) {
             val descriptor = try {
                 ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
             } catch (e: IOException) {

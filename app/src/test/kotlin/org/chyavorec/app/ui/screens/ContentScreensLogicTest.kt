@@ -4,6 +4,8 @@ import android.app.Application
 import android.graphics.Bitmap
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
@@ -21,6 +23,7 @@ import org.chyavorec.app.ui.screens.newspaper.PdfRenderPlan
 import org.chyavorec.app.ui.screens.newspaper.PlatformPdfPages
 import org.chyavorec.app.ui.screens.newspaper.ReaderProblem
 import org.chyavorec.app.ui.screens.newspaper.ReaderState
+import org.chyavorec.app.ui.screens.newspaper.closedIfAbandoned
 import org.chyavorec.app.ui.screens.quiz.QuizPersistence
 import org.chyavorec.app.ui.screens.quiz.QuizProgress
 import org.chyavorec.app.ui.screens.quiz.QuizSourceLoader
@@ -181,6 +184,21 @@ class ContentScreensLogicTest {
         assertEquals(ReaderState.Failed(ReaderProblem.PASSWORD), vm.state.value)
     }
 
+
+    /** Екранът е затворен точно докато файлът се отваря — готовото се затваря веднага; за жив екран остава отворено. */
+    @Test fun aFileOpenedForAReaderAlreadyClosedIsClosed() = runTest(dispatcher) {
+        val io = StandardTestDispatcher(testScheduler, "io")
+        val abandoned = FakePages()
+        var reader: Job? = null
+        reader = launch { closedIfAbandoned(io) { reader?.cancel(); abandoned } }
+        advanceUntilIdle()
+        assertTrue(reader.isCancelled)
+        assertTrue(abandoned.closed, "никой вече не го държи")
+
+        val kept = FakePages()
+        assertEquals(kept, closedIfAbandoned(io) { kept })
+        assertTrue(!kept.closed)
+    }
 
     @Test fun aRenderCancelledWhileDrawingRecyclesItsBitmap() = runTest(dispatcher) {
         val pages = FakePages()
