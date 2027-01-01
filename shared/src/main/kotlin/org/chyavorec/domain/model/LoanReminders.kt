@@ -74,10 +74,16 @@ object LoanReminderPlan {
         if (t == REMIND_AT) null else "${d.value}=$t"
     }.joinToString(",")
 
+    /** Обявеният момент на напомнянето от вида [kind] — и ако вече е минал. */
+    fun plannedAt(kind: LoanReminderKind, dueOn: LocalDate, zone: ZoneId = ZONE, hours: OpeningHours? = null): Instant {
+        val day = dayOf(kind, dueOn)
+        return day.atTime(remindTime(day, hours)).atZone(zone).toInstant()
+    }
+
     /** Моментът за [kind] или `null`, ако вече е късно (или би паднал в тихите часове). */
     fun at(kind: LoanReminderKind, dueOn: LocalDate, now: Instant, zone: ZoneId = ZONE, hours: OpeningHours? = null): Instant? {
         val day = dayOf(kind, dueOn)
-        val planned = day.atTime(remindTime(day, hours)).atZone(zone).toInstant()
+        val planned = plannedAt(kind, dueOn, zone, hours)
         val local = now.atZone(zone)
         val result = when {
             planned.isAfter(now) -> planned
@@ -122,6 +128,52 @@ object LoanReminderPlan {
      */
     fun closedDueAhead(dueOn: LocalDate, now: Instant, hours: OpeningHours?, zone: ZoneId = ZONE): ClosedDue? =
         if (dueOn.isBefore(now.atZone(zone).toLocalDate())) null else closedDue(dueOn, now, hours, zone)
+}
+
+/**
+ * Часовете на предстоящите напомняния за срок — за алармата, която ги показва навреме и когато приложението не е отваряно
+ * с дни. Пазят се като записи „loanId|срок|вид|момент“, без заглавия, затова при сработване не трябва четене на заеманията.
+ */
+object LoanReminderTimes {
+    private const val SEP = '|'
+
+    data class Entry(val loanId: String, val dueOn: LocalDate, val kind: LoanReminderKind, val at: Long)
+
+    /** Напомнянията за [loans], чийто ден още не е минал към [now]. */
+    fun of(loans: List<Loan>, now: Instant, hours: OpeningHours? = null, zone: ZoneId = LoanReminderPlan.ZONE): Set<String> {
+        val today = now.atZone(zone).toLocalDate()
+        return loans.distinctBy { it.loanId }.flatMapTo(linkedSetOf()) { loan ->
+            val dueOn = LoanDueCalculator.parse(loan.dueOn)
+            if (dueOn == null || loan.renewPending) emptyList()
+            else LoanReminderKind.entries.filter { LoanReminderPlan.dayOf(it, dueOn) >= today }
+                .map { encode(Entry(loan.loanId, dueOn, it, LoanReminderPlan.plannedAt(it, dueOn, zone, hours).toEpochMilli())) }
+        }
+    }
+
+    fun encode(e: Entry): String = listOf(e.loanId, e.dueOn, e.kind.name, e.at).joinToString(SEP.toString())
+
+    /** loanId може да съдържа разделителя — останалите полета се четат отзад напред; повреденото се пропуска. */
+    fun decode(records: Set<String>): List<Entry> = records.mapNotNull { s ->
+        val parts = s.split(SEP)
+        val n = parts.size
+        if (n < 4) return@mapNotNull null
+        val at = parts[n - 1].toLongOrNull() ?: return@mapNotNull null
+        val kind = LoanReminderKind.entries.firstOrNull { it.name == parts[n - 2] } ?: return@mapNotNull null
+        val dueOn = LoanDueCalculator.parse(parts[n - 3]) ?: return@mapNotNull null
+        Entry(parts.subList(0, n - 3).joinToString(SEP.toString()), dueOn, kind, at)
+    }
+
+    /**
+     * Дължимите сега: часът им е минал, денят им е днес, не е нощ и още не са показани ([log] — [LoanNotificationLog]).
+     * [early] — без да се чака часът (телефонът може да не даде друга възможност днес).
+     */
+    fun due(entries: List<Entry>, log: Set<String>, now: Instant, early: Boolean = false): List<Entry> = entries.filter {
+        (early || it.at <= now.toEpochMilli()) && LoanReminderPlan.deliverable(it.kind, it.dueOn, now) &&
+            !LoanNotificationLog.wasSent(log, it.loanId, it.dueOn, it.kind.name)
+    }
+
+    /** Най-близкият следващ момент или `null`. */
+    fun next(entries: List<Entry>, now: Instant): Long? = entries.filter { it.at > now.toEpochMilli() }.minOfOrNull { it.at }
 }
 
 /**

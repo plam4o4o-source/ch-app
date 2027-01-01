@@ -26,6 +26,7 @@ import org.chyavorec.app.data.local.AppSettings
 import org.chyavorec.app.diagnostics.AppPerf
 import org.chyavorec.app.messages.MessagePollWorker
 import org.chyavorec.app.notifications.DayNoticeWork
+import org.chyavorec.app.notifications.ReminderAlarm
 import org.chyavorec.app.notifications.Notifier
 import org.chyavorec.app.ui.ChitalishteRoot
 import org.chyavorec.app.ui.navigation.AppShortcuts
@@ -143,6 +144,8 @@ class MainActivity : ComponentActivity() {
             // да са пуснати или спрени от системата) и наваксване на изпуснатото — след първите кадри.
             delay(DAY_NOTICE_DELAY_MS)
             runCatching { DayNoticeWork.run(applicationContext, container) }.logFailure("startup.day-notice")
+            // Срок на книга и звънче на проява: същото за тяхната аларма.
+            runCatching { ReminderAlarm.run(applicationContext, container) }.logFailure("startup.reminders")
             // Темите във Firebase — според настройките и разрешението (обикновено само сравнение, без мрежа).
             runCatching { PushTopicSync.syncOrSchedule(applicationContext, container) }.logFailure("startup.push-topics")
         }

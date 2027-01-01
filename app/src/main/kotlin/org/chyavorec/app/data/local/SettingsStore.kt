@@ -151,6 +151,10 @@ const val OTHER_CARD_HINT_READER = "reader"
 private const val MAX_MESSAGE_IDS = 300
 /** Последните показани изпращания от Firebase. */
 private const val MAX_PUSH_IDS = 100
+
+/** Толкова се помни звънналото звънче — резервната задача може да дойде и с ден закъснение. */
+private const val BELL_MEMORY_MS = 3 * 24 * 60 * 60 * 1000L
+private const val MAX_BELLS = 20
 /** Регистрацията във Firebase е махната (без теми). */
 private const val PUSH_OFF = "off"
 private const val MAX_PENDING_READS = 100
@@ -229,6 +233,9 @@ class SettingsStore(
         val textScale = stringPreferencesKey("text_scale")
         val loanReminderPlan = stringSetPreferencesKey("loan_reminder_plan")
         val loanReminderPlanVersion = intPreferencesKey("loan_reminder_plan_version")
+        val loanReminderTimes = stringSetPreferencesKey("loan_reminder_times")
+        val eventBellsRung = stringPreferencesKey("event_bells_rung")
+        val morningSync = booleanPreferencesKey("morning_sync")
         val returnStampKnown = stringSetPreferencesKey("return_stamp_known")
         val returnStampPending = stringSetPreferencesKey("return_stamp_pending")
         val returnStampDone = stringSetPreferencesKey("return_stamp_done")
@@ -540,10 +547,36 @@ class SettingsStore(
     /** Версията (versionCode), която е поставила задачите от плана; `null` — от 1.2.28 и по-старите. */
     suspend fun loanReminderPlanVersion(): Int? = store.data.first()[Keys.loanReminderPlanVersion]
 
-    suspend fun setLoanReminderPlan(plan: Set<String>, versionCode: Int? = null) = store.edit {
+    /** [times] — часовете на същите напомняния ([org.chyavorec.domain.model.LoanReminderTimes]), за алармата им. */
+    suspend fun setLoanReminderPlan(plan: Set<String>, versionCode: Int? = null, times: Set<String> = emptySet()) = store.edit {
         it[Keys.loanReminderPlan] = plan
+        it[Keys.loanReminderTimes] = times
         if (versionCode != null) it[Keys.loanReminderPlanVersion] = versionCode
     }
+
+    /** Часовете на предстоящите напомняния за срок; `null` — планът е от версия, която не ги е пазила. */
+    suspend fun loanReminderTimes(): Set<String>? = store.data.first()[Keys.loanReminderTimes]
+
+    /** Фоновата проверка е намерила през нощта нещо за показване — сутринта тя тръгва от алармата. */
+    suspend fun morningSync(): Boolean = store.data.first()[Keys.morningSync] ?: false
+    suspend fun setMorningSync(waiting: Boolean) {
+        if (morningSync() != waiting) save(tell = false) { if (waiting) it[Keys.morningSync] = true else it.remove(Keys.morningSync) }
+    }
+
+    /**
+     * Звънчето на проявата [eventId] за момента [at] вече е звъняло: алармата и резервната задача са за един и същ
+     * момент. Без [at] (задача от стара версия) — ако е звъняло през последните дни.
+     */
+    suspend fun eventBellRung(eventId: String, at: Long?): Boolean = bells(store.data.first()).any { it.second == eventId && (at == null || it.first == at) }
+
+    suspend fun addEventBellRung(eventId: String, at: Long, now: Long) = store.edit { p ->
+        val recent = bells(p).filter { now - it.first < BELL_MEMORY_MS }
+        p[Keys.eventBellsRung] = (recent + (at to eventId)).takeLast(MAX_BELLS).joinToString("\n") { "${it.first} ${it.second}" }
+    }
+
+    /** Записите „момент проява“, най-старият — първи. */
+    private fun bells(p: Preferences): List<Pair<Long, String>> = p[Keys.eventBellsRung]?.split('\n').orEmpty()
+        .mapNotNull { line -> line.substringBefore(' ').toLongOrNull()?.let { it to line.substringAfter(' ') } }
 
     /**
      * Печатът „Върната“ ([org.chyavorec.domain.model.ReturnStamps]): прочита състоянието, прилага [block]

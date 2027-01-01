@@ -60,6 +60,7 @@ import org.chyavorec.app.network.ConnectivityObserver
 import org.chyavorec.app.network.NetworkModule
 import org.chyavorec.app.notifications.LoanReminderScheduler
 import org.chyavorec.app.notifications.Notifier
+import org.chyavorec.app.notifications.ReminderAlarm
 import org.chyavorec.app.notifications.ReminderScheduler
 import org.chyavorec.app.notifications.RenewActionWorker
 import org.chyavorec.app.notifications.RenewOutcomeNotifier
@@ -117,6 +118,7 @@ import org.chyavorec.domain.model.Contacts
 import org.chyavorec.domain.model.Loan
 import org.chyavorec.domain.model.LoanReminderPlan
 import org.chyavorec.domain.model.LoanReminderSync
+import org.chyavorec.domain.model.LoanReminderTimes
 import org.chyavorec.domain.model.OpeningHours
 import org.chyavorec.app.diagnostics.Telemetry
 import org.chyavorec.app.push.PushTransport
@@ -461,7 +463,7 @@ class AppContainer(
     /** Самообновяване от GitHub Releases; в Google Play build-а — празно (виж [SelfUpdate]). */
     val updater: SelfUpdate by lazy { SelfUpdates.create(context, okHttp, http, config, settings, clock) }
 
-    val reminders by lazy { ReminderScheduler(context, database.reminders(), clock) }
+    val reminders by lazy { ReminderScheduler(context, database.reminders(), clock, onChanged = ::planReminderAlarm) }
     val loanReminders by lazy { LoanReminderScheduler(context, clock) }
 
     /** Последно записаните в кеша заемания (`null` = още няма запис в този процес). */
@@ -840,6 +842,7 @@ class AppContainer(
                 if (settings.loanReminderPlan()?.isEmpty() != true) {
                     loanReminders.cancelAll()
                     settings.setLoanReminderPlan(emptySet(), config.versionCode)
+                    planReminderAlarm()
                 }
             }
             else -> {
@@ -857,9 +860,15 @@ class AppContainer(
                 val changes = if (sameVersion) diff else diff.copy(schedule = list.distinctBy { it.loanId })
                 if (sameVersion && changes.isEmpty && previous != null) return
                 loanReminders.applyChanges(changes, hours)
-                settings.setLoanReminderPlan(LoanReminderSync.entries(list, hoursKey), config.versionCode)
+                settings.setLoanReminderPlan(LoanReminderSync.entries(list, hoursKey), config.versionCode, LoanReminderTimes.of(list, clock.now(), hours))
+                planReminderAlarm()
             }
         }
+    }
+
+    /** Напомнянията са се променили — алармата се мести към най-близкото. Отделно: прекъсната промяна не я отменя. */
+    private fun planReminderAlarm() {
+        appScope.launch { runCatching { ReminderAlarm.plan(context, this@AppContainer) }.logFailure("reminder.plan") }
     }
 
     /**

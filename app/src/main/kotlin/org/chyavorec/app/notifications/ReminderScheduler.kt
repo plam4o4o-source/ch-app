@@ -2,17 +2,24 @@ package org.chyavorec.app.notifications
 
 import android.content.Context
 import androidx.work.CoroutineWorker
+import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import org.chyavorec.app.R
 import org.chyavorec.app.data.local.EventReminderEntity
 import org.chyavorec.app.data.local.RemindersDao
 import org.chyavorec.app.data.local.dbWrite
 import org.chyavorec.app.data.local.orOnDbError
+import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.di.AppContainerOwner
 import org.chyavorec.app.ui.navigation.DeepLinks
 import org.chyavorec.core.AppClock
@@ -20,6 +27,7 @@ import org.chyavorec.core.Outcome
 import org.chyavorec.domain.model.Event
 import org.chyavorec.domain.model.EventBells
 import org.chyavorec.domain.model.EventKeys
+import org.chyavorec.domain.model.LoanReminderPlan
 import org.chyavorec.domain.model.TomorrowReminder
 import java.time.Instant
 import java.time.LocalDate
@@ -28,7 +36,8 @@ import java.util.concurrent.TimeUnit
 
 /**
  * Локални напомняния за събития (без сървър): известие ден преди събитието в
- * 18:00, или 2 часа преди началото, ако събитието е днес/утре и часът е известен.
+ * 18:00, или 2 часа преди началото, ако събитието е днес/утре и часът е известен. Навреме
+ * го показва алармата ([ReminderAlarm]); задачата е резервата ѝ.
  * На Android 16+ — и живо известие от 30 минути преди началото ([EventLiveUpdates]).
  * Ключът е стабилният ключ на проявата ([EventKeys]); проява без обявен ден няма напомняне
  * ([remindAt] = null). Известие идва само с включени „Събития“ в Настройки › Известия.
@@ -40,6 +49,8 @@ class ReminderScheduler(
     private val context: Context,
     private val dao: RemindersDao,
     private val clock: AppClock,
+    /** Звънчетата са се променили — алармата ([ReminderAlarm]) се мести към най-близкото. */
+    private val onChanged: () -> Unit = {},
 ) {
     val reminderIds: Flow<List<String>> = dao.observeIds().orOnDbError(emptyList())
 
@@ -61,14 +72,16 @@ class ReminderScheduler(
         val delay = at - clock.now().toEpochMilli()
         val request = OneTimeWorkRequestBuilder<EventReminderWorker>()
             .setInitialDelay(delay, TimeUnit.MILLISECONDS)
-            .setInputData(workDataOf(KEY_TITLE to event.title, KEY_ID to event.id))
+            .setInputData(workDataOf(KEY_TITLE to event.title, KEY_ID to event.id, KEY_AT to at))
             .addTag(tag(event.id))
             .build()
-        WorkManager.getInstance(context).enqueue(request)
+        // Едно име — бързо двойно докосване на звънчето не поставя две задачи.
+        WorkManager.getInstance(context).enqueueUniqueWork(tag(event.id), ExistingWorkPolicy.REPLACE, request)
         // Android 16+: и живо известие 30 минути преди началото (ако часът е известен).
         EventLiveUpdates.schedule(context, event, clock.zone(), clock.now().toEpochMilli(), tag(event.id))
         // Известието е планирано и без записа — той само отбелязва звънчето на събитието.
         dbWrite { dao.upsert(EventReminderEntity(event.id, event.title, at)) }
+        onChanged()
         return true
     }
 
@@ -79,6 +92,7 @@ class ReminderScheduler(
         WorkManager.getInstance(context).cancelAllWorkByTag(tag(eventId))
         EventLiveUpdates.cancel(context, eventId)
         dbWrite { dao.delete(eventId) }
+        onChanged()
     }
 
     /**
@@ -167,60 +181,78 @@ class ReminderScheduler(
     companion object {
         const val KEY_TITLE = "title"
         const val KEY_ID = "id"
+        const val KEY_AT = "at"
         /** Напомняне с толкова минал час вече е звъннало (задачите може да закъснеят с часове, не с ден). */
         private const val FIRED_GRACE_MS = 24 * 60 * 60 * 1000L
     }
 }
 
-class EventReminderWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
-    override suspend fun doWork(): Result {
-        val title = inputData.getString(ReminderScheduler.KEY_TITLE) ?: return Result.success()
-        var id = inputData.getString(ReminderScheduler.KEY_ID).orEmpty()
-        val c = (applicationContext as? AppContainerOwner)?.appContainer
+/**
+ * Звънчето звъни. Вика се от алармата ([ReminderAlarm]) и от резервната задача ([EventReminderWorker]), под едно
+ * заключване и веднъж за момент ([org.chyavorec.app.data.local.SettingsStore.eventBellRung]).
+ */
+internal object EventBell {
+    private val lock = Mutex()
+
+    /** [at] — моментът на напомнянето; `null` — задача, поставена от версия, която не го е пазила. */
+    suspend fun ring(context: Context, c: AppContainer, title: String, eventId: String, at: Long?, imageTimeoutMs: Long) = lock.withLock {
         // Настройки › Известия › „Събития“ (напомнянията за събития) е изключено — нищо, както и
         // живото известие ([EventLiveUpdateWorker]). Часът на напомнянето мина и задачата приключва,
         // затова и звънчето се изключва: иначе изглеждаше включено, без да може да звънне.
-        if (c != null && !eventsEnabled(c)) {
-            if (id.isNotBlank()) dbWrite { c.reminders.forget(id) }
-            return Result.success()
+        if (safely { c.settings.current().notifyEvents } == false) {
+            forget(c, eventId)
+            return@withLock
         }
+        if (safely { c.settings.eventBellRung(eventId, at) } == true) return@withLock
+        var id = eventId
         // Напомняне от по-стара версия (поредният номер от сайта): само ако днес или утре наистина
         // има проява с това заглавие — иначе нищо (не и известие към чужда проява).
         var legacyMatch: Event? = null
-        if (EventKeys.isLegacy(id)) {
-            val today = c?.clock?.today()
-            legacyMatch = if (c != null && today != null) {
-                safely { c.eventsRepository.cachedCurrent()?.data ?: (c.eventsRepository.events(false) as? Outcome.Success)?.value?.data }
-                    ?.let { EventKeys.match(title, setOf(today, today.plusDays(1)), it) }
-            } else null
-            if (c != null) dbWrite { c.reminders.forget(id) }
-            id = legacyMatch?.id ?: return Result.success()
-        } else if (c != null && id.isNotBlank()) {
-            // Календарът се е променил след поставянето на звънчето — без напомняне за старата дата.
-            val cached = safely { c.eventsRepository.cached()?.data }
-            if (cached != null && !c.reminders.stillOn(id, title, cached)) return Result.success()
+        if (EventKeys.isLegacy(eventId)) {
+            val today = c.clock.today()
+            legacyMatch = safely { c.eventsRepository.cachedCurrent()?.data ?: (c.eventsRepository.events(false) as? Outcome.Success)?.value?.data }
+                ?.let { EventKeys.match(title, setOf(today, today.plusDays(1)), it) }
+            forget(c, eventId)
+            id = legacyMatch?.id ?: return@withLock
+        } else if (id.isNotBlank()) {
+            // Календарът се е променил след поставянето на звънчето (или денят вече е минал — и без календар).
+            val cached = safely { c.eventsRepository.cached()?.data }.orEmpty()
+            if (!c.reminders.stillOn(id, title, cached)) return@withLock
         }
         val notificationId = NotificationIds.event(id)
         // Събитието от кеша (без мрежа) — за снимката и бутоните; без него — само текст.
-        val event = if (c != null && id.isNotBlank() && Notifier.canNotify(applicationContext)) {
-            legacyMatch ?: safely { c.eventsRepository.find(id) }
-        } else null
-        // Звънчето изчезва след напомнянето — „Утре: …“ да не повтори същата проява тази вечер.
-        event?.date?.let { date -> safely { c?.settings?.addTomorrowReminded(listOf(TomorrowReminder.key(event, date.take(10)))) } }
-        // Докосването отваря самото събитие (под него — списъкът със събития).
-        Notifier.show(
-            applicationContext, Channel.EVENTS, notificationId,
-            applicationContext.getString(R.string.notif_event_reminder), title,
-            if (id.isNotBlank()) DeepLinks.event(id) else DeepLinks.EVENTS,
-            actions = if (c != null && event != null) RichNotifications.eventActions(applicationContext, event, c.clock.zone(), notificationId) else emptyList(),
-            image = if (c != null && event != null) RichNotifications.image(applicationContext, c, event.imageUrl) else null,
-        )
-        // Напомнянето звънна — звънчето се изключва (живото известие преди началото не зависи от записа).
-        if (c != null && legacyMatch == null && id.isNotBlank()) dbWrite { c.reminders.forget(id) }
-        return Result.success()
+        val event = if (id.isNotBlank() && Notifier.canNotify(context)) legacyMatch ?: safely { c.eventsRepository.find(id) } else null
+        val now = c.clock.now()
+        val start = event?.let { EventLiveWindow.startMillis(it, c.clock.zone()) }
+        // Закъсняло до след началото (телефонът е бил изключен) — вече няма за какво да напомня.
+        if (start != null && start <= now.toEpochMilli()) {
+            forget(c, eventId)
+            return@withLock
+        }
+        val image = event?.let { withTimeoutOrNull(imageTimeoutMs) { RichNotifications.image(context, c, it.imageUrl) } }
+        // Оттук нататък — докрай: записано като звъннало, но непоказано напомняне би се изгубило.
+        withContext(NonCancellable) {
+            safely { c.settings.addEventBellRung(eventId, at ?: now.toEpochMilli(), now.toEpochMilli()) }
+            // Звънчето изчезва след напомнянето — „Утре: …“ да не повтори същата проява тази вечер.
+            event?.date?.let { date -> safely { c.settings.addTomorrowReminded(listOf(TomorrowReminder.key(event, date.take(10)))) } }
+            // Докосването отваря самото събитие (под него — списъкът със събития).
+            Notifier.show(
+                context, Channel.EVENTS, notificationId,
+                context.getString(R.string.notif_event_reminder), title,
+                if (id.isNotBlank()) DeepLinks.event(id) else DeepLinks.EVENTS,
+                actions = event?.let { RichNotifications.eventActions(context, it, c.clock.zone(), notificationId) }.orEmpty(),
+                image = image,
+                // Закъсняло до нощта — без звук; сутринта е в лентата.
+                silent = LoanReminderPlan.isQuiet(now, c.clock.zone()),
+            )
+            // Напомнянето звънна — звънчето се изключва (живото известие преди началото не зависи от записа).
+            if (legacyMatch == null) forget(c, eventId)
+        }
     }
 
-    private suspend fun eventsEnabled(c: org.chyavorec.app.di.AppContainer): Boolean = safely { c.settings.current().notifyEvents } ?: true
+    private suspend fun forget(c: AppContainer, id: String) {
+        if (id.isNotBlank()) dbWrite { c.reminders.forget(id) }
+    }
 
     private suspend fun <T> safely(block: suspend () -> T?): T? = try {
         block()
@@ -228,5 +260,18 @@ class EventReminderWorker(context: Context, params: WorkerParameters) : Coroutin
         throw e
     } catch (_: Exception) {
         null
+    }
+}
+
+/** Резервата на алармата: звъни, ако тя не го е направила вече ([EventBell]). */
+class EventReminderWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
+    override suspend fun doWork(): Result {
+        val title = inputData.getString(ReminderScheduler.KEY_TITLE) ?: return Result.success()
+        val c = (applicationContext as? AppContainerOwner)?.appContainer ?: return Result.success()
+        EventBell.ring(
+            applicationContext, c, title, inputData.getString(ReminderScheduler.KEY_ID).orEmpty(),
+            inputData.getLong(ReminderScheduler.KEY_AT, 0L).takeIf { it > 0 }, RichNotifications.IMAGE_TIMEOUT_MS,
+        )
+        return Result.success()
     }
 }

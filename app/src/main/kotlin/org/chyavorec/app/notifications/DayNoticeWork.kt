@@ -95,31 +95,8 @@ object DayNoticeWork {
     private fun allowed(context: Context): Boolean = Notifier.canNotify(context) &&
         NotificationManagerCompat.from(context).getNotificationChannelCompat(Channel.HOLIDAYS.id)?.importance != NotificationManagerCompat.IMPORTANCE_NONE
 
-    /**
-     * Без разрешение за точни аларми: две аларми за един и същ момент, първата печели (след нея и двете
-     * се преместват за следващия ден). setWindow е точна, докато телефонът се ползва, но чака края на
-     * Doze; setAndAllowWhileIdle излиза и в Doze — телефонът е лежал цяла нощ.
-     *
-     * От Android 12 системата буди в КРАЯ на прозореца, затова и двата прозореца свършват в 8:00
-     * ([WidgetStatusAlarm.plan], [idleStart]), а не започват тогава. Изпълнена по-рано (заедно с чужда
-     * аларма), никоя не показва нищо — само се пренасрочва по-близо.
-     */
-    private fun schedule(context: Context, at: Instant?, now: Instant = Instant.now()) {
-        val alarms = context.getSystemService(AlarmManager::class.java) ?: return
-        val window = pending(context, REQUEST_WINDOW)
-        val idle = pending(context, REQUEST_IDLE)
-        runCatching {
-            if (at == null) {
-                alarms.cancel(window)
-                alarms.cancel(idle)
-            } else {
-                val plan = WidgetStatusAlarm.plan(at.toEpochMilli(), now.toEpochMilli(), Build.VERSION.SDK_INT)
-                if (plan.window == null) alarms.set(AlarmManager.RTC_WAKEUP, plan.start, window)
-                else alarms.setWindow(AlarmManager.RTC_WAKEUP, plan.start, plan.window, window)
-                alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, idleStart(at.toEpochMilli(), now.toEpochMilli(), Build.VERSION.SDK_INT), idle)
-            }
-        }.logFailure("day-notice.alarm")
-    }
+    private fun schedule(context: Context, at: Instant?, now: Instant = Instant.now()) =
+        setWakeAlarm(context, pending(context, REQUEST_WINDOW), pending(context, REQUEST_IDLE), at, now, "day-notice.alarm")
 
     /**
      * Началото на алармата за Doze, така че най-късното ѝ изпълнение да е [at]: час по-рано, а когато
@@ -173,21 +150,50 @@ object DayNoticeWork {
 }
 
 /**
- * Утринната аларма и всичко, след което тя трябва наново: рестарт (системата забравя алармите),
- * сверен часовник или сменена дата, нова часова зона, нова версия. Не е изнесен — само системата и
- * собственият PendingIntent стигат до него.
+ * Аларма, която буди телефона в [at] (`null` — отменя се), без разрешение за точни аларми: две аларми за един и същ
+ * момент, първата печели (след нея и двете се преместват за следващия). setWindow ([window]) е точна, докато телефонът
+ * се ползва, но чака края на Doze; setAndAllowWhileIdle ([idle]) излиза и в Doze — телефонът е лежал цяла нощ.
+ *
+ * От Android 12 системата буди в КРАЯ на прозореца, затова и двата прозореца свършват в [at]
+ * ([WidgetStatusAlarm.plan], [DayNoticeWork.idleStart]), а не започват тогава. Изпълнена по-рано (заедно с чужда
+ * аларма), никоя не показва нищо — само се пренасрочва по-близо.
+ */
+internal fun setWakeAlarm(context: Context, window: PendingIntent, idle: PendingIntent, at: Instant?, now: Instant, tag: String) {
+    val alarms = context.getSystemService(AlarmManager::class.java) ?: return
+    runCatching {
+        if (at == null) {
+            alarms.cancel(window)
+            alarms.cancel(idle)
+        } else {
+            val plan = WidgetStatusAlarm.plan(at.toEpochMilli(), now.toEpochMilli(), Build.VERSION.SDK_INT)
+            if (plan.window == null) alarms.set(AlarmManager.RTC_WAKEUP, plan.start, window)
+            else alarms.setWindow(AlarmManager.RTC_WAKEUP, plan.start, plan.window, window)
+            alarms.setAndAllowWhileIdle(
+                AlarmManager.RTC_WAKEUP, DayNoticeWork.idleStart(at.toEpochMilli(), now.toEpochMilli(), Build.VERSION.SDK_INT), idle,
+            )
+        }
+    }.logFailure(tag)
+}
+
+/**
+ * Приемникът и на двете будещи аларми — утринната ([DayNoticeWork]) и на напомнянията ([ReminderAlarm]) — и на всичко,
+ * след което те трябват наново: рестарт (системата забравя алармите), сверен часовник или сменена дата, нова часова
+ * зона, нова версия. Не е изнесен — само системата и собственият PendingIntent стигат до него.
  */
 class DayNoticeReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action !in ACTIONS) return
         val app = context.applicationContext
         val c = (app as? AppContainerOwner)?.appContainer ?: return
-        inWidgetScope { runCatching { DayNoticeWork.run(app, c) }.logFailure("day-notice") }
+        inWidgetScope {
+            if (intent.action != ReminderAlarm.ACTION) runCatching { DayNoticeWork.run(app, c) }.logFailure("day-notice")
+            runCatching { ReminderAlarm.run(app, c, intent.getBooleanExtra(ReminderAlarm.EXTRA_AGAIN, false)) }.logFailure("reminder")
+        }
     }
 
     private companion object {
         val ACTIONS = setOf(
-            DayNoticeWork.ACTION_ALARM, Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_TIME_CHANGED,
+            DayNoticeWork.ACTION_ALARM, ReminderAlarm.ACTION, Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_TIME_CHANGED,
             Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_MY_PACKAGE_REPLACED,
         )
     }

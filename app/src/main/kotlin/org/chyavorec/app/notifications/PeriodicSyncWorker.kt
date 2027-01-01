@@ -1,10 +1,14 @@
 package org.chyavorec.app.notifications
 
 import android.content.Context
+import android.os.Build
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
+import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.OutOfQuotaPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
@@ -52,8 +56,9 @@ import java.util.concurrent.TimeUnit
  *   данни (след стъпките, които ги обновяват), без собствена заявка;
  * - „Тази седмица в Яворец“ (седмичен преглед, [WeeklyDigestStep]) и „Утре: …“ — само при включена настройка
  *   и разрешени известия, не и ако приложението „спи“; прегледът е един на седмица (неделя вечер), без аларми;
- * - събития — на 12 часа, само ако има уиджет (напомнянията за събития са
- *   локални аларми и не зависят от тази задача);
+ * - срок на книга и звънче на проява ([ReminderAlarm]) — както утринното известие: имат собствена аларма, тук е само
+ *   проверката дали не е изпусната;
+ * - събития — на 12 часа, само ако има уиджет;
  * - проверка за нова версия — веднъж на 24 часа (само APK извън Google Play).
  *
  * Уиджетът се опреснява оттук само ако е добавен на началния екран.
@@ -71,9 +76,13 @@ class PeriodicSyncWorker(context: Context, params: WorkerParameters) : Coroutine
         // Техническа профилактика: сайтът и библиотеката не се питат до края ѝ; без мрежа вървят само местните напомняния.
         if (settings.remote.maintenanceAt(c.clock.now()) != null) {
             step("sync.day-notice") { DayNoticeWork.run(applicationContext, c) }
+            step("sync.reminders") { ReminderAlarm.run(applicationContext, c) }
             return Result.success()
         }
         val canNotify = Notifier.canNotify(applicationContext)
+        // Нощем нищо не звъни. На отдавна неотваряно приложение системата обикновено пуска задачите само нощем —
+        // тогава същата проверка тръгва и сутринта, от алармата ([ReminderAlarm]); денем няма какво да чака.
+        c.settings.setMorningSync(canNotify && LoanReminderPlan.isQuiet(c.clock.now(), c.clock.zone()) && StandbyBucket.isRare(applicationContext))
         val widget = WidgetUpdater.hasInstances(applicationContext)
         // „Моята карта“ показва само срока — тя е повод за заемането, но не и за събитията.
         val cardWidget = WidgetUpdater.hasCardInstances(applicationContext)
@@ -114,6 +123,9 @@ class PeriodicSyncWorker(context: Context, params: WorkerParameters) : Coroutine
         // Празници и имени дни: изпусната аларма (спряно приложение, пестене на батерията) — наваксва се
         // същия ден до 20:00; алармата за следващия ден се поставя наново. Без мрежа.
         step("sync.day-notice") { DayNoticeWork.run(applicationContext, c) }
+
+        // Срок на книга и звънче на проява: пропуснатото за днес се показва, алармата за следващото се поставя наново.
+        step("sync.reminders") { ReminderAlarm.run(applicationContext, c) }
 
         // Членският внос на читалището — през декември, само за член с вход (най-много две напомняния годишно).
         if (settings.notifyMemberDues && canNotify) {
@@ -225,6 +237,7 @@ class PeriodicSyncWorker(context: Context, params: WorkerParameters) : Coroutine
 
     companion object {
         private const val NAME = "periodic-sync"
+        internal const val MORNING_NAME = "periodic-sync-morning"
         /** Предишните отделни задачи — отменят се (веднъж за версия), за да не се будят паралелно с тази. */
         private val LEGACY_NAMES = listOf("app-messages", "background-sync", "app-update")
 
@@ -247,6 +260,18 @@ class PeriodicSyncWorker(context: Context, params: WorkerParameters) : Coroutine
                 .build()
             val policy = if (update) ExistingPeriodicWorkPolicy.UPDATE else ExistingPeriodicWorkPolicy.KEEP
             wm.enqueueUniquePeriodicWork(NAME, policy, request)
+        }
+
+        /** Същата проверка сега, веднъж — от сутрешната аларма, за нощем отложеното. */
+        fun morning(context: Context) {
+            WorkManager.getInstance(context).enqueueUniqueWork(
+                MORNING_NAME, ExistingWorkPolicy.KEEP,
+                OneTimeWorkRequestBuilder<PeriodicSyncWorker>()
+                    .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
+                    // Бързата задача има собствена квота — обикновената на приложението вече може да е изразходвана.
+                    .apply { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST) }
+                    .build(),
+            )
         }
     }
 }

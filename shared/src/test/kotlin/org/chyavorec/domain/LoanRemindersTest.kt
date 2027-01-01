@@ -1,10 +1,12 @@
 package org.chyavorec.domain
 
+import org.chyavorec.domain.model.Loan
 import org.chyavorec.domain.model.LoanNotificationLog
 import org.chyavorec.domain.model.LoanReminder
 import org.chyavorec.domain.model.LoanReminderKind.BEFORE
 import org.chyavorec.domain.model.LoanReminderKind.DUE_DAY
 import org.chyavorec.domain.model.LoanReminderPlan
+import org.chyavorec.domain.model.LoanReminderTimes
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -106,6 +108,41 @@ class LoanRemindersTest {
     }
 
     // --- дневник на известията ---
+
+    private fun loan(id: String, due: LocalDate?, pending: Boolean = false) =
+        Loan(loanId = id, inv = 1, title = "Под игото", author = "Иван Вазов", borrowedOn = "2026-09-20", dueOn = due?.toString(), renewPending = pending)
+
+    /** Часовете за алармата: обявеният момент на всяко напомняне, чийто ден не е минал; без заглавия. */
+    @Test fun timesHoldThePlannedMomentsWithoutTitles() {
+        val now = sofia(due.minusDays(5), 15)
+        val times = LoanReminderTimes.of(listOf(loan("L|1", due), loan("L2", due, pending = true), loan("L3", null), loan("L|1", due)), now)
+        assertEquals(2, times.size)
+        assertTrue(times.none { "игото" in it })
+        val entries = LoanReminderTimes.decode(times)
+        assertEquals(listOf("L|1", "L|1"), entries.map { it.loanId })
+        assertEquals(setOf(BEFORE to sofia(due.minusDays(2), 10), DUE_DAY to sofia(due, 10)), entries.map { it.kind to Instant.ofEpochMilli(it.at) }.toSet())
+        assertEquals(sofia(due.minusDays(2), 10).toEpochMilli(), LoanReminderTimes.next(entries, now))
+        // „2 дни преди“ е минало — остава само денят на срока; на следващия ден — нищо.
+        assertEquals(listOf(DUE_DAY), LoanReminderTimes.decode(LoanReminderTimes.of(listOf(loan("L2", due)), sofia(due, 12))).map { it.kind })
+        assertTrue(LoanReminderTimes.of(listOf(loan("L2", due)), sofia(due.plusDays(1), 9)).isEmpty())
+        assertTrue(LoanReminderTimes.decode(setOf("", "x", "L2|2026-10-20|BEFORE", "L2|кога|BEFORE|1", "L2|2026-10-20|ДРУГО|1", "L2|2026-10-20|BEFORE|ч")).isEmpty())
+    }
+
+    @Test fun timesAreDueFromTheirHourUntilTheEveningAndOnce() {
+        val entries = LoanReminderTimes.decode(LoanReminderTimes.of(listOf(loan("L1", due)), sofia(due.minusDays(5), 15)))
+        val day = due.minusDays(2)
+        fun due(at: Instant, log: Set<String> = emptySet(), early: Boolean = false) = LoanReminderTimes.due(entries, log, at, early).map { it.kind }
+        assertTrue(due(sofia(day, 9, 59)).isEmpty())
+        assertEquals(listOf(BEFORE), due(sofia(day, 10)))
+        assertEquals(listOf(BEFORE), due(sofia(day, 20, 59)))
+        assertTrue(due(sofia(day, 21)).isEmpty(), "нощем — не")
+        assertTrue(due(sofia(day.plusDays(1), 10)).isEmpty(), "само в своя ден")
+        assertTrue(due(sofia(day, 10), log = setOf(LoanNotificationLog.entry("L1", this.due, BEFORE.name, day))).isEmpty(), "вече показано")
+        // Една възможност на ден (стар Android): от 8:00, без да се чака часът — но не нощем и не друг ден.
+        assertEquals(listOf(BEFORE), due(sofia(day, 8), early = true))
+        assertTrue(due(sofia(day, 7, 59), early = true).isEmpty())
+        assertTrue(due(sofia(day.minusDays(1), 12), early = true).isEmpty())
+    }
 
     @Test fun logRemembersSentReminderPerDueDate() {
         val today = LocalDate.of(2026, 10, 18)

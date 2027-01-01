@@ -54,6 +54,18 @@ class EventBellsTest {
         assertEquals(Fate.Drop, fate(poetry, listOf(other, ev("Вечер на поезията", "2026-10-30")), listOf(poetry)))
     }
 
+    /** Миналите прояви остават в календара — звънче за тях вече няма за какво да напомня. */
+    @Test fun pastEventStillInTheCalendarLosesTheBell() {
+        val day = LocalDate.of(2026, 11, 20)
+        assertEquals(Fate.Keep, fate(poetry, listOf(poetry, other), on = day), "в самия ден — остава")
+        assertEquals(Fate.Drop, fate(poetry, listOf(poetry, other), on = day.plusDays(1)))
+        assertEquals(Fate.Drop, fate(poetry, emptyList(), on = day.plusDays(1)), "и без календар")
+        assertEquals(Fate.Keep, fate(poetry, emptyList(), on = day))
+        // Многодневна: звънчето е преди началния ден.
+        val fair = ev("Панаир", "2026-11-18", "2026-11-23")
+        assertEquals(Fate.Keep, fate(fair, listOf(fair), on = LocalDate.of(2026, 11, 18)))
+    }
+
     @Test fun recurringEventsAreNotMixedUp() {
         val a = ev("Репетиция", "2026-11-06")
         val b = ev("Репетиция", "2026-11-13")

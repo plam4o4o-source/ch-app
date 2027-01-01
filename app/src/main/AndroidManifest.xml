@@ -8,7 +8,7 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- Известия (Android 13+): искат се едва когато потребителят включи известие. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- Празници и имени дни, 8:00: алармите не преживяват рестарт — поставят се наново (DayNoticeReceiver).
+    <!-- Празници и имени дни, напомняния за срок и за прояви: алармите не преживяват рестарт — поставят се наново (DayNoticeReceiver).
          Обикновено разрешение (WorkManager също го носи); без точни аларми. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Живи известия (Android 16+): ходът на изтеглянето и „събитието започва скоро“ —
@@ -278,8 +278,8 @@
             android:name=".notifications.RenewActionReceiver"
             android:exported="false" />
 
-        <!-- Празници и имени дни: утринната аларма (собствен PendingIntent) и кога тя трябва наново —
-             рестарт, сверен часовник или сменена дата (TIME_SET), часова зона, нова версия. Не е
+        <!-- Празници и имени дни (8:00), срок на книга и звънче на проява: алармите (собствени PendingIntent) и
+             кога те трябват наново — рестарт, сверен часовник или сменена дата (TIME_SET), часова зона, нова версия. Не е
              exported: системата праща и до такъв приемник, друго приложение — не. -->
         <receiver
             android:name=".notifications.DayNoticeReceiver"

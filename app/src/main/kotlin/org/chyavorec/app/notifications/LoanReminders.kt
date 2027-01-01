@@ -9,9 +9,13 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import org.chyavorec.app.R
 import org.chyavorec.app.di.AppContainer
@@ -35,7 +39,8 @@ import java.util.concurrent.TimeUnit
 
 /**
  * Локални напомняния за срок на заета книга: по една еднократна задача на заемане и
- * вид ([LoanReminderPlan]) — уникално име, REPLACE. Удължаване (нов срок) пренасрочва
+ * вид ([LoanReminderPlan]) — уникално име, REPLACE. Навреме ги показва алармата ([ReminderAlarm]);
+ * задачите са резервата ѝ. Удължаване (нов срок) пренасрочва
  * същите задачи; върнатата книга се отменя, а работникът проверява отново преди
  * известие. Пренасрочват се само променените заемания ([LoanReminderSync], [applyChanges]).
  */
@@ -95,7 +100,7 @@ class LoanReminderScheduler(private val context: Context, private val clock: App
         fun uniqueName(loanId: String, kind: LoanReminderKind) = "$TAG:$loanId:${kind.name}"
 
         /**
-         * Колко [LoanReminderWorker] вървят в момента. Докато има такъв, пренасрочването чака
+         * Колко напомняния се показват в момента ([LoanNotice]). Докато има такъв, пренасрочването чака
          * (AppContainer.watchLoanReminders): REPLACE на вървящата задача би я прекъснал —
          * пропуснато или (с наваксването „след минута“) повторено известие.
          */
@@ -112,82 +117,75 @@ class LoanReminderScheduler(private val context: Context, private val clock: App
 }
 
 /**
- * Показва напомнянето за срок. Никога не пренасрочва (нито пряко, нито чрез
- * AppContainer.watchLoanReminders — то чака края на работника, вж. [LoanReminderScheduler.awaitIdle]).
+ * Напомнянето за срок. Вика се от алармата ([ReminderAlarm]) и от резервната задача ([LoanReminderWorker]); проверката,
+ * показването и записът в дневника са под едно заключване — което дойде второ, вижда записа и мълчи.
+ * Никога не пренасрочва (нито пряко, нито чрез AppContainer.watchLoanReminders — то чака края му,
+ * вж. [LoanReminderScheduler.awaitIdle]).
  */
-class LoanReminderWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
-    override suspend fun doWork(): Result {
+internal object LoanNotice {
+    private val lock = Mutex()
+
+    /**
+     * Показва го, ако още важи. [fetchTimeoutMs] — колко се чака библиотеката.
+     * @return false — сесията временно не се чете (Keystore), не е изход: нов опит по-късно, докато е в своя ден.
+     */
+    suspend fun show(context: Context, c: AppContainer, loanId: String, dueOn: LocalDate, kind: LoanReminderKind, fetchTimeoutMs: Long): Boolean {
         LoanReminderScheduler.workerStarted()
         try {
-            return remind()
-        } catch (e: Exception) {
-            // Грешката остава в локалния дневник; WorkManager я отчита както досега.
-            Diagnostics.record("worker.loan-reminder", e)
-            throw e
+            return lock.withLock { remind(context, c, loanId, dueOn, kind, fetchTimeoutMs) }
         } finally {
             LoanReminderScheduler.workerFinished()
         }
     }
 
-    private suspend fun remind(): Result {
-        val c = (applicationContext as? AppContainerOwner)?.appContainer ?: return Result.success()
-        val loanId = inputData.getString(LoanReminderScheduler.KEY_LOAN) ?: return Result.success()
-        val dueOn = inputData.getString(LoanReminderScheduler.KEY_DUE)?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
-            ?: return Result.success()
-        val kind = inputData.getString(LoanReminderScheduler.KEY_KIND)
-            ?.let { k -> LoanReminderKind.entries.firstOrNull { it.name == k } } ?: return Result.success()
-
-        if (!c.settings.current().notifyLoans || !Notifier.canNotify(applicationContext)) return Result.success()
+    private suspend fun remind(context: Context, c: AppContainer, loanId: String, dueOn: LocalDate, kind: LoanReminderKind, fetchTimeoutMs: Long): Boolean {
+        if (!c.settings.current().notifyLoans || !Notifier.canNotify(context)) return true
         // Закъснение (Doze/рестарт) до вечерта или до друг ден → без известие.
         val now = c.clock.now()
-        if (!LoanReminderPlan.deliverable(kind, dueOn, now)) return Result.success()
+        if (!LoanReminderPlan.deliverable(kind, dueOn, now)) return true
         c.authRepository.restore()
         when (c.authRepository.state.value) {
             is AuthState.SignedIn -> Unit
-            // Сесията временно не се чете (Keystore) — не е изход: нов опит по-късно (докато е в своя
-            // ден). „Успех“ би изгубил напомнянето — планът го води за насрочено и не го пренасрочва.
-            AuthState.Unavailable -> return if (runAttemptCount < MAX_UNAVAILABLE_RETRIES) Result.retry() else Result.success()
-            else -> return Result.success()
+            AuthState.Unavailable -> return false
+            else -> return true
         }
         // Книгата още е заета, срокът е същият, няма чакащо удължаване — по възможно най-пресните данни.
-        val loan = currentLoans(c)?.firstOrNull { it.loanId == loanId } ?: return Result.success()
-        if (LoanDueCalculator.parse(loan.dueOn) != dueOn || loan.renewPending) return Result.success()
+        val loan = currentLoans(c, fetchTimeoutMs)?.firstOrNull { it.loanId == loanId } ?: return true
+        if (LoanDueCalculator.parse(loan.dueOn) != dueOn || loan.renewPending) return true
 
         val today = c.clock.today()
         val log = c.settings.loanNotificationLog()
-        if (LoanNotificationLog.wasSent(log, loanId, dueOn, kind.name) || LoanNotificationLog.sentOn(log, loanId, today)) {
-            return Result.success()
-        }
+        if (LoanNotificationLog.wasSent(log, loanId, dueOn, kind.name) || LoanNotificationLog.sentOn(log, loanId, today)) return true
         val (title, text) = when (kind) {
-            LoanReminderKind.BEFORE -> applicationContext.getString(R.string.notif_due_soon) to
-                applicationContext.getString(R.string.notif_due_on, loan.title, Formatters.dayMonth(applicationContext, dueOn))
-            LoanReminderKind.DUE_DAY -> applicationContext.getString(R.string.notif_due_today) to loan.title
+            LoanReminderKind.BEFORE -> context.getString(R.string.notif_due_soon) to
+                context.getString(R.string.notif_due_on, loan.title, Formatters.dayMonth(context, dueOn))
+            LoanReminderKind.DUE_DAY -> context.getString(R.string.notif_due_today) to loan.title
         }
         // Срок в почивен ден на библиотеката — ред с последния ѝ работен ден (работното време на библиотеката, не на читалището).
-        val note = LoanReminderPlan.closedDue(dueOn, now, c.libraryHours())?.let { closedDueNote(applicationContext, it) }
+        val note = LoanReminderPlan.closedDue(dueOn, now, c.libraryHours())?.let { LoanReminderWorker.closedDueNote(context, it) }
         // Едно ID за двете напомняния: „днес“ заменя „наближава“ в лентата.
         val id = NotificationIds.dueSoon(loanId)
-        Notifier.show(
-            applicationContext, Channel.LOANS, id, title, text, "my/loans",
-            actions = RenewActionReceiver.actionsFor(applicationContext, c, loan, id),
-            bigText = note?.let { "$text\n$it" },
-        )
-        c.settings.addLoanNotification(LoanNotificationLog.entry(loanId, dueOn, kind.name, today), today)
-        return Result.success()
+        val actions = RenewActionReceiver.actionsFor(context, c, loan, id)
+        // Без прекъсване между показването и записа — иначе второто напомняне би го повторило.
+        withContext(NonCancellable) {
+            Notifier.show(context, Channel.LOANS, id, title, text, "my/loans", actions = actions, bigText = note?.let { "$text\n$it" })
+            c.settings.addLoanNotification(LoanNotificationLog.entry(loanId, dueOn, kind.name, today), today)
+        }
+        return true
     }
 
     /**
      * Заеманията за проверката. Кешът се опреснява от общата задача на ~11 ч. — книгата
-     * може вече да е върната. Затова при интернет и кеш, по-стар от [FRESH_ENOUGH_MS],
-     * първо кратка заявка (до [FETCH_TIMEOUT_MS]); при неуспех — кешът, както досега.
+     * може вече да е върната. Затова при интернет и кеш, по-стар от [LoanReminderWorker.FRESH_ENOUGH_MS],
+     * първо кратка заявка (до [timeoutMs]); при неуспех — кешът, както досега.
      */
-    private suspend fun currentLoans(c: AppContainer): List<Loan>? {
+    private suspend fun currentLoans(c: AppContainer, timeoutMs: Long): List<Loan>? {
         val cached = c.libraryRepository.cachedLoans()
         val age = cached?.let { c.clock.now().toEpochMilli() - it.syncedAt.toEpochMilli() }
-        val stale = age == null || age !in 0 until FRESH_ENOUGH_MS
+        val stale = age == null || age !in 0 until LoanReminderWorker.FRESH_ENOUGH_MS
         if (stale && c.connectivity.isOnline()) {
             val fresh = try {
-                withTimeoutOrNull(FETCH_TIMEOUT_MS) { c.libraryRepository.loans(force = false) }
+                withTimeoutOrNull(timeoutMs) { c.libraryRepository.loans(force = false) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -199,6 +197,29 @@ class LoanReminderWorker(context: Context, params: WorkerParameters) : Coroutine
             if ((fresh as? Outcome.Failure)?.error is AppError.Unauthorized) return null
         }
         return cached?.data
+    }
+}
+
+/** Резервата на алармата: показва напомнянето, ако тя не го е направила вече ([LoanNotice]). */
+class LoanReminderWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
+    override suspend fun doWork(): Result = try {
+        remind()
+    } catch (e: Exception) {
+        // Грешката остава в локалния дневник; WorkManager я отчита както досега.
+        Diagnostics.record("worker.loan-reminder", e)
+        throw e
+    }
+
+    private suspend fun remind(): Result {
+        val c = (applicationContext as? AppContainerOwner)?.appContainer ?: return Result.success()
+        val loanId = inputData.getString(LoanReminderScheduler.KEY_LOAN) ?: return Result.success()
+        val dueOn = inputData.getString(LoanReminderScheduler.KEY_DUE)?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
+            ?: return Result.success()
+        val kind = inputData.getString(LoanReminderScheduler.KEY_KIND)
+            ?.let { k -> LoanReminderKind.entries.firstOrNull { it.name == k } } ?: return Result.success()
+        // „Успех“ при нечетима сесия би изгубил напомнянето — планът го води за насрочено и не го пренасрочва.
+        val done = LoanNotice.show(applicationContext, c, loanId, dueOn, kind, FETCH_TIMEOUT_MS)
+        return if (done || runAttemptCount >= MAX_UNAVAILABLE_RETRIES) Result.success() else Result.retry()
     }
 
     internal companion object {

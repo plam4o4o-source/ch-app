@@ -1,0 +1,145 @@
+package org.chyavorec.app.notifications
+
+import android.app.PendingIntent
+import android.app.usage.UsageStatsManager
+import android.content.Context
+import android.content.Intent
+import android.os.Build
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import org.chyavorec.app.di.AppContainer
+import org.chyavorec.core.Diagnostics
+import org.chyavorec.domain.model.LoanReminderPlan
+import org.chyavorec.domain.model.LoanReminderTimes
+import java.time.Instant
+import java.time.LocalTime
+
+/**
+ * Обещаният час: срокът на заета книга и звънчето на проява излизат от собствена аларма. Задачите на WorkManager
+ * ([LoanReminderWorker], [EventReminderWorker]) остават за резерва — на приложение, което не е отваряно няколко дни,
+ * системата ги пуска с часове закъснение или чак нощем, когато напомнянето вече не важи.
+ *
+ * Поставена е само алармата за най-близкото напомняне, без разрешение за точни аларми ([setWakeAlarm]). Аларма или
+ * задача — което стигне първо, показва; другото вижда записа и мълчи ([LoanNotice], [EventBell]).
+ *
+ * [plan] — след промяна в заеманията или звънчетата; [run] — от самата аларма, след рестарт, сверен часовник или нова
+ * версия ([DayNoticeReceiver]), при отваряне на приложението и от [PeriodicSyncWorker].
+ */
+object ReminderAlarm {
+    const val ACTION = "org.chyavorec.app.action.REMINDER"
+
+    /** Вторият (последен) опит, след като сесията временно не се е чела; нататък — задачата. */
+    internal const val EXTRA_AGAIN = "again"
+    private const val AGAIN_MS = 10 * 60 * 1000L
+
+    /** Отложеното през нощта ([PeriodicSyncWorker]) — в часа на напомнянията за срок. */
+    private val MORNING: LocalTime = LocalTime.of(10, 0)
+
+    /** Приемникът на алармата има броени секунди — по-кратко чакане от това на задачите. */
+    private const val LOANS_TIMEOUT_MS = 6_000L
+    private const val IMAGE_TIMEOUT_MS = 4_000L
+
+    private const val REQUEST_WINDOW = 921
+    private const val REQUEST_IDLE = 922
+
+    private val lock = Mutex()
+
+    /** Показва дължимото сега и поставя алармата за следващото. */
+    suspend fun run(context: Context, c: AppContainer, again: Boolean = false) = lock.withLock {
+        val app = context.applicationContext
+        var unreadable = false
+        if (Notifier.canNotify(app)) {
+            val early = oneAlarmADay(app)
+            step("loans") { unreadable = !loans(app, c, early) }
+            step("bells") { bells(app, c, early) }
+            step("morning") {
+                if (c.settings.morningSync() && !LoanReminderPlan.isQuiet(c.clock.now())) PeriodicSyncWorker.morning(app)
+            }
+        }
+        setNext(app, c, if (unreadable && !again) AGAIN_MS else null)
+    }
+
+    /** Само алармата за следващото — без известия. */
+    suspend fun plan(context: Context, c: AppContainer) = lock.withLock { setNext(context.applicationContext, c, null) }
+
+    /** @return false — сесията временно не се чете и нещо за днес още не е показано. */
+    private suspend fun loans(context: Context, c: AppContainer, early: Boolean): Boolean {
+        val times = c.settings.loanReminderTimes().orEmpty()
+        if (times.isEmpty()) return true
+        val due = LoanReminderTimes.due(LoanReminderTimes.decode(times), c.settings.loanNotificationLog(), c.clock.now(), early)
+        return due.map { LoanNotice.show(context, c, it.loanId, it.dueOn, it.kind, LOANS_TIMEOUT_MS) }.all { it }
+    }
+
+    private suspend fun bells(context: Context, c: AppContainer, early: Boolean) {
+        val now = c.clock.now()
+        val until = if (early && !LoanReminderPlan.isQuiet(now, c.clock.zone())) endOfDay(c, now) else now.toEpochMilli()
+        for (bell in c.database.reminders().all()) {
+            if (bell.remindAtMillis <= until) EventBell.ring(context, c, bell.title, bell.eventId, bell.remindAtMillis, IMAGE_TIMEOUT_MS)
+        }
+    }
+
+    private suspend fun setNext(context: Context, c: AppContainer, againAfter: Long?) {
+        val now = c.clock.now()
+        val at = if (!Notifier.canNotify(context)) null else listOfNotNull(
+            againAfter?.let { now.toEpochMilli() + it },
+            LoanReminderTimes.next(LoanReminderTimes.decode(c.settings.loanReminderTimes().orEmpty()), now),
+            orNull("bells") { c.database.reminders().all().map { it.remindAtMillis }.filter { it > now.toEpochMilli() }.minOrNull() },
+            if (c.settings.morningSync()) nextMorning(now) else null,
+        ).minOrNull()
+        setWakeAlarm(
+            context, pending(context, REQUEST_WINDOW, againAfter != null), pending(context, REQUEST_IDLE, againAfter != null),
+            at?.let { Instant.ofEpochMilli(it + DayNoticeWork.MARGIN_MS) }, now, "reminder.alarm",
+        )
+    }
+
+    private fun nextMorning(now: Instant): Long {
+        val local = now.atZone(LoanReminderPlan.ZONE)
+        val day = if (local.toLocalTime() < MORNING) local.toLocalDate() else local.toLocalDate().plusDays(1)
+        return day.atTime(MORNING).atZone(LoanReminderPlan.ZONE).toInstant().toEpochMilli()
+    }
+
+    private fun endOfDay(c: AppContainer, now: Instant): Long {
+        val zone = c.clock.zone()
+        return now.atZone(zone).toLocalDate().plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli() - 1
+    }
+
+    /**
+     * Android 11–13 дават на отдавна неотваряно приложение една аларма на ден — в празник тя е утринната в 8:00. Тогава
+     * всичко за днес излиза с нея: два часа по-рано е по-добре от никога. От Android 14 ограничението го няма.
+     */
+    private fun oneAlarmADay(context: Context): Boolean =
+        Build.VERSION.SDK_INT in Build.VERSION_CODES.R..Build.VERSION_CODES.TIRAMISU && StandbyBucket.isRestricted(context)
+
+    private fun pending(context: Context, requestCode: Int, again: Boolean): PendingIntent = PendingIntent.getBroadcast(
+        context, requestCode, Intent(context, DayNoticeReceiver::class.java).setAction(ACTION).putExtra(EXTRA_AGAIN, again),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    )
+
+    private suspend fun step(name: String, block: suspend () -> Unit) { orNull(name) { block() } }
+
+    /** Грешка в едната част не оставя другата без известие или без аларма. */
+    private suspend fun <T> orNull(name: String, block: suspend () -> T?): T? = try {
+        block()
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Diagnostics.record("reminder.$name", e)
+        null
+    }
+}
+
+/** Групата, в която системата е поставила приложението според ползването му (Android 9+) — от нея зависи колко пъти на ден го пуска. */
+internal object StandbyBucket {
+    /** Не е отваряно от поне два дни: няколко задачи на ден, понякога само нощем. */
+    fun isRare(context: Context): Boolean = of(context) >= RARE
+
+    /** Не е отваряно от поне осем дни (Android 11+). */
+    fun isRestricted(context: Context): Boolean = of(context) >= RESTRICTED
+
+    private const val RARE = 40
+    private const val RESTRICTED = 45
+
+    private fun of(context: Context): Int =
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) 0 else context.getSystemService(UsageStatsManager::class.java)?.appStandbyBucket ?: 0
+}

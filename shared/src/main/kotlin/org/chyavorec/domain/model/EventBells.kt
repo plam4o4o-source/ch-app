@@ -37,8 +37,9 @@ object EventBells {
     fun decide(id: String, title: String, fresh: List<Event>, previous: List<Event>?, today: LocalDate): Fate {
         // Стар ключ (event-07) или без ден — не е звънче, за което може да се съди по датата.
         val day = EventKeys.dayOf(id) ?: return Fate.Keep
-        if (fresh.any { it.id == id }) return Fate.Keep
+        // Първо денят: миналите прояви остават в календара, а напомняне за тях вече няма смисъл.
         if (day.isBefore(today)) return Fate.Drop
+        if (fresh.any { it.id == id }) return Fate.Keep
         // Годината на проявата я няма в изтегленото (още непубликувана, временно липсващ файл) — нищо не се знае.
         if (fresh.none { EventCalendar.yearMonth(it)?.year == day.year }) return Fate.Keep
 
