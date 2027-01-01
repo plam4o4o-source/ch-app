@@ -223,7 +223,7 @@ cd shared && ../gradlew test && cd ..                 # ядро: парсери
 
 GitHub Actions (`.github/workflows/android.yml`) — две задачи, само с права за четене: `checks`
 (тестовете на приложението за prod и `MainFlowsUiTest` за dev — заради демо входа, тестовете на
-`shared`, lint, шрифтовете, Room схемите в `app/schemas/`, слетият манифест, генераторът на профила) —
+`shared`, шрифтовете, Room схемите в `app/schemas/`, слетият манифест, генераторът на профила и lint) —
 задължителната проверка за `main`; и след нея `release` (R8, `lintProdRelease` и проверките на AAB-а и
 APK-а — `.github/scripts/verify-release.sh`). Вече проверен код и промени само в документация не се
 проверяват повторно — `checks` е зелена за секунди. Кое кога върви и защо: **[docs/CI.md](docs/CI.md)**.

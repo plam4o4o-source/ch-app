@@ -154,18 +154,21 @@ jobs:
 
       # Върху вече компилираното от тестовете (prodDebug и devDebug — по веднъж за цялата задача);
       # --continue показва всички грешки от едно пускане:
-      #   • lintDevDebug (lintProdRelease е в „release“ — там се компилира release кодът);
       #   • слетият манифест, повторени класове и генераторът на Baseline профила (самото
-      #     генериране, на емулатор, е в baseline-profile.yml).
-      # APK-тата се сглобяват, когато ще има и release build — в работен клон не трябват на никого.
+      #     генериране, на емулатор, е в baseline-profile.yml);
+      #   • lint — по веднъж за всеки код: тук (lintDevDebug), когато няма да има release build, а иначе
+      #     в „release“ (lintProdRelease, там се компилира release кодът);
+      #   • debug APK-та — само при ръчно пускане с „full“ (artifact debug-apks). Иначе не трябват
+      #     на никого: сглобяването и R8 се проверяват в „release“.
       - name: Lint and debug build
         if: steps.plan.outputs.code == 'true'
         timeout-minutes: 20
         env:
-          APKS: ${{ steps.plan.outputs.r8 == 'true' && 'assembleDevDebug assembleProdDebug' || ':app:checkProdDebugDuplicateClasses :app:checkDevDebugDuplicateClasses' }}
+          LINT: ${{ steps.plan.outputs.r8 != 'true' && 'lintDevDebug' || '' }}
+          APKS: ${{ inputs.full && 'assembleDevDebug assembleProdDebug' || ':app:checkProdDebugDuplicateClasses :app:checkDevDebugDuplicateClasses' }}
         run: |
           # shellcheck disable=SC2086
-          bash .github/scripts/gradle-retry.sh ./gradlew --continue lintDevDebug \
+          bash .github/scripts/gradle-retry.sh ./gradlew --continue $LINT \
             :app:processProdDebugMainManifest $APKS :baselineprofile:assembleProdNonMinifiedRelease
 
       # Схемите на Room (app/schemas) се пазят в Git: компилацията по-горе изнася схемата на
@@ -221,7 +224,7 @@ jobs:
           retention-days: 7
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.plan.outputs.code == 'true' && steps.plan.outputs.r8 == 'true'
+        if: inputs.full
         with:
           name: debug-apks
           path: app/build/outputs/apk/*/debug/*.apk
