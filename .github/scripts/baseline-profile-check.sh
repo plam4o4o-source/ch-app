@@ -38,6 +38,9 @@ KEYS=(
 # Само за сведение (не спират профила).
 INFO=(
   "ArticleScreen|NewsScreensKt(;->|\\$)ArticleScreen"
+  # Редовете в каталога и страницата на книгата (каталогът идва от мрежата).
+  "CatalogResultList|CatalogResultsKt(;->|\\$)CatalogResultList"
+  "BookScreen|BookScreenKt(;->|\\$)BookScreen"
   "EventCard|EventsScreensKt(;->|\\$)EventCard"
   "WantToReadItem|WantToReadScreenKt(;->|\\$)WantToReadItem"
   "SearchScreen|SearchScreenKt"
