@@ -8,11 +8,23 @@ import java.text.Normalizer
  * на карта. По-строго е само на телефона — спреният въпрос изобщо не тръгва.
  *
  * Сравняват се само цифрите на всяка поредица, затова начинът на изписване няма значение. Датите, часовете и
- * годините се отделят първо: „24.12.2026 17:30“ и „1922–1944“ не са номера.
+ * годините се отделят първо: „24.12.2026 17:30“ и „1922–1944“ не са номера. Група от номер обаче често прилича на
+ * година („4111 1111 1111 1905“) — затова вторият път се отделят само целите дати и часовете, а поредица, която
+ * започва с година, не се гледа („1922, 1944, 1989“).
  */
 internal object YavoraPersonalData {
     private val DASHES = Regex("[\u2010-\u2015\u2212]")
-    private val CALENDAR = Regex("(?<!\\d)(?:\\d{1,2}[./-]\\d{1,2}[./-](?:1[89]|20)\\d{2}|(?:1[89]|20)\\d{2}|(?:[01]?\\d|2[0-3])[:.][0-5]\\d)(?!\\d)")
+    private const val YEAR = "(?:1[89]|20)\\d{2}"
+    private const val DATE = "\\d{1,2}[./-]\\d{1,2}[./-]$YEAR"
+    private const val TIME = "(?:[01]?\\d|2[0-3])[:.][0-5]\\d"
+    private val CALENDAR = Regex("(?<!\\d)(?:$DATE|$YEAR|$TIME)(?!\\d)")
+
+    /** Без отделните години. Дата с интервали — само ако пред нея няма други цифри: „75 01 02 1922“ е ЕГН, „26 02 2027, 10 ч.“ — не. */
+    private val DATES = Regex("(?<!\\d)(?:$DATE|(?<!\\d )\\d{1,2} \\d{1,2} $YEAR|$YEAR[./-]\\d{1,2}[./-]\\d{1,2}|$TIME)(?!\\d)")
+    private val YEAR_FIRST = Regex("$YEAR(?!\\d)")
+
+    /** ЕГН по двойки с точки или тирета („75.01.02.0018“) — парчетата му приличат на час и на дата. */
+    private val EGN_PAIRS = Regex("(?<!\\d)\\d{2}([.-]| - )\\d{2}\\1\\d{2}\\1\\d{4}(?!\\d)")
     private val RUN = Regex("\\d(?:[\\s().,/_-]{0,3}\\d)+")
     private val EMAIL = Regex(
         "[\\p{L}\\d._%+-]+\\s?(?:@|[(\\[]\\s?at\\s?[)\\]])\\s?[\\p{L}\\d-]+(?:\\s?\\.\\s?[\\p{L}\\d-]+)*\\s?\\.\\s?\\p{L}{2,}", RegexOption.IGNORE_CASE,
@@ -26,11 +38,14 @@ internal object YavoraPersonalData {
         // И цифрите с пълна ширина („０８８８“) стават обикновени.
         val s = DASHES.replace(Normalizer.normalize(text, Normalizer.Form.NFKC), "-")
         if (EMAIL.containsMatchIn(s) || IBAN.containsMatchIn(s)) return true
-        return RUN.findAll(CALENDAR.replace(s, "x")).any { m ->
-            val digits = m.value.filter { it in '0'..'9' }
-            PHONE.matches(digits) || isEgn(digits) || isBankCard(digits)
-        }
+        return EGN_PAIRS.findAll(s).any { isEgn(digits(it.value)) } ||
+            RUN.findAll(CALENDAR.replace(s, "x")).any { isNumber(digits(it.value)) } ||
+            RUN.findAll(DATES.replace(s, "x")).any { !YEAR_FIRST.matchesAt(it.value, 0) && isNumber(digits(it.value)) }
     }
+
+    private fun digits(s: String): String = s.filter { it in '0'..'9' }
+
+    private fun isNumber(digits: String): Boolean = PHONE.matches(digits) || isEgn(digits) || isBankCard(digits)
 
     /** Десет цифри с истинска дата и вярна контролна — 10-цифрен инвентарен или ISBN номер не е ЕГН. */
     private fun isEgn(d: String): Boolean {

@@ -1,6 +1,7 @@
 package org.chyavorec.data.yavora
 
 import java.time.LocalDate
+import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -92,6 +93,60 @@ class YavoraQuestionsTest {
             "ivan @ abv.bg", "ivan@ abv.bg", "ivan (at) abv.bg", "BG 80 BNBG 9661",
             "4111 1111 1111 1111", "4111-1111-1111-1111", "4111111111111111",
         )) assertTrue(YavoraRules.isPersonal(q), q)
+    }
+
+    /** Една от групите на номера прилича на година (18xx, 19xx, 20xx) — номерът пак е номер. */
+    @Test fun personalNumbersWithAGroupLikeAYear() {
+        for (q in listOf(
+            "4111 1111 1111 1905", "4111-1922-1111-1110", "картата ми е 5555 4444 3333 2002, кога да дойда?", "5200 1844 1111 1114",
+            "750102 1924", "750102-1924", "ЕГН 75 01 02 1842", "75 0102 2010",
+            "(02) 983 1944", "02/983-1922", "(066) 80 2012", "0888 12 1944", "088 812 1944", "+359 88 812 2026",
+            "75.01.02.0018", "75-01-02-1924", "75 - 01 - 02 - 1924",
+        )) assertTrue(YavoraRules.isPersonal(q), q)
+        // Много случайни номера с вярна контролна цифра, на обичайните групи.
+        val random = Random(48)
+        repeat(4_000) {
+            val card = card(random)
+            val egn = egn(random)
+            val phone = "08" + random.nextInt(7, 10) + "%07d".format(random.nextInt(10_000_000))
+            for (q in listOf(
+                card, card.chunked(4).joinToString(" "), card.chunked(4).joinToString("-"),
+                egn, egn.take(6) + " " + egn.drop(6), egn.take(6).chunked(2).joinToString(" ") + " " + egn.drop(6),
+                egn.take(6).chunked(2).joinToString(".") + "." + egn.drop(6), egn.take(6).chunked(2).joinToString("-") + "-" + egn.drop(6),
+                phone, phone.take(4) + " " + phone.drop(4).take(2) + " " + phone.drop(6), phone.take(3) + " " + phone.drop(3).take(3) + " " + phone.drop(6),
+            )) assertTrue(YavoraRules.isPersonal(q), q)
+        }
+    }
+
+    private fun card(random: Random): String {
+        val start = "4" + List(14) { random.nextInt(10) }.joinToString("")
+        return start + (0..9).first { last ->
+            (start + last).reversed().withIndex().sumOf { (i, c) -> (c - '0').let { if (i % 2 == 0) it else if (it > 4) it * 2 - 9 else it * 2 } } % 10 == 0
+        }
+    }
+
+    private fun egn(random: Random): String {
+        val born = LocalDate.of(1920, 1, 1).plusDays(random.nextLong(38_000))
+        val start = "%02d%02d%02d%03d".format(born.year % 100, born.monthValue + if (born.year >= 2000) 40 else 0, born.dayOfMonth, random.nextInt(1_000))
+        return start + listOf(2, 4, 8, 5, 10, 9, 7, 3, 6).withIndex().sumOf { (i, w) -> (start[i] - '0') * w } % 11 % 10
+    }
+
+    /**
+     * Всеки ден от две години, изписан по обичайните начини, с час или без. Само добавеното на телефона: общите със
+     * сървъра правила ([YavoraRules]) вземат „06.01.2027 18:00“ за телефон и така е и на сайта.
+     */
+    @Test fun datesAreNotNumbers() {
+        for (n in 0L until 730) {
+            val d = LocalDate.of(2026, 1, 1).plusDays(n)
+            val (day, month) = "%02d".format(d.dayOfMonth) to "%02d".format(d.monthValue)
+            val from = "%02d".format(maxOf(1, d.dayOfMonth - 3))
+            for (q in listOf(
+                "$day.$month.${d.year} 17:30", "$day.$month.${d.year}, ${8 + n % 13} ч.", "17.30-19.00 $day.$month.${d.year}", "$from–$day.$month.${d.year}",
+                "$from-$day.$month.${d.year} 10", "$day.$month. - $day.$month.${d.year}", "$day $month ${d.year}", "$day $month ${d.year}, ${8 + n % 13} ч.",
+                "$d 18:30", "$d 18", "$day/$month/${d.year}", "$month.${d.year}", "${1900 + n % 120}, ${1900 + n % 97}, ${d.year}",
+                "$day.$month.${d.year % 100} 17-18 ч.", "$day $month ${d.year} - $from $month ${d.year}", "9.00-12.00, 13.00-17.30",
+            )) assertFalse(YavoraPersonalData.isIn(q), q)
+        }
     }
 
     /** Дати, часове, години, инвентарни номера и ISBN не са лични данни. */
