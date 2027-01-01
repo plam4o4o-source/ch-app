@@ -4,8 +4,8 @@ import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Paint
 import android.graphics.Typeface
-import android.graphics.text.LineBreaker
 import android.os.Build
+import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
 import android.util.TypedValue
@@ -68,7 +68,7 @@ internal class WidgetText(context: Context) {
     /** На колко реда се пренася [text] в [width] — както го пренася TextView (с изравняване на редовете, не „докато се събира“). */
     fun lines(text: String, size: Float, width: Float, bold: Boolean = false): Int =
         StaticLayout.Builder.obtain(text, 0, text.length, paint(size, bold), (width * metrics.density).toInt().coerceAtLeast(1))
-            .setBreakStrategy(LineBreaker.BREAK_STRATEGY_HIGH_QUALITY).build().lineCount
+            .setBreakStrategy(Layout.BREAK_STRATEGY_HIGH_QUALITY).build().lineCount
 
     /**
      * Най-голямата големина до [size], при която [text] е на един ред в [width]; не под [min]. Ширината на знаците се
