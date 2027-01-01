@@ -43,8 +43,8 @@ import org.chyavorec.app.ui.theme.LocalExtendedColors
 
 /**
  * Действията на събитието: едно основно (добави в календара), плочки с етикет под тях —
- * напомняне и маршрут — и „Виж публикацията“ като обикновена текстова връзка (помощно действие,
- * не плочка). Споделянето е в горната лента. Всяко е поне 48 dp.
+ * напомняне и маршрут — и „Виж публикацията“ ([ownPost]; иначе „Отвори в сайта“) като обикновена текстова връзка
+ * (помощно действие, не плочка). Споделянето е в горната лента. Всяко е поне 48 dp.
  */
 @Composable
 internal fun EventActions(
@@ -55,6 +55,7 @@ internal fun EventActions(
     onReminder: () -> Unit,
     showRoute: Boolean,
     onRoute: () -> Unit,
+    ownPost: Boolean,
     onSource: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -82,15 +83,15 @@ internal fun EventActions(
                 if (showRoute) RoundAction(FolkIcons.Pin, routeLabel, onRoute)
             }
         }
-        SourceLink(onSource, Modifier.align(if (wide) Alignment.Start else Alignment.CenterHorizontally))
+        SourceLink(stringResource(if (ownPost) R.string.event_source else R.string.action_open_site), onSource, Modifier.align(if (wide) Alignment.Start else Alignment.CenterHorizontally))
     }
 }
 
-/** „Виж публикацията“ — текстова връзка с малка стрелка навън (отваря сайта). */
+/** Текстова връзка с малка стрелка навън. */
 @Composable
-private fun SourceLink(onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun SourceLink(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     TextButton(onClick = onClick, modifier = modifier.heightIn(min = 48.dp)) {
-        Text(stringResource(R.string.event_source), style = MaterialTheme.typography.labelLarge)
+        Text(label, style = MaterialTheme.typography.labelLarge)
         Spacer(Modifier.width(6.dp))
         Icon(Icons.AutoMirrored.Outlined.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
     }

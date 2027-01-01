@@ -93,9 +93,9 @@ class EventLeafScreenshotTest {
     }
 
     @Composable
-    private fun Actions() = EventActions(
+    private fun Actions(ownPost: Boolean = false) = EventActions(
         showCalendar = true, onCalendar = {}, showReminder = true, hasReminder = false, onReminder = {},
-        showRoute = true, onRoute = {}, onSource = {},
+        showRoute = true, onRoute = {}, ownPost = ownPost, onSource = {},
     )
 
     @Composable
@@ -150,12 +150,14 @@ class EventLeafScreenshotTest {
     @Test fun actionLabelsNeverBreakMidWord() {
         val scale = androidx.compose.runtime.mutableStateOf(1f)
         val dark = androidx.compose.runtime.mutableStateOf(false)
-        compose.setContent { Page(dark = dark.value, fontScale = scale.value) { Actions() } }
-        for (d in listOf(false, true)) for (s in listOf(1f, 1.15f, 1.3f, 1.5f, 2f)) {
+        val ownPost = androidx.compose.runtime.mutableStateOf(false)
+        compose.setContent { Page(dark = dark.value, fontScale = scale.value) { Actions(ownPost.value) } }
+        for (d in listOf(false, true)) for (s in listOf(1f, 1.15f, 1.3f, 1.5f, 2f)) for (own in listOf(true, false)) {
             dark.value = d
             scale.value = s
+            ownPost.value = own
             compose.waitForIdle()
-            for (label in listOf("Напомни ми", "Маршрут", "Виж публикацията")) {
+            for (label in listOf("Напомни ми", "Маршрут", if (own) "Виж публикацията" else "Отвори в сайта")) {
                 compose.assertNoMidWordBreak(label)
                 compose.onNode(hasText(label) and hasClickAction()).assertIsDisplayed().assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
             }
@@ -198,7 +200,8 @@ class EventLeafScreenshotTest {
             Page {
                 EventActions(
                     showCalendar = true, onCalendar = { clicked += "calendar" }, showReminder = true, hasReminder = false,
-                    onReminder = { clicked += "reminder" }, showRoute = true, onRoute = { clicked += "route" }, onSource = { clicked += "source" },
+                    onReminder = { clicked += "reminder" }, showRoute = true, onRoute = { clicked += "route" },
+                    ownPost = true, onSource = { clicked += "source" },
                 )
             }
         }

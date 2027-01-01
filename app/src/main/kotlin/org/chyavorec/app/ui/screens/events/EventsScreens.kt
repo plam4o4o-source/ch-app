@@ -113,6 +113,7 @@ import org.chyavorec.app.ui.components.StayAtTop
 import org.chyavorec.app.ui.components.SyncBanner
 import org.chyavorec.app.ui.components.TabReselectEffect
 import org.chyavorec.app.ui.components.rememberSuccessFeedback
+import org.chyavorec.app.ui.navigation.DeepLinks
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.theme.AppSpacing
 import org.chyavorec.app.ui.theme.LocalExtendedColors
@@ -746,12 +747,15 @@ fun EventDetailScreen(id: String, onBack: () -> Unit, openLink: (String) -> Unit
                 }
             }
         }
+        // Публикация има само проява с отделна страница. Адресът на самия календар (списъка, от който се идва) не е
+        // публикация — отваря се сайтът, а проявата остава под него.
+        val ownPost = DeepLinks.forUrl(e.sourceUrl, container.config.siteBaseUrl)?.stack?.isEmpty() != true
         val actions: @Composable (Modifier) -> Unit = { m ->
             EventActions(
                 showCalendar = e.date != null, onCalendar = { if (Intents.addToCalendar(context, e, zone)) vm.calendarOpened() },
                 showReminder = vm.canRemind(e) || hasReminder, hasReminder = hasReminder, onReminder = onReminder,
                 showRoute = place != null, onRoute = { place?.let { Intents.map(context, Intents.placeQuery(it)) } },
-                onSource = { openLink(e.sourceUrl) }, modifier = m,
+                ownPost = ownPost, onSource = { if (ownPost) openLink(e.sourceUrl) else Intents.openUrl(context, e.sourceUrl) }, modifier = m,
             )
         }
         val photo: @Composable (Modifier) -> Unit = { m ->
