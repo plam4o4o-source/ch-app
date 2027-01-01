@@ -122,19 +122,25 @@ class JoinViewModel(private val service: MembershipApplicationService) : ViewMod
         val application = s.application()
         val fillMs = SystemClock.elapsedRealtime() - s.startedAt
         viewModelScope.launch {
-            s.status = when (val r = service.submit(application, fillMs, s.id)) {
-                MembershipSubmitResult.Sent -> {
-                    JoinDraft.clear()
-                    JoinStatus.Sent(MembershipRules.firstName(application.name), MembershipRules.oneLine(application.email, MembershipRules.EMAIL_MAX))
+            try {
+                s.status = when (val r = service.submit(application, fillMs, s.id)) {
+                    MembershipSubmitResult.Sent -> {
+                        JoinDraft.clear()
+                        JoinStatus.Sent(MembershipRules.firstName(application.name), MembershipRules.oneLine(application.email, MembershipRules.EMAIL_MAX))
+                    }
+                    is MembershipSubmitResult.Invalid -> {
+                        // Поле, което сървърът не прие (правилата са същите — рядко): грешката и фокусът — на него.
+                        r.field?.let { f -> s.errors = listOf(f); s.focus(f) }
+                        if (r.field == null) JoinStatus.TryAgain else JoinStatus.Editing
+                    }
+                    is MembershipSubmitResult.RateLimited -> JoinStatus.RateLimited
+                    is MembershipSubmitResult.Unavailable -> JoinStatus.Unavailable
+                    MembershipSubmitResult.Offline -> JoinStatus.Offline
                 }
-                is MembershipSubmitResult.Invalid -> {
-                    // Поле, което сървърът не прие (правилата са същите — рядко): грешката и фокусът — на него.
-                    r.field?.let { f -> s.errors = listOf(f); s.focus(f) }
-                    if (r.field == null) JoinStatus.TryAgain else JoinStatus.Editing
-                }
-                is MembershipSubmitResult.RateLimited -> JoinStatus.RateLimited
-                is MembershipSubmitResult.Unavailable -> JoinStatus.Unavailable
-                MembershipSubmitResult.Offline -> JoinStatus.Offline
+            } finally {
+                // „Назад“, преди да дойде отговорът: черновата остава за целия процес и не бива да остане заключена в
+                // „Изпраща се…“. Ключът е същият — ако заявлението все пак е стигнало, повторното не праща второ писмо.
+                if (s.sending) s.status = JoinStatus.TryAgain
             }
         }
     }

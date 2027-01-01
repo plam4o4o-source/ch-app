@@ -1,7 +1,9 @@
 package org.chyavorec.app.ui.screens.membership
 
 import android.app.Application
+import androidx.lifecycle.ViewModelStore
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import kotlin.test.assertTrue
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -102,6 +104,28 @@ class JoinViewModelTest {
         assertEquals("Мария Иванова", body["name"]!!.jsonPrimitive.content)
         // След успех черновата се забравя — следващото отваряне е с празна форма.
         assertNotSame(vm.state, vm().state)
+    }
+
+    /** „Назад“, докато се изпраща: формулярът не остава заключен, а повторният опит е със същия ключ. */
+    @Test fun leavingWhileSendingKeepsTheFormUsable() {
+        server.enqueue(MockResponse().setSocketPolicy(SocketPolicy.NO_RESPONSE))
+        server.enqueue(MockResponse().setBody("""{"ok":true}"""))
+        val screen = ViewModelStore()
+        val vm = vm().also { screen.put("join", it) }
+        vm.state.fill()
+        vm.submit()
+        assertTrue(vm.state.sending)
+        val first = Json.parseToJsonElement(nextPost().body.readUtf8()).jsonObject["id"]!!.jsonPrimitive.content
+        screen.clear()
+
+        val again = vm()
+        again.state.awaitDone()
+        assertEquals(JoinStatus.TryAgain, again.state.status)
+        assertEquals("Мария Иванова", again.state.name)
+        again.submit()
+        again.state.awaitDone()
+        assertIs<JoinStatus.Sent>(again.state.status)
+        assertEquals(first, Json.parseToJsonElement(nextPost().body.readUtf8()).jsonObject["id"]!!.jsonPrimitive.content, "без второ писмо")
     }
 
     @Test fun serverResponsesBecomeStatuses() {
