@@ -39,6 +39,7 @@ NEUTRAL=(
   ':(exclude).github/workflows/update-control.yml'
   ':(exclude,glob).github/scripts/baseline-profile-*.sh'
   ':(exclude).github/scripts/emulator-smoke.sh'
+  ':(exclude).github/scripts/emulator'
   ':(exclude).github/scripts/macrobenchmark-report.py'
   ':(exclude).github/scripts/release-profile.sh'
   ':(exclude).github/scripts/update-control-prepare.py'

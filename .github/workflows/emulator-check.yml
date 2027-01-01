@@ -8,7 +8,11 @@ name: Emulator check
 # по пет пъти. Ключовите екрани така или иначе минават на емулатор преди всяко издание (генерирането на
 # Baseline профила, Journeys.kt).
 #     gh workflow run emulator-check.yml --ref <клон> -f api='[36]' -f script=.github/scripts/emulator-smoke.sh
-# Сценарият получава версията на Android като $1, APK-ите — в apks/, а резултатите остават в out/.
+# Сценарият (.sh или .py) получава версията на Android като $1, APK-ите — в apks/, а резултатите остават в out/.
+# С „previous“ (таг, напр. v1.2.68) и предишната версия се сглобява тук, със същия временен ключ и по-малък
+# versionCode, в apks/previous/ — за обновяване със запазени данни и за сравнение една до друга:
+#     -f previous=v1.2.68 -f script=.github/scripts/emulator/audit.py      (данни, мрежа, фонов режим, таблет)
+#     -f previous=v1.2.68 -f script=.github/scripts/emulator/compare.py    (старт, плавност, памет, трафик)
 on:
   workflow_dispatch:
     inputs:
@@ -23,6 +27,9 @@ on:
         type: choice
         options: [release, devDebug, "release devDebug"]
         default: release
+      previous:
+        description: "По желание: таг на по-ранна версия за обновяване и сравнение, напр. v1.2.68"
+        default: ""
 
 permissions:
   contents: read
@@ -35,10 +42,17 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: inputs.previous != ''
+        with:
+          ref: ${{ inputs.previous }}
+          path: previous
           persist-credentials: false
 
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -52,6 +66,7 @@ jobs:
       - name: Build APKs
         env:
           TASKS: ${{ inputs.tasks }}
+          PREVIOUS: ${{ inputs.previous }}
         run: |
           mkdir -p apks
           export SIGNING_STORE_FILE="$RUNNER_TEMP/ci-test.jks"
@@ -60,27 +75,36 @@ jobs:
           keytool -genkeypair -noprompt -keystore "$SIGNING_STORE_FILE" -storepass "$PASS" -keypass "$PASS" \
             -alias ci-test -keyalg RSA -keysize 2048 -validity 1 -dname "CN=CI test key, O=not for release"
           export SIGNING_STORE_PASSWORD="$PASS" SIGNING_KEY_ALIAS=ci-test SIGNING_KEY_PASSWORD="$PASS"
+          x86() { sed -i 's/^val releaseAbis = .*/val releaseAbis = listOf("x86_64")/' app/build.gradle.kts; }
+          # Както при издание (release.yml): минути от 01.01.2024 — по-нови от публикуваното, за да не предлага обновяване.
+          CODE=$(( ($(date -u +%s) - 1704067200) / 60 ))
+          if [ -n "$PREVIOUS" ]; then
+            (cd previous && x86 && VERSION_CODE=$((CODE - 1)) bash .github/scripts/gradle-retry.sh ./gradlew --no-daemon :app:assembleProdRelease -x lintVitalProdRelease)
+            mkdir -p apks/previous
+            find previous/app/build/outputs/apk -name '*.apk' -exec cp {} apks/previous/ \;
+          fi
+          export VERSION_CODE=$CODE
           GRADLE=()
           case " $TASKS " in *" release "*)
-            sed -i 's/^val releaseAbis = .*/val releaseAbis = listOf("x86_64")/' app/build.gradle.kts
+            x86
             GRADLE+=(:app:assembleProdRelease -x lintVitalProdRelease) ;;
           esac
           case " $TASKS " in *" devDebug "*) GRADLE+=(:app:assembleDevDebug) ;; esac
           bash .github/scripts/gradle-retry.sh ./gradlew --no-daemon "${GRADLE[@]}"
           find app/build/outputs/apk -name '*.apk' -exec cp {} apks/ \;
-          ls -l apks
+          ls -lR apks
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: emulator-apks
-          path: apks/*.apk
+          path: apks/
           if-no-files-found: error
           retention-days: 1
 
   emulator:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 65
     strategy:
       # Падне ли една версия, останалите се спират — първо се гледа причината.
       fail-fast: true
@@ -104,7 +128,7 @@ jobs:
 
       # GPU: swangle_indirect — виж baseline-profile.yml.
       - name: Run on the emulator
-        timeout-minutes: 25
+        timeout-minutes: 60
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         env:
           SCRIPT: ${{ inputs.script }}
@@ -117,7 +141,7 @@ jobs:
           disk-size: 6000M
           disable-animations: true
           emulator-options: -no-window -no-snapshot -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
-          script: bash "$SCRIPT" ${{ matrix.api }}
+          script: case "$SCRIPT" in *.py) python3 "$SCRIPT" ${{ matrix.api }} ;; *) bash "$SCRIPT" ${{ matrix.api }} ;; esac
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
