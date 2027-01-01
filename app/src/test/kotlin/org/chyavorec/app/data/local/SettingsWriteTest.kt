@@ -23,6 +23,7 @@ import java.io.IOException
 import java.time.LocalDate
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
 
 /** Записите в настройките не чакат главната нишка, остават в реда, в който са поискани, и не сриват приложението при пълна памет. */
 @RunWith(AndroidJUnit4::class)
@@ -80,7 +81,16 @@ class SettingsWriteTest {
         assertFailsWith<IOException> { full.claimCardIssue() }
         assertFailsWith<IOException> { full.setNotifiedMessages(setOf("m1")) }
         assertFailsWith<IOException> { full.setKeptDiaryOwner("x") }
-        assertFailsWith<IOException> { full.acceptYavoraTerms("2026-12-a") }
-        assertFailsWith<IOException> { full.withdrawYavoraTerms() }
+    }
+
+    /** Съгласието за ЯВОРА: незаписано не минава за прието, а човекът вижда, че не е запазено. */
+    @Test fun fullDiskDoesNotPassForAConsent() = runBlocking<Unit> {
+        val full = SettingsStore(ApplicationProvider.getApplicationContext(), FullDisk())
+        var told = 0
+        val watcher = launch(Dispatchers.Unconfined) { full.writeFailures.collect { told++ } }
+        assertFalse(full.acceptYavoraTerms("2026-12-a"))
+        assertFalse(full.withdrawYavoraTerms())
+        assertEquals(2, told)
+        watcher.cancel()
     }
 }

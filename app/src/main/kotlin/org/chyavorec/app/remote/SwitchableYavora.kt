@@ -13,6 +13,8 @@ import org.chyavorec.data.yavora.YavoraStep
 class SwitchableYavora(private val ai: YavoraAi, private val enabled: suspend () -> Boolean) : YavoraAi {
     override suspend fun ready(): YavoraReady = if (enabled()) ai.ready() else YavoraReady(bggpt = false, claude = false)
 
+    override suspend fun prepare() { if (enabled()) ai.prepare() }
+
     override suspend fun ask(question: String, previous: List<String>, engine: YavoraEngine, onStep: (YavoraStep) -> Unit): YavoraAiReply =
         if (enabled()) ai.ask(question, previous, engine, onStep) else YavoraAiReply.Failed(YavoraAiReply.Reason.SERVER, null)
 }

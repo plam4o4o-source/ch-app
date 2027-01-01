@@ -178,7 +178,7 @@ class SettingsStore(
     /**
      * Запис, от който не зависи нищо друго: при пълна памет или грешка на диска — ред в дневника и `false`, а не срив на
      * екрана. [tell] = false — записът не е поискан от човека и не му се съобщава. Където „записано“ решава нещо (`claim…`,
-     * показаните известия, съгласието за ЯВОРА, чий е оставеният дневник), се вика [edit] и грешката стига до извикалия.
+     * показаните известия, чий е оставеният дневник), се вика [edit] и грешката стига до извикалия.
      */
     private suspend fun save(tell: Boolean = true, change: suspend (MutablePreferences) -> Unit): Boolean =
         store.save("settings", change).also { saved -> if (!saved && tell) failures.tryEmit(Unit) }
@@ -350,10 +350,9 @@ class SettingsStore(
     suspend fun current(): AppSettings = settings.first()
 
     override val yavoraConsent: Flow<YavoraConsent> = settings.map { it.yavora }.distinctUntilChanged()
-    override suspend fun acceptYavoraTerms(terms: String, onlyBgGpt: Boolean) {
-        store.edit { it[Keys.yavoraTerms] = terms; it[Keys.yavoraOnlyBgGpt] = onlyBgGpt }
-    }
-    override suspend fun withdrawYavoraTerms() { store.edit { it.remove(Keys.yavoraTerms); it.remove(Keys.yavoraOnlyBgGpt) } }
+    override suspend fun acceptYavoraTerms(terms: String, onlyBgGpt: Boolean): Boolean =
+        save { it[Keys.yavoraTerms] = terms; it[Keys.yavoraOnlyBgGpt] = onlyBgGpt }
+    override suspend fun withdrawYavoraTerms(): Boolean = save { it.remove(Keys.yavoraTerms); it.remove(Keys.yavoraOnlyBgGpt) }
     override suspend fun setYavoraAuto(on: Boolean) { save { it[Keys.yavoraAuto] = on } }
 
     suspend fun setOnboardingDone() = save { it[Keys.onboarding] = true }

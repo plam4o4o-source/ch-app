@@ -1662,6 +1662,7 @@
     <string name="yavora_step_web">Searching the internet…</string>
     <string name="yavora_step_wiki">Searching Wikipedia…</string>
     <string name="yavora_step_write">Writing the answer…</string>
+    <string name="yavora_stop">Stop</string>
     <string name="yavora_subtitle">answers from the website and the catalogue</string>
     <string name="yavora_subtitle_ai">answers from the website and, when needed, with %1$s</string>
     <string name="yavora_thanks">You’re welcome! If you need anything else, just ask.</string>

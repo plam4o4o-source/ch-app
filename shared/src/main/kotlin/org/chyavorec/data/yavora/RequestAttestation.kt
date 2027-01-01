@@ -8,7 +8,7 @@ interface RequestAttestation {
     /** Краткотрайният токен или `null`, ако го няма; никога не хвърля и не бави заявката дълго. */
     suspend fun token(): String?
 
-    /** Подготвя токена предварително (отворен екран на ЯВОРА), за да не чака въпросът. */
+    /** Подготвя токена предварително ([YavoraAi.prepare]), за да не чака въпросът. */
     fun warm() {}
 
     object None : RequestAttestation {

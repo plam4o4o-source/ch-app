@@ -12,6 +12,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -24,21 +25,26 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.isToggleable
+import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.unit.Density
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.rules.ActivityScenarioRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -164,6 +170,8 @@ class W39YavoraScreenshotTest {
                 "яворец", books.take(1), 12, listOf(YavoraNear(YavoraSource("Село Яворец", "https://chyavorec.org/selo-yavorec", "страница"), "Яворец е село в община Габрово.")), 34,
             ),
             "какво можеш" to YavoraLocalAnswer.Help,
+            "кога е Коледа" to YavoraLocalAnswer.When(christmas, YavoraAiOffer.NONE),
+            "има ли устав" to YavoraLocalAnswer.NoData,
             "покажи всички" to YavoraLocalAnswer.OpenSearch("Под игото"),
         ),
     )
@@ -189,17 +197,22 @@ class W39YavoraScreenshotTest {
         backend.json("/javora/index.json", TestResources.text("site-index.json"))
         backend.json("/katalog.json", TestResources.text("katalog-sample.json"))
         backend.json("/data/app-messages.json", "[]")
+        newProcess()
+        // DataStore е един за процеса — всеки тест започва без съгласие.
+        runBlocking {
+            container.settings.withdrawYavoraTerms()
+            container.settings.setYavoraAuto(true)
+        }
+    }
+
+    /** Нов контейнер — както след спрян от Android процес: разговорът го няма, записаното остава. */
+    private fun newProcess() {
         val config = AppConfig(
             siteBaseUrl = backend.base, catalogUrls = listOf("${backend.base}/katalog.json"), inflibApiUrl = "",
             environment = "test", useMockData = false, versionName = "test", versionCode = 1,
         )
         container = AppContainer(app, config, clock, XorTestCipher(), backend.client, yavoraOverride = YavoraParts(ai, brain, reports))
         app.container = container
-        // DataStore е един за процеса — всеки тест започва без съгласие.
-        runBlocking {
-            container.settings.withdrawYavoraTerms()
-            container.settings.setYavoraAuto(true)
-        }
     }
 
     @After fun tearDown() {
@@ -348,6 +361,36 @@ class W39YavoraScreenshotTest {
         waitFor("златен медал")
         assertEquals(YavoraRules.TERMS, consent().terms)
         assertEquals(1, ai.sent.size)
+    }
+
+    /**
+     * Android спира процеса, докато човекът чете условията: след връщането разговорът го няма, но екранът е
+     * възстановен — отметката за новото съгласие пак трябва да е празна.
+     */
+    @Test fun consentStartsUncheckedAfterAKilledProcess() {
+        val restoration = StateRestorationTester(compose)
+        restoration.setContent { Screen(ThemeMode.LIGHT, ThemePalette.YAVORETS, 1f) }
+        waitForDescription(text(R.string.yavora_entry))
+        enter()
+        val box = isToggleable() and hasText("На поне 14 години съм", substring = true)
+        ask(question)
+        tap(text(R.string.yavora_ask_ai, "BgGPT"))
+        tap("На поне 14 години съм")
+        compose.onNode(box).assertIsOn()
+        // Завъртане: същият разговор, отметката остава.
+        restoration.emulateSavedInstanceStateRestore()
+        waitFor("На поне 14 години съм")
+        compose.onNode(box).assertIsOn()
+        newProcess()
+        restoration.emulateSavedInstanceStateRestore()
+        compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag(YAVORA_LIST_TAG)).fetchSemanticsNodes().isNotEmpty() }
+        until { container.yavora.ui.value.ready }
+        assertTrue(container.yavora.ui.value.messages.isEmpty())
+        ask(question)
+        tap(text(R.string.yavora_ask_ai, "BgGPT"))
+        compose.onNode(hasTestTag(YAVORA_LIST_TAG)).performScrollToNode(box)
+        compose.onNode(box).assertIsOff()
+        assertTrue(ai.sent.isEmpty())
     }
 
     @Test fun consentDarkAndDecline() {
@@ -533,10 +576,35 @@ class W39YavoraScreenshotTest {
             assertEquals(LiveRegionMode.Polite, compose.onNode(hasText(label)).fetchSemanticsNode().config.getOrNull(SemanticsProperties.LiveRegion))
             shot(name)
         }
-        compose.onNode(hasContentDescription(text(R.string.action_send))).assertIsNotEnabled()
+        // Докато се отговаря, на мястото на „Изпрати“ е „Спри“.
+        compose.onNode(hasContentDescription(text(R.string.action_send))).assertDoesNotExist()
+        compose.onNode(hasContentDescription(text(R.string.yavora_stop))).assertIsEnabled()
         ai.release()
         waitFor("Никулден се отбелязва")
         assertFalse(shown("Пиша отговора…"))
+        compose.onNode(hasContentDescription(text(R.string.yavora_stop))).assertDoesNotExist()
+        compose.onNode(hasContentDescription(text(R.string.action_send))).assertIsNotEnabled()
+    }
+
+    /** „Спри“: питането се прекъсва, разговорът и недописаното остават, а въпросът може да се зададе пак. */
+    @Test fun stopKeepsTheConversation() {
+        agree()
+        ai.hold = true
+        ai.reply = site
+        open()
+        ask(question)
+        waitFor("BgGPT чете сайта…")
+        type("недописан въпрос")
+        compose.onNode(hasContentDescription(text(R.string.yavora_stop))).performClick()
+        until { !container.yavora.ui.value.busy }
+        waitFor(text(R.string.yavora_offer_small))
+        waitForDescription(text(R.string.yavora_you, question))
+        assertFalse(shown("BgGPT чете сайта…"))
+        assertTrue(shown("недописан въпрос"))
+        ai.release()
+        tap(text(R.string.yavora_ask_ai, "BgGPT"))
+        waitFor("златен медал")
+        assertEquals(2, ai.sent.size)
     }
 
     @Test fun thinkingSteps() = thinking(ThemeMode.LIGHT, YavoraStep.SITE to "w39-yavora-08-step-site", YavoraStep.WRITE to "w39-yavora-09-step-write")
@@ -853,7 +921,45 @@ class W39YavoraScreenshotTest {
         local("яворец", "Намерих 12 книги и 34 материала от сайта за „яворец“.", "w39-yavora-35-results")
         tap("Покажи всички (46)")
         compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag(YAVORA_LIST_TAG)).fetchSemanticsNodes().isEmpty() }
-        compose.onNode(hasSetTextAction() and hasText("яворец")).assertIsDisplayed()
+        val field = compose.onNode(hasSetTextAction())
+        field.assertIsDisplayed()
+        field.assert(hasText("яворец"))
+        // Въпросът от разговора не се записва на телефона…
+        field.performImeAction()
+        compose.waitForIdle()
+        assertEquals(emptyList(), runBlocking { container.settings.recentSearches.first() })
+        // …а търсеното тук — да.
+        field.performTextReplacement("Левски")
+        field.performImeAction()
+        until { runBlocking { container.settings.recentSearches.first() } == listOf("Левски") }
+    }
+
+    /** Данните от сайта още ги няма — казва се точно това и същият въпрос се пита пак с едно докосване. */
+    @Test fun missingDataCanBeRetried() {
+        local("има ли устав", text(R.string.yavora_no_data), "w39-yavora-44-no-data")
+        tap(text(R.string.action_retry))
+        until { brain.asked.toList() == listOf("има ли устав", "има ли устав") }
+    }
+
+    /** При отваряне се пита и сайтът: ЯВОРА отговаря от запазеното и без това новото не стига до нея. */
+    @Test fun openingRefreshesWhatItAnswersFrom() {
+        home()
+        compose.waitForIdle()
+        assertEquals(0, backend.count("/javora/quick-answers.json"))
+        enter()
+        until { backend.count("/javora/quick-answers.json") == 1 }
+    }
+
+    /** Разговорът е отворен през полунощ или приложението се връща след дни: вчерашното „е“ става „беше“. */
+    @Test fun answersFollowTheDate() {
+        open()
+        ask("кога е Коледа")
+        waitFor("Коледа — 25 декември 2026")
+        clock.advanceSeconds(3 * 24 * 3_600)
+        val scenario = ((compose as AndroidComposeTestRule<*, *>).activityRule as ActivityScenarioRule<*>).scenario
+        scenario.moveToState(Lifecycle.State.STARTED)
+        scenario.moveToState(Lifecycle.State.RESUMED)
+        waitFor("Коледа беше")
     }
 
     @Test fun showAllOpensTheSearchByItself() {

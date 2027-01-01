@@ -354,10 +354,12 @@ class YavoraServicesTest {
             assertNull(r.getHeader("X-Firebase-AppCheck"))
             assertEquals("1", r.getHeader("X-Yavora-App"))
         }
-        // Проверката кой е включен не носи токен, само го подготвя.
+        // Проверката кой е включен не носи токен и не кара Google да проверява телефона — това е отделно решение.
         server.enqueue(json("""{"ready":true}"""))
         runBlocking { ai.ready() }
         assertNull(server.takeRequest().getHeader("X-Firebase-AppCheck"))
+        assertEquals(0, warmed)
+        runBlocking { ai.prepare() }
         assertEquals(1, warmed)
     }
 

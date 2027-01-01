@@ -1,5 +1,6 @@
 package org.chyavorec.app.ui.screens.yavora
 
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
@@ -246,6 +247,80 @@ class YavoraControllerTest {
         assertIs<YavoraMessage.Local>(c.last)
         c.ask("Друг въпрос за групата")
         assertEquals(1, ai.sent.size)
+    }
+
+    /** Пълна памет: неприето съгласие не е съгласие, а неуспешното оттегляне не се обявява за успешно. */
+    @Test fun unsavedConsentSendsNothing() = runTest {
+        ai.reply = site
+        val c = controller()
+        c.ask(question)
+        c.askModel(question)
+        consent.full = true
+        c.accept(question)
+        assertTrue(ai.sent.isEmpty())
+        assertIs<YavoraPanel.Consent>(c.state.panel, "условията остават на екрана")
+        assertFalse(c.state.busy)
+        consent.full = false
+        c.accept(question)
+        assertEquals(1, ai.sent.size)
+        var withdrawn = 0
+        consent.full = true
+        c.withdrawConsent { withdrawn++ }
+        assertEquals(0, withdrawn)
+        assertEquals(YavoraRules.TERMS, consent.state.value.terms)
+        consent.full = false
+        c.withdrawConsent { withdrawn++ }
+        assertEquals(1, withdrawn)
+        assertNull(consent.state.value.terms)
+    }
+
+    /** Google проверява телефона само за човек, приел условията — не при всяко отваряне на ЯВОРА. */
+    @Test fun theAppIsCheckedOnlyAfterTheConsent() = runTest {
+        controller()
+        assertEquals(0, ai.prepared)
+        controller(ready = false, agreed = true)
+        assertEquals(0, ai.prepared, "изключен изкуствен интелект")
+        controller(agreed = true)
+        assertEquals(1, ai.prepared)
+    }
+
+    // ── „Спри“ ────────────────────────────────────────────────────────────
+
+    @Test fun stoppedRequestKeepsTheConversation() = runTest {
+        ai.hold = true
+        ai.reply = site
+        val c = controller(agreed = true)
+        c.draft = "недописано"
+        c.ask(question)
+        val late = ai.step!!
+        c.stop()
+        assertFalse(c.state.busy)
+        assertEquals(listOf("Question", "Local"), c.state.messages.map { it.javaClass.simpleName })
+        assertEquals("недописано", c.draft)
+        assertEquals(YavoraPanel.Offer(question, small = true), c.state.panel, "спреният въпрос може да се зададе пак")
+        // Закъснелите стъпка и отговор не променят нищо.
+        late(YavoraStep.WRITE)
+        ai.release()
+        assertFalse(c.state.busy)
+        assertEquals(2, c.state.messages.size)
+        c.askModel(question)
+        assertEquals(site, assertIs<YavoraMessage.Ai>(c.last).reply)
+    }
+
+    @Test fun stoppedSearchLetsTheNextQuestionIn() = runTest {
+        brain.gate = CompletableDeferred()
+        val c = controller()
+        c.ask(question)
+        assertTrue(c.state.searching)
+        assertFalse(c.ask("здравейте"))
+        c.stop()
+        assertFalse(c.state.busy)
+        assertNull(c.state.panel)
+        brain.gate = null
+        assertTrue(c.ask("здравейте"))
+        assertEquals(YavoraLocalAnswer.Greeting, assertIs<YavoraMessage.Local>(c.last).answer)
+        c.stop()
+        assertEquals(3, c.state.messages.size, "без вървящ отговор „Спри“ не прави нищо")
     }
 
     // ── Сам или с бутон ───────────────────────────────────────────────────

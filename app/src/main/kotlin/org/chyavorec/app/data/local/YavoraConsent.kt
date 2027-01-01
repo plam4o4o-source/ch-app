@@ -20,10 +20,11 @@ data class YavoraConsent(val terms: String? = null, val auto: Boolean = true, va
 interface YavoraConsentStore {
     val yavoraConsent: Flow<YavoraConsent>
 
-    suspend fun acceptYavoraTerms(terms: String, onlyBgGpt: Boolean = false)
+    /** @return записано ли е — без записано съгласие въпросът не тръгва. */
+    suspend fun acceptYavoraTerms(terms: String, onlyBgGpt: Boolean = false): Boolean
 
-    /** Оттегляне на съгласието (или нови условия на сървъра) и на избора „само BgGPT“; изборът за [YavoraConsent.auto] остава. */
-    suspend fun withdrawYavoraTerms()
+    /** Оттегляне на съгласието (или нови условия на сървъра) и на избора „само BgGPT“; изборът за [YavoraConsent.auto] остава. @return записано ли е. */
+    suspend fun withdrawYavoraTerms(): Boolean
 
     suspend fun setYavoraAuto(on: Boolean)
 }

@@ -491,7 +491,7 @@ private fun YavoraConsentItems(consent: YavoraConsent, onWithdrawn: () -> Unit) 
         headlineContent = { Text(stringResource(if (claude) R.string.settings_yavora_withdraw_both else R.string.settings_yavora_withdraw)) },
         supportingContent = { Text(stringResource(R.string.settings_yavora_withdraw_desc)) },
         leadingContent = { Icon(Icons.Outlined.Block, null) },
-        modifier = Modifier.clickable(role = Role.Button) { yavora.withdrawConsent(); onWithdrawn() },
+        modifier = Modifier.clickable(role = Role.Button) { yavora.withdrawConsent(onWithdrawn) },
         colors = settingsItemColors(),
     )
 }

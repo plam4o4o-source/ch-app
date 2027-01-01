@@ -35,6 +35,7 @@ import androidx.compose.foundation.text.input.clearText
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Send
 import androidx.compose.material.icons.outlined.AddComment
+import androidx.compose.material.icons.outlined.StopCircle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SuggestionChip
@@ -221,7 +222,7 @@ internal fun YavoraContent(
                     }
                 }
             }
-            InputBar(field, engine.maxQuestion, busy = ui.busy, onSend = ::send)
+            InputBar(field, engine.maxQuestion, busy = ui.busy, onSend = ::send, onStop = controller::stop)
             // Превключвателят — под полето, след приети условия; над отворената клавиатура мястото е за разговора.
             if (ui.ready && consent.agreed(ui.available.claude) && !isImeOpen()) AutoSwitch(engine, consent.auto, controller::setAuto)
             Spacer(Modifier.height(8.dp))
@@ -348,18 +349,18 @@ private fun HintChips(hints: List<String>, onAsk: (String) -> Unit, modifier: Mo
 
 /**
  * Полето за въпроса. Изпраща се с бутона, с „Изпрати“ на екранната клавиатура и с Enter на физическата.
- * Докато се отговаря, може да се пише следващият въпрос, но не и да се изпрати.
+ * Докато се отговаря, може да се пише следващият въпрос, но не и да се изпрати — на мястото на „Изпрати“ е „Спри“.
  */
 @Composable
-private fun InputBar(field: TextFieldState, maxLength: Int, busy: Boolean, onSend: () -> Unit) {
+private fun InputBar(field: TextFieldState, maxLength: Int, busy: Boolean, onSend: () -> Unit, onStop: () -> Unit) {
     val cs = MaterialTheme.colorScheme
     val label = stringResource(R.string.yavora_input_label)
-    val canSend = !busy && field.text.isNotBlank()
     TextField(
         state = field,
         placeholder = { Text(stringResource(R.string.yavora_input_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
         trailingIcon = {
-            AppIconButton(Icons.AutoMirrored.Outlined.Send, stringResource(R.string.action_send), onClick = onSend, enabled = canSend)
+            if (busy) AppIconButton(Icons.Outlined.StopCircle, stringResource(R.string.yavora_stop), onClick = onStop)
+            else AppIconButton(Icons.AutoMirrored.Outlined.Send, stringResource(R.string.action_send), onClick = onSend, enabled = field.text.isNotBlank())
         },
         inputTransformation = remember(maxLength) { limitedInput(maxLength, map = { if (it == '\n') ' ' else it }) },
         lineLimits = TextFieldLineLimits.MultiLine(1, INPUT_LINES),

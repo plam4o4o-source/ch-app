@@ -152,7 +152,12 @@ class YavoraController(
 
     /** Номерът на разговора: отговор от предишния се изхвърля. */
     @Volatile private var talk = 0
-    private var lastId = 0L
+
+    /**
+     * Номерата започват от часовника, а не от 1: след спрян процес екранът се възстановява с нов разговор и
+     * отметката под условията не бива да намери запомненото за някогашното съобщение със същия номер.
+     */
+    private var lastId = System.currentTimeMillis()
 
     // ── Кой е включен ─────────────────────────────────────────────────────
 
@@ -168,6 +173,7 @@ class YavoraController(
                 YavoraReady()
             }
             _ui.update { it.copy(available = on) }
+            if (on.any && consent.yavoraConsent.first().agreed(on.claude)) ai.prepare()
         }
     }
 
@@ -269,8 +275,8 @@ class YavoraController(
         // Приема се точно показаното — и ако междувременно на сървъра е включен друг.
         val shown = _ui.value.panel as? YavoraPanel.Consent ?: return
         start { my ->
-            consent.acceptYavoraTerms(shown.engine.terms, onlyBgGpt = shown.picked)
-            askAi(question, my, shown.engine, justAccepted = true)
+            // Незаписано съгласие (пълна памет) не е съгласие: нищо не тръгва и условията остават на екрана.
+            if (consent.acceptYavoraTerms(shown.engine.terms, onlyBgGpt = shown.picked)) askAi(question, my, shown.engine, justAccepted = true)
         }
     }
 
@@ -281,13 +287,26 @@ class YavoraController(
         scope.launch { consent.setYavoraAuto(on) }
     }
 
-    /** Оттегляне на съгласието от „Настройки“: и вървящото питане спира. */
-    fun withdrawConsent() {
+    /** Оттегляне на съгласието от „Настройки“: и вървящото питане спира. [onDone] — само ако наистина е записано. */
+    fun withdrawConsent(onDone: () -> Unit = {}) {
         if (_ui.value.step != null) {
             job?.cancel()
             _ui.update { it.copy(step = null) }
         }
-        scope.launch { consent.withdrawYavoraTerms() }
+        scope.launch { if (consent.withdrawYavoraTerms()) onDone() }
+    }
+
+    /**
+     * „Спри“: търсенето или питането се прекъсва (и заявката към сървъра), а разговорът остава. Спреният въпрос
+     * към изкуствения интелект може да се зададе пак с бутона под отговора.
+     */
+    fun stop() {
+        val now = _ui.value
+        if (!now.busy) return
+        job?.cancel()
+        job = null
+        val asked = if (now.step == null) null else now.messages.lastOrNull { it is YavoraMessage.Question } as? YavoraMessage.Question
+        _ui.update { it.copy(searching = false, step = null, panel = asked?.let { q -> YavoraPanel.Offer(q.text, small = true) }) }
     }
 
     private fun start(block: suspend (my: Int) -> Unit) {

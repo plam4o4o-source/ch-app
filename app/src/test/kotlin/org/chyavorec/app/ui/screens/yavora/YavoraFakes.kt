@@ -26,6 +26,7 @@ class FakeYavoraAi(@Volatile var on: Boolean = true, @Volatile var reply: Yavora
 
     val sent = CopyOnWriteArrayList<Sent>()
     @Volatile var checks = 0
+    @Volatile var prepared = 0
     /** Включен ли е и Claude ([on] е за BgGPT). */
     @Volatile var claude = false
     @Volatile var hold = false
@@ -36,6 +37,7 @@ class FakeYavoraAi(@Volatile var on: Boolean = true, @Volatile var reply: Yavora
     @Volatile private var gate = CompletableDeferred<Unit>()
 
     override suspend fun ready(): YavoraReady { checks++; return YavoraReady(bggpt = on, claude = claude) }
+    override suspend fun prepare() { prepared++ }
 
     override suspend fun ask(question: String, previous: List<String>, engine: YavoraEngine, onStep: (YavoraStep) -> Unit): YavoraAiReply {
         sent += Sent(question, previous, engine)
@@ -61,9 +63,12 @@ class FakeYavoraBrain(
     val asked = CopyOnWriteArrayList<String>()
     @Volatile var forgotten = 0
     @Volatile var error: Exception? = null
+    /** Данните още се зареждат — отговорът ги чака. */
+    @Volatile var gate: CompletableDeferred<Unit>? = null
 
     override suspend fun answer(question: String): YavoraLocalAnswer {
         asked += question
+        gate?.await()
         error?.let { throw it }
         return answers[question] ?: fallback(question)
     }
@@ -77,10 +82,17 @@ class FakeYavoraReports(@Volatile var result: YavoraReportResult = YavoraReportR
     override suspend fun send(report: YavoraReport): YavoraReportResult { sent += report; return result }
 }
 
+/** [full] — паметта на телефона е пълна: нищо не се записва. */
 class MemoryYavoraConsent(start: YavoraConsent = YavoraConsent()) : YavoraConsentStore {
     val state = MutableStateFlow(start)
+    @Volatile var full = false
     override val yavoraConsent get() = state
-    override suspend fun acceptYavoraTerms(terms: String, onlyBgGpt: Boolean) = state.update { it.copy(terms = terms, onlyBgGpt = onlyBgGpt) }
-    override suspend fun withdrawYavoraTerms() = state.update { it.copy(terms = null, onlyBgGpt = false) }
-    override suspend fun setYavoraAuto(on: Boolean) = state.update { it.copy(auto = on) }
+    override suspend fun acceptYavoraTerms(terms: String, onlyBgGpt: Boolean) = save { it.copy(terms = terms, onlyBgGpt = onlyBgGpt) }
+    override suspend fun withdrawYavoraTerms() = save { it.copy(terms = null, onlyBgGpt = false) }
+    override suspend fun setYavoraAuto(on: Boolean) { save { it.copy(auto = on) } }
+
+    private fun save(change: (YavoraConsent) -> YavoraConsent): Boolean {
+        if (!full) state.update(change)
+        return !full
+    }
 }

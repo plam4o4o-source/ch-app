@@ -39,8 +39,6 @@ class YavoraAiService(
     private val endpoint = baseUrl.trimEnd('/') + PATH
 
     override suspend fun ready(): YavoraReady = try {
-        // Екранът е отворен — токенът се подготвя, за да не чака първият въпрос.
-        attestation.warm()
         checking.get(endpoint) { r ->
             val o = if (r.code == 200) YavoraHttp.parse(YavoraHttp.bounded(r, MAX_READY_BYTES).readUtf8()) else null
             YavoraReady(bggpt = o?.flag("ready") == true, claude = o?.flag("claude") == true)
@@ -48,6 +46,8 @@ class YavoraAiService(
     } catch (_: IOException) {
         YavoraReady()
     }
+
+    override suspend fun prepare() = attestation.warm()
 
     /** [onStep] се вика в нишката на мрежата, в реда на стъпките, преди да се върне отговорът. */
     override suspend fun ask(question: String, previous: List<String>, engine: YavoraEngine, onStep: (YavoraStep) -> Unit): YavoraAiReply {
