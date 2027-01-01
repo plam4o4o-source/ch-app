@@ -337,6 +337,8 @@ class BookViewModel(private val inv: Long, private val container: org.chyavorec.
         val liveStatus: org.chyavorec.domain.model.BookStatus? = null,
         /** Кога читателят е заявил книгата от телефона (вж. [org.chyavorec.data.repository.LibraryRepository.heldAt]). */
         val heldAt: java.time.Instant? = null,
+        /** Заявката за книгата е на път. */
+        val holding: Boolean = false,
     ) {
         val loading: Boolean get() = !loaded && error == null
     }
@@ -414,12 +416,27 @@ class BookViewModel(private val inv: Long, private val container: org.chyavorec.
         }
     }
 
-    fun placeHold() = viewModelScope.launch {
-        if (ui.value.heldAt != null) return@launch
-        val r = container.libraryRepository.placeHold(inv)
-        // Успех — бутонът става „Заявена“ (и остава такъв при следващо отваряне).
-        if (r is Outcome.Success) ui.update { it.copy(heldAt = container.libraryRepository.heldAt(inv) ?: container.clock.now()) }
-        holdResult.value = r
+    /** Второ докосване, докато заявката тече, не праща втора: отказът ѝ би покрил успеха на първата. */
+    fun placeHold() {
+        var started = false
+        ui.update { u ->
+            started = u.heldAt == null && !u.holding
+            if (started) u.copy(holding = true) else u
+        }
+        if (!started) return
+        viewModelScope.launch {
+            try {
+                val r = container.libraryRepository.placeHold(inv)
+                // Успех — бутонът става „Заявена“ (и остава такъв при следващо отваряне).
+                if (r is Outcome.Success) {
+                    val at = container.libraryRepository.heldAt(inv) ?: container.clock.now()
+                    ui.update { it.copy(heldAt = at) }
+                }
+                holdResult.value = r
+            } finally {
+                ui.update { it.copy(holding = false) }
+            }
+        }
     }
 
     fun loadContacts() {

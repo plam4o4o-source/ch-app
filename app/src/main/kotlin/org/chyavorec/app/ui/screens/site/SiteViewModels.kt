@@ -27,7 +27,8 @@ class LinksViewModel(private val repo: SiteRepository) : ViewModel(), RefreshOnR
     init { refresh(false) }
     fun refresh(force: Boolean = true) = viewModelScope.launch {
         _state.update { it.startRefresh() }
-        _state.update { it.with(repo.links(force)) }
+        val r = repo.links(force)
+        _state.update { it.with(r) }
     }
 
     override val reconnectState: ScreenState<*> get() = _state.value
@@ -40,7 +41,8 @@ class PageViewModel(private val url: String, private val repo: SiteRepository) :
     init { refresh(false) }
     fun refresh(force: Boolean = true) = viewModelScope.launch {
         _state.update { it.startRefresh() }
-        _state.update { it.with(repo.page(url, force)) }
+        val r = repo.page(url, force)
+        _state.update { it.with(r) }
     }
 
     override val reconnectState: ScreenState<*> get() = _state.value
@@ -57,7 +59,8 @@ class AboutStoryViewModel(private val loader: AboutStoryLoader) : ViewModel(), R
     init { refresh(false) }
     fun refresh(force: Boolean = true) = viewModelScope.launch {
         _state.update { it.startRefresh() }
-        _state.update { it.with(loader.load(force)) }
+        val r = loader.load(force)
+        _state.update { it.with(r) }
     }
 
     override val reconnectState: ScreenState<*> get() = _state.value
@@ -128,7 +131,8 @@ class DocumentsViewModel(
     init { refresh(false) }
     fun refresh(force: Boolean = true) = viewModelScope.launch {
         _state.update { it.startRefresh() }
-        _state.update { it.with(repo.documents(force)) }
+        val r = repo.documents(force)
+        _state.update { it.with(r) }
     }
 
     override val reconnectState: ScreenState<*> get() = _state.value

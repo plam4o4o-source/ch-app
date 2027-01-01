@@ -83,7 +83,8 @@ class EventsViewModel(
 
     fun refresh(force: Boolean = true) = viewModelScope.launch {
         load.update { it.startRefresh() }
-        load.update { it.with(repo.events(force)) }
+        val r = repo.events(force)
+        load.update { it.with(r) }
     }
 
     override val reconnectState: ScreenState<*> get() = load.value

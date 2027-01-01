@@ -1071,7 +1071,7 @@ private fun BookScreenContent(inv: Long, onBack: () -> Unit, navigate: (String) 
                         val fresh = rememberSaveable(b.inv) { ui.heldAt?.let { holdIsFresh(it, container.clock.now()) } ?: false }
                         HeldNotice(ui.heldAt?.let { Formatters.millisDate(context, it.toEpochMilli()) } ?: "—", primaryModifier, play = fresh)
                     }
-                    BookPrimaryAction.HOLD -> AppButton(onClick = { vm.placeHold() }, modifier = primaryModifier, prominent = true) {
+                    BookPrimaryAction.HOLD -> AppButton(onClick = { vm.placeHold() }, modifier = primaryModifier, enabled = !ui.holding, prominent = true) {
                         ButtonIcon(Icons.Outlined.BookmarkAdd); Text(stringResource(R.string.book_hold))
                     }
                     BookPrimaryAction.WANT_TO_READ -> BookWantToReadButton(b, snackbar, primaryModifier)

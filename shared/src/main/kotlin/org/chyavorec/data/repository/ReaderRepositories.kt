@@ -16,6 +16,7 @@ import org.chyavorec.core.AppError
 import org.chyavorec.core.Diagnostics
 import org.chyavorec.core.Outcome
 import org.chyavorec.core.Synced
+import org.chyavorec.core.logFailure
 import org.chyavorec.data.invlib.UnavailableInvLibServices
 import org.chyavorec.domain.model.HistoryItem
 import org.chyavorec.domain.model.Loan
@@ -124,7 +125,9 @@ class LibraryRepository(
 
     private suspend fun rememberHold(inv: Long) = holdsLock.withLock {
         val updated = readHolds() + (inv to holdsClock.now().toEpochMilli())
-        holdsCache.write(KEY_HOLDS, cacheJson.encodeToString(holdsSerializer, updated))
+        // Библиотеката вече е приела заявката: пълна памет на телефона не я прави неуспешна.
+        runCatching { holdsCache.write(KEY_HOLDS, cacheJson.encodeToString(holdsSerializer, updated)) }.logFailure("reader.holds")
+        Unit
     }
 
     /** История на четенето — шифрован кеш (10 минути без мрежа), изтрива се при изход. */

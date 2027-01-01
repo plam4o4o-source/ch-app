@@ -21,6 +21,7 @@ import org.chyavorec.domain.model.ReaderProfile
 import org.chyavorec.domain.model.RenewResult
 import org.chyavorec.domain.model.ServiceCapabilities
 import org.chyavorec.domain.repository.InMemoryPayloadCache
+import org.chyavorec.domain.repository.PayloadCache
 import org.chyavorec.domain.repository.SessionStore
 import org.chyavorec.domain.service.AuthenticationService
 import org.chyavorec.domain.service.ReaderService
@@ -114,6 +115,16 @@ class LoanRenewTest {
         assertEquals(clock.now().minusSeconds(6 * 24 * 3600L), s.library.heldAt(5))
         clock.advanceSeconds(2 * 24 * 3600L)
         assertNull(s.library.heldAt(5), "след седмица библиотеката вече не пази книгата")
+    }
+
+    /** Библиотеката е приела заявката, а телефонът няма място да я запомни: успехът си остава успех. */
+    @Test fun acceptedHoldIsASuccessEvenWithAFullDisk() = runTest {
+        val s = Setup()
+        s.auth.restore()
+        val full = object : PayloadCache by s.cache {
+            override suspend fun write(key: String, text: String): Unit = throw java.io.IOException("No space left on device")
+        }
+        assertEquals(Outcome.Success(Unit), LibraryRepository(s.reader, s.auth, full, clock).placeHold(5))
     }
 
     @Test fun successMarksOnlyThatLoanPendingInCache() = runTest {

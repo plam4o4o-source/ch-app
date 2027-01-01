@@ -141,7 +141,8 @@ class TimelineViewModel(private val repo: TimelineRepository) : ViewModel(), Ref
     fun refresh(force: Boolean = true) {
         viewModelScope.launch {
             _state.update { it.startRefresh() }
-            _state.update { it.with(repo.timeline(force)) }
+            val r = repo.timeline(force)
+            _state.update { it.with(r) }
         }
     }
 

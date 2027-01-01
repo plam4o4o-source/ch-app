@@ -636,6 +636,7 @@ class MembershipViewModel(private val c: AppContainer) : ViewModel() {
                 }
             }
         }
-        _state.update { it.with(c.membershipRepository.membership(force)) }
+        val r = c.membershipRepository.membership(force)
+        _state.update { it.with(r) }
     }
 }

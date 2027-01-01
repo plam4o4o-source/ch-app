@@ -34,7 +34,8 @@ class NewspaperListViewModel(private val repo: SiteRepository) : ViewModel(), Re
     fun refresh(force: Boolean = true) {
         viewModelScope.launch {
             _state.update { it.startRefresh() }
-            _state.update { s -> s.with(repo.documents(force).let { r -> if (r is Outcome.Success) Outcome.Success(r.value.map { list -> articles(list) }) else r }) }
+            val r = repo.documents(force).let { r -> if (r is Outcome.Success) Outcome.Success(r.value.map { list -> articles(list) }) else r }
+            _state.update { it.with(r) }
         }
     }
 

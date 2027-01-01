@@ -1,5 +1,6 @@
 package org.chyavorec.app.ui
 
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -244,6 +245,33 @@ class ViewModelTest {
         assertEquals(listOf("2", "1"), vm.ui.value.visible.map { it.id })
         assertTrue(states.none { it.state.refreshing }, "индикаторът за дърпане не се показва")
         job.cancel()
+    }
+
+    /** Две бързи „Опитай отново“: второто се присъединява към заявката, а не пуска още една след нея. */
+    @Test fun twoQuickRetriesAreOneRequest() = runTest(dispatcher) {
+        val article = NewsArticle("1", "Концерт", "https://chyavorec.org/news/1")
+        var asked = 0
+        var answer = CompletableDeferred(Unit)
+        val service = object : NewsService {
+            override suspend fun fetchLatest() = Outcome.Success(listOf(article))
+            override suspend fun fetchArticle(article: NewsArticle): Outcome<ArticleDetail> {
+                asked++
+                answer.await()
+                return Outcome.Success(ArticleDetail(article, emptyList(), emptyList()))
+            }
+        }
+        val repo = NewsRepository(service, InMemoryPayloadCache(), clock, dispatcher)
+        repo.latest(force = true)
+        val vm = ArticleViewModel("1", repo, InMemoryFavoritesDao(), clock)
+        advanceUntilIdle()
+        asked = 0
+        answer = CompletableDeferred()
+        vm.load(); vm.load()
+        advanceUntilIdle()
+        answer.complete(Unit)
+        advanceUntilIdle()
+        assertEquals(1, asked)
+        assertTrue(!vm.state.value.refreshing && vm.state.value.data != null)
     }
 
     /** Звездата на новина, отворена по адрес (App Link), е същата като от списъка/известието. */

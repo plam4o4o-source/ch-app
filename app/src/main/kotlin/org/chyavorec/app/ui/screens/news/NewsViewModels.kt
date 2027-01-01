@@ -212,7 +212,8 @@ class ArticleViewModel(
         if (_state.value.data == null) {
             _state.value = ScreenState(ArticleDetail(a, a.contentBlocks, listOfNotNull(a.imageUrl), ArticleDetail.altsOf(a.contentBlocks)), loading = true)
         }
-        _state.update { it.with(repo.article(a, force)).let { s -> if (s.data == null) s.copy(data = it.data) else s } }
+        val r = repo.article(a, force)
+        _state.update { it.with(r).let { s -> if (s.data == null) s.copy(data = it.data) else s } }
     }
 
     private suspend fun favoriteFallback(): NewsArticle? =
