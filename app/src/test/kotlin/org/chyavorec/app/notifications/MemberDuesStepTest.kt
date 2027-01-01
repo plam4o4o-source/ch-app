@@ -62,14 +62,14 @@ class MemberDuesStepTest {
         s.setTomorrowReminder(false)
         s.setWeeklyDigest(false, 0, 0)
         s.setNotifyMemberDues(true)
-        s.setMemberDuesReminded(2026, 0)
+        for (member in listOf("7", "8")) s.setMemberDuesReminded(2026, member, 0)
         app.container.memberCardRepository.logout()
     }
 
     @After fun tearDown() = backend.shutdown()
 
     private fun signIn() = runBlocking {
-        assertIs<Outcome.Success<Unit>>(app.container.memberCardRepository.login("7", FakeMemberBridge.PIN))
+        assertIs<Outcome.Success<Unit>>(app.container.memberCardRepository.login(bridge.memberNumber, FakeMemberBridge.PIN))
     }
 
     private fun run(): ListenableWorker.Result = runBlocking { TestListenableWorkerBuilder<PeriodicSyncWorker>(app).build().doWork() }
@@ -86,7 +86,7 @@ class MemberDuesStepTest {
         // Членството е лично — на заключен екран общ текст.
         assertEquals(Notification.VISIBILITY_PRIVATE, n.visibility)
         assertEquals(app.getString(R.string.notif_public_member), n.publicVersion.extras.getString(Notification.EXTRA_TITLE))
-        assertEquals(1, app.container.settings.memberDuesReminded(2026))
+        assertEquals(1, app.container.settings.memberDuesReminded(2026, "7"))
 
         // Същия ден и до 19-и — не повече (и без заявки към моста).
         nm.cancelAll()
@@ -104,7 +104,28 @@ class MemberDuesStepTest {
         container(at("2026-12-28"))
         run()
         assertTrue(shown().isEmpty())
-        assertEquals(2, app.container.settings.memberDuesReminded(2026))
+        assertEquals(2, app.container.settings.memberDuesReminded(2026, "7"))
+    }
+
+    /** Общ телефон: напомнянето до единия член не мести напомнянето до другия — и не се повтаря, когато първият се върне. */
+    @Test fun everyMemberOfTheSamePhoneIsReminded() = runBlocking<Unit> {
+        signIn()
+        run()
+        assertEquals(1, shown().size)
+        app.container.memberCardRepository.logout()
+        nm.cancelAll()
+
+        bridge.memberNumber = "8"
+        signIn()
+        run()
+        assertEquals(1, shown().size, "вторият член също дължи внос")
+        app.container.memberCardRepository.logout()
+        nm.cancelAll()
+
+        bridge.memberNumber = "7"
+        signIn()
+        run()
+        assertTrue(shown().isEmpty(), "първият вече е видял своето")
     }
 
     @Test fun paidDuesNoReminder() = runBlocking<Unit> {
@@ -159,7 +180,7 @@ class MemberDuesStepTest {
         container(at("2026-12-05", "22:30"))
         run()
         assertTrue(shown().isEmpty())
-        assertEquals(0, app.container.settings.memberDuesReminded(2026))
+        assertEquals(0, app.container.settings.memberDuesReminded(2026, "7"))
         container(at("2026-12-06", "09:00"))
         run()
         assertEquals(1, shown().size)

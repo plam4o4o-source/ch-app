@@ -11,7 +11,7 @@ import org.chyavorec.domain.model.LoanReminderPlan
 /**
  * Напомнянето за членския внос на читалището — стъпка на фоновата задача ([PeriodicSyncWorker]).
  * Срокът за година Г е 31.12.Г: от 1 декември, ако вносът за годината не е платен — едно известие,
- * и още едно от 20 декември, ако пак не е ([DuesReminder]). Най-много две на година.
+ * и още едно от 20 декември, ако пак не е ([DuesReminder]). Най-много две на година за член.
  *
  * Само за член с вход, при включена настройка и разрешени известия; не нощем (опитва се при
  * следващото пускане). Мостът се пита само ако днес изобщо може да се дължи напомняне и вносът за
@@ -23,17 +23,17 @@ object MemberDuesStep {
         val today = c.clock.today()
         val step = DuesReminder.stepFor(today)
         if (step == 0) return
-        val sent = c.settings.memberDuesReminded(today.year)
-        if (sent >= step) return
         if (LoanReminderPlan.isQuiet(c.clock.now(), c.clock.zone())) return
         val repo = c.memberCardRepository
-        repo.ensureLoaded() ?: return
+        val member = repo.ensureLoaded()?.memberNumber ?: return
+        val sent = c.settings.memberDuesReminded(today.year, member)
+        if (sent >= step) return
         // Вече е видян платен за годината — мостът не се пита отново до края ѝ.
         if (repo.duesSettled(today.year)) return
         val dues = (repo.dues() as? Outcome.Success)?.value ?: return
         val due = DuesReminder.due(dues, today, sent) ?: return
         // Първо се записва, после се показва: рестарт по средата не повтаря известието.
-        c.settings.setMemberDuesReminded(today.year, due)
+        c.settings.setMemberDuesReminded(today.year, member, due)
         Notifier.show(
             context, Channel.MEMBER_DUES, NotificationIds.MEMBER_DUES,
             context.getString(R.string.notif_member_dues_title, dues.year),

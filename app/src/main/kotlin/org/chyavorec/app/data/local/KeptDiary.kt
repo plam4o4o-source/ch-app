@@ -16,10 +16,12 @@ object KeptDiary {
     fun hasEntries(entries: List<ReadingDiaryEntity>): Boolean = entries.any { it.rating > 0 || it.note.isNotBlank() }
 
     /** Отпечатък на читателя за [SettingsStore.keptDiaryOwner] — номерът му не се пази в настройките. */
-    fun ownerKey(readerId: String): String =
-        MessageDigest.getInstance("SHA-256").digest(("kept-diary:" + readerId).toByteArray())
-            .joinToString("") { "%02x".format(it) }
+    fun ownerKey(readerId: String): String = fingerprint("kept-diary", readerId)
 
     /** При вход: дневникът е оставен от друг читател ([keptOwner]) — трие се. */
     fun clearOnSignIn(keptOwner: String?, readerId: String): Boolean = keptOwner != null && keptOwner != ownerKey(readerId)
 }
+
+/** SHA-256 отпечатък на [id] за едно нещо в настройките ([purpose]): познава се чие е, без да се пази самият номер. */
+internal fun fingerprint(purpose: String, id: String): String =
+    MessageDigest.getInstance("SHA-256").digest("$purpose:$id".toByteArray()).joinToString("") { "%02x".format(it) }

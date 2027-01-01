@@ -374,14 +374,12 @@ class SettingsStore(
     suspend fun setCardExpiryReminded(sent: org.chyavorec.domain.model.CardExpiryReminder.Sent) =
         store.edit { it[Keys.cardExpiryReminded] = sent.encode() }
 
-    /** Колко напомняния за членския внос са показани за [year] (за друга година — 0). */
-    suspend fun memberDuesReminded(year: Int): Int {
-        val raw = store.data.first()[Keys.memberDuesReminded] ?: return 0
-        val (y, n) = raw.split(':').let { it.getOrNull(0)?.toIntOrNull() to it.getOrNull(1)?.toIntOrNull() }
-        return if (y == year) (n ?: 0).coerceAtLeast(0) else 0
-    }
+    /** Колко напомняния за членския внос за [year] е видял членът с номер [member] на този телефон. */
+    suspend fun memberDuesReminded(year: Int, member: String): Int =
+        DuesReminded.count(store.data.first()[Keys.memberDuesReminded], year, member)
 
-    suspend fun setMemberDuesReminded(year: Int, count: Int) = store.edit { it[Keys.memberDuesReminded] = "$year:$count" }
+    suspend fun setMemberDuesReminded(year: Int, member: String, count: Int) =
+        store.edit { it[Keys.memberDuesReminded] = DuesReminded.with(it[Keys.memberDuesReminded], year, member, count) }
     suspend fun setLastNewsId(id: String) = store.edit { it[Keys.lastNewsId] = id }
 
     /** Видените новини (най-новите първи, [org.chyavorec.domain.model.NewArticles]); `null` — още няма такъв списък. */

@@ -13,6 +13,8 @@ import okhttp3.mockwebserver.RecordedRequest
  * (тогава телефонът проверява сам с ключовете от тестовия вектор на моста — публичен тестов материал).
  */
 class FakeMemberBridge(private val prefix: String = MEMBERS) {
+    /** Кой член има вход (с [PIN]). */
+    @Volatile var memberNumber = "7"
     @Volatile var validAccess = ""
     @Volatile var refreshAllowed = true
     @Volatile var duesStatus = "unpaid"
@@ -29,10 +31,10 @@ class FakeMemberBridge(private val prefix: String = MEMBERS) {
     private fun tokens(): MockResponse {
         seq++
         validAccess = "a$seq"
-        return MockResponse().setBody("""{"accessToken":"a$seq","refreshToken":"r$seq","expiresIn":3600,"memberNumber":"7"}""")
+        return MockResponse().setBody("""{"accessToken":"a$seq","refreshToken":"r$seq","expiresIn":3600,"memberNumber":"$memberNumber"}""")
     }
 
-    fun card(): String = """{"organization":"НЧ „Васил Левски – 1922“","memberNumber":"7","fullName":"Мария Петрова Иванова",
+    fun card(): String = """{"organization":"НЧ „Васил Левски – 1922“","memberNumber":"$memberNumber","fullName":"Мария Петрова Иванова",
         "kind":"regular","kindText":"Действителен член","since":"2019-02-01","status":"active","statusText":"Активно членство",
         "duesYear":$duesYear,"duesStatus":"${if (duesStatus == "paid") "paid" else "unpaid"}",
         "qr":{"payload":"$LIVE_QR","expiresAt":"$qrExpiresAt"},${if (withPass) """"pass":{"payload":"$PASS_QR","expiresAt":"$passExpiresAt"},""" else ""}
@@ -98,7 +100,7 @@ class FakeMemberBridge(private val prefix: String = MEMBERS) {
         return when {
             "\"memberNumber\":\"503\"" in body -> MockResponse().setResponseCode(503).setBody("""{"error":"not_configured"}""")
             "\"pin\":\"111111\"" in body -> MockResponse().setResponseCode(429).setHeader("Retry-After", "840").setBody("""{"error":"rate_limited"}""")
-            "\"memberNumber\":\"7\"" in body && "\"pin\":\"482915\"" in body -> tokens()
+            "\"memberNumber\":\"$memberNumber\"" in body && "\"pin\":\"482915\"" in body -> tokens()
             else -> MockResponse().setResponseCode(401).setBody("""{"error":"invalid_credentials"}""")
         }
     }
