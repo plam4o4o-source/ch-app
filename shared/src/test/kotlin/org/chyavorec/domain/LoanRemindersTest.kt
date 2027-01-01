@@ -121,7 +121,10 @@ class LoanRemindersTest {
         val entries = LoanReminderTimes.decode(times)
         assertEquals(listOf("L|1", "L|1"), entries.map { it.loanId })
         assertEquals(setOf(BEFORE to sofia(due.minusDays(2), 10), DUE_DAY to sofia(due, 10)), entries.map { it.kind to Instant.ofEpochMilli(it.at) }.toSet())
-        assertEquals(sofia(due.minusDays(2), 10).toEpochMilli(), LoanReminderTimes.next(entries, now))
+        assertEquals(sofia(due.minusDays(2), 10).toEpochMilli(), LoanReminderTimes.next(entries, emptySet(), now))
+        // Показано по-рано същия ден — същият час не се чака пак.
+        val shown = setOf(LoanNotificationLog.entry("L|1", due, BEFORE.name, due.minusDays(2)))
+        assertEquals(sofia(due, 10).toEpochMilli(), LoanReminderTimes.next(entries, shown, sofia(due.minusDays(2), 8)))
         // „2 дни преди“ е минало — остава само денят на срока; на следващия ден — нищо.
         assertEquals(listOf(DUE_DAY), LoanReminderTimes.decode(LoanReminderTimes.of(listOf(loan("L2", due)), sofia(due, 12))).map { it.kind })
         assertTrue(LoanReminderTimes.of(listOf(loan("L2", due)), sofia(due.plusDays(1), 9)).isEmpty())
@@ -138,7 +141,7 @@ class LoanRemindersTest {
         assertTrue(due(sofia(day, 21)).isEmpty(), "нощем — не")
         assertTrue(due(sofia(day.plusDays(1), 10)).isEmpty(), "само в своя ден")
         assertTrue(due(sofia(day, 10), log = setOf(LoanNotificationLog.entry("L1", this.due, BEFORE.name, day))).isEmpty(), "вече показано")
-        // Една възможност на ден (стар Android): от 8:00, без да се чака часът — но не нощем и не друг ден.
+        // Една аларма на ден (отдавна неотваряно приложение): от 8:00, без да се чака часът — но не нощем и не друг ден.
         assertEquals(listOf(BEFORE), due(sofia(day, 8), early = true))
         assertTrue(due(sofia(day, 7, 59), early = true).isEmpty())
         assertTrue(due(sofia(day.minusDays(1), 12), early = true).isEmpty())

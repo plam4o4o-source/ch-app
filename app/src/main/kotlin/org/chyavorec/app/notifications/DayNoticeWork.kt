@@ -55,7 +55,8 @@ object DayNoticeWork {
     /** Едно по едно: алармата буди процеса, а той и сам преглежда плана. */
     private val lock = Mutex()
 
-    suspend fun run(context: Context, c: AppContainer, zone: ZoneId = ZoneId.systemDefault()) = lock.withLock {
+    /** [early] — вика я единствената за деня аларма ([StandbyBucket.oneAlarmADay]): излязла преди 8:00, показва без звук. */
+    suspend fun run(context: Context, c: AppContainer, zone: ZoneId = ZoneId.systemDefault(), early: Boolean = false) = lock.withLock {
         val app = context.applicationContext
         val prefs = c.settings.current().dayNotice
         if (!prefs.enabled || !allowed(app)) {
@@ -67,10 +68,12 @@ object DayNoticeWork {
         val site = cachedSite(c)
         val now = c.clock.now()
         val has: (LocalDate) -> Boolean = { DayNotices.on(it, site, prefs) != null }
-        val due = DayNoticePlan.due(now, zone, c.settings.dayNoticePlanned(), c.settings.dayNoticeShown(), has)
+        val due = DayNoticePlan.due(now, zone, c.settings.dayNoticePlanned(), c.settings.dayNoticeShown(), has, early)
         // Първо записът, после известието — прекъсване не го повтаря.
         if (due != null && c.settings.claimDayNotice(due)) {
-            DayNotices.on(due, site, prefs)?.let { show(app, it, DayNoticePlan.millisLeft(now, zone)) }
+            DayNotices.on(due, site, prefs)?.let {
+                show(app, it, DayNoticePlan.millisLeft(now, zone), silent = now < DayNoticePlan.instantOf(due, zone))
+            }
         }
         val next = DayNoticePlan.next(now, zone, c.settings.dayNoticeShown(), has)
         schedule(app, next?.let { DayNoticePlan.instantOf(it, zone).plusMillis(MARGIN_MS) }, now)
@@ -115,7 +118,7 @@ object DayNoticeWork {
     )
 
     /** Докосването и „За празника“ отварят листа за деня, „Изпрати честитка“ — редактора ѝ; и двете — с датата. */
-    internal suspend fun show(context: Context, notice: DayNotice, millisLeft: Long) {
+    internal suspend fun show(context: Context, notice: DayNotice, millisLeft: Long, silent: Boolean = false) {
         val text = AppLanguage.localized(context)
         val english = !Formatters.isBulgarian(text)
         val about = when {
@@ -137,6 +140,7 @@ object DayNoticeWork {
             ),
             art = runCatching { DayNoticeArt.bitmap(text, notice) }.logFailure("day-notice.art").getOrNull(),
             timeoutAfter = millisLeft,
+            silent = silent,
         )
     }
 
@@ -185,16 +189,18 @@ class DayNoticeReceiver : BroadcastReceiver() {
         if (intent.action !in ACTIONS) return
         val app = context.applicationContext
         val c = (app as? AppContainerOwner)?.appContainer ?: return
+        // Единствената аларма за деня носи всичко за него, която и от двете да е.
+        val only = intent.action in ALARMS && StandbyBucket.oneAlarmADay(app)
         inWidgetScope {
-            if (intent.action != ReminderAlarm.ACTION) runCatching { DayNoticeWork.run(app, c) }.logFailure("day-notice")
-            runCatching { ReminderAlarm.run(app, c, intent.getBooleanExtra(ReminderAlarm.EXTRA_AGAIN, false)) }.logFailure("reminder")
+            if (only || intent.action != ReminderAlarm.ACTION) runCatching { DayNoticeWork.run(app, c, early = only) }.logFailure("day-notice")
+            runCatching { ReminderAlarm.run(app, c, intent.getBooleanExtra(ReminderAlarm.EXTRA_AGAIN, false), early = only) }.logFailure("reminder")
         }
     }
 
     private companion object {
-        val ACTIONS = setOf(
-            DayNoticeWork.ACTION_ALARM, ReminderAlarm.ACTION, Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_TIME_CHANGED,
-            Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_MY_PACKAGE_REPLACED,
+        val ALARMS = setOf(DayNoticeWork.ACTION_ALARM, ReminderAlarm.ACTION)
+        val ACTIONS = ALARMS + setOf(
+            Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_MY_PACKAGE_REPLACED,
         )
     }
 }

@@ -47,12 +47,14 @@ object ReminderAlarm {
 
     private val lock = Mutex()
 
-    /** Показва дължимото сега и поставя алармата за следващото. */
-    suspend fun run(context: Context, c: AppContainer, again: Boolean = false) = lock.withLock {
+    /**
+     * Показва дължимото сега и поставя алармата за следващото. [early] — вика я единствената за деня аларма
+     * ([StandbyBucket.oneAlarmADay]), напр. утринната за празник: излиза всичко за днес — по-рано е по-добре от никога.
+     */
+    suspend fun run(context: Context, c: AppContainer, again: Boolean = false, early: Boolean = false) = lock.withLock {
         val app = context.applicationContext
         var unreadable = false
         if (Notifier.canNotify(app)) {
-            val early = oneAlarmADay(app)
             step("loans") { unreadable = !loans(app, c, early) }
             step("bells") { bells(app, c, early) }
             step("morning") {
@@ -85,7 +87,7 @@ object ReminderAlarm {
         val now = c.clock.now()
         val at = if (!Notifier.canNotify(context)) null else listOfNotNull(
             againAfter?.let { now.toEpochMilli() + it },
-            LoanReminderTimes.next(LoanReminderTimes.decode(c.settings.loanReminderTimes().orEmpty()), now),
+            LoanReminderTimes.next(LoanReminderTimes.decode(c.settings.loanReminderTimes().orEmpty()), c.settings.loanNotificationLog(), now),
             orNull("bells") { c.database.reminders().all().map { it.remindAtMillis }.filter { it > now.toEpochMilli() }.minOrNull() },
             if (c.settings.morningSync()) nextMorning(now) else null,
         ).minOrNull()
@@ -113,13 +115,6 @@ object ReminderAlarm {
         return now.atZone(zone).toLocalDate().plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli() - 1
     }
 
-    /**
-     * Android 11–13 дават на отдавна неотваряно приложение една аларма на ден — в празник тя е утринната в 8:00. Тогава
-     * всичко за днес излиза с нея: два часа по-рано е по-добре от никога. От Android 14 ограничението го няма.
-     */
-    private fun oneAlarmADay(context: Context): Boolean =
-        Build.VERSION.SDK_INT in Build.VERSION_CODES.R..Build.VERSION_CODES.TIRAMISU && StandbyBucket.isRestricted(context)
-
     private fun pending(context: Context, requestCode: Int, again: Boolean): PendingIntent = PendingIntent.getBroadcast(
         context, requestCode, Intent(context, DayNoticeReceiver::class.java).setAction(ACTION).putExtra(EXTRA_AGAIN, again),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
@@ -143,8 +138,11 @@ internal object StandbyBucket {
     /** Не е отваряно от поне два дни: няколко задачи на ден, понякога само нощем. */
     fun isRare(context: Context): Boolean = of(context) >= RARE
 
-    /** Не е отваряно от поне осем дни (Android 11+). */
-    fun isRestricted(context: Context): Boolean = of(context) >= RESTRICTED
+    /**
+     * Не е отваряно от поне осем дни (Android 11+): системата дава една аларма на 24 часа. Важи и за тези, които излизат
+     * в Doze — неточните ([setWakeAlarm]) не са изключение в нито една версия (вижда се в emulator-check.yml, bell.py).
+     */
+    fun oneAlarmADay(context: Context): Boolean = of(context) >= RESTRICTED
 
     private const val RARE = 40
     private const val RESTRICTED = 45

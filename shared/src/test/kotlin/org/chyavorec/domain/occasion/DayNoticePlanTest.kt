@@ -17,8 +17,8 @@ class DayNoticePlanTest {
     private fun d(s: String) = LocalDate.parse(s)
     private fun at(s: String, zone: ZoneId = sofia): Instant = LocalDateTime.parse(s).atZone(zone).toInstant()
     private fun next(s: String, zone: ZoneId = sofia, shown: Set<LocalDate> = emptySet()) = DayNoticePlan.next(at(s, zone), zone, shown, has)
-    private fun due(s: String, planned: String?, shown: Set<LocalDate> = emptySet()) =
-        DayNoticePlan.due(at(s), sofia, planned?.let(::d), shown, has)
+    private fun due(s: String, planned: String?, shown: Set<LocalDate> = emptySet(), early: Boolean = false) =
+        DayNoticePlan.due(at(s), sofia, planned?.let(::d), shown, has, early)
 
     @Test fun nextIsTheFirstDayWithANotice() {
         assertEquals(d("2026-12-25"), next("2026-12-25T07:59:59"))
@@ -51,6 +51,15 @@ class DayNoticePlanTest {
         assertNull(due("2026-12-25T09:00:00", "2026-12-25", setOf(d("2026-12-25"))))
         assertNull(due("2026-12-25T15:00:00", null))
         assertNull(due("2026-12-25T15:00:00", "2026-12-26"))
+    }
+
+    /** Единствената аларма за деня може да излезе до час по-рано; друго не се мени. */
+    @Test fun theOnlyAlarmOfTheDayMayComeAnHourEarlier() {
+        assertNull(due("2026-12-25T06:59:59", "2026-12-25", early = true))
+        assertEquals(d("2026-12-25"), due("2026-12-25T07:00:00", "2026-12-25", early = true))
+        assertNull(due("2026-12-25T20:00:00", "2026-12-25", early = true))
+        assertNull(due("2026-12-25T07:30:00", "2026-12-25", setOf(d("2026-12-25")), early = true))
+        assertNull(due("2026-12-25T07:30:00", null, early = true))
     }
 
     /** Година напред, с рестарти по всяко време: всяка дата с повод — точно веднъж. */

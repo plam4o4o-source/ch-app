@@ -191,8 +191,8 @@ class ReminderAlarmTest {
         assertEquals(emptySet(), c.settings.loanReminderTimes())
     }
 
-    /** Изпуснатото в Android 11–13 на отдавна неотваряно приложение: утринната аларма е единствената за деня. */
-    @Test @Config(sdk = [30])
+    /** Отдавна неотваряно приложение: системата дава една аларма на денонощие — в празник това е утринната. */
+    @Test @Config(sdk = [30, 36])
     fun theOnlyAlarmOfTheDayShowsEverythingForToday() = runBlocking<Unit> {
         borrow()
         awaitAlarm("2026-10-18T10:00:00")
@@ -203,6 +203,39 @@ class ReminderAlarmTest {
         bucket(45)
         fireAlarm(DayNoticeWork.ACTION_ALARM)
         await("напомнянето с утринната аларма") { loanNotices().size == 1 }
+    }
+
+    @Test @Config(sdk = [30, 36])
+    fun theOnlyAlarmOfTheDayBringsTheEveningBellToo() = runBlocking<Unit> {
+        bell()
+        awaitAlarm("2026-10-16T18:00:00")
+        bucket(45)
+        // Предния ден алармата на празника не носи утрешното.
+        clockTo("2026-10-15T20:30:00")
+        fireAlarm(DayNoticeWork.ACTION_ALARM)
+        awaitAlarm("2026-10-16T18:00:00")
+        assertTrue(eventNotices().isEmpty())
+        clockTo("2026-10-16T08:00:01")
+        fireAlarm(DayNoticeWork.ACTION_ALARM)
+        await("звънчето с утринната аларма") { eventNotices().size == 1 }
+        await("без следваща аларма") { alarms().isEmpty() && c.reminders.reminderIds.first().isEmpty() }
+        // Резервната задача в обявения час вече няма какво да каже.
+        nm.cancelAll()
+        clockTo("2026-10-16T18:00:01")
+        bellTask("2026-10-16T18:00:00")
+        assertTrue(eventNotices().isEmpty())
+    }
+
+    /** Излязла по-рано с чужда аларма, собствената също е единствената — не се чака до часа. */
+    @Test @Config(sdk = [30, 36])
+    fun theOnlyAlarmOfTheDayDoesNotWaitForItsHour() = runBlocking<Unit> {
+        borrow()
+        awaitAlarm("2026-10-18T10:00:00")
+        bucket(45)
+        clockTo("2026-10-18T09:10:00")
+        fireAlarm()
+        await("напомнянето в 9:10") { loanNotices().size == 1 }
+        awaitAlarm("2026-10-20T10:00:00")
     }
 
     @Test fun unreadableSessionIsTriedOnceMore() = runBlocking<Unit> {

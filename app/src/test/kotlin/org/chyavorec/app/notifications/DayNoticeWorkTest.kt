@@ -3,8 +3,10 @@ package org.chyavorec.app.notifications
 import android.app.AlarmManager
 import android.app.Notification
 import android.app.NotificationManager
+import android.app.usage.UsageStatsManager
 import android.content.Intent
 import android.os.Build
+import androidx.core.app.NotificationCompat
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.work.testing.TestListenableWorkerBuilder
@@ -237,6 +239,38 @@ class DayNoticeWorkTest {
         // В манифеста: регистриран и неизнесен.
         val info = app.packageManager.getReceiverInfo(android.content.ComponentName(app, DayNoticeReceiver::class.java), 0)
         assertFalse(info.exported)
+    }
+
+    /**
+     * Отдавна неотваряно приложение получава една аларма на денонощие. Излязла в 7:20 (заедно с чужда), тя показва
+     * известието — без звук, защото е рано; обикновено се чака 8:00.
+     */
+    @Test @Config(sdk = [30, 36])
+    fun theOnlyAlarmOfTheDayDoesNotWaitForEight() {
+        fun receive(action: String, bucket: Int) {
+            shadowOf(app.getSystemService(UsageStatsManager::class.java)).setCurrentAppStandbyBucket(bucket)
+            app.getSystemService(AlarmManager::class.java).let { m -> alarms.scheduledAlarms.toList().forEach { m.cancel(it.operation!!) } }
+            DayNoticeReceiver().onReceive(app, Intent(action))
+            val until = System.currentTimeMillis() + 10_000
+            while (alarms.scheduledAlarms.size < 2 && System.currentTimeMillis() < until) Thread.sleep(20)
+        }
+        run()
+        clock("2026-12-25T07:20:00")
+        receive(DayNoticeWork.ACTION_ALARM, UsageStatsManager.STANDBY_BUCKET_RARE)
+        assertTrue(shown().isEmpty())
+        assertAlarmsFor("2026-12-25T08:00:00")
+        receive(DayNoticeWork.ACTION_ALARM, 45)
+        val n = shown().single()
+        assertEquals("Днес е Рождество Христово", title(n))
+        assertEquals(NotificationCompat.GROUP_ALERT_SUMMARY, NotificationCompat.getGroupAlertBehavior(n), "в 7:20 — без звук")
+        assertAlarmsFor("2026-12-26T08:00:00")
+
+        // И когато единствената аларма е на напомнянията.
+        nm.cancelAll()
+        clock("2026-12-26T09:00:00")
+        receive(ReminderAlarm.ACTION, 45)
+        assertEquals("Днес е вторият ден на Коледа", title(shown().single()))
+        assertEquals(NotificationCompat.GROUP_ALERT_ALL, NotificationCompat.getGroupAlertBehavior(shown().single()))
     }
 
     @Test fun periodicSyncCatchesUp() {

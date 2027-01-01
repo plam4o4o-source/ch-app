@@ -13,6 +13,9 @@ import java.time.ZoneId
  */
 object DayNoticePlan {
     val AT: LocalTime = LocalTime.of(8, 0)
+
+    /** Най-рано: алармата може да излезе до час преди [AT], заедно с чужда. */
+    private val EARLIEST: LocalTime = AT.minusHours(1)
     val CATCH_UP_UNTIL: LocalTime = LocalTime.of(20, 0)
 
     /** Колко напред се търси ден с повод — над година (подвижните празници се местят). */
@@ -33,13 +36,16 @@ object DayNoticePlan {
     /**
      * Дължи ли се известие в момента: между 8:00 и 20:00 в ден с повод, още непоказано, и само ако
      * вече е било планирано ([planned]). Така току-що включените известия (нова инсталация,
-     * разрешение следобед) не изскачат веднага за отминалата сутрин.
+     * разрешение следобед) не изскачат веднага за отминалата сутрин. [early] — и в последния час преди 8:00:
+     * втора аларма за деня няма да има.
      */
-    fun due(now: Instant, zone: ZoneId, planned: LocalDate?, shown: Set<LocalDate>, has: (LocalDate) -> Boolean): LocalDate? {
+    fun due(
+        now: Instant, zone: ZoneId, planned: LocalDate?, shown: Set<LocalDate>, has: (LocalDate) -> Boolean, early: Boolean = false,
+    ): LocalDate? {
         val local = now.atZone(zone)
         val today = local.toLocalDate()
         if (planned == null || planned.isAfter(today) || today in shown) return null
-        if (local.toLocalTime().isBefore(AT) || !local.toLocalTime().isBefore(CATCH_UP_UNTIL)) return null
+        if (local.toLocalTime().isBefore(if (early) EARLIEST else AT) || !local.toLocalTime().isBefore(CATCH_UP_UNTIL)) return null
         return today.takeIf(has)
     }
 

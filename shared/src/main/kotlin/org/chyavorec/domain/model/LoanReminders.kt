@@ -172,8 +172,10 @@ object LoanReminderTimes {
             !LoanNotificationLog.wasSent(log, it.loanId, it.dueOn, it.kind.name)
     }
 
-    /** Най-близкият следващ момент или `null`. */
-    fun next(entries: List<Entry>, now: Instant): Long? = entries.filter { it.at > now.toEpochMilli() }.minOfOrNull { it.at }
+    /** Най-близкият следващ момент или `null`; вече показаното ([log]) — напр. по-рано същия ден — не се чака. */
+    fun next(entries: List<Entry>, log: Set<String>, now: Instant): Long? = entries.filter {
+        it.at > now.toEpochMilli() && !LoanNotificationLog.wasSent(log, it.loanId, it.dueOn, it.kind.name)
+    }.minOfOrNull { it.at }
 }
 
 /**
