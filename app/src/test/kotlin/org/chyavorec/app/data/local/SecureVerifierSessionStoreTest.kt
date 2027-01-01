@@ -76,4 +76,16 @@ class SecureVerifierSessionStoreTest {
         assertEquals(another, store.load())
         assertNull(SecureVerifierSessionStore(file, XorTestCipher()).load())
     }
+
+    /** Заетият Keystore не е „няма вход“ — следващото четене връща сесията. */
+    @Test fun temporaryErrorIsReported() = runBlocking<Unit> {
+        SecureVerifierSessionStore(file, XorTestCipher()).save(session)
+        val cipher = FlakyKeystoreCipher(broken = true)
+        val store = SecureVerifierSessionStore(file, cipher, retryDelayMs = 0)
+        assertNull(store.load())
+        assertTrue(store.unreadableNow())
+        cipher.broken = false
+        assertEquals(session, store.load())
+        assertFalse(store.unreadableNow())
+    }
 }

@@ -1,18 +1,22 @@
 package org.chyavorec.data.members
 
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import org.chyavorec.core.AppClock
 import org.chyavorec.core.AppError
+import org.chyavorec.core.Diagnostics
 import org.chyavorec.core.Outcome
 import org.chyavorec.data.http.HttpFetcher
 import java.time.Instant
+import java.time.LocalDate
 
 /*
  * „Проверка на членска карта“ — режимът за служителите на читалището (етап 2).
@@ -47,6 +51,8 @@ data class VerifierSession(
 
 interface VerifierSessionStore {
     suspend fun load(): VerifierSession?
+    /** Последното [load] е спряло на временна грешка (Keystore) — сесията е цяла и следващото може да я прочете. */
+    suspend fun unreadableNow(): Boolean = false
     suspend fun save(session: VerifierSession)
     suspend fun clear()
 }
@@ -211,11 +217,14 @@ class MemberVerifierRepository(
     /** Влезлият служител (или `null`). Първо [ensureLoaded]. */
     val session: StateFlow<VerifierSession?> = _session.asStateFlow()
 
+    /** Сесията от диска — веднъж за процеса; започнатото четене стига докрай, а след временна грешка се повтаря. */
     suspend fun ensureLoaded(): VerifierSession? {
         if (!loaded) lock.withLock {
-            if (!loaded) {
-                _session.value = runCatching { store.load() }.getOrNull()
-                loaded = true
+            if (!loaded) withContext(NonCancellable) {
+                _session.value = runCatching { store.load() }
+                    .onFailure { e -> Diagnostics.note("members.verifier-store", e.javaClass.name) }
+                    .getOrNull()
+                loaded = _session.value != null || !store.unreadableNow()
             }
         }
         return _session.value
@@ -267,11 +276,12 @@ class MemberVerifierRepository(
     }
 
     /** Изход: токенът и ключовете се изтриват от телефона (мостът няма какво да прекрати). */
-    suspend fun signOut() {
+    suspend fun signOut() = withContext(NonCancellable) {
         ensureLoaded()
         lock.withLock {
             store.clear()
             _session.value = null
+            loaded = true
         }
     }
 
@@ -311,7 +321,8 @@ class MemberVerifierRepository(
                 CardCheck.Valid(
                     member = VerifiedMember(
                         memberNumber = p.n.toString(), fullName = p.nm, kind = p.k.ifBlank { null }, kindText = null,
-                        active = p.ac == 1, duesYear = p.y, duesPaid = p.dp == 1,
+                        active = activeOn(clock.today(), active = p.ac == 1, duesYear = p.y, duesPaid = p.dp == 1),
+                        duesYear = p.y, duesPaid = p.dp == 1,
                     ),
                     live = p.live,
                     issuedAtMillis = p.iat * 1000,
@@ -373,6 +384,14 @@ class MemberVerifierRepository(
         fun normalizeCode(raw: String): String = raw.uppercase().filter { it in '0'..'9' || it in 'A'..'Z' }
 
         fun isCodeComplete(normalized: String): Boolean = normalized.length == CODE_LENGTH
+
+        /**
+         * Активно ли е членството на [today] по код, издаден през [duesYear]. Правилото е на регистъра (`statusOf`
+         * в моста): активен е платилият за миналата година или приетият тази. Кодът е за годината на издаването си,
+         * затова след Нова година решава вносът в него, а не миналогодишният статус.
+         */
+        internal fun activeOn(today: LocalDate, active: Boolean, duesYear: Int, duesPaid: Boolean): Boolean =
+            if (today.year == duesYear + 1) duesPaid else active
 
         private fun parseMillis(iso: String): Long? = runCatching { Instant.parse(iso).toEpochMilli() }.getOrNull()
     }

@@ -1,5 +1,10 @@
 package org.chyavorec.data
 
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.Dispatcher
@@ -16,7 +21,10 @@ import org.chyavorec.data.members.InMemoryVerifierSessionStore
 import org.chyavorec.data.members.InvalidReason
 import org.chyavorec.data.members.MemberVerifierClient
 import org.chyavorec.data.members.MemberVerifierRepository
+import org.chyavorec.data.members.VerifierSession
+import org.chyavorec.data.members.VerifierSessionStore
 import java.time.Instant
+import java.time.LocalDate
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.TimeUnit
 import kotlin.test.AfterTest
@@ -198,6 +206,45 @@ class MemberVerifierTest {
         clock.advanceSeconds(4102444801 - Chm2Test.NOW)
         // Ключовете са изтекли много преди кода.
         assertEquals(CardCheck.KeysExpired, (r.check(Chm2Test.VALID) as Outcome.Success).value)
+    }
+
+    /** Прекъснатото първо четене и временната грешка на Keystore не са изход на служителя. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test fun interruptedOrFailedFirstReadIsNotASignOut() = runTest {
+        repo().login("7K3M-Q9TX-2RWD-HB4P")
+        var busy = false
+        val slow = object : VerifierSessionStore by store {
+            override suspend fun load(): VerifierSession? { delay(100); return if (busy) null else store.load() }
+            override suspend fun unreadableNow() = busy
+        }
+        fun again() = MemberVerifierRepository(MemberVerifierClient(http, server.url("/m/").toString()), slow, clock, "yavorec")
+        val r = again()
+        val first = launch { r.ensureLoaded() }
+        runCurrent()
+        first.cancelAndJoin()
+        assertEquals("Секретар", r.ensureLoaded()?.verifier?.name)
+
+        busy = true
+        val second = again()
+        assertNull(second.ensureLoaded())
+        busy = false
+        assertEquals("Секретар", second.ensureLoaded()?.verifier?.name)
+    }
+
+    /**
+     * Без интернет в първите дни на новата година: кодът е от декември и носи миналогодишното състояние. По
+     * правилото на регистъра членството е активно, ако е платена миналата година (новоприетият миналата
+     * година без внос вече не е).
+     */
+    @Test fun offlineInJanuaryFollowsTheDuesOfLastYear() {
+        fun member(active: Boolean, paid: Boolean, duesYear: Int, today: String) = MemberVerifierRepository.activeOn(
+            LocalDate.parse(today), active = active, duesYear = duesYear, duesPaid = paid,
+        )
+        assertFalse(member(active = true, paid = false, duesYear = 2026, today = "2027-01-05"))
+        assertTrue(member(active = false, paid = true, duesYear = 2026, today = "2027-01-05"))
+        // В същата година — каквото казва кодът.
+        assertTrue(member(active = true, paid = false, duesYear = 2026, today = "2026-12-31"))
+        assertFalse(member(active = false, paid = true, duesYear = 2026, today = "2026-12-31"))
     }
 
     @Test fun offline_unknownKey() = runTest {

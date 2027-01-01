@@ -4,7 +4,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import org.chyavorec.app.data.security.BytesCipher
-import org.chyavorec.app.data.security.isUnreadableForever
 import org.chyavorec.core.Diagnostics
 import org.chyavorec.data.members.VerifierSession
 import org.chyavorec.data.members.VerifierSessionStore
@@ -17,24 +16,21 @@ import java.io.File
  * архивира и не се прехвърля на друг телефон.
  *
  * Нечетим завинаги файл (сменен ключ, повреден) се изтрива — служителят влиза отново с кода; временна
- * грешка на Keystore — без сесия сега, но файлът остава.
+ * грешка на Keystore — без сесия сега, но файлът остава ([unreadableNow], [SecureFileReader]).
  */
-class SecureVerifierSessionStore(private val file: File, private val cipher: BytesCipher) : VerifierSessionStore {
+class SecureVerifierSessionStore(
+    private val file: File,
+    private val cipher: BytesCipher,
+    /** Изчакването преди втория опит при временна грешка (тестовете подават 0). */
+    retryDelayMs: Long = 300,
+) : VerifierSessionStore {
     private val json = Json { ignoreUnknownKeys = true }
     @Volatile private var memory: VerifierSession? = null
+    private val reader = SecureFileReader(file, LOG, retryDelayMs) { json.decodeFromString(VerifierSession.serializer(), String(cipher.decrypt(it), Charsets.UTF_8)) }
 
-    override suspend fun load(): VerifierSession? {
-        memory?.let { return it }
-        return withContext(Dispatchers.IO) {
-            if (!file.exists()) return@withContext null
-            runCatching { json.decodeFromString(VerifierSession.serializer(), String(cipher.decrypt(file.readBytes()), Charsets.UTF_8)) }
-                // В дневника — само видът на грешката: съобщението на JSON грешка би съдържало част от токена.
-                .onFailure { e -> Diagnostics.note("members.verifier-store", e.javaClass.name) }
-                .onFailure { e -> if (isUnreadableForever(e)) file.delete() }
-                .getOrNull()
-                ?.also { memory = it }
-        }
-    }
+    override suspend fun load(): VerifierSession? = memory ?: reader.read()?.also { memory = it }
+
+    override suspend fun unreadableNow(): Boolean = reader.unreadableNow()
 
     /**
      * Неуспешен запис (Keystore не отговаря, пълен диск) не проваля входа: сесията важи до края на
@@ -44,16 +40,20 @@ class SecureVerifierSessionStore(private val file: File, private val cipher: Byt
     override suspend fun save(session: VerifierSession) {
         val sameLogin = memory?.accessToken == session.accessToken
         memory = session
+        reader.forget()
         withContext(Dispatchers.IO) {
             // Атомарно: прекъснат запис не оставя повреден файл.
             runCatching { file.writeAtomically(cipher.encrypt(json.encodeToString(VerifierSession.serializer(), session).toByteArray(Charsets.UTF_8))) }
-                .onFailure { e -> Diagnostics.note("members.verifier-store", e.javaClass.name) }
+                .onFailure { e -> Diagnostics.note(LOG, e.javaClass.name) }
                 .onFailure { if (!sameLogin) file.deleteWithTemp() }
         }
     }
 
     override suspend fun clear() {
         memory = null
+        reader.forget()
         withContext(Dispatchers.IO) { file.deleteWithTemp() }
     }
+
+    private companion object { const val LOG = "members.verifier-store" }
 }

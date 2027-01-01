@@ -2,8 +2,10 @@ package org.chyavorec.app.ui.screens.member
 
 import android.app.Application
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.lifecycle.viewModelScope
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.yield
@@ -222,6 +224,18 @@ class MemberCardViewModelTest {
         assertNull(runBlocking { c.memberCardRepository.cached() })
         assertNull(runBlocking { c.memberCardRepository.offlinePass() })
         assertFalse(File(app.noBackupFilesDir, "secure/member-session.bin").exists())
+    }
+
+    /** „Изход“ и веднага „Назад“ (екранът го няма, обхватът му е отменен): картата се изтрива и сървърът научава. */
+    @Test fun logoutFinishesEvenIfTheScreenIsClosedAtOnce() {
+        val vm = signedInVm()
+        val file = File(app.noBackupFilesDir, "secure/member-session.bin")
+        assertTrue(file.exists())
+        vm.logout(app)
+        vm.viewModelScope.cancel()
+        until { c.memberCardRepository.session.value == null && !file.exists() }
+        until { backend.count("$members/v1/auth/logout") == 1 }
+        assertNull(runBlocking { c.memberCardRepository.cached() })
     }
 
     @Test fun duesScreenDoesNotFetchANewQr() {

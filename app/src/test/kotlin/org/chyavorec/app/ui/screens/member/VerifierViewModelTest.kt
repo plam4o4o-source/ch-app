@@ -2,8 +2,10 @@ package org.chyavorec.app.ui.screens.member
 
 import android.app.Application
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.lifecycle.viewModelScope
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.yield
@@ -213,6 +215,15 @@ class VerifierViewModelTest {
         vm.scan(app)
         until { vm.ui.value.scanner == ScannerState.UNAVAILABLE }
         assertNull(vm.ui.value.result)
+    }
+
+    /** „Изход“ и веднага „Назад“: ключовете за проверка не остават на телефона. */
+    @Test fun signOutFinishesEvenIfTheScreenIsClosedAtOnce() {
+        val vm = signedInVm()
+        assertTrue(sessionFile.exists())
+        vm.signOut()
+        vm.viewModelScope.cancel()
+        until { c.memberVerifierRepository.session.value == null && !sessionFile.exists() }
     }
 
     @Test fun signOutForgetsEverything() {

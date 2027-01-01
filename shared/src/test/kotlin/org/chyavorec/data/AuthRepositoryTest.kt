@@ -17,6 +17,8 @@ import org.chyavorec.data.repository.AuthRepository
 import org.chyavorec.data.repository.AuthState
 import org.chyavorec.data.repository.LibraryRepository
 import org.chyavorec.data.repository.SelfCardRepository
+import org.chyavorec.data.repository.SelfCardSave
+import org.chyavorec.data.repository.withSession
 import org.chyavorec.data.repository.UnreadableLaunches
 import org.chyavorec.data.repository.UnreadableSessionCounter
 import org.chyavorec.domain.model.AuthSession
@@ -588,6 +590,25 @@ class AuthRepositoryTest {
         assertEquals(AuthState.SignedIn("R1"), repo.state.value)
     }
 
+    /** 401 за заявка на предишния читател, след като е влязъл друг: действието не се повтаря от името на новия. */
+    @Test fun callOfThePreviousReaderIsNotRepeatedForTheNext() = runTest {
+        val store = MemStore()
+        val far = clock.now().toEpochMilli() + 3_600_000
+        store.s = AuthSession("a", "ra", far, "R1"); store.persisted = true
+        val repo = AuthRepository(FakeAuth(), store, clock, InMemoryPayloadCache())
+        repo.restore()
+        val seen = mutableListOf<String>()
+        val r = repo.withSession { s ->
+            seen += s.accessToken
+            // Докато сървърът отговаря, читателят е излязъл, а на телефона е влязъл друг.
+            store.s = AuthSession("b", "rb", far, "R2")
+            Outcome.Failure(AppError.Unauthorized)
+        }
+        assertEquals(AppError.Unauthorized, (r as Outcome.Failure).error)
+        assertEquals(listOf("a"), seen)
+        assertEquals("R2", store.s?.readerId)
+    }
+
     @Test fun repeatedUnauthorizedAfterRefreshSignsOut() = runTest {
         val store = MemStore()
         store.s = AuthSession("old", "r", clock.now().toEpochMilli() + 3_600_000, "R1"); store.persisted = true
@@ -711,9 +732,25 @@ class AuthRepositoryTest {
             override suspend fun clear() { c = null }
         }
         val repo = SelfCardRepository(store)
-        assertFalse(repo.save("Б-12", "Иван"))   // кирилица не е валидна за Code 39
-        assertTrue(repo.save(" r-0042 ", "Иван"))
+        assertEquals(SelfCardSave.INVALID, repo.save("Б-12", "Иван"))   // кирилица не е валидна за Code 39
+        assertEquals(SelfCardSave.SAVED, repo.save(" r-0042 ", "Иван"))
         assertEquals("R-0042", repo.card.value?.cardNumber)
+    }
+
+    /** Пълен диск или отказал Keystore: казва се, че картата не е запазена, а показаната досега остава. */
+    @Test fun selfCardThatCannotBeWrittenIsReported() = runTest {
+        var full = false
+        val store = object : SelfCardStore {
+            var c: SelfDeclaredCard? = null
+            override suspend fun load() = c
+            override suspend fun save(card: SelfDeclaredCard) { if (full) throw java.io.IOException("ENOSPC"); c = card }
+            override suspend fun clear() { c = null }
+        }
+        val repo = SelfCardRepository(store)
+        assertEquals(SelfCardSave.SAVED, repo.save("R-1", "Иван"))
+        full = true
+        assertEquals(SelfCardSave.FAILED, repo.save("R-2", "Иван"))
+        assertEquals("R-1", repo.card.value?.cardNumber)
     }
 
     private companion object {

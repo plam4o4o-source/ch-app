@@ -7,6 +7,7 @@ import kotlinx.coroutines.runBlocking
 import org.chyavorec.app.FailingWriteCipher
 import org.chyavorec.app.FlakyKeystoreCipher
 import org.chyavorec.app.XorTestCipher
+import org.chyavorec.app.data.security.BytesCipher
 import org.chyavorec.data.members.MemberSession
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -52,6 +53,30 @@ class SecureMemberSessionStoreTest {
         assertTrue(file.exists(), "временна грешка — без изход")
         cipher.broken = false
         assertEquals(session, SecureMemberSessionStore(file, cipher).load())
+    }
+
+    /** Заетият Keystore не е „няма вход“: хранилището го казва и веднага опитва още веднъж. */
+    @Test fun temporaryErrorIsReportedAndRetriedOnce() = runBlocking<Unit> {
+        SecureMemberSessionStore(file, XorTestCipher()).save(session)
+        val cipher = FlakyKeystoreCipher(broken = true)
+        val store = SecureMemberSessionStore(file, cipher, retryDelayMs = 0)
+        assertNull(store.load())
+        assertTrue(store.unreadableNow())
+        cipher.broken = false
+        assertEquals(session, store.load())
+        assertFalse(store.unreadableNow())
+        // Една грешка и успешен втори опит — човекът изобщо не разбира.
+        var failures = 1
+        val once = object : BytesCipher {
+            private val xor = XorTestCipher()
+            override fun encrypt(plain: ByteArray) = xor.encrypt(plain)
+            override fun decrypt(data: ByteArray): ByteArray = if (failures-- > 0) throw java.security.ProviderException("busy") else xor.decrypt(data)
+        }
+        assertEquals(session, SecureMemberSessionStore(file, once, retryDelayMs = 0).load())
+        // Без файл (излязъл) — не е „нечетима“.
+        store.clear()
+        assertNull(store.load())
+        assertFalse(store.unreadableNow())
     }
 
     /** Вход при неуспешен запис: без срив, картата е до края на процеса; старата сесия не се връща. */

@@ -394,6 +394,8 @@ class AuthRepository(
      */
     internal suspend fun forceRefresh(rejected: AuthSession): Outcome<AuthSession> = mutex.withLock {
         val session = store.load() ?: return Outcome.Failure(AppError.Unauthorized)
+        // Междувременно е влязъл друг читател: заявката на предишния не се повтаря от негово име.
+        if (session.readerId != rejected.readerId) return Outcome.Failure(AppError.Unauthorized)
         // Друга заявка вече е подновила токена — ползваме новия.
         if (session.accessToken != rejected.accessToken) return Outcome.Success(session)
         refreshLocked(session)
@@ -592,6 +594,7 @@ internal class ReaderScopedCache(private val base: PayloadCache, private val aut
     override suspend fun read(key: String): CachedPayload? = scoped(key)?.let { base.read(it) }
     override suspend fun readBytes(key: String): CachedBytes? = scoped(key)?.let { base.readBytes(it) }
     override suspend fun write(key: String, text: String) { scoped(key)?.let { base.write(it, text) } }
+    override suspend fun writeAt(key: String, text: String, savedAtMillis: Long) { scoped(key)?.let { base.writeAt(it, text, savedAtMillis) } }
     override suspend fun writeBytes(key: String, bytes: ByteArray) { scoped(key)?.let { base.writeBytes(it, bytes) } }
     override suspend fun remove(key: String) { scoped(key)?.let { base.remove(it) } }
     override suspend fun clear() = base.clear()

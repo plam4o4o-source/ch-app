@@ -1,16 +1,22 @@
 package org.chyavorec.data.members
 
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import org.chyavorec.core.AppClock
 import org.chyavorec.core.AppError
+import org.chyavorec.core.Diagnostics
 import org.chyavorec.core.Outcome
+import org.chyavorec.core.logFailure
 import org.chyavorec.data.http.HttpFetcher
 import org.chyavorec.domain.repository.PayloadCache
 import java.time.LocalDate
@@ -32,6 +38,8 @@ data class MemberSession(
 
 interface MemberSessionStore {
     suspend fun load(): MemberSession?
+    /** Последното [load] е спряло на временна грешка (Keystore) — сесията е цяла и следващото може да я прочете. */
+    suspend fun unreadableNow(): Boolean = false
     suspend fun save(session: MemberSession)
     suspend fun clear()
 }
@@ -183,9 +191,14 @@ class MemberCardRepository(
     private val store: MemberSessionStore,
     private val clock: AppClock,
     private val cache: PayloadCache? = null,
+    /** Където се прекратява сесията на сървъра след изход — надживява екрана; `null` — на място (тестовете). */
+    private val revokeScope: CoroutineScope? = null,
 ) {
     private val json = Json { ignoreUnknownKeys = true; explicitNulls = false }
+    /** Сесията и кешът на картата — само за кратко, никога през мрежова заявка (изходът не чака моста). */
     private val lock = Mutex()
+    /** Едно подновяване наведнъж. Взима се преди [lock], никога обратното. */
+    private val renewing = Mutex()
     private val _session = MutableStateFlow<MemberSession?>(null)
     @Volatile private var loaded = false
 
@@ -198,11 +211,17 @@ class MemberCardRepository(
     /** Влезлият член (или `null`). Първо [ensureLoaded]. */
     val session: StateFlow<MemberSession?> = _session.asStateFlow()
 
+    /**
+     * Сесията от диска — веднъж за процеса. Веднъж започнато, четенето стига докрай, дори екранът, който пита,
+     * да изчезне (иначе картата иска ПИН до края на процеса). След временна грешка се чете пак при следващото питане.
+     */
     suspend fun ensureLoaded(): MemberSession? {
         if (!loaded) lock.withLock {
-            if (!loaded) {
-                _session.value = runCatching { store.load() }.getOrNull()
-                loaded = true
+            if (!loaded) withContext(NonCancellable) {
+                _session.value = runCatching { store.load() }
+                    .onFailure { e -> Diagnostics.note("members.session-store", e.javaClass.name) }
+                    .getOrNull()
+                loaded = _session.value != null || !store.unreadableNow()
             }
         }
         return _session.value
@@ -214,39 +233,64 @@ class MemberCardRepository(
         return when (val r = client.login(number, pin)) {
             is Outcome.Failure -> r
             is Outcome.Success -> {
-                // Нов вход (може и друг член на същия телефон) — без запазената карта на предишния.
-                forgetCached()
-                save(r.value)
+                lock.withLock {
+                    // Нов вход (може и друг член на същия телефон) — без запазената карта на предишния.
+                    forgetCached()
+                    saveLocked(r.value)
+                }
                 Outcome.Success(Unit)
             }
         }
     }
 
-    suspend fun logout() {
+    /**
+     * Изход: сесията, картата, вносът и пропускът се изтриват веднага и докрай — дори екранът да е затворен
+     * или в момента да тече подновяване. После сесията се прекратява и на сървъра, без да се чака.
+     */
+    suspend fun logout() = withContext(NonCancellable) {
         val s = ensureLoaded()
         lock.withLock {
             store.clear()
             _session.value = null
+            loaded = true
+            forgetCached()
         }
-        forgetCached()
-        if (s != null) runCatching { client.logout(s) }
+        if (s != null) revokeLater(s)
     }
 
-    suspend fun card(): Outcome<MemberCard> = authorized { client.card(it) }.also { r ->
-        if (r is Outcome.Success) {
-            cache?.write(CARD_KEY, json.encodeToString(MemberCard.serializer(), r.value.copy(qr = null, pass = null)))
-            // Новият пропуск замества стария; без пропуск в отговора старият остава до изтичането си.
-            r.value.pass?.let { cache?.write(PASS_KEY, json.encodeToString(MemberQr.serializer(), it)) }
+    /** Прекратява [session] на сървъра; неуспехът не се показва (токените изтичат и сами). */
+    private suspend fun revokeLater(session: MemberSession) {
+        val scope = revokeScope
+        if (scope == null) client.logout(session) else scope.launch { client.logout(session) }
+    }
+
+    suspend fun card(): Outcome<MemberCard> {
+        val member = ensureLoaded()?.memberNumber
+        return authorized { client.card(it) }.also { r ->
+            if (r is Outcome.Success) keep(member) { c ->
+                c.write(CARD_KEY, json.encodeToString(MemberCard.serializer(), r.value.copy(qr = null, pass = null)))
+                // Новият пропуск замества стария; без пропуск в отговора старият остава до изтичането си.
+                r.value.pass?.let { c.write(PASS_KEY, json.encodeToString(MemberQr.serializer(), it)) }
+            }
         }
     }
 
     suspend fun dues(): Outcome<MemberDues> {
         val member = ensureLoaded()?.memberNumber
         return authorized { client.dues(it) }.also { r ->
-            // Отговор, дошъл след изход или вход на друг член, не се пази — по него се решава [duesSettled].
-            if (r is Outcome.Success && _session.value?.memberNumber == member) {
-                cache?.write(DUES_KEY, json.encodeToString(MemberDues.serializer(), r.value))
-            }
+            if (r is Outcome.Success) keep(member) { c -> c.write(DUES_KEY, json.encodeToString(MemberDues.serializer(), r.value)) }
+        }
+    }
+
+    /**
+     * Запазва отговора за [member]. Дошлият след изход или вход на друг член не се пази: картата на излезлия не
+     * остава на телефона, а по вноса се решава [duesSettled]. Неуспешен запис (пълен диск, Keystore не отговаря)
+     * не скрива отговора — само няма да го има без връзка.
+     */
+    private suspend fun keep(member: String?, write: suspend (PayloadCache) -> Unit) {
+        val c = cache ?: return
+        lock.withLock {
+            if (member != null && _session.value?.memberNumber == member) runCatching { write(c) }.logFailure("members.cache")
         }
     }
 
@@ -284,7 +328,14 @@ class MemberCardRepository(
         cache?.remove(PASS_KEY)
     }
 
+    /** Отговор, дошъл след изход или вход на друг член, се отхвърля — чуждата карта не бива да се покаже. */
     private suspend fun <T> authorized(call: suspend (String) -> Outcome<T>): Outcome<T> {
+        val member = ensureLoaded()?.memberNumber
+        val r = withRenewal(call)
+        return if (r is Outcome.Success && _session.value?.memberNumber != member) Outcome.Failure(AppError.Unauthorized) else r
+    }
+
+    private suspend fun <T> withRenewal(call: suspend (String) -> Outcome<T>): Outcome<T> {
         var s = ensureLoaded() ?: return Outcome.Failure(AppError.Unauthorized)
         if (s.expiresAtMillis - EXPIRY_MARGIN_MS <= clock.now().toEpochMilli()) {
             s = when (val r = renew(s)) {
@@ -303,27 +354,44 @@ class MemberCardRepository(
     /**
      * Подновяване. При отказ (401 — отписан член, оттеглено съгласие, нов ПИН) сесията и кешът се
      * изтриват; при мрежова грешка или временна грешка на моста сесията остава (грешката се връща).
+     * Излезе ли членът, докато мостът отговаря, новата сесия не се записва — прекратява се и на сървъра.
      */
-    private suspend fun renew(old: MemberSession): Outcome<MemberSession> = lock.withLock {
+    private suspend fun renew(old: MemberSession): Outcome<MemberSession> = renewing.withLock {
         val current = _session.value ?: return@withLock Outcome.Failure(AppError.Unauthorized) // междувременно изход
-        if (current.accessToken != old.accessToken) return@withLock Outcome.Success(current) // друг вече я поднови
+        if (current.accessToken != old.accessToken) return@withLock sameMember(current, old) // друг вече я поднови
         when (val r = client.refresh(old.refreshToken)) {
-            is Outcome.Success -> Outcome.Success(saveLocked(r.value))
+            // Старият токен е изхарчен — новият се записва, дори питащият екран вече да е затворен.
+            is Outcome.Success -> withContext(NonCancellable) {
+                val saved = lock.withLock { if (_session.value?.accessToken == old.accessToken) saveLocked(r.value) else null }
+                if (saved != null) return@withContext Outcome.Success(saved)
+                revokeLater(r.value.toSession())
+                Outcome.Failure(AppError.Unauthorized)
+            }
             is Outcome.Failure -> {
-                if (r.error == AppError.Unauthorized) {
-                    store.clear()
-                    _session.value = null
-                    forgetCached()
+                if (r.error == AppError.Unauthorized) withContext(NonCancellable) {
+                    lock.withLock {
+                        if (_session.value?.accessToken == old.accessToken) {
+                            store.clear()
+                            _session.value = null
+                            forgetCached()
+                        }
+                    }
                 }
                 r
             }
         }
     }
 
-    private suspend fun save(t: TokensDto) = lock.withLock { saveLocked(t) }
+    /** Подновената междувременно сесия — само ако е на същия член (заявката на предишния не се повтаря от името на друг). */
+    private fun sameMember(current: MemberSession, old: MemberSession): Outcome<MemberSession> =
+        if (current.memberNumber == old.memberNumber) Outcome.Success(current) else Outcome.Failure(AppError.Unauthorized)
 
+    private fun TokensDto.toSession() =
+        MemberSession(accessToken, refreshToken, clock.now().toEpochMilli() + expiresIn * 1000, memberNumber)
+
+    /** Под [lock]. */
     private suspend fun saveLocked(t: TokensDto): MemberSession {
-        val s = MemberSession(t.accessToken, t.refreshToken, clock.now().toEpochMilli() + t.expiresIn * 1000, t.memberNumber)
+        val s = t.toSession()
         store.save(s)
         _session.value = s
         loaded = true

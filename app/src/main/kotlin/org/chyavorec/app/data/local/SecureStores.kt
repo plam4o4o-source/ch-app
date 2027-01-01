@@ -8,6 +8,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import org.chyavorec.app.data.security.BytesCipher
 import org.chyavorec.app.data.security.isUnreadableForever
+import org.chyavorec.core.Diagnostics
 import org.chyavorec.core.logFailure
 import org.chyavorec.data.repository.UnreadableLaunches
 import org.chyavorec.data.repository.UnreadableSessionCounter
@@ -148,6 +149,39 @@ class SecureSessionStore(
         unsaved = false
         withContext(Dispatchers.IO) { file.deleteWithTemp() }
     }
+}
+
+/**
+ * Четене на малък шифрован файл ([SecureMemberSessionStore], [SecureVerifierSessionStore]). Нечетим завинаги
+ * (сменен ключ, повреден) се изтрива; при временна грешка на Keystore — още един опит след [retryDelayMs], после
+ * `null`, но файлът остава и [unreadableNow] казва, че вход ИМА. В дневника ([log]) — само видът на грешката:
+ * съобщението на JSON грешка би съдържало част от токена.
+ */
+internal class SecureFileReader<T>(private val file: File, private val log: String, private val retryDelayMs: Long, private val decode: (ByteArray) -> T) {
+    @Volatile private var transientFailure = false
+
+    suspend fun read(): T? = withContext(Dispatchers.IO) {
+        if (!file.exists()) {
+            transientFailure = false
+            return@withContext null
+        }
+        var result = runCatching { decode(file.readBytes()) }
+        if (result.exceptionOrNull()?.let { !isUnreadableForever(it) } == true) {
+            delay(retryDelayMs)
+            result = runCatching { decode(file.readBytes()) }
+        }
+        val error = result.exceptionOrNull()
+        if (error != null) Diagnostics.note(log, error.javaClass.name)
+        transientFailure = error != null && !isUnreadableForever(error)
+        if (error != null && !transientFailure) file.delete()
+        result.getOrNull()
+    }
+
+    /** Файлът е тук, но последното четене е спряло на временна грешка. */
+    suspend fun unreadableNow(): Boolean = transientFailure && withContext(Dispatchers.IO) { file.exists() }
+
+    /** Нов запис или изтриване — предишната грешка вече не значи нищо. */
+    fun forget() { transientFailure = false }
 }
 
 /**

@@ -1,6 +1,15 @@
 package org.chyavorec.data
 
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withTimeout
 import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
@@ -13,15 +22,20 @@ import org.chyavorec.data.http.HttpFetcher
 import org.chyavorec.data.members.DuesReminder
 import org.chyavorec.data.members.DuesYear
 import org.chyavorec.data.members.InMemoryMemberSessionStore
+import org.chyavorec.data.members.MemberCard
 import org.chyavorec.data.members.MemberCardClient
 import org.chyavorec.data.members.MemberCardRepository
 import org.chyavorec.data.members.MemberDues
 import org.chyavorec.data.members.MemberQrTiming
+import org.chyavorec.data.members.MemberSession
+import org.chyavorec.data.members.MemberSessionStore
 import org.chyavorec.data.members.organizationNameOrNull
 import org.chyavorec.domain.repository.InMemoryPayloadCache
+import org.chyavorec.domain.repository.PayloadCache
 import java.time.Instant
 import java.time.LocalDate
 import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -46,6 +60,12 @@ class MemberCardTest {
     /** Мостът временно не отговаря на подновяването (5xx) — сесията трябва да остане. */
     @Volatile private var refreshDown = false
 
+    /** Изпълнява се, преди мостът да отговори на подновяването. */
+    @Volatile private var beforeRefresh: (() -> Unit)? = null
+
+    /** Изпълнява се, преди мостът да отговори за картата. */
+    @Volatile private var beforeCard: (() -> Unit)? = null
+
     private fun tokens(): String {
         tokenSeq++
         validAccess = "a$tokenSeq"
@@ -68,6 +88,7 @@ class MemberCardTest {
                     requests += request
                     val auth = request.getHeader("Authorization").orEmpty()
                     val body = request.body.readUtf8()
+                    if (request.path == "/m/v1/auth/refresh") beforeRefresh?.invoke()
                     return when (request.path) {
                         "/m/v1/auth/login" -> when {
                             body.contains("\"memberNumber\":\"503\"") -> MockResponse().setResponseCode(503).setBody("""{"error":"not_configured"}""")
@@ -82,7 +103,7 @@ class MemberCardTest {
                             else -> MockResponse().setResponseCode(401).setBody("""{"error":"invalid_token"}""")
                         }
                         "/m/v1/auth/logout" -> MockResponse().setResponseCode(204)
-                        "/m/v1/me/card" -> if (auth == "Bearer $validAccess") MockResponse().setBody(card) else MockResponse().setResponseCode(401)
+                        "/m/v1/me/card" -> if (auth.also { beforeCard?.invoke() } == "Bearer $validAccess") MockResponse().setBody(card) else MockResponse().setResponseCode(401)
                         "/m/v1/me/dues" -> if (auth == "Bearer $validAccess") MockResponse().setBody(dues) else MockResponse().setResponseCode(401)
                         else -> MockResponse().setResponseCode(404)
                     }
@@ -194,6 +215,83 @@ class MemberCardTest {
         assertNotNull(r.recent())
         r.logout()
         assertNull(r.recent())
+    }
+
+    /** Пълен диск или отказал Keystore: картата и вносът се показват, само не се запазват. */
+    @Test fun failedCacheWriteStillShowsTheCard() = runTest {
+        val full = object : PayloadCache by cache {
+            override suspend fun write(key: String, text: String) = throw java.io.IOException("ENOSPC")
+        }
+        val r = MemberCardRepository(MemberCardClient(http, server.url("/m/").toString()), store, clock, full)
+        r.login("7", "482915")
+        assertEquals("CHM2:live", assertIs<Outcome.Success<MemberCard>>(r.card()).value.qr?.payload)
+        assertIs<Outcome.Success<MemberDues>>(r.dues())
+        assertNull(r.cached())
+    }
+
+    /** Отговор за картата, дошъл след изхода, не остава на телефона. */
+    @Test fun cardThatArrivesAfterSignOutIsNotKept() = runTest {
+        val r = repo()
+        r.login("7", "482915")
+        beforeCard = { runBlocking { r.logout() } }
+        assertEquals(Outcome.Failure(AppError.Unauthorized), r.card(), "картата на излезлия член се показва")
+        assertNull(r.session.value)
+        assertNull(r.cached(), "картата на излезлия член е останала в кеша")
+        assertNull(r.offlinePass())
+    }
+
+    /** Екранът, който пита пръв (студен старт от плочката „Членска карта“), изчезва по време на четенето. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test fun firstReadSurvivesTheScreenThatAskedForIt() = runTest {
+        repo().login("7", "482915")
+        val slow = object : MemberSessionStore by store {
+            override suspend fun load(): MemberSession? { delay(100); return store.load() }
+        }
+        val r = MemberCardRepository(MemberCardClient(http, server.url("/m/").toString()), slow, clock, cache)
+        val first = launch { r.ensureLoaded() }
+        runCurrent()
+        first.cancelAndJoin()
+        assertEquals("7", r.ensureLoaded()?.memberNumber, "цялата сесия се смята за изход до края на процеса")
+    }
+
+    /** Keystore не отговаря в момента: следващото питане чете пак, без да се чака нов процес. */
+    @Test fun temporaryReadErrorIsRetriedLater() = runTest {
+        repo().login("7", "482915")
+        var busy = true
+        val flaky = object : MemberSessionStore by store {
+            override suspend fun load() = if (busy) null else store.load()
+            override suspend fun unreadableNow() = busy
+        }
+        val r = MemberCardRepository(MemberCardClient(http, server.url("/m/").toString()), flaky, clock, cache)
+        assertNull(r.ensureLoaded())
+        busy = false
+        assertEquals("7", r.ensureLoaded()?.memberNumber)
+    }
+
+    /** „Изход“, докато мостът подновява токена: не се чака, а закъснялата нова сесия не остава никъде. */
+    @Test fun signOutDoesNotWaitForARenewalAndLeavesNothingBehind() = runBlocking {
+        val r = repo()
+        r.login("7", "482915")
+        r.card()
+        clock.advanceSeconds(3600)
+        val asked = CountDownLatch(1)
+        val answer = CountDownLatch(1)
+        beforeRefresh = { asked.countDown(); answer.await(20, TimeUnit.SECONDS) }
+        val late = async(Dispatchers.IO) { r.card() }
+        try {
+            assertTrue(asked.await(10, TimeUnit.SECONDS))
+            withTimeout(3_000) { r.logout() }
+            assertNull(r.session.value)
+            assertNull(store.load())
+            assertNull(r.cached())
+        } finally {
+            answer.countDown()
+        }
+        assertEquals(Outcome.Failure(AppError.Unauthorized), late.await())
+        assertNull(store.load(), "закъснялото подновяване е върнало сесията")
+        assertNull(r.cached())
+        // И новата сесия се прекратява на сървъра, не само излязлата.
+        assertEquals(2, requests.count { it.path == "/m/v1/auth/logout" })
     }
 
     @Test fun sessionIsRestoredFromStore() = runTest {

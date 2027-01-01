@@ -123,11 +123,21 @@ class RemoteInvLibClient(
 
     override suspend fun refresh(session: AuthSession): Outcome<AuthSession> {
         val token = session.refreshToken ?: return Outcome.Failure(AppError.Unauthorized)
-        val body = json.encodeToString(RefreshRequestDto.serializer(), RefreshRequestDto(token)).toRequestBody(jsonType)
-        val r = send(post("/v1/auth/refresh", null, body), TokenResponseDto.serializer())
-        // 403 тук значи отнет/анулиран refresh токен → същото като 401 (нов вход).
-        // Извън /v1/auth/refresh 403 остава Server(403) — „нямаш право“, не изход.
-        return r.refreshForbiddenAsUnauthorized().toSession()
+        val body = json.encodeToString(RefreshRequestDto.serializer(), RefreshRequestDto(token))
+        // Отговорът съдържа токени — без кеш; тялото на отказа трябва, за да се знае кой е отказал.
+        val reply = when (val r = http.postJson(api + "/v1/auth/refresh", body, mapOf("Cache-Control" to "no-store"))) {
+            is Outcome.Failure -> return r
+            is Outcome.Success -> r.value
+        }
+        if (!reply.isSuccessful) {
+            val code = HttpFetcher.errorCode(reply.body)
+            // 403 с код от моста значи отнет/анулиран refresh токен → същото като 401 (нов вход). Без код е
+            // защитата пред моста (страница „Forbidden“), а `inactive` — временно спряна библиотека: сесията остава.
+            // Извън /v1/auth/refresh 403 винаги е Server(403) — „нямаш право“, не изход.
+            if (reply.code == 403 && code != null && code != LIBRARY_INACTIVE) return Outcome.Failure(AppError.Unauthorized)
+            return Outcome.Failure(HttpFetcher.mapHttpError(reply.code, reply.retryAfter, code))
+        }
+        return decode(reply.body, TokenResponseDto.serializer()).toSession()
     }
 
     override suspend fun logout(session: AuthSession): Outcome<Unit> =
@@ -313,9 +323,6 @@ class RemoteInvLibClient(
         renewResult = renewResult?.takeIf { it.status.isNotBlank() }?.let { RenewResult(it.status, it.reason, it.at) },
     )
 
-    private fun <T> Outcome<T>.refreshForbiddenAsUnauthorized(): Outcome<T> =
-        if (this is Outcome.Failure && error == AppError.Server(403)) Outcome.Failure(AppError.Unauthorized) else this
-
     private fun Outcome<TokenResponseDto>.toSession(): Outcome<AuthSession> = when (this) {
         is Outcome.Failure -> this
         is Outcome.Success -> Outcome.Success(
@@ -351,11 +358,14 @@ class RemoteInvLibClient(
     private suspend fun <T> send(request: Request, serializer: KSerializer<T>): Outcome<T> =
         when (val r = http.execute(request)) {
             is Outcome.Failure -> r
-            // Неразчетен отговор на моста (сменен API) — в локалния дневник; съдържанието не се пази.
-            is Outcome.Success -> runCatching { json.decodeFromString(serializer, r.value.text()) }
-                .logFailure("api.decode")
-                .fold({ Outcome.Success(it) }, { Outcome.Failure(AppError.Parse("invlib api")) })
+            is Outcome.Success -> decode(r.value.text(), serializer)
         }
+
+    /** Неразчетен отговор на моста (сменен API) — в локалния дневник; съдържанието не се пази. */
+    private fun <T> decode(text: String, serializer: KSerializer<T>): Outcome<T> =
+        runCatching { json.decodeFromString(serializer, text) }
+            .logFailure("api.decode")
+            .fold({ Outcome.Success(it) }, { Outcome.Failure(AppError.Parse("invlib api")) })
 
     private suspend fun sendUnit(request: Request): Outcome<Unit> =
         when (val r = http.execute(request)) {
@@ -367,5 +377,7 @@ class RemoteInvLibClient(
         /** Колко дълго важат запомнените възможности (после — пак от мрежата). */
         const val CAPS_TTL_MILLIS = 24 * 60 * 60 * 1000L
         internal const val CAPS_CACHE_KEY = "invlib:capabilities"
+        /** 403 `inactive`: библиотеката е спряна в InvLib — за всички, не отнет достъп на читателя. */
+        private const val LIBRARY_INACTIVE = "inactive"
     }
 }

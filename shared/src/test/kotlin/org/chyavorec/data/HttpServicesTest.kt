@@ -382,6 +382,11 @@ class HttpServicesTest {
         assertEquals(AppError.Unauthorized, (refreshed as Outcome.Failure).error)
         assertEquals("/api/v1/auth/refresh", server.takeRequest().path)
 
+        // Отказ от защитната стена пред моста (без неговия код за грешка) не е отнет достъп: сесията остава.
+        server.enqueue(MockResponse().setResponseCode(403).setBody("<html>Forbidden</html>"))
+        assertEquals(AppError.Server(403), (c.refresh(AuthSession("AT", "RT", 0, "R")) as Outcome.Failure).error)
+        server.takeRequest()
+
         server.enqueue(MockResponse().setBody(caps))
         server.enqueue(MockResponse().setResponseCode(403))
         val loans = c.loans(AuthSession("AT", "RT", 0, "R"))

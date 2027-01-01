@@ -176,7 +176,8 @@ http(s) адрес. Ключ `i` (ISBN) се чете, ако InvLib започ�
 > `invlib/{lib}/` и обслужва маршрутите по-долу. Паролата в `/v1/auth/login`
 > е **ПИН-ът** (6 цифри), издаден в библиотеката. Реализирани са
 > `capabilities`, `login`, `refresh`, `logout`, `me`, `me/loans`,
-> `me/membership`; останалото по-долу (holds, renew, availability, reset,
+> `me/membership`, `me/history`, `me/messages`, `me/all`, „прочетено“ и
+> удължаването (`renew`); останалото по-долу (holds, availability, reset,
 > deletion) остава предложение (`false` в capabilities).
 
 ### 3.1 Общи правила
@@ -240,10 +241,13 @@ http(s) адрес. Ключ `i` (ISBN) се чете, ако InvLib започ�
 
 ### 3.4 `POST /v1/auth/refresh`
 
-`{ "refreshToken": "…" }` → същият отговор като при вход. `401` или `403`
-(невалиден, изтекъл или анулиран refresh токен) → приложението изтрива
-сесията и личните кеширани данни (нужен е нов вход). Препоръка: ротиране на refresh
-токена при всяко използване; срок 30–90 дни.
+`{ "refreshToken": "…" }` → същият отговор като при вход. `401` (невалиден,
+изтекъл или анулиран refresh токен) → приложението изтрива сесията и личните
+кеширани данни (нужен е нов вход); оценките и бележките от читателския дневник
+остават за същия читател. `403` прекратява сесията само с тяло
+`{ "error": "…" }` от моста — страница на защитна стена или портал на Wi-Fi не е изход.
+Мостът на читалището: refresh токен 90 дни, сесия най-много 180 дни от входа,
+край и при първата заявка след смяна на ПИН-а.
 
 ### 3.5 `POST /v1/auth/logout`
 
@@ -315,7 +319,7 @@ http(s) адрес. Ключ `i` (ISBN) се чете, ако InvLib започ�
 | Метод | Тяло / отговор | Източник в InvLib |
 |---|---|---|
 | `POST /v1/me/holds` | `{ "inv": 156 }` → `201` | `holds` |
-| `POST /v1/me/loans/{loanId}/renew` | → `200` + обновеният `LoanDto` | `loans.renewals`, `settings.extensions_count`, `extension_days` |
+| `POST /v1/me/loans/{loanId}/renew` | → `202` + `LoanDto` с `renewPending: true` (решава InvLib при следващата синхронизация); `409` `{ "error": "pending" }` — вече е заявено, приложението го показва като изпратено | `loans.renewals`, `settings.extensions_count`, `extension_days` |
 | `GET /v1/books/{inv}/availability` | `{ "inv":156, "status":"available|on_loan|unavailable", "dueOn": "2026-10-03" }` | `books.status`, `inventory`, `loans` |
 | `DELETE /v1/me` | → `202` (искане за изтриване по чл. 17 ОРЗД) | обработва се от библиотекаря |
 | `POST /v1/me/devices` | `{ "fcmToken": "…" }` (незаето: известията от сайта вървят по теми, без списък с устройства — [PUSH.md](PUSH.md)) | нова таблица |
