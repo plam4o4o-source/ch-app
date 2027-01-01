@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # Генератор на values/strings.xml (bg) и values-en/strings.xml (en) — един източник за двата езика.
-# Изпълнение от корена на проекта: python3 tools/generate_strings.py
+# Изпълнение от корена на проекта: python3 tools/generate_strings.py (в CI — с --check: само сравнява).
 # key: (bg, en)
 # Всеки ключ — само веднъж (и между блоковете, които се сливат в S/P): при повторен генераторът спира
 # с грешка, вместо по-късният текст тихо да замени по-ранния.
@@ -2398,6 +2398,19 @@ _W44_ICONS = {
 "pdf_downloaded": ("Изтеглен", "Downloaded"),
 }
 S.update(_W44_ICONS)
+# Вълна 48 „одит“: неуспешен запис при пълна памет, заключените лични екрани и ЯВОРА без данни или спряна.
+_W48_AUDIT = {
+"card_save_failed": ("Картата не е запазена. Провери свободното място на телефона и опитай отново.", "The card wasn’t saved. Check the free space on your phone and try again."),
+"embroidery_delete_failed": ("Шевицата не е изтрита. Опитай отново.", "The pattern wasn’t deleted. Try again."),
+"embroidery_save_failed": ("Шевицата не е запазена. Провери свободното място на телефона.", "The pattern wasn’t saved. Check the free space on your phone."),
+"settings_not_saved": ("Промяната не е запазена. Провери свободното място на телефона.", "The change wasn’t saved. Check the free space on your phone."),
+"unlock_hidden": ("Личните данни са скрити", "Personal details are hidden"),
+"unlock_hub_desc": ("Името, номерът, сроковете и историята се показват след пръстов отпечатък, лице или ПИН-а на телефона.", "Your name, number, due dates and history appear after a fingerprint, face or your phone’s PIN."),
+"unlock_hub_title": ("Личните екрани са заключени", "Personal screens are locked"),
+"yavora_no_data": ("Данните от сайта още не са на телефона и сега не успях да ги изтегля. Проверете връзката и опитайте пак.", "The website’s data isn’t on your phone yet and I couldn’t download it just now. Check the connection and try again."),
+"yavora_stop": ("Спри", "Stop"),
+}
+S.update(_W48_AUDIT)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
@@ -2407,7 +2420,7 @@ def esc(s):
         s = "\\" + s
     return s
 
-def write(path, idx):
+def render(idx):
     out = ['<?xml version="1.0" encoding="utf-8"?>', '<resources>']
     for k in sorted(S):
         v = S[k][idx]
@@ -2421,7 +2434,10 @@ def write(path, idx):
         out.append('        <item quantity="other">%s</item>' % esc(other))
         out.append('    </plurals>')
     out.append('</resources>')
-    open(path, 'w', encoding='utf-8').write("\n".join(out) + "\n")
+    return "\n".join(out) + "\n"
+
+def write(path, idx):
+    open(path, 'w', encoding='utf-8').write(render(idx))
 
 import sys
 import subprocess
@@ -2478,5 +2494,14 @@ extra = set(S) - keys
 print("missing:", sorted(missing))
 print("unused:", sorted(extra))
 base = 'app/src/main/res/'
-write(base + 'values/strings.xml', 0)
-write(base + 'values-en/strings.xml', 1)
+if '--check' in sys.argv[1:]:
+    # За CI: низ, поправен направо във файла (а не тук), би изчезнал при следващото генериране.
+    stale = [path for path, idx in ((base + 'values/strings.xml', 0), (base + 'values-en/strings.xml', 1))
+             if open(path, encoding='utf-8').read() != render(idx)]
+    if missing or stale:
+        print("ГРЕШКА: " + ", ".join(stale or ["липсващи низове"]) + " не отговаря на tools/generate_strings.py — промени низа тук и генерирай наново.", file=sys.stderr)
+        sys.exit(1)
+    print("Низовете отговарят на генератора.")
+else:
+    write(base + 'values/strings.xml', 0)
+    write(base + 'values-en/strings.xml', 1)

@@ -109,6 +109,12 @@ jobs:
         if: steps.plan.outputs.code == 'true'
         run: python3 tools/lottie/generate_lottie.py --check
 
+      # Низовете (values*/strings.xml) са изход на генератора с двата езика — поправен само във файла
+      # низ би изчезнал при следващото генериране.
+      - name: Strings match the generator
+        if: steps.plan.outputs.code == 'true'
+        run: python3 tools/generate_strings.py --check
+
       # Подмножествата на шрифтовете (tools/subset_fonts.py) покриват всички букви от низовете
       # на приложението — нов текст със знак извън тях спира тук, не на екрана.
       - name: Fonts cover app strings
