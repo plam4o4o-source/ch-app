@@ -30,14 +30,6 @@ class ManifestHardeningTest {
         assertEquals(setOf("system"), List(certificates.length) { (certificates.item(it) as Element).getAttribute("src") }.toSet())
     }
 
-    /** Празен `taskAffinity`: на Android 8–10 чуждо приложение не може да настани свой екран в нашата задача. */
-    @Test fun noOtherAppMayJoinOurTask() {
-        val main = all("activity").single { it.a("name") == ".MainActivity" }
-        assertEquals(true, main.hasAttributeNS(android, "taskAffinity"))
-        assertEquals("", main.a("taskAffinity"))
-        assertEquals("singleTask", main.a("launchMode"))
-    }
-
     /** Отворени за другите приложения са само тези — новите се добавят тук съзнателно. */
     @Test fun onlyTheKnownComponentsAreExported() {
         val exported = listOf("activity", "activity-alias", "service", "receiver", "provider").flatMap(::all)

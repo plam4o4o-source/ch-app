@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Картата на приложението в „Скорошни“ (AndroidManifest.xml, .MainActivity) до Android 10; нататък — values-v30. -->
+<resources>
+    <string name="task_affinity" translatable="false"></string>
+    <bool name="auto_remove_from_recents">true</bool>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="task_affinity" translatable="false">org.chyavorec.app.dev</string>
+</resources>

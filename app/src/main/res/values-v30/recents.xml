@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- От Android 11: обичайното име на задачата (пакетът) — една карта в „Скорошни“. Пробният вариант има свое (src/dev). -->
+<resources>
+    <string name="task_affinity" translatable="false">org.chyavorec.app</string>
+    <bool name="auto_remove_from_recents">false</bool>
+</resources>

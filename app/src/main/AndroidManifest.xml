@@ -102,12 +102,15 @@
              Chromebook, таблет с калъф-клавиатура) — без пресъздаване на activity-то (изгубено
              превъртане, отворен диалог). Нищо в приложението не чете Configuration.keyboard/navigation;
              LocalConfiguration се обновява. Езикът (locale) не е тук: смяната му пресъздава екрана.
-             Празен taskAffinity: на Android 8–10 чуждо приложение не може да заяви нашата задача и да
-             покаже свой екран (напр. фалшив вход) вместо нашия. -->
+             taskAffinity: на Android 8–10 чуждо приложение може да заяви нашата задача и да покаже свой
+             екран (напр. фалшив вход) вместо нашия — там задачата е без име. Но без име всяко отваряне от
+             известие или връзка е нова карта в „Скорошни“, затова картата отпада с „Назад“ (autoRemoveFromRecents).
+             От Android 11 системата не го допуска и името е обичайното (values-v30/recents.xml). -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:taskAffinity=""
+            android:taskAffinity="@string/task_affinity"
+            android:autoRemoveFromRecents="@bool/auto_remove_from_recents"
             android:label="@string/launcher_name"
             android:launchMode="singleTask"
             android:theme="@style/Theme.Chitalishte.Splash"
@@ -239,10 +242,12 @@
              телефон приложението би се завъртяло само заради него. Без заключване (unspecified):
              следва устройството; самият скенер (с камерата) е прозорец на Google Play услугите.
              configChanges — посредникът не се пресъздава при завъртане (не губи резултата).
+             excludeFromRecents — на Android 8–10 е отделна задача; отворен от „Скорошни“, не води доникъде.
              CI проверява сливането (android.yml, „Merged manifest“). -->
         <activity
             android:name="com.google.mlkit.vision.codescanner.internal.GmsBarcodeScanningDelegateActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation"
+            android:excludeFromRecents="true"
             tools:remove="android:screenOrientation" />
 
         <!-- Резултат от инсталирането на обновление (само от системата). -->
