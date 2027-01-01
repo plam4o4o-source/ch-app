@@ -238,19 +238,20 @@ def one_task():
     sh(f"am force-stop {PKG}")
     start()
     one("спряно приложение и иконата: пак една карта")
-    # Проява → „Виж публикацията“ (в приложението или в браузъра) → назад → същата проява.
+    # Проява → връзката в края ѝ (публикацията в приложението или сайтът в браузъра) → назад → същата проява.
     tab(NEWS)
     if not press(("Calendar", "Календар"), 20):
-        return report(None, "проява → публикацията: няма „Календар“")
+        return report(None, "проява → връзката ѝ: няма „Календар“")
     time.sleep(4)
     row = first_clickable_below(find(("Calendar", "Календар")).box[3] + 20)
     if not row:
-        return report(None, "проява → публикацията: няма прояви")
+        return report(None, "проява → връзката ѝ: няма прояви")
     tap(row)
-    post = ("View the post", "Виж публикацията")
+    post = ("View the post", "Виж публикацията", "Open on the website", "Отвори в сайта")
     button = scroll_to(post, 4)
     if not button:
-        return report(None, "проява → публикацията: няма „Виж публикацията“")
+        return report(None, "проява → връзката ѝ: няма връзка")
+    label = button.text or button.desc
     tap(button)
     time.sleep(5)
     opened = find(post) is None
@@ -259,7 +260,7 @@ def one_task():
         key("KEYCODE_BACK", 2)
         if on_screen() and find(post):
             break
-    report(opened and on_screen() and bool(wait(post, 8)), "проява → публикацията → назад: същата проява", where)
+    report(opened and on_screen() and bool(wait(post, 8)), "проява → връзката ѝ → назад: същата проява", f"„{label}“, {where}")
     key("KEYCODE_BACK")
 
 
@@ -454,12 +455,8 @@ def set_clock(seconds):
     return int(sh("date +%s"))
 
 
-def bell_in_restricted_mode(rows, patience=720):
-    """Часът се мести до звънчето при строг фонов режим, Doze и Battery Saver; връща закъснението в s (None — не дойде)."""
-    row = rows[0]
-    title, at = row["title"], row["remindAtMillis"] // 1000
-    now = int(sh("date +%s"))
-    print(f"   звънче за „{title[:60]}“ след {(at - now) / 3600:.1f} ч.; аларми: {alarms()}", flush=True)
+def fall_asleep():
+    """Строг фонов режим, Battery Saver и заспал телефон (Doze); връща какво казва самата система."""
     if API >= 33:
         sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS")
     key("KEYCODE_HOME", 2)
@@ -475,34 +472,46 @@ def bell_in_restricted_mode(rows, patience=720):
         idle = sh("dumpsys deviceidle get deep").strip()
         if idle == "IDLE":
             break
-    bucket = sh(f"am get-standby-bucket {PKG}").strip() if API >= 28 else "—"
-    sh("logcat -c; settings put global auto_time 0")
-    # Часът се мести до минута преди напомнянето (телефонът „преспива“ дните дотогава).
-    moved = set_clock(at - 45)
-    assert abs(moved - at) < 120, f"часът не се премести: {moved} вместо {at - 45}"
-    late, end = None, time.time() + patience
-    while time.time() < end and late is None:
-        time.sleep(5)
-        # Точно това напомняне: утринното за празник и имен ден идва по същото време.
-        if any(title[:40] in text for _, text in notices()):
-            late = int(sh("date +%s")) - at
-    print(f"   режим {bucket}, Doze {idle}; " + (f"{late:+d} s спрямо часа" if late is not None else f"не дойде до {int(sh('date +%s')) - at} s след часа") + f"; в лентата: {notices()}", flush=True)
+    return f"режим {sh(f'am get-standby-bucket {PKG}').strip() if API >= 28 else '—'}, Doze {idle}"
+
+
+def wake_up():
     sh("dumpsys deviceidle unforce; dumpsys battery reset; settings put global low_power 0; input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard")
     sh(f"am set-standby-bucket {PKG} active")
-    if late is None:
-        set_clock(now + patience)
-        sh("settings put global auto_time 1")
-    return late
+
+
+def wait_bell(title, at, patience):
+    """Колко секунди след обещания час [at] е дошло напомнянето; None — до [patience] s след него го няма."""
+    while True:
+        now = int(sh("date +%s"))
+        # Точно това напомняне: утринното за празник и имен ден идва по същото време.
+        if any(title[:40] in text for _, text in notices()):
+            return now - at
+        if now > at + patience:
+            return None
+        time.sleep(5)
 
 
 def reminder_in_restricted_mode():
-    """Звънче, строг фонов режим и заспал телефон: напомнянето идва навреме"""
+    """Звънче, строг фонов режим и заспал телефон: напомнянето идва, макар алармата за деня да е само една"""
     rows = before.get("tables", {}).get("event_reminders", [])
     if not rows:
         return report(None, "напомняне: няма звънче")
     report(any("REMINDER" in a for a in alarms()), "напомняне: има своя аларма в системата", alarms())
-    now = int(sh("date +%s"))
-    late = bell_in_restricted_mode(rows)
+    title, at, now = rows[0]["title"], rows[0]["remindAtMillis"] // 1000, int(sh("date +%s"))
+    print(f"   звънче за „{title[:60]}“ след {(at - now) / 3600:.1f} ч.", flush=True)
+    state = fall_asleep()
+    # Часът се мести до минута преди напомнянето (телефонът „преспива“ дните дотогава). Алармите от дните между тях
+    # излизат наведнъж — в строгия режим това е единствената възможност на приложението за денонощието.
+    sh("logcat -c; settings put global auto_time 0")
+    moved = set_clock(at - 45)
+    assert abs(moved - at) < 120, f"часът не се премести: {moved} вместо {at - 45}"
+    late = wait_bell(title, at, 420)
+    print(f"   {state}; в лентата: {notices()}", flush=True)
+    wake_up()
+    if late is None:
+        set_clock(now + 900)
+        sh("settings put global auto_time 1")
     report(late is not None and -60 <= late <= 60, "напомняне: идва навреме и при строг фонов режим, Doze и Battery Saver", f"{late:+d} s" if late is not None else "не дойде")
     # Докосването на известието отваря самата проява, в същата карта.
     if late is not None:
