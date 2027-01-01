@@ -142,11 +142,14 @@ class EventDetailViewModel(
                 loaded.value = true
                 return@launch
             }
-            // От известие/връзка при празен кеш — първо списъкът със събития.
-            when (val r = repo.events(false)) {
+            // От известие/връзка, а телефонът още не го знае — първо пресният списък със събития.
+            when (val r = repo.events(true)) {
                 is Outcome.Success -> {
-                    event.value = r.value.data.firstOrNull { it.id == id }
-                    loaded.value = true
+                    val found = r.value.data.firstOrNull { it.id == id }
+                    event.value = found
+                    // „Няма го“ се знае само от пресен списък; без връзка — грешката, с „Опитай отново“.
+                    val failed = r.value.refreshError
+                    if (found == null && failed != null) error.value = failed else loaded.value = true
                 }
                 is Outcome.Failure -> error.value = r.error
             }

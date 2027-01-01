@@ -118,12 +118,17 @@ class ChyavorecSiteService(
     private var index: RawJson? = null
     private var indexAt = 0L
 
-    private suspend fun indexJson(): Outcome<RawJson> = indexMutex.withLock {
-        val now = clock.now().toEpochMilli()
-        index?.takeIf { now - indexAt < 5 * 60_000 }?.let { return Outcome.Success(it) }
-        when (val r = http.get(url("/javora/index.json"))) {
-            is Outcome.Failure -> r
-            is Outcome.Success -> raw(r.value).also { index = it; indexAt = now }.let { Outcome.Success(it) }
+    /** [fresh] — само файл, изтеглен след тази заявка (или едновременно с нея); иначе — и запасът до 5 мин. */
+    private suspend fun indexJson(fresh: Boolean = false): Outcome<RawJson> {
+        val asked = clock.now().toEpochMilli()
+        return indexMutex.withLock {
+            val now = clock.now().toEpochMilli()
+            val memo = index?.takeIf { if (fresh) indexAt >= asked else now - indexAt < 5 * 60_000 }
+            if (memo != null) Outcome.Success(memo)
+            else when (val r = http.get(url("/javora/index.json"))) {
+                is Outcome.Failure -> r
+                is Outcome.Success -> raw(r.value).also { index = it; indexAt = now }.let { Outcome.Success(it) }
+            }
         }
     }
 
@@ -239,8 +244,8 @@ class ChyavorecSiteService(
      * Временна грешка при следващата година: с кеш — грешка (кешът остава, с януари); без
      * кеш — поне текущата година, без хеш (следващото опресняване опитва пак).
      */
-    override suspend fun fetchEventsIfChanged(knownHash: String?): Outcome<Fetched<List<Event>>> {
-        val index = when (val r = indexJson()) {
+    override suspend fun fetchEventsIfChanged(knownHash: String?, fresh: Boolean): Outcome<Fetched<List<Event>>> {
+        val index = when (val r = indexJson(fresh)) {
             is Outcome.Failure -> return r
             is Outcome.Success -> r.value
         }

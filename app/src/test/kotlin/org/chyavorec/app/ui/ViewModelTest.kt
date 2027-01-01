@@ -273,4 +273,28 @@ class ViewModelTest {
         assertTrue(vm.isFavorite.value)
         job.cancel()
     }
+
+    /** От известие: новината я няма в кеша. Без връзка — грешка с „Опитай отново“, не „няма такава“; после се намира. */
+    @Test fun articleFromANoticeAsksForTheFreshList() = runTest(dispatcher) {
+        val service = object : NewsService {
+            var list = listOf(NewsArticle("guid-1", "Стара", "https://chyavorec.org/news/1"))
+            var offline = false
+            override suspend fun fetchLatest() = if (offline) Outcome.Failure(AppError.Network) else Outcome.Success(list)
+            override suspend fun fetchArticle(article: NewsArticle) = Outcome.Success(ArticleDetail(article, emptyList(), emptyList()))
+        }
+        val repo = NewsRepository(service, InMemoryPayloadCache(), clock, dispatcher)
+        repo.latest(force = true)
+        service.list = listOf(NewsArticle("guid-2", "Нова", "https://chyavorec.org/news/2")) + service.list
+        service.offline = true
+        val vm = ArticleViewModel("guid-2", repo, InMemoryFavoritesDao(), clock)
+        advanceUntilIdle()
+        assertEquals(AppError.Network, vm.state.value.error)
+        service.offline = false
+        vm.load(); advanceUntilIdle()
+        assertEquals("Нова", vm.state.value.data?.article?.title)
+        // Пресният списък я няма — чак тогава „няма такава“.
+        val gone = ArticleViewModel("guid-9", repo, InMemoryFavoritesDao(), clock)
+        advanceUntilIdle()
+        assertEquals(AppError.NotFound, gone.state.value.error)
+    }
 }

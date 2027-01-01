@@ -26,6 +26,7 @@ import org.chyavorec.app.ui.components.ScreenState
 import org.chyavorec.app.ui.components.toState
 import org.chyavorec.core.AppClock
 import org.chyavorec.core.AppError
+import org.chyavorec.core.Outcome
 import org.chyavorec.core.TextNormalizer
 import org.chyavorec.data.repository.NewsRepository
 import org.chyavorec.domain.model.ArticleDetail
@@ -177,11 +178,17 @@ class ArticleViewModel(
 
     fun load(force: Boolean = true) = viewModelScope.launch {
         _state.update { it.startRefresh() }
-        // От известие/адрес при празен кеш (напр. първо пускане) — първо списъкът с новини.
-        val a = article ?: repo.find(id) ?: favoriteFallback() ?: repo.latest(false).let { repo.find(id) }
+        var a = article ?: repo.find(id) ?: favoriteFallback()
         if (a == null) {
-            _state.value = ScreenState(loading = false, error = AppError.NotFound)
-            return@launch
+            // От известие/адрес, а телефонът още не я знае (напр. първо пускане) — първо пресният списък с новини.
+            val list = repo.latest(force = true)
+            a = repo.find(id)
+            if (a == null) {
+                // „Няма такава“ се знае само от пресен списък; без връзка — грешката, с „Опитай отново“.
+                val failed = (list as? Outcome.Failure)?.error ?: (list as? Outcome.Success)?.value?.refreshError
+                _state.value = ScreenState(loading = false, error = failed ?: AppError.NotFound)
+                return@launch
+            }
         }
         article = a
         // Докато зарежда пълния текст — показваме заглавието и резюмето от RSS.

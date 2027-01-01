@@ -103,7 +103,7 @@ class EventsRepository(
     /** Актуалните прояви (без миналите), подредени. */
     suspend fun events(force: Boolean = false): Outcome<Synced<List<Event>>> =
         when (val r = list.loadIfChanged(force) { hash ->
-            Timings.measure(Timings.Work.EVENTS, { it.timingResult() }) { service.fetchEventsIfChanged(hash) }.also { confirmed(it) }
+            Timings.measure(Timings.Work.EVENTS, { it.timingResult() }) { service.fetchEventsIfChanged(hash, fresh = force) }.also { confirmed(it) }
         }) {
             is Outcome.Failure -> r
             is Outcome.Success -> Outcome.Success(r.value.map { current(it) })

@@ -152,6 +152,19 @@ class SiteUnchangedTest {
         assertEquals(4, svc.indexParses)
     }
 
+    /** Нова проява минута след предишното теглене: изричното опресняване пита сайта, а не запаса в паметта. */
+    @Test fun explicitRefreshSkipsTheMemo() = runTest {
+        val events = EventsRepository(site(), InMemoryPayloadCache { clock.now().toEpochMilli() }, clock)
+        index = """{"docs":[{"id":"e1","type":"event","title":"Стара","url":"/events","day":"20","monthNum":"11","year":2026}]}"""
+        assertEquals(listOf("Стара"), (events.events(force = true) as Outcome.Success).value.data.map { it.title })
+        clock.advanceSeconds(60)
+        index = index.replace("]}", """,{"id":"e2","type":"event","title":"Нова","url":"/events","day":"21","monthNum":"11","year":2026}]}""")
+        val asked = server.requestCount
+        assertEquals(listOf("Стара"), (events.events(force = false) as Outcome.Success).value.data.map { it.title }, "без изрично опресняване — от запаса")
+        assertEquals(asked, server.requestCount)
+        assertEquals(listOf("Стара", "Нова"), (events.events(force = true) as Outcome.Success).value.data.map { it.title })
+    }
+
     @Test fun clearingTheCacheForgetsTheHash() = runTest {
         val svc = site()
         val cache = InMemoryPayloadCache { clock.now().toEpochMilli() }

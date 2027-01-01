@@ -119,8 +119,11 @@ interface NewsService {
 interface EventsService {
     suspend fun fetchEvents(): Outcome<List<Event>>
 
-    /** Като [fetchEvents], но непромененият index.json ([knownHash]) не се разчита. */
-    suspend fun fetchEventsIfChanged(knownHash: String?): Outcome<Fetched<List<Event>>> =
+    /**
+     * Като [fetchEvents], но непромененият index.json ([knownHash]) не се разчита. [fresh] — изрично
+     * опресняване: пита се сайтът, а не краткият запас в паметта (нова проява, отворена от известие).
+     */
+    suspend fun fetchEventsIfChanged(knownHash: String?, fresh: Boolean = false): Outcome<Fetched<List<Event>>> =
         fetchEvents().map { Fetched.Changed(it, null) }
 }
 

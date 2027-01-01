@@ -67,7 +67,7 @@ class EventsRepositoryTest {
     /** [next] — отговорът на сайта; хеш `null` — непълни данни. */
     private class HashedEvents(var next: Outcome<Fetched<List<Event>>>) : EventsService {
         override suspend fun fetchEvents(): Outcome<List<Event>> = error("не се ползва")
-        override suspend fun fetchEventsIfChanged(knownHash: String?) = next
+        override suspend fun fetchEventsIfChanged(knownHash: String?, fresh: Boolean) = next
     }
 
     @Test fun onlyFreshCompleteCalendarsReachTheListener() = runTest {
