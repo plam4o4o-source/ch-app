@@ -12,6 +12,10 @@ updates:
       day: monday
       time: "06:00"
       timezone: Europe/Sofia
+    # Сливането е автоматично, затова съвсем нова версия се предлага едва след седмица — подменен или
+    # дефектен пакет обикновено се открива и сваля дни след излизането. Поправките на уязвимости не чакат.
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 10
     ignore:
       # От 21.1.0 качва снимки на паметта (docs/FIREBASE.md); вдига се само ръчно.
@@ -40,6 +44,8 @@ updates:
       day: monday
       time: "06:00"
       timezone: Europe/Sofia
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: "ci"
     groups:

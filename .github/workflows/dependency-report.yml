@@ -1,19 +1,65 @@
 name: Dependency report
 
-# Ръчна проверка кои зависимости имат по-нова стабилна версия
-# (автоматичните обновления идват от Dependabot — .github/dependabot.yml).
+# Две отделни проверки на зависимостите — нито една не е задължителната „checks“, за да не спира
+# спешна поправка заради чужда новина:
+#   • vulnerabilities — известни уязвимости (OSV) в преките и транзитивните библиотеки. Червена е само за
+#     библиотека, която влиза в приложението; инструментите за сглобяване са предупреждение. Върви при
+#     смяна на зависимост и веднъж седмично: нова уязвимост излиза и без промяна в кода (~2 мин);
+#   • outdated — кои имат по-нова стабилна версия. Само ръчно: обновяванията идват от Dependabot.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "40 4 * * 2"
+  push:
+    branches: [main]
+    paths: &dependency_files
+      - "gradle/libs.versions.toml"
+      - "gradle/dependency-list.init.gradle.kts"
+      - "**/build.gradle.kts"
+      - "tools/vulnerability_check.py"
+      - ".github/workflows/dependency-report.yml"
+  pull_request:
+    paths: *dependency_files
 
 permissions:
   contents: read
 
+concurrency:
+  group: dependency-report-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  report:
+  vulnerabilities:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - name: Resolve dependencies
+        run: >-
+          bash .github/scripts/gradle-retry.sh ./gradlew -q --no-configuration-cache
+          -I gradle/dependency-list.init.gradle.kts -Ddependency.list=build/deps
+          :app:dependencyList :dependencyList
+      # Тегли се цялата база — списъкът с нашите библиотеки не се праща никъде.
+      - name: Known vulnerabilities (OSV)
+        run: |
+          set -o pipefail
+          python3 tools/vulnerability_check.py build/deps | tee -a "$GITHUB_STEP_SUMMARY"
+
+  outdated:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"

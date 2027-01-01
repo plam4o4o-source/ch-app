@@ -119,10 +119,15 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
+      # Въведеното от човек (версията, името на клона) влиза в скриптовете само като променлива на средата,
+      # никога направо в текста им; версията е X.Y.Z — тя става име на файлове, tag и versionName.
       - name: Version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
-          V="${{ inputs.version }}"
+          V="$INPUT_VERSION"
           if [ -z "$V" ]; then V="${GITHUB_REF_NAME#v}"; fi
+          if ! [[ "$V" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then echo "::error::Невалидна версия (очаква се X.Y.Z)"; exit 1; fi
           echo "VERSION=$V" >> "$GITHUB_ENV"
           # versionCode расте монотонно независимо кой workflow издава: минути от 01.01.2024.
           echo "VERSION_CODE=$(( ($(date -u +%s) - 1704067200) / 60 ))" >> "$GITHUB_ENV"
@@ -175,7 +180,7 @@ jobs:
             # Само при изрично ръчно пускане с allow_debug_key: true (тест на pipeline-а).
             echo "SIGNING_KIND=ci-test-key" >> "$GITHUB_ENV"
           else
-            echo "::error::Липсват signing secrets (UPLOAD_KEYSTORE_BASE64, UPLOAD_STORE_PASSWORD, UPLOAD_KEY_ALIAS, UPLOAD_KEY_PASSWORD) или изданието не е от main / tag v* (ref: ${{ github.ref }}, събитие: ${{ github.event_name }}). Издание с временен ключ не може да обнови инсталираните приложения и не става за Google Play. За тест пуснете ръчно с allow_debug_key: true."
+            echo "::error::Липсват signing secrets (UPLOAD_KEYSTORE_BASE64, UPLOAD_STORE_PASSWORD, UPLOAD_KEY_ALIAS, UPLOAD_KEY_PASSWORD) или изданието не е от main / tag v* (ref: $GITHUB_REF, събитие: $GITHUB_EVENT_NAME). Издание с временен ключ не може да обнови инсталираните приложения и не става за Google Play. За тест пуснете ръчно с allow_debug_key: true."
             exit 1
           fi
 

@@ -177,6 +177,9 @@ android {
             "META-INF/*.version",
             "META-INF/androidx/**",
             "/*.properties",
+            // Описанията на protobuf (от Firebase) са за генератори на код; по време на работа не се четат (~45 KB).
+            "**/*.proto",
+            "**/*.proto.bin",
         )
     }
 
@@ -394,6 +397,10 @@ tasks.withType<Test>().configureEach {
 
 // Тест, който виси: името му и thread dump след 5 мин, вместо да чака края на задачата в CI.
 apply(from = rootProject.file("gradle/test-timeout.gradle.kts"))
+
+// Едни и същи библиотеки при всяко сглобяване: динамична („1.+“) или променяща се (-SNAPSHOT) версия — и
+// от чужда библиотека — спира build-а, вместо тихо да смени приложението.
+configurations.configureEach { resolutionStrategy.failOnNonReproducibleResolution() }
 
 // Зависимости само за prodDebug — AGP създава конфигурацията по-късно, затова се заявява тук.
 val prodDebugImplementation: Configuration = configurations.create("prodDebugImplementation")

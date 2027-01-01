@@ -45,6 +45,8 @@ NEUTRAL=(
   ':(exclude)tools/check.sh'
   ':(exclude)tools/dependency_report.py'
   ':(exclude)tools/play_screenshots.py'
+  ':(exclude)tools/vulnerability_check.py'
+  ':(exclude)gradle/dependency-list.init.gradle.kts'
   ':(exclude)tools/whats_new.py'
 )
 # Файловете, които решават какво влиза в release build-а (R8, манифести, зависимости, подпис,

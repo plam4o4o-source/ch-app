@@ -2,6 +2,9 @@
 """Сравнява версиите в gradle/libs.versions.toml с последните стабилни в Maven Central и Google Maven.
 Изпълнение: python3 tools/dependency_report.py  (нужен е достъп до dl.google.com и repo1.maven.org)."""
 import re, sys, urllib.request, tomllib
+from functools import cmp_to_key
+
+from vulnerability_check import compare
 
 PLUGIN_ARTIFACTS = {
     "com.android.application": "com.android.tools.build:gradle",
@@ -20,7 +23,8 @@ def latest(coord):
             continue
         vs = [v for v in re.findall(r"<version>([^<]+)</version>", x) if not UNSTABLE.search(v)]
         if vs:
-            return vs[-1]
+            # Най-високата, а не последната в списъка: старите клонове (ksp 1.5.30-…) се добавят след новите.
+            return max(vs, key=cmp_to_key(compare))
     return "?"
 
 def main():
@@ -45,7 +49,7 @@ def main():
     for ref, coord in sorted(seen.items()):
         cur = versions.get(ref, "?")
         new = latest(coord)
-        flag = "" if new in ("?", cur) else "  <-- update"
+        flag = "  <-- update" if new != "?" and compare(new, cur) > 0 else ""
         print(f"{ref:<24}{cur:<22}{new:<22}{coord}{flag}")
     print("gradle wrapper:", urllib.request.urlopen("https://services.gradle.org/versions/current").read().decode().split('"version" : "')[1].split('"')[0])
 
