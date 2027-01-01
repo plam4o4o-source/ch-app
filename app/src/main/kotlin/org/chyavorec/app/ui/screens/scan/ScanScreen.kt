@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -145,7 +146,7 @@ fun ScanScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
     }
 
     Scaffold(topBar = { BackTopBar(stringResource(R.string.scan_title), onBack) }) { padding ->
-        Box(Modifier.padding(padding).fillMaxSize()) {
+        Box(Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize()) {
             // Докато панелът „на ръка“ е отворен, съдържанието под него е скрито за TalkBack.
             Box(Modifier.fillMaxSize().then(if (manual) Modifier.clearAndSetSemantics {} else Modifier)) {
                 ScanIntro(
@@ -344,7 +345,8 @@ private fun BoxScope.ManualEntryPanel(backProgress: Float, note: String?, onSubm
             }
             .semantics { paneTitle = title; isTraversalGroup = true },
     ) {
-        Column(Modifier.navigationBarsPadding().imePadding().padding(horizontal = 24.dp, vertical = 20.dp)) {
+        // Превърта се: на легнал телефон над клавиатурата има място само за полето — то се довежда до нея.
+        Column(Modifier.navigationBarsPadding().imePadding().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 20.dp)) {
             Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
             if (note != null) {
                 Spacer(Modifier.height(6.dp))

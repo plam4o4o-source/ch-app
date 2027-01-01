@@ -2,6 +2,8 @@ package org.chyavorec.app.ui.screens.catalog
 
 import android.os.Build
 import androidx.activity.compose.LocalActivity
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.imePadding
 import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppIconButton
@@ -994,7 +996,7 @@ private fun BookScreenContent(inv: Long, onBack: () -> Unit, navigate: (String) 
         // Другите екземпляри на рафта (по каталога) — само когато този не е.
         val othersOnShelf = if (onShelf) 0 else ui.copies.count { it.available }
         val plan = bookActionPlan(ui.canHold, held = ui.heldAt != null, onShelf = onShelf, othersOnShelf = othersOnShelf)
-        BoxWithConstraints(Modifier.padding(padding)) {
+        BoxWithConstraints(Modifier.padding(padding).consumeWindowInsets(padding)) {
             // Едър шрифт (от 1.5×) на телефон: до корицата заглавието би се късало насред дума
             // („детством / о“) — тогава е под корицата, на цялата ширина.
             val titleStyle = MaterialTheme.typography.headlineMedium
@@ -1002,7 +1004,8 @@ private fun BookScreenContent(inv: Long, onBack: () -> Unit, navigate: (String) 
             val titleBelow = density.fontScale >= 1.5f &&
                 maxWidth - BookHeaderBeside < with(density) { titleStyle.fontSize.toDp() } * BookTitleMinEms
             val labels = rememberDataLabels()
-            Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
+            // imePadding: докато се пише бележка в дневника, полето се довежда над клавиатурата.
+            Column(Modifier.imePadding().verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
                 // Лентата — само при неуспешно опресняване: кешът от диска сам по себе си не е „без интернет“.
                 SyncBanner(ui.fromCache && ui.refreshError != null, ui.syncedAt, ui.refreshError)
                 val header: @Composable (Modifier) -> Unit = { m ->

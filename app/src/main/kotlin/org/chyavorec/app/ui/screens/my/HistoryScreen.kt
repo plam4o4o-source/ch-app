@@ -1,5 +1,7 @@
 package org.chyavorec.app.ui.screens.my
 
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.imePadding
 import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.bookCoverShared
 import org.chyavorec.app.ui.components.appFilterChipColors
@@ -208,7 +210,11 @@ fun HistoryScreen(onBack: () -> Unit, navigate: (String) -> Unit, onLogin: () ->
     // Личен екран: корици само генерирани — заявки до Open Library по ISBN биха издали прочетеното.
     PersonalCovers {
         Scaffold(topBar = { BackTopBar(stringResource(R.string.history_title), onBack) }, snackbarHost = { SnackbarHost(snackbar) }) { padding ->
-            LeafRefreshBox(state.refreshing, onRefresh = { vm.refresh() }, modifier = Modifier.padding(padding).fillMaxSize()) {
+            // imePadding: полето за бележка в дневника се довежда над клавиатурата.
+            LeafRefreshBox(
+                state.refreshing, onRefresh = { vm.refresh() },
+                modifier = Modifier.padding(padding).consumeWindowInsets(padding).imePadding().fillMaxSize(),
+            ) {
                 Column {
                     DemoBanner(vm.isDemo)
                     val err = state.error
