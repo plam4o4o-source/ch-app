@@ -8,6 +8,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
@@ -22,7 +23,9 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.swipeDown
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -113,6 +116,27 @@ class PhotoViewerGesturesTest {
         compose.onRoot().performTouchInput { swipeDown(startY = centerY, endY = bottom - 1f, durationMillis = 300) }
         compose.waitForIdle()
         assertEquals(1, closed)
+    }
+
+    /** От клавиатура: ←/→ прелистват снимките; в двата края — без превъртане. */
+    @Test fun arrowKeysTurnThePhotos() {
+        val three = (1..3).map { GalleryPhoto("$it", "", server.url("/p/$it-thumb.jpg").toString(), server.url("/p/$it.jpg").toString(), "Празници", "") }
+        compose.setContent { ChitalishteTheme { PhotoViewer(three, 0, {}) } }
+        fun at(n: Int) = compose.onAllNodesWithText("$n / 3", substring = true).fetchSemanticsNodes().isNotEmpty()
+        compose.waitUntil(10_000) { at(1) }
+        fun press(key: Key) {
+            compose.onRoot().performKeyInput { pressKey(key) }
+            compose.waitForIdle()
+        }
+        press(Key.DirectionLeft)
+        assertEquals(true, at(1), "← на първата")
+        press(Key.DirectionRight)
+        assertEquals(true, at(2), "→ — втората")
+        press(Key.DirectionRight)
+        press(Key.DirectionRight)
+        assertEquals(true, at(3), "→ на последната")
+        press(Key.DirectionLeft)
+        assertEquals(true, at(2), "← — назад")
     }
 
     /** TalkBack обявява прегледа с име: албумът (или статията), а без тях — „Галерия“. */

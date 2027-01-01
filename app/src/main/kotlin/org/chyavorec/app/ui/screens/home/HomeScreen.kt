@@ -10,10 +10,12 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.runtime.derivedStateOf
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.lifecycle.compose.LifecycleEventEffect
 import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.CounterColumns
+import org.chyavorec.app.ui.components.CoverShape
 import org.chyavorec.app.ui.components.PersonalCovers
 import org.chyavorec.app.ui.components.bookCoverShared
 import androidx.compose.animation.core.Animatable
@@ -37,6 +39,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.components.AnimatedCounter
+import org.chyavorec.app.ui.components.focusFrame
 import org.chyavorec.app.ui.components.prepareCountUpToday
 import org.chyavorec.app.ui.components.rememberCountUpToday
 import org.chyavorec.app.ui.components.FolkIconPlate
@@ -546,6 +549,7 @@ fun HomeScreen(navigate: (String) -> Unit, openExternal: (String) -> Unit = {}, 
                     SectionHeader(
                         stringResource(R.string.home_latest_news), label = stringResource(R.string.label_news),
                         actionLabel = stringResource(R.string.action_all), onAction = { navigate(Routes.NEWS) },
+                        actionDescription = stringResource(R.string.all_news_cd),
                         modifier = Modifier.padding(top = 24.dp, bottom = 4.dp),
                     )
                 }
@@ -659,9 +663,9 @@ internal fun prewarmHomeBand(density: Float, dark: Boolean) {
 /**
  * Въртяща се лента с последните новини — Material 3 „hero“ въртележка: голямата карта в
  * средата, съседните „надничат“ отстрани (маскирани). Автоматично превъртане на 6 s и
- * индикатор на страниците. Само превъртане спира след ~30 s ([MotionBudget.carouselAdvances]),
- * изчаква, докато потребителят я докосва/плъзга или приложението не е на преден план, и
- * изобщо не тръгва при намалено движение и с екранен четец (TalkBack).
+ * индикатор на страниците. Само превъртане спира след ~30 s ([MotionBudget.carouselAdvances]) и
+ * щом човек я докосне или стигне до нея с клавиатурата, изчаква, докато приложението не е на
+ * преден план, и изобщо не тръгва при намалено движение и с екранен четец (TalkBack).
  *
  * За екранния четец е само голямата карта (страничните са маскирани, а текстът им — прозрачен,
  * т.е. безименни бутони върху голямата); към съседните — с действията „Следваща“/„Предишна“.
@@ -679,18 +683,18 @@ private fun HeroCarousel(
 ) {
     val carousel = rememberCarouselState { items.size }
     val reduced = rememberReducedMotion()
-    // Пръст върху лентата (и без плъзгане) — следващата смяна изчаква пускането.
-    var touched by remember { mutableStateOf(false) }
+    // Пръст върху лентата или фокус от клавиатурата: човекът я е поел — повече не се сменя сама (WCAG 2.2.2).
+    var taken by rememberSaveable { mutableStateOf(false) }
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     // Колко пъти е превъртяла сама — пази се и при връщане към „Начало“.
     var advances by rememberSaveable { mutableIntStateOf(0) }
     val auto = MotionBudget.carouselAutoAdvance(
-        reduced = reduced, touched = touched,
+        reduced = reduced, taken = taken,
         resumed = lifecycleState.isAtLeast(Lifecycle.State.RESUMED),
         advancesDone = advances, itemCount = items.size,
         screenReader = rememberIsTouchExplorationEnabled(),
     )
-    // Всяка пауза (докосване, фон) започва интервала отначало.
+    // Всяка пауза (фон) започва интервала отначало.
     LaunchedEffect(auto, advances, items.size) {
         if (!auto) return@LaunchedEffect
         delay(MotionBudget.CAROUSEL_INTERVAL_MS)
@@ -740,18 +744,12 @@ private fun HeroCarousel(
             itemSpacing = 8.dp,
             modifier = Modifier.padding(top = 12.dp).heroContainer(anchor, parallax)
                 .semantics { contentDescription = carouselLabel; customActions = pageActions(current) }
+                .onFocusChanged { if (it.hasFocus) taken = true }
                 .pointerInput(Unit) {
                     // Само наблюдава (Initial, без consume) — докосването и плъзгането стигат до картите.
                     awaitEachGesture {
                         awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-                        touched = true
-                        try {
-                            do {
-                                val event = awaitPointerEvent(PointerEventPass.Initial)
-                            } while (event.changes.any { it.pressed })
-                        } finally {
-                            touched = false
-                        }
+                        taken = true
                     }
                 },
         ) { page ->
@@ -960,6 +958,7 @@ private fun UpcomingHeader(navigate: (String) -> Unit, modifier: Modifier = Modi
     SectionHeader(
         stringResource(R.string.home_upcoming), label = stringResource(R.string.label_calendar),
         actionLabel = stringResource(R.string.action_all), onAction = { navigate(Routes.EVENTS) },
+        actionDescription = stringResource(R.string.all_events_cd),
         modifier = modifier,
     )
 }
@@ -1249,7 +1248,7 @@ private fun PressableCover(book: CatalogBook, onClick: () -> Unit) {
             .graphicsLayer { scaleX = scale.value; scaleY = scale.value }
             .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick),
     ) {
-        BookCover(book, width = BookRowCoverWidth, modifier = Modifier.bookCoverShared(book.inv))
+        BookCover(book, width = BookRowCoverWidth, modifier = Modifier.focusFrame(interaction, CoverShape).bookCoverShared(book.inv))
     }
 }
 

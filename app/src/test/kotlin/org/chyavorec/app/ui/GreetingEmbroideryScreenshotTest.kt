@@ -409,6 +409,25 @@ class EmbroideryScreenshotTest {
         shot("embroidery-05-narrow-font13")
     }
 
+    /** Легнал телефон: платното е цяло на екрана — колоната му не се превърта и долните редове иначе са недостъпни. */
+    @Config(qualifiers = "bg-w891dp-h411dp-land-xhdpi")
+    @Test fun canvasIsWholeOnALyingPhone() {
+        compose.setContent { Screen(withTemplate(EmbroideryTemplate.TREE), dark = false, scale = 1f) }
+        val canvas = compose.onNode(hasContentDescription("Платно", substring = true)).fetchSemanticsNode()
+        assertTrue(canvas.boundsInRoot.height >= canvas.size.height - 1, "от платното ${canvas.size} се вижда ${canvas.boundsInRoot}")
+        assertTrue(canvas.size.height > compose.onRoot().fetchSemanticsNode().size.height * 0.6f, "платното е дребно: ${canvas.size}")
+        shot("w48-embroidery-landscape")
+    }
+
+    /** TalkBack: „1 бод“, а не „1 бода“. */
+    @Test fun oneStitchIsSingular() {
+        val editor = EmbroideryEditor().apply { cursorMode = true; placeAtCursor() }
+        compose.setContent { Screen(editor, dark = false, scale = 1f) }
+        val said = compose.onNode(hasContentDescription("Платно", substring = true)).fetchSemanticsNode()
+            .config[androidx.compose.ui.semantics.SemanticsProperties.ContentDescription].joinToString()
+        assertTrue(", 1 бод." in said, said)
+    }
+
     /** Курсорът слага и маха бод; „Върни“ работи през бутона в лентата. */
     @Test fun cursorPlacesAndRemovesAStitchAndUndoWorks() {
         val editor = EmbroideryEditor().apply { cursorMode = true }

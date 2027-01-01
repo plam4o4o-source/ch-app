@@ -8,6 +8,7 @@ import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.AppOutlinedButton
 import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.ScreenGutter
+import org.chyavorec.app.ui.components.focusFrame
 import org.chyavorec.app.ui.components.limitedInput
 import org.chyavorec.app.ui.components.sharedTransitionsActive
 import org.chyavorec.app.ui.components.InfoBanner
@@ -594,6 +595,7 @@ fun CardFullscreen(onClose: () -> Unit) {
                             rotationY = entry.value + flip.value
                             cameraDistance = 12f * density
                         }
+                        .focusFrame(flipInteraction, MaterialTheme.shapes.medium)
                         .clickable(
                             interactionSource = flipInteraction,
                             indication = null,

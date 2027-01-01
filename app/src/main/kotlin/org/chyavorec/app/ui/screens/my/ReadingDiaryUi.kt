@@ -1,7 +1,14 @@
 package org.chyavorec.app.ui.screens.my
 
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
 import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.AppOutlinedButton
@@ -83,12 +90,14 @@ import org.chyavorec.app.data.local.ReadingDiaryStore
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.components.AppBottomSheet
 import org.chyavorec.app.ui.components.TabRosetteShapes
+import org.chyavorec.app.ui.components.focusFrame
 import org.chyavorec.app.ui.components.rememberPersonalAreaOpen
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.navigation.DeepLinks
 import org.chyavorec.app.ui.share.ShareCard
 import org.chyavorec.app.ui.share.ShareImageRequest
 import org.chyavorec.app.ui.share.ShareImageState
+import org.chyavorec.app.ui.theme.FolkTokens
 import org.chyavorec.app.util.Formatters
 import org.chyavorec.data.repository.AuthState
 import org.chyavorec.domain.model.CatalogBook
@@ -128,7 +137,7 @@ fun RosetteMark(filled: Boolean, size: Dp, fill: Color, empty: Color, stitch: Co
 /**
  * Оценка с 1–5 розетки. За екранен четец е ЕДИН регулируем елемент (като плъзгач: „Оценка на
  * книгата, 3 от 5“, плъзване нагоре/надолу променя), а не пет бутона; докосване върху розетка
- * дава оценката й. Мишените са по 48 dp. [onRate] `null` — само показване.
+ * дава оценката й, а от клавиатура — ←/→ и 1…5. Мишените са по 48 dp. [onRate] `null` — само показване.
  */
 @Composable
 fun RosetteRating(rating: Int, onRate: ((Int) -> Unit)?, modifier: Modifier = Modifier, markSize: Dp = 30.dp) {
@@ -136,6 +145,7 @@ fun RosetteRating(rating: Int, onRate: ((Int) -> Unit)?, modifier: Modifier = Mo
     val state = if (rating in 1..ReadingDiary.MAX_RATING) stringResource(R.string.diary_rating_state, rating) else stringResource(R.string.diary_rating_none)
     val haptic = LocalHapticFeedback.current
     val reduced = rememberReducedMotion()
+    val interaction = remember { MutableInteractionSource() }
     val semantic = if (onRate != null) {
         Modifier.semantics {
             contentDescription = label
@@ -153,7 +163,23 @@ fun RosetteRating(rating: Int, onRate: ((Int) -> Unit)?, modifier: Modifier = Mo
     val fill = MaterialTheme.colorScheme.primary
     val empty = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f)
     val stitch = MaterialTheme.colorScheme.onPrimary
-    Row(modifier.then(semantic)) {
+    // От клавиатура: ←/→ с една розетка, 1…5 — направо оценката.
+    val keys = if (onRate != null) {
+        Modifier
+            .onKeyEvent { e ->
+                if (e.type != KeyEventType.KeyDown) return@onKeyEvent false
+                val target = when (e.key) {
+                    Key.DirectionRight -> rating + 1
+                    Key.DirectionLeft -> rating - 1
+                    else -> RatingKeys.indexOf(e.key).takeIf { it >= 0 }?.plus(1) ?: return@onKeyEvent false
+                }
+                if (target in 1..ReadingDiary.MAX_RATING && target != rating) onRate(target)
+                true
+            }
+            .focusFrame(interaction, FolkTokens.SmallShape)
+            .focusable(interactionSource = interaction)
+    } else Modifier
+    Row(modifier.then(semantic).then(keys)) {
         for (i in 1..ReadingDiary.MAX_RATING) {
             val filled = i <= rating
             val pop by animateFloatAsState(
@@ -179,6 +205,8 @@ fun RosetteRating(rating: Int, onRate: ((Int) -> Unit)?, modifier: Modifier = Mo
         }
     }
 }
+
+private val RatingKeys = listOf(Key.One, Key.Two, Key.Three, Key.Four, Key.Five)
 
 /**
  * Панелът „Читателски дневник“ за една книга: въпрос „Хареса ли ти?“ с розетки и „Не сега“ (докато

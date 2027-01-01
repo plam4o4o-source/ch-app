@@ -1,5 +1,15 @@
 package org.chyavorec.app.ui.screens.gallery
 
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusTarget
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
+import kotlinx.coroutines.launch
 import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.AppOutlinedButton
 import org.chyavorec.app.ui.components.LargeTitleTopBar
@@ -472,11 +482,29 @@ internal fun PhotoViewer(photos: List<GalleryPhoto>, index: Int, onClose: () -> 
             .background(Color.Black.copy(alpha = 1f - dragFraction * 0.75f)),
     ) {
         val pager = rememberPagerState(initialPage = index.coerceIn(0, photos.lastIndex)) { photos.size }
+        // ←/→ от клавиатура прелистват. focusTarget, не focusable: без нова спирка за екранния четец.
+        val keys = remember { FocusRequester() }
+        val scope = rememberCoroutineScope()
+        LaunchedEffect(Unit) { keys.requestFocus() }
         val threshold = height * DISMISS_FRACTION
         val fling = with(density) { DISMISS_VELOCITY.toPx() }
         HorizontalPager(
             pager, key = { photos[it].id }, beyondViewportPageCount = 1,
             modifier = Modifier.fillMaxSize()
+                .onKeyEvent { e ->
+                    val step = when (e.key) {
+                        Key.DirectionRight -> 1
+                        Key.DirectionLeft -> -1
+                        else -> return@onKeyEvent false
+                    }
+                    val to = (pager.targetPage + step).coerceIn(0, photos.lastIndex)
+                    if (e.type == KeyEventType.KeyDown && to != pager.targetPage) {
+                        scope.launch { if (reduced) pager.scrollToPage(to) else pager.animateScrollToPage(to) }
+                    }
+                    true
+                }
+                .focusRequester(keys)
+                .focusTarget()
                 // Само без увеличение — иначе вертикалното местене е на снимката.
                 .draggable(
                     rememberDraggableState { dragY += it }, Orientation.Vertical, enabled = !zoomed,

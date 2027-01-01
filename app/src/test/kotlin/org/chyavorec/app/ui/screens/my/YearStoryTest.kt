@@ -5,13 +5,16 @@ import android.content.Context
 import android.view.accessibility.AccessibilityManager
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.swipeDown
 import androidx.test.core.app.ApplicationProvider
@@ -82,6 +85,17 @@ class YearStoryTest {
         assertTrue(onSlide(1), "докосване вляво — назад")
         repeat(total) { tap(right = true); compose.waitForIdle() }
         assertTrue(closed, "след последния слайд историята се затваря")
+    }
+
+    /** От клавиатура: → напред, ← назад — както докосването вдясно и вляво. */
+    @Test fun arrowKeysMoveBetweenSlides() {
+        show()
+        compose.onRoot().performKeyInput { pressKey(Key.DirectionRight) }
+        compose.waitForIdle()
+        assertTrue(onSlide(2), "→ — напред")
+        compose.onRoot().performKeyInput { pressKey(Key.DirectionLeft) }
+        compose.waitForIdle()
+        assertTrue(onSlide(1), "← — назад")
     }
 
     @Test fun eachSlideIsOneNodeWithASummary() {

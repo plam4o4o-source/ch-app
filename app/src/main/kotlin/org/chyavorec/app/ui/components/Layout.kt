@@ -62,6 +62,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.paneTitle
@@ -184,6 +185,8 @@ fun SectionHeader(
     label: String? = null,
     actionLabel: String? = null,
     onAction: (() -> Unit)? = null,
+    /** Какво отваря бутонът, за екранния четец („Всички новини“) — само „Всички“ не казва. */
+    actionDescription: String? = null,
 ) {
     // Бутонът вдясно стои на базовата линия на заглавието, а не на долния ръб на реда.
     Row(modifier.fillMaxWidth().padding(start = ScreenGutter, end = ScreenGutter - 12.dp)) {
@@ -196,7 +199,9 @@ fun SectionHeader(
         }
         if (actionLabel != null && onAction != null) {
             // Поне 48 dp за докосване и при едър шрифт (бутонът расте с текста, но не и минимумът).
-            TextButton(onClick = onAction, modifier = Modifier.alignBy(LastBaseline).heightIn(min = 48.dp)) { Text(actionLabel) }
+            TextButton(onClick = onAction, modifier = Modifier.alignBy(LastBaseline).heightIn(min = 48.dp)) {
+                Text(actionLabel, if (actionDescription != null) Modifier.clearAndSetSemantics { contentDescription = actionDescription } else Modifier)
+            }
         }
     }
 }
@@ -233,7 +238,7 @@ fun BackTopBar(
                         alpha = titleAlpha
                         translationY = (1f - titleAlpha) * 6.dp.toPx()
                     }
-                    .then(if (titleShown) Modifier else Modifier.clearAndSetSemantics { }),
+                    .then(if (titleShown) Modifier.semantics { heading() } else Modifier.clearAndSetSemantics { }),
             )
         },
         navigationIcon = {
@@ -527,8 +532,10 @@ fun InfoRow(label: String, value: String?, modifier: Modifier = Modifier, copyab
             .pointerInput(value) { detectTapGestures(onLongPress = { doCopy() }) }
             .semantics { onLongClick(copyLabel) { doCopy(); true } }
     } else Modifier
+    // Екранният четец чете етикета и стойността наведнъж („Издателство, Просвета“), а не в две спирки.
+    val together = Modifier.semantics(mergeDescendants = true) { }
     // Еднакво за копируемите и останалите (досега копируемите бяха с 48 dp и още отстъп — неравен ред).
-    val rhythm = Modifier.fillMaxWidth().then(copy).heightIn(min = 40.dp).wrapContentHeight(Alignment.CenterVertically).padding(vertical = 9.dp)
+    val rhythm = Modifier.fillMaxWidth().then(together).then(copy).heightIn(min = 40.dp).wrapContentHeight(Alignment.CenterVertically).padding(vertical = 9.dp)
     if (LocalDensity.current.fontScale >= INFO_ROW_STACK_FONT_SCALE) {
         // Едър шрифт: етикетът е над стойността на цялата ширина — „Издателство“ не се къса насред.
         Column(modifier.then(rhythm), verticalArrangement = Arrangement.spacedBy(2.dp)) {

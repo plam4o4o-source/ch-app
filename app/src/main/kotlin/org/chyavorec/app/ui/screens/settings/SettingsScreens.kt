@@ -1,5 +1,6 @@
 package org.chyavorec.app.ui.screens.settings
 
+import androidx.compose.foundation.selection.toggleable
 import org.chyavorec.app.push.PushTopicSync
 import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.GroupLabel
@@ -185,7 +186,8 @@ internal fun SwitchItem(
     supportingContent = subtitle?.let { { Text(it) } },
     leadingContent = icon?.let { { Icon(it, null) } },
     trailingContent = { Switch(checked, onCheckedChange = null, enabled = enabled) },
-    modifier = modifier.selectable(checked, enabled = enabled, role = Role.Switch, onClick = { onChange(!checked) }),
+    // toggleable, не selectable: TalkBack казва „включено / изключено“, а не „избрано“.
+    modifier = modifier.toggleable(checked, enabled = enabled, role = Role.Switch, onValueChange = onChange),
     colors = settingsItemColors(),
 )
 

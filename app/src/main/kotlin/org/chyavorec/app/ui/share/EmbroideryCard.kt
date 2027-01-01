@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -35,7 +36,10 @@ internal fun EmbroideryShareCard(card: ShareCard.Embroidery) {
         ) {
             StitchPicture(
                 card.pattern, Modifier.size(194.dp),
-                description = stringResource(R.string.embroidery_card_cd, card.pattern.stitchCount),
+                description = stringResource(
+                    R.string.embroidery_card_cd,
+                    pluralStringResource(R.plurals.embroidery_stitches, card.pattern.stitchCount, card.pattern.stitchCount),
+                ),
             )
         }
         Spacer(Modifier.height(10.dp))

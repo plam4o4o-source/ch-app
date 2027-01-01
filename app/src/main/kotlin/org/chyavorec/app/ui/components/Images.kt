@@ -568,7 +568,7 @@ private fun CoverText(
     }
 }
 
-private val CoverShape = RoundedCornerShape(topStart = 3.dp, bottomStart = 3.dp, topEnd = 8.dp, bottomEnd = 8.dp)
+internal val CoverShape = RoundedCornerShape(topStart = 3.dp, bottomStart = 3.dp, topEnd = 8.dp, bottomEnd = 8.dp)
 
 /** Текстът на генерираната корица — слонова кост (контраст ≥ 4.5:1 върху всеки фон от [GeneratedCover]). */
 private val CoverInk = Color(GeneratedCover.INK)

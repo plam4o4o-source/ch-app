@@ -221,11 +221,12 @@ class BookDetailsScreenshotTest {
     @Test fun allDetailsExpandTheTable() {
         launch(inv = 136)
         waitFor(ask)
-        compose.onAllNodes(hasText("Всички") and hasClickAction()).onFirst().performScrollTo().performClick()
+        // За екранния четец бутонът казва какво разгъва; на екрана пише само „Всички“.
+        compose.onAllNodes(hasContentDescription("Всички библиографски данни") and hasClickAction()).onFirst().performScrollTo().performClick()
         compose.waitUntil(5_000) { compose.onAllNodes(hasText("Инвентарен номер")).fetchSemanticsNodes().isNotEmpty() }
         compose.onAllNodes(hasText("Инвентарен номер")).onFirst().performScrollTo()
         shot("w31-kniga-411-all")
-        assertTrue(compose.onAllNodes(hasText("По-малко") and hasClickAction()).fetchSemanticsNodes().isNotEmpty())
+        assertTrue(compose.onAllNodes(hasContentDescription("По-малко библиографски данни") and hasClickAction()).fetchSemanticsNodes().isNotEmpty())
     }
 
     /** 2× на тесен телефон: лентата е 2 × 2, двойката — една под друга, нищо не се къса насред дума. */

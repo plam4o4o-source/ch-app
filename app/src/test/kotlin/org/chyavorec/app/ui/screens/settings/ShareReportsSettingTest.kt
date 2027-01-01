@@ -2,11 +2,11 @@ package org.chyavorec.app.ui.screens.settings
 
 import android.app.Application
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.test.assertIsNotSelected
-import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.isSelectable
-import androidx.compose.ui.test.isSelected
+import androidx.compose.ui.test.isOn
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -53,22 +53,22 @@ class ShareReportsSettingTest {
         compose.waitUntil(10_000) { compose.onAllNodes(hasText(app.getString(R.string.settings_clear_cache))).fetchSemanticsNodes().isNotEmpty() }
     }
 
-    private fun switch(title: Int) = compose.onNode(hasText(app.getString(title)) and isSelectable())
+    private fun switch(title: Int) = compose.onNode(hasText(app.getString(title)) and isToggleable())
 
     @After fun tearDown() = runBlocking<Unit> { container.settings.setShareCrashes(false); container.settings.setSharePerformance(false) }
 
     @Test fun bothAreOffAndEachIsItsOwnChoice() {
         show(object : Telemetry by Telemetry.None { override val available = true })
         val crashes = switch(R.string.settings_share_crashes).performScrollTo()
-        crashes.assertIsNotSelected()
-        switch(R.string.settings_share_performance).assertIsNotSelected()
+        crashes.assertIsOff()
+        switch(R.string.settings_share_performance).assertIsOff()
         crashes.performClick()
         compose.waitUntil(10_000) { runBlocking { container.settings.current().shareCrashes } }
         // Записаното стига до екрана отделно (Flow от DataStore) — изчаква се и самият превключвател.
-        val shown = hasText(app.getString(R.string.settings_share_crashes)) and isSelectable() and isSelected()
+        val shown = hasText(app.getString(R.string.settings_share_crashes)) and isToggleable() and isOn()
         compose.waitUntil(10_000) { compose.onAllNodes(shown).fetchSemanticsNodes().isNotEmpty() }
-        crashes.assertIsSelected()
-        switch(R.string.settings_share_performance).assertIsNotSelected()
+        crashes.assertIsOn()
+        switch(R.string.settings_share_performance).assertIsOff()
         assertEquals(false, runBlocking { container.settings.current().sharePerformance })
     }
 

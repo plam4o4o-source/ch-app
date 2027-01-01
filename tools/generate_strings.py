@@ -75,7 +75,7 @@ _W21 = {
 "embroidery_title": ("Извези шевица", "Embroider a pattern"),
 "more_embroidery_desc": ("Бод по бод, като на кърпа", "Stitch by stitch, like folk embroidery"),
 "embroidery_hint": ("Докосни или плъзни по платното, за да сложиш бод. Докосване върху бод със същия цвят го премахва.", "Tap or drag on the canvas to place a stitch. Tapping a stitch of the same colour removes it."),
-"embroidery_canvas_cd": ("Платно за шевица, %1$d на %2$d клетки, %3$d бода. Рисува се с пръст; за екранен четец има режим с курсор.", "Embroidery canvas, %1$d by %2$d cells, %3$d stitches. Draw with a finger; for screen readers there is a cursor mode."),
+"embroidery_canvas_cd": ("Платно за шевица, %1$d на %2$d клетки, %3$s. Рисува се с пръст; за екранен четец има режим с курсор.", "Embroidery canvas, %1$d by %2$d cells, %3$s. Draw with a finger; for screen readers there is a cursor mode."),
 "embroidery_colour_burgundy": ("Бордо", "Burgundy"),
 "embroidery_colour_gold": ("Злато", "Gold"),
 "embroidery_colour_black": ("Черно", "Black"),
@@ -120,8 +120,7 @@ _W21 = {
 "embroidery_remove": ("Премахни бод", "Remove stitch"),
 "embroidery_card_label": ("Моята шевица", "My embroidery"),
 "embroidery_card_note": ("Извезана в приложението на читалището", "Stitched in the community centre app"),
-"embroidery_card_cd": ("Шевица от %1$d бода", "Embroidery with %1$d stitches"),
-"embroidery_stitches": ("%1$d бода", "%1$d stitches"),
+"embroidery_card_cd": ("Шевица: %1$s", "Embroidery: %1$s"),
 }
 
 # Вълна 26 „my“: гост в „Моето“ (покана за вход вместо „Сесията е изтекла“), срок в почивен ден — „до днес“.
@@ -2409,8 +2408,18 @@ _W48_AUDIT = {
 "unlock_hub_title": ("Личните екрани са заключени", "Personal screens are locked"),
 "yavora_no_data": ("Данните от сайта още не са на телефона и сега не успях да ги изтегля. Проверете връзката и опитайте пак.", "The website’s data isn’t on your phone yet and I couldn’t download it just now. Check the connection and try again."),
 "yavora_stop": ("Спри", "Stop"),
+# Бутонът „Всички“ за екранния четец — какво отваря.
+"all_news_cd": ("Всички новини", "All news"),
+"all_events_cd": ("Всички събития", "All events"),
+"all_author_books_cd": ("Всички книги от автора", "All books by this author"),
+"book_details_all_cd": ("Всички библиографски данни", "All bibliographic details"),
+"book_details_less_cd": ("По-малко библиографски данни", "Fewer bibliographic details"),
 }
 S.update(_W48_AUDIT)
+_W48_AUDIT_P = {
+"embroidery_stitches": (("%1$d бод", "%1$d бода"), ("%1$d stitch", "%1$d stitches")),
+}
+P.update(_W48_AUDIT_P)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

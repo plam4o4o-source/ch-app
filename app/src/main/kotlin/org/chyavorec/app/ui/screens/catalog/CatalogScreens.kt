@@ -4,6 +4,8 @@ import android.os.Build
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppIconButton
@@ -1122,7 +1124,10 @@ private fun BookScreenContent(inv: Long, onBack: () -> Unit, navigate: (String) 
                         Spacer(Modifier.width(8.dp))
                         ContentHeading(stringResource(R.string.book_same_author), Modifier.weight(1f))
                         // Всички книги на автора — търсене в каталога по автор.
-                        TextButton(onClick = { CatalogSearchRequests.byAuthor(b.author, navigate) }) { Text(stringResource(R.string.action_all)) }
+                        val allBooks = stringResource(R.string.all_author_books_cd)
+                        TextButton(onClick = { CatalogSearchRequests.byAuthor(b.author, navigate) }) {
+                            Text(stringResource(R.string.action_all), Modifier.clearAndSetSemantics { contentDescription = allBooks })
+                        }
                     }
                     BookRow(ui.sameAuthor) { navigate(Routes.book(it.inv, personal)) }
                 }
@@ -1215,8 +1220,12 @@ private fun BookDetailsTable(b: CatalogBook, labels: DataLabels, navigate: (Stri
     // При едър шрифт (от 1.5×) „Всички“ е под заглавката — до нея „Библиографски“ би се късало насред думата.
     val stacked = LocalDensity.current.fontScale >= 1.5f
     val toggle: @Composable () -> Unit = {
+        val what = stringResource(if (expanded) R.string.book_details_less_cd else R.string.book_details_all_cd)
         TextButton(onClick = { expanded = !expanded }) {
-            Text(stringResource(if (expanded) R.string.book_details_less else R.string.action_all))
+            Text(
+                stringResource(if (expanded) R.string.book_details_less else R.string.action_all),
+                Modifier.clearAndSetSemantics { contentDescription = what },
+            )
             Spacer(Modifier.width(4.dp))
             val turn by androidx.compose.animation.core.animateFloatAsState(
                 if (expanded) 180f else 0f,

@@ -19,6 +19,8 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
@@ -180,6 +182,31 @@ class HomeScreenUiTest {
         assertTrue(main.config.getOrNull(SemanticsProperties.Text).orEmpty().any { it.text.isNotBlank() }, "голямата карта е без текст")
         val actions = main.config.getOrNull(SemanticsActions.CustomActions).orEmpty().map { it.label }
         assertTrue("Следваща новина" in actions, "$actions")
+    }
+
+    /** Заглавието на голямата карта — на коя новина е въртележката. */
+    private fun carouselPage(): String =
+        compose.onAllNodes(hasClickAction() and hasAnyAncestor(hasContentDescription("Последни новини"))).fetchSemanticsNodes()
+            .single { it.config.getOrNull(SemanticsProperties.HideFromAccessibility) == null }
+            .config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString(" ") { it.text }
+
+    /** Сама се сменя на 6 s; докосне ли я човек, остава на избраната новина — не бяга, докато се чете (WCAG 2.2.2). */
+    @Test fun carouselStaysWhereTheReaderLeftIt() {
+        launch()
+        waitFor("45-ти")
+        compose.waitForIdle()
+        val first = carouselPage()
+        compose.mainClock.advanceTimeBy(8_000)
+        compose.waitForIdle()
+        val second = carouselPage()
+        assertTrue(second != first, "без докосване се сменя сама")
+        compose.onAllNodes(hasContentDescription("Последни новини")).onFirst().performTouchInput { swipeLeft() }
+        compose.waitForIdle()
+        val chosen = carouselPage()
+        assertTrue(chosen != second, "плъзгането сменя новината")
+        compose.mainClock.advanceTimeBy(20_000)
+        compose.waitForIdle()
+        assertEquals(chosen, carouselPage(), "след докосване се смени сама")
     }
 
     /**

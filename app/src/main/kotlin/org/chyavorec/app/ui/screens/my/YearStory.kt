@@ -1,5 +1,13 @@
 package org.chyavorec.app.ui.screens.my
 
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusTarget
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
 import kotlin.math.abs
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.input.pointer.util.VelocityTracker
@@ -436,8 +444,18 @@ fun YearStory(
     val shareSubject = stringResource(R.string.year_title_with, summary.year)
     val shareText = stringResource(R.string.year_share_text, summary.year, siteUrl)
 
+    // ←/→ от клавиатура — както докосването вляво и вдясно. focusTarget, не focusable: без нова спирка за екранния четец.
+    val keys = remember { FocusRequester() }
+    LaunchedEffect(Unit) { keys.requestFocus() }
     Box(
         Modifier.fillMaxSize()
+            .onKeyEvent { e ->
+                if (e.key != Key.DirectionRight && e.key != Key.DirectionLeft) return@onKeyEvent false
+                if (e.type == KeyEventType.KeyDown) { if (e.key == Key.DirectionRight) next() else previous() }
+                true
+            }
+            .focusRequester(keys)
+            .focusTarget()
             .pointerInput(Unit) {
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)

@@ -133,13 +133,13 @@ object MotionBudget {
 
     /**
      * Дали въртележката да превърти сама следващата страница: не при намалено движение,
-     * с екранен четец ([screenReader] — страницата не се сменя под фокуса му), докато
-     * потребителят я докосва/плъзга, когато приложението не е на преден план (не е
-     * RESUMED), и не след като бюджетът ([carouselAdvances]) е изчерпан.
+     * с екранен четец ([screenReader] — страницата не се сменя под фокуса му), когато
+     * приложението не е на преден план (не е RESUMED), след като бюджетът ([carouselAdvances])
+     * е изчерпан и след като човекът я е поел ([taken]: докосване или фокус от клавиатурата).
      */
     fun carouselAutoAdvance(
-        reduced: Boolean, touched: Boolean, resumed: Boolean, advancesDone: Int, itemCount: Int, screenReader: Boolean = false,
-    ): Boolean = !reduced && !screenReader && !touched && resumed && advancesDone < carouselAdvances(itemCount)
+        reduced: Boolean, taken: Boolean, resumed: Boolean, advancesDone: Int, itemCount: Int, screenReader: Boolean = false,
+    ): Boolean = !reduced && !screenReader && !taken && resumed && advancesDone < carouselAdvances(itemCount)
 }
 
 /**

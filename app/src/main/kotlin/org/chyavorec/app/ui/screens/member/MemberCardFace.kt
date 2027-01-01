@@ -78,6 +78,7 @@ import org.chyavorec.app.ui.components.Emblem
 import org.chyavorec.app.ui.components.QrCodeView
 import org.chyavorec.app.ui.components.ShevitsaStrip
 import org.chyavorec.app.ui.components.addShevitsaMotif
+import org.chyavorec.app.ui.components.focusFrame
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.screens.my.HiddenDetails
 import org.chyavorec.app.ui.screens.my.Tilt
@@ -354,10 +355,11 @@ internal fun MemberCardFlip(
     val interaction = remember { MutableInteractionSource() }
     val tilt = if (reduced) null else rememberTilt(paused = showBack)
     val stitching = rememberRosetteStitching(rememberMemberSince(card.since)?.years)
-    val flip = Modifier.clickable(interactionSource = interaction, indication = null, onClickLabel = label, role = Role.Button) {
-        haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
-        onToggle()
-    }
+    val flip = Modifier.focusFrame(interaction, RoundedCornerShape(FolkTokens.RadiusCard))
+        .clickable(interactionSource = interaction, indication = null, onClickLabel = label, role = Role.Button) {
+            haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+            onToggle()
+        }
     if (reduced) {
         Crossfade(targetState = showBack, animationSpec = tween(AppMotion.ShortMs), modifier = modifier.then(flip), label = "member-card-side") { back ->
             if (back) MemberCardBack(card, ui, qrShown, passShown, onFullscreen) else MemberCardFace(card)

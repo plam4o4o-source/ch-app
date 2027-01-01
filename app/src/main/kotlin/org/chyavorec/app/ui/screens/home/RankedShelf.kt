@@ -37,8 +37,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.BookCover
+import org.chyavorec.app.ui.components.CoverShape
 import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.bookCoverShared
+import org.chyavorec.app.ui.components.focusFrame
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.theme.AppMotion
 import org.chyavorec.app.ui.theme.Cormorant
@@ -82,7 +84,8 @@ private fun RankedCover(place: Int, book: CatalogBook, onClick: () -> Unit) {
         RankNumeral(place, Modifier.clearAndSetSemantics { contentDescription = placeLabel })
         BookCover(
             book, width = RankCoverWidth,
-            modifier = Modifier.offset(x = -RankOverlap).graphicsLayer { scaleX = scale.value; scaleY = scale.value }.bookCoverShared(book.inv),
+            modifier = Modifier.offset(x = -RankOverlap).graphicsLayer { scaleX = scale.value; scaleY = scale.value }
+                .focusFrame(interaction, CoverShape).bookCoverShared(book.inv),
         )
     }
 }

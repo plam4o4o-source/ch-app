@@ -65,6 +65,9 @@
     <string name="activities_empty">No pages found.</string>
     <string name="activities_intro">The community centre’s activities, groups, projects and history — content comes straight from chyavorec.org.</string>
     <string name="activities_title">Activities</string>
+    <string name="all_author_books_cd">All books by this author</string>
+    <string name="all_events_cd">All events</string>
+    <string name="all_news_cd">All news</string>
     <string name="app_subtitle">Community Centre “Vasil Levski – 1922”</string>
     <string name="app_title">Chitalishte Yavorets</string>
     <string name="article_gallery">Gallery</string>
@@ -96,7 +99,9 @@
     <string name="book_department">Department</string>
     <string name="book_description">Description</string>
     <string name="book_details">Bibliographic details</string>
+    <string name="book_details_all_cd">All bibliographic details</string>
     <string name="book_details_less">Show less</string>
+    <string name="book_details_less_cd">Fewer bibliographic details</string>
     <string name="book_doc_type">Type</string>
     <string name="book_genre">Section</string>
     <string name="book_genre_udc">%1$s (UDC %2$s)</string>
@@ -285,8 +290,8 @@
     <string name="due_numeral_overdue">+%1$d</string>
     <string name="due_numeral_today">today</string>
     <string name="due_today">Due today</string>
-    <string name="embroidery_canvas_cd">Embroidery canvas, %1$d by %2$d cells, %3$d stitches. Draw with a finger; for screen readers there is a cursor mode.</string>
-    <string name="embroidery_card_cd">Embroidery with %1$d stitches</string>
+    <string name="embroidery_canvas_cd">Embroidery canvas, %1$d by %2$d cells, %3$s. Draw with a finger; for screen readers there is a cursor mode.</string>
+    <string name="embroidery_card_cd">Embroidery: %1$s</string>
     <string name="embroidery_card_label">My embroidery</string>
     <string name="embroidery_card_note">Stitched in the community centre app</string>
     <string name="embroidery_cell_empty">empty</string>
@@ -324,7 +329,6 @@
     <string name="embroidery_saved">Pattern saved</string>
     <string name="embroidery_share">Share as a card</string>
     <string name="embroidery_share_empty">Stitch something first to share it.</string>
-    <string name="embroidery_stitches">%1$d stitches</string>
     <string name="embroidery_templates">Starting motifs</string>
     <string name="embroidery_title">Embroider a pattern</string>
     <string name="embroidery_tool_erase">Eraser</string>
@@ -1769,6 +1773,10 @@
     <plurals name="due_overdue_days">
         <item quantity="one">%1$d day overdue</item>
         <item quantity="other">%1$d days overdue</item>
+    </plurals>
+    <plurals name="embroidery_stitches">
+        <item quantity="one">%1$d stitch</item>
+        <item quantity="other">%1$d stitches</item>
     </plurals>
     <plurals name="event_days_ago">
         <item quantity="one">%1$d day ago</item>

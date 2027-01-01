@@ -1,11 +1,14 @@
 package org.chyavorec.app.ui.screens.embroidery
 
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.unit.sp
 import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.AppOutlinedButton
 import org.chyavorec.app.ui.components.AppTonalButton
 import org.chyavorec.app.ui.components.AppTooltip
 import org.chyavorec.app.ui.components.ButtonIcon
+import org.chyavorec.app.ui.components.focusFrame
 import org.chyavorec.app.ui.theme.FolkTokens
 import org.chyavorec.app.ui.components.PillToggle
 import androidx.compose.foundation.Canvas
@@ -348,12 +351,16 @@ internal fun StitchEditorCanvas(editor: EmbroideryEditor, modifier: Modifier = M
     val paths = remember { StitchPaths() }
     val n = editor.board.size
     val gold = LocalExtendedColors.current.gold
-    val description = stringResource(R.string.embroidery_canvas_cd, n, n, editor.stitchCount)
+    val description = stringResource(
+        R.string.embroidery_canvas_cd, n, n, pluralStringResource(R.plurals.embroidery_stitches, editor.stitchCount, editor.stitchCount),
+    )
     val shape = FolkTokens.SmallShape
+    val interaction = remember { MutableInteractionSource() }
     Box(
         modifier.aspectRatio(1f).clip(shape).border(2.dp, gold, shape)
             .semantics { contentDescription = description }
-            .focusable()
+            .focusFrame(interaction, shape)
+            .focusable(interactionSource = interaction)
             .onPreviewKeyEvent { e ->
                 if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                 // Клавиатура: стрелките местят курсора, интервал/Enter слага или маха бод.
@@ -674,7 +681,7 @@ private fun SavedPatternsSheet(
                         Column {
                             Text(date, style = MaterialTheme.typography.titleMedium)
                             Text(
-                                stringResource(R.string.embroidery_stitches, item.pattern.stitchCount), style = MaterialTheme.typography.bodySmall,
+                                pluralStringResource(R.plurals.embroidery_stitches, item.pattern.stitchCount, item.pattern.stitchCount), style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }

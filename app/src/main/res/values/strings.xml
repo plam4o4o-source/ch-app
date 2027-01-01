@@ -65,6 +65,9 @@
     <string name="activities_empty">Няма открити страници.</string>
     <string name="activities_intro">Дейностите, групите, проектите и историята на читалището — съдържанието идва директно от сайта chyavorec.org.</string>
     <string name="activities_title">Дейности</string>
+    <string name="all_author_books_cd">Всички книги от автора</string>
+    <string name="all_events_cd">Всички събития</string>
+    <string name="all_news_cd">Всички новини</string>
     <string name="app_subtitle">НЧ „Васил Левски – 1922“</string>
     <string name="app_title">Читалище Яворец</string>
     <string name="article_gallery">Галерия</string>
@@ -96,7 +99,9 @@
     <string name="book_department">Отдел</string>
     <string name="book_description">Описание</string>
     <string name="book_details">Библиографски данни</string>
+    <string name="book_details_all_cd">Всички библиографски данни</string>
     <string name="book_details_less">По-малко</string>
+    <string name="book_details_less_cd">По-малко библиографски данни</string>
     <string name="book_doc_type">Вид</string>
     <string name="book_genre">Раздел</string>
     <string name="book_genre_udc">%1$s (УДК %2$s)</string>
@@ -285,8 +290,8 @@
     <string name="due_numeral_overdue">+%1$d</string>
     <string name="due_numeral_today">днес</string>
     <string name="due_today">Срокът е днес</string>
-    <string name="embroidery_canvas_cd">Платно за шевица, %1$d на %2$d клетки, %3$d бода. Рисува се с пръст; за екранен четец има режим с курсор.</string>
-    <string name="embroidery_card_cd">Шевица от %1$d бода</string>
+    <string name="embroidery_canvas_cd">Платно за шевица, %1$d на %2$d клетки, %3$s. Рисува се с пръст; за екранен четец има режим с курсор.</string>
+    <string name="embroidery_card_cd">Шевица: %1$s</string>
     <string name="embroidery_card_label">Моята шевица</string>
     <string name="embroidery_card_note">Извезана в приложението на читалището</string>
     <string name="embroidery_cell_empty">празно</string>
@@ -324,7 +329,6 @@
     <string name="embroidery_saved">Шевицата е запазена</string>
     <string name="embroidery_share">Сподели като картичка</string>
     <string name="embroidery_share_empty">Първо извези нещо, за да го споделиш.</string>
-    <string name="embroidery_stitches">%1$d бода</string>
     <string name="embroidery_templates">Мотиви за начало</string>
     <string name="embroidery_title">Извези шевица</string>
     <string name="embroidery_tool_erase">Гума</string>
@@ -1769,6 +1773,10 @@
     <plurals name="due_overdue_days">
         <item quantity="one">просрочена с %1$d ден</item>
         <item quantity="other">просрочена с %1$d дни</item>
+    </plurals>
+    <plurals name="embroidery_stitches">
+        <item quantity="one">%1$d бод</item>
+        <item quantity="other">%1$d бода</item>
     </plurals>
     <plurals name="event_days_ago">
         <item quantity="one">преди %1$d ден</item>
