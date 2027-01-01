@@ -27,6 +27,18 @@ data class DiaryEntry(
     val rated: Boolean get() = rating in 1..ReadingDiary.MAX_RATING
 }
 
+/**
+ * Кой запис е за дадена прочетена книга: по ключа или по инвентарния номер (библиотеката е поправила заглавието, а
+ * записът още е със старото). Намерят ли се два — последно пипнатият, както на страницата на книгата.
+ */
+class DiaryIndex(entries: Collection<DiaryEntry>) {
+    private val byKey = entries.associateBy { it.bookKey }
+    private val byInv = entries.filter { it.inv != null }.sortedBy { it.ratedAtMillis }.associateBy { it.inv }
+
+    fun of(h: HistoryItem): DiaryEntry? =
+        listOfNotNull(byKey[ReadingDiary.bookKey(h.title, h.author)], h.inv?.let(byInv::get)).maxByOrNull { it.ratedAtMillis }
+}
+
 /** Чистите правила на дневника: ограничения, тежести за препоръките, любима книга и текст за споделяне. */
 object ReadingDiary {
     const val MAX_RATING = 5
@@ -45,9 +57,16 @@ object ReadingDiary {
     /** Един ред, без излишни интервали, до [MAX_NOTE] знака. */
     fun cleanNote(raw: String): String = raw.replace(Regex("\\s+"), " ").trim().take(MAX_NOTE)
 
-    /** Оценките на книгите (ключ → 1–5); пропуснатите (0) не са оценка. */
-    fun ratings(entries: Collection<DiaryEntry>): Map<String, Int> =
-        entries.filter { it.rated }.associate { it.bookKey to it.rating }
+    /**
+     * Оценките на книгите (ключ → 1–5); пропуснатите (0) не са оценка. С [history] — и под заглавията, които библиотеката
+     * е поправила след оценката ([DiaryIndex]).
+     */
+    fun ratings(entries: Collection<DiaryEntry>, history: List<HistoryItem> = emptyList()): Map<String, Int> {
+        val own = entries.filter { it.rated }.associate { it.bookKey to it.rating }
+        if (own.isEmpty() || history.isEmpty()) return own
+        val index = DiaryIndex(entries)
+        return own + history.mapNotNull { h -> index.of(h)?.takeIf { it.rated }?.let { bookKey(h.title, h.author) to it.rating } }
+    }
 
     /**
      * Тежестта на една прочетена книга в препоръките ([ReadingRecommender]): неоценена — 1 (както
@@ -83,11 +102,11 @@ object ReadingDiary {
     /**
      * Записите от [history] (по `loanId`), при които в историята се показва въпросът „Хареса ли ти?“:
      * сред последните [MAX_PROMPTS] върнати книги (до [PROMPT_DAYS] дни назад, най-скоро върнатите
-     * първи) — тези, за които още НЕ е питано ([entries] няма запис — нито оценка, нито „Не сега“),
+     * първи) — тези, за които още НЕ е питано ([DiaryIndex] няма запис — нито оценка, нито „Не сега“),
      * най-много [PROMPTS_AT_ONCE]. Една книга (ключ) — едно място и един въпрос, колкото и пъти да е заемана.
      */
     fun promptLoanIds(history: List<HistoryItem>, entries: Collection<DiaryEntry>, today: LocalDate): Set<String> {
-        val asked = entries.mapTo(HashSet()) { it.bookKey }
+        val asked = DiaryIndex(entries)
         val seen = HashSet<String>()
         return history.asSequence()
             .mapNotNull { h -> returnedOn(h)?.let { h to it } }
@@ -95,7 +114,7 @@ object ReadingDiary {
             .sortedWith(compareByDescending<Pair<HistoryItem, LocalDate>> { it.second }.thenBy { it.first.loanId })
             .filter { (h, _) -> seen.add(bookKey(h.title, h.author)) }
             .take(MAX_PROMPTS)
-            .filter { (h, _) -> bookKey(h.title, h.author) !in asked }
+            .filter { (h, _) -> asked.of(h) == null }
             .take(PROMPTS_AT_ONCE)
             .mapTo(LinkedHashSet()) { it.first.loanId }
     }

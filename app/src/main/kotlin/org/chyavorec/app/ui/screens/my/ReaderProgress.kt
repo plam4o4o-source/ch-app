@@ -133,7 +133,7 @@ class NextBookViewModel(private val c: AppContainer) : ViewModel() {
             emptyList()
         } else {
             val loans = c.libraryRepository.cachedLoans()?.data.orEmpty()
-            val ratings = ReadingDiaryStore(c.database.readingDiary(), c.clock).ratings()
+            val ratings = ReadingDiaryStore(c.database.readingDiary(), c.clock).ratings(history)
             withContext(Dispatchers.Default) {
                 NextBookPicks.pick(searcher.recommend(history, ForYouPicks.LIMIT * 2, ratings), history, loans)
             }

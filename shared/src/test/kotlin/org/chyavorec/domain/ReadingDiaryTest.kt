@@ -6,6 +6,7 @@ import org.chyavorec.data.catalog.ReadingYear
 import org.chyavorec.domain.model.CatalogBook
 import org.chyavorec.domain.model.CatalogSnapshot
 import org.chyavorec.domain.model.DiaryEntry
+import org.chyavorec.domain.model.DiaryIndex
 import org.chyavorec.domain.model.HistoryItem
 import org.chyavorec.domain.model.ReadingDiary
 import java.time.Instant
@@ -182,6 +183,27 @@ class ReadingDiaryTest {
         // Последните три са отговорени — по-старата „Нова Г“ остава без въпрос.
         val all = asked + entry("Нова В", 5, author = "Автор")
         assertEquals(emptySet(), ReadingDiary.promptLoanIds(history, all, today))
+    }
+
+    /** Библиотеката е поправила заглавието: записът е със стария ключ, но за същия инвентарен номер — не се пита пак. */
+    @Test fun correctedTitleIsNotAskedAgain() {
+        val today = LocalDate.parse("2026-11-12")
+        val history = listOf(loan("a", "Под игото. Роман", "2026-11-10").copy(inv = 7), loan("b", "Нова Б", "2026-11-05").copy(inv = 8))
+        val asked = listOf(entry("Под игото", 4).copy(inv = 7))
+        assertEquals(setOf("b"), ReadingDiary.promptLoanIds(history, asked, today))
+        // Без инвентарен номер няма по какво да се познае, че е същата.
+        assertEquals(setOf("a"), ReadingDiary.promptLoanIds(history.map { it.copy(inv = null) }, asked, today))
+        // Оценката важи за препоръките и под поправеното заглавие; „Не сега“ не е оценка.
+        val corrected = ReadingDiary.bookKey("Под игото. Роман", "Автор")
+        assertEquals(4, ReadingDiary.ratings(asked, history)[corrected])
+        assertEquals(mapOf(asked[0].bookKey to 4), ReadingDiary.ratings(asked))
+        assertTrue(ReadingDiary.ratings(listOf(asked[0].copy(rating = 0)), history).isEmpty())
+        // Запис и под старото, и под новото заглавие: важи последно пипнатият — в двете посоки.
+        val both = listOf(asked[0].copy(ratedAtMillis = 2_000), entry("Под игото. Роман", 2, ratedAt = 1_000).copy(inv = 7))
+        assertEquals(4, DiaryIndex(both).of(history[0])?.rating)
+        assertEquals(2, DiaryIndex(both.map { it.copy(ratedAtMillis = 3_000 - it.ratedAtMillis) }).of(history[0])?.rating)
+        // Друга книга със същия ключ, но друг екземпляр — пак същият запис (екземплярите споделят оценка).
+        assertEquals(4, DiaryIndex(asked).of(loan("c", "Под игото", "2026-11-01").copy(inv = 99))?.rating)
     }
 
     @Test fun oneQuestionPerBookEvenWhenBorrowedTwice() {

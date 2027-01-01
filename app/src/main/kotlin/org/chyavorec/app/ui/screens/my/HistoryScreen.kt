@@ -102,6 +102,7 @@ import org.chyavorec.core.Outcome
 import org.chyavorec.data.catalog.CatalogSearcher
 import org.chyavorec.data.repository.AuthState
 import org.chyavorec.domain.model.CatalogBook
+import org.chyavorec.domain.model.DiaryIndex
 import org.chyavorec.domain.model.HistoryItem
 
 /**
@@ -171,7 +172,7 @@ class HistoryViewModel(private val c: AppContainer) : ViewModel() {
         // През индекса в базата: само прочетените книги и кандидатите за препоръки, не целият каталог.
         val cat = searcher ?: c.catalogRepository.lookupSearcher()?.data?.also { searcher = it } ?: return
         lastHistory = history
-        val ratings = diary.ratings()
+        val ratings = diary.ratings(history)
         val (books, recs) = withContext(Dispatchers.Default) {
             cat.books(history.mapNotNull { it.inv }.distinct()) to cat.recommend(history, 12, ratings)
         }
@@ -192,6 +193,7 @@ fun HistoryScreen(onBack: () -> Unit, navigate: (String) -> Unit, onLogin: () ->
     val context = LocalContext.current
     val diaryEntries by vm.diaryEntries.collectAsStateWithLifecycle()
     val entryByKey = remember(diaryEntries) { diaryEntries.associateBy { it.bookKey } }
+    val diaryIndex = remember(diaryEntries) { DiaryIndex(diaryEntries.map(ReadingDiaryEntity::toEntry)) }
     // Въпросът „Хареса ли ти?“ — един наведнъж, само сред последните три върнати книги (ReadingDiary.promptLoanIds).
     val prompts = remember(state.data, diaryEntries) {
         state.data?.let { ReadingDiary.promptLoanIds(it, diaryEntries.map(ReadingDiaryEntity::toEntry), c.clock.today()) }.orEmpty()
@@ -283,7 +285,7 @@ fun HistoryScreen(onBack: () -> Unit, navigate: (String) -> Unit, onLogin: () ->
                                     Column(Modifier.animateEntrance(i)) {
                                         HistoryRow(item, catalog[item.inv], onOpen = { inv -> navigate(Routes.book(inv, personal = true)) })
                                         HistoryDiary(
-                                            item, entryByKey[ReadingDiary.bookKey(item.title, item.author)], item.loanId in prompts,
+                                            item, diaryIndex.of(item)?.let { entryByKey[it.bookKey] }, item.loanId in prompts,
                                             vm.diary, onRecommend = { recommend = it },
                                         )
                                     }

@@ -97,8 +97,8 @@ class HomeViewModel(
     seasonal: Flow<Boolean>,
     /** Скритият с „×“ поздрав (вж. SettingsStore.dismissedOccasion). */
     dismissedOccasion: Flow<String?>,
-    /** Личните оценки от „Читателския дневник“ за препоръките „За теб“ (ключ на книгата → 1–5). */
-    private val diaryRatings: suspend () -> Map<String, Int> = { emptyMap() },
+    /** Личните оценки от „Читателския дневник“ на прочетените книги за препоръките „За теб“ (ключ на книгата → 1–5). */
+    private val diaryRatings: suspend (List<HistoryItem>) -> Map<String, Int> = { emptyMap() },
     /**
      * Колко най-много новините от кеша чакат обобщението на каталога, за да влязат в една
      * промяна. Тестовете подават минута — иначе резултатът им зависи от скоростта на диска.
@@ -379,7 +379,7 @@ class HomeViewModel(
             searcher?.let {
                 val key: Any = (it as? FtsCatalogSearcher)?.state?.hash ?: it
                 // Личните оценки от дневника тежат в препоръките — нова оценка прави кеша остарял.
-                val ratings = diaryRatings()
+                val ratings = diaryRatings(history)
                 val cached = recommendations?.takeIf { r -> r.readerId == readerId && r.catalog == key && r.history == history && r.ratings == ratings }
                 withContext(Dispatchers.Default) {
                     val recs = cached?.books ?: it.recommend(history, ForYouPicks.LIMIT * 2, ratings)

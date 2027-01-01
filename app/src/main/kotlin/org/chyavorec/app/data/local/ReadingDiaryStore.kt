@@ -5,6 +5,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.chyavorec.core.AppClock
 import org.chyavorec.domain.model.DiaryEntry
+import org.chyavorec.domain.model.HistoryItem
 import org.chyavorec.domain.model.ReadingDiary
 
 /** Книгата, за която се води записът: заглавие и автор (ключът), последният инв. № и годината на заемане. */
@@ -25,9 +26,9 @@ class ReadingDiaryStore(private val dao: ReadingDiaryDao, private val clock: App
 
     fun observeFor(book: DiaryBook): Flow<ReadingDiaryEntity?> = dao.observeFor(book.key, book.inv).orOnDbError(null)
 
-    /** Оценките за препоръките ([org.chyavorec.data.catalog.ReadingRecommender]): ключ на книгата → 1–5. */
-    suspend fun ratings(): Map<String, Int> =
-        runCatching { ReadingDiary.ratings(dao.all().map { it.toEntry() }) }.getOrDefault(emptyMap())
+    /** Оценките за препоръките ([org.chyavorec.data.catalog.ReadingRecommender]) по [history]: ключ на книгата → 1–5. */
+    suspend fun ratings(history: List<HistoryItem> = emptyList()): Map<String, Int> =
+        runCatching { ReadingDiary.ratings(dao.all().map { it.toEntry() }, history) }.getOrDefault(emptyMap())
 
     /** Оценка 1–5; бележката на книгата се пази. Един атомарен запис, който пипа само оценката. */
     suspend fun rate(book: DiaryBook, rating: Int) = write { dao.saveRating(entryOf(book), ReadingDiary.clampRating(rating), now()) }
