@@ -192,7 +192,7 @@ internal fun PushSection(modifier: Modifier = Modifier) {
                 busy = true
                 scope.launch {
                     c.settings.setPushTest(on)
-                    runCatching { PushTopicSync.syncOrSchedule(context.applicationContext, c) }.logFailure("diagnostics.push-topics")
+                    PushTopicSync.request(context, c).join()
                     busy = false
                 }
             }

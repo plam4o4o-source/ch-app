@@ -2,6 +2,9 @@ package org.chyavorec.app.push
 
 import android.app.NotificationManager
 import android.content.Context
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import org.chyavorec.app.R
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.messages.MessageWorker
@@ -28,31 +31,40 @@ import java.time.ZoneId
 object PushInbox {
     enum class Result { SHOWN, DEFERRED, SYNC, IGNORED }
 
-    suspend fun receive(context: Context, c: AppContainer, m: PushMessage): Result {
+    private const val MARGIN_MS = 1_000L
+
+    /**
+     * От услугата на FCM, която има само няколко секунди. Ако редовната проверка на сайта държи заключването по-дълго,
+     * известието още не е отбелязано като показано — поема го [PushWorker].
+     */
+    suspend fun deliver(context: Context, c: AppContainer, m: PushMessage, timeoutMs: Long): Result =
+        withTimeoutOrNull(timeoutMs) { receive(context, c, m) } ?: Result.DEFERRED.also { PushWorker.defer(context, m, 0) }
+
+    /** [fromWorker] — вика го самата отложена задача (ново отлагане се реди след нея). */
+    suspend fun receive(context: Context, c: AppContainer, m: PushMessage, fromWorker: Boolean = false): Result {
         // Настройката може да е сменена, докато отписването чака връзка — тя решава.
         if (!wants(context, c, m)) return Result.IGNORED
         val now = c.clock.now()
         if (PushPolicy.isStale(m, now)) return Result.IGNORED
         val wait = PushPolicy.delayMillis(m, now, ZoneId.systemDefault())
         if (wait > 0) {
-            PushWorker.defer(context, m, wait)
+            // Секунда запас след 8:00 — тръгнала миг по-рано, задачата пак би го отложила.
+            PushWorker.defer(context, m, wait + MARGIN_MS, fromWorker)
             return Result.DEFERRED
         }
-        if (!c.settings.claimPush(m.sendId)) return Result.IGNORED
+        val claim: suspend () -> Boolean = { c.settings.claimPush(m.sendId) }
         // Съобщение за членове: текстът не минава през Firebase — решава досегашната проверка.
-        if (m.membersOnly) {
-            PushWorker.sync(context)
-            return Result.SYNC
+        if (m.membersOnly) return withContext(NonCancellable) {
+            if (!claim()) return@withContext Result.IGNORED
+            PushWorker.sync(context, m.urgent)
+            Result.SYNC
         }
-        if (m.test) {
-            show(context, m)
-            return Result.SHOWN
+        val shown = when {
+            m.test || m.kind == PushMessage.Kind.EVENT -> withContext(NonCancellable) { claim().also { if (it) show(context, m) } }
+            m.kind == PushMessage.Kind.NEWS -> NewsCheck.announcePush(c, m.id, m.resend, claim) { show(context, m) }
+            else -> MessageWorker.announcePush(c, m.id, m.resend, claim) { show(context, m) }
         }
-        val shown = when (m.kind) {
-            PushMessage.Kind.NEWS -> NewsCheck.announcePush(c, m.id, m.resend) { show(context, m) }
-            PushMessage.Kind.EVENT -> true.also { show(context, m) }
-            PushMessage.Kind.MESSAGE -> MessageWorker.announcePush(c, m.id, m.resend) { show(context, m) }
-        }
+        if (shown && m.test) return Result.SHOWN
         if (!shown) return Result.IGNORED
         PushWorker.enrich(context, m)
         return Result.SHOWN

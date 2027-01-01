@@ -159,6 +159,18 @@ class BackgroundPoliciesTest {
         assertEquals(0L, newsDelay(night, 0L, zone = ZoneId.of("America/New_York")))
     }
 
+    /** Общото правило на тихите часове — за новините и за съобщенията. */
+    @Test fun afterQuietMovesOnlyNightMomentsToEight() {
+        val hour = 60 * 60 * 1000L
+        val evening = at("2026-12-10T17:30:00Z") // 19:30 в София
+        assertEquals(hour, NewsPollPolicy.afterQuiet(evening, hour, sofia))
+        // 21:30 → 8:00 на другата сутрин.
+        assertEquals(at("2026-12-11T06:00:00Z") - evening, NewsPollPolicy.afterQuiet(evening, 2 * hour, sofia))
+        val night = at("2026-12-10T23:00:00Z") // 01:00
+        assertEquals(7 * hour, NewsPollPolicy.afterQuiet(night, 0, sofia))
+        assertEquals(8 * hour, NewsPollPolicy.afterQuiet(night, 8 * hour, sofia))
+    }
+
     @Test fun openingTheAppDuringAPollWinsOverDoubling() {
         val open = 500 * BASE_MILLIS
         // Нищо не се е случило междувременно — обичайното удвояване / връщане при промяна.

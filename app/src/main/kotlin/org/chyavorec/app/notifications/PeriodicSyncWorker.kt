@@ -91,13 +91,13 @@ class PeriodicSyncWorker(context: Context, params: WorkerParameters) : Coroutine
         // при влязъл читател). Без force: току-що свалените (до 10 мин.) съобщения от сайта не се теглят отново.
         // Приложението не е отваряно 14 дни — файлът от сайта не се пита (както в MessagePollWorker и
         // според политиката за поверителност); личните съобщения на влезлия читател — да.
-        if (settings.notifyMessages && canNotify) {
+        if (settings.notifyMessages && Notifier.canNotify(applicationContext, Channel.MESSAGES, Channel.MESSAGES_IMPORTANT)) {
             val dormant = MessagePollPolicy.isDormant(now, c.settings.messagePoll().lastOpen)
             step("sync.messages") { MessageWorker.refreshAndNotify(applicationContext, c, force = false, includeSite = !dormant) }
         }
 
         // Новините — на ~1 ч. през деня от MessagePollWorker; тук само ако той не е питал (приложението „спи“).
-        if (settings.notifyNews && canNotify && NewsPollPolicy.isAllowed(now, ZoneId.systemDefault())) {
+        if (settings.notifyNews && Notifier.canNotify(applicationContext, Channel.NEWS) && NewsPollPolicy.isAllowed(now, ZoneId.systemDefault())) {
             step("sync.news") { NewsCheck.run(applicationContext, c) { at, last -> last > at || at - last >= SYNC_INTERVAL_MS } }
         }
 

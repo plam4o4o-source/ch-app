@@ -20,7 +20,7 @@ class PushService : FirebaseMessagingService() {
 
     override fun onMessageReceived(message: RemoteMessage) {
         val push = PushMessage.parse(message.data) ?: return
-        run("push.receive") { c -> PushInbox.receive(applicationContext, c, push) }
+        run("push.receive") { c -> PushInbox.deliver(applicationContext, c, push, SHOW_MS) }
     }
 
     /** Google е изхвърлил чакащи известия (дълго без връзка) — обикновената проверка на сайта наваксва. */
@@ -40,5 +40,8 @@ class PushService : FirebaseMessagingService() {
 
     private companion object {
         const val WORK_MS = 8_000L
+
+        /** Толкова се чака показването; остатъкът стига, за да го поеме [PushWorker]. */
+        const val SHOW_MS = 6_000L
     }
 }

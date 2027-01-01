@@ -658,7 +658,8 @@ fun EventDetailScreen(id: String, onBack: () -> Unit, openLink: (String) -> Unit
     val msgBlocked = stringResource(R.string.reminder_blocked)
     val msgSwitchOff = stringResource(R.string.reminder_events_switch_off)
     val msgSwitchOn = stringResource(R.string.reminder_events_switch_on)
-    val settings = LocalAppContainer.current.settings
+    val container = LocalAppContainer.current
+    val settings = container.settings
     val scope = rememberCoroutineScope()
     val resources = androidx.compose.ui.platform.LocalResources.current
     val success = rememberSuccessFeedback()
@@ -729,6 +730,7 @@ fun EventDetailScreen(id: String, onBack: () -> Unit, openLink: (String) -> Unit
                     if (settings.current().notifyEvents) vm.toggleReminder()
                     else if (snackbar.showSnackbar(msgSwitchOff, actionLabel = msgSwitchOn, withDismissAction = true) == SnackbarResult.ActionPerformed) {
                         settings.setNotifyEvents(true)
+                        org.chyavorec.app.push.PushTopicSync.request(context, container)
                         vm.toggleReminder()
                     }
                 }

@@ -10,14 +10,18 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeout
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.di.AppContainerOwner
+import org.chyavorec.app.notifications.Channel
 import org.chyavorec.app.notifications.Notifier
 import org.chyavorec.core.Diagnostics
+import org.chyavorec.core.logFailure
 import org.chyavorec.domain.model.PushTopic
 import org.chyavorec.domain.model.PushTopics
 import java.util.concurrent.TimeUnit
@@ -42,7 +46,19 @@ object PushTopicSync {
         val s = c.settings.current()
         // Аварийно изключване от читалището: без регистрация; новините идват с проверката на сайта.
         if (!s.remote.push) return emptySet()
-        return PushTopics.wanted(Notifier.canNotify(context), s.notifyNews, s.notifyEvents, s.notifyMessages, c.settings.pushTest())
+        // Спрян в системата канал — и без темата му: известието само би събудило телефона.
+        fun on(vararg channels: Channel) = Notifier.canNotify(context, *channels)
+        return PushTopics.wanted(
+            Notifier.canNotify(context),
+            news = s.notifyNews && on(Channel.NEWS), events = s.notifyEvents && on(Channel.EVENTS),
+            messages = s.notifyMessages && on(Channel.MESSAGES, Channel.MESSAGES_IMPORTANT), test = c.settings.pushTest(),
+        )
+    }
+
+    /** [syncOrSchedule] от екран: върви в приложението — затварянето на екрана не прекъсва започнатото. */
+    fun request(context: Context, c: AppContainer): Job {
+        val app = context.applicationContext
+        return c.appScope.launch { runCatching { syncOrSchedule(app, c) }.logFailure("push.topics-request") }
     }
 
     /** Изравнява или, ако сега не може — оставя го на [PushTopicWorker]. */
@@ -85,29 +101,42 @@ object PushTopicSync {
             return@withLock step {
                 push.unregister()
                 c.settings.setPushTopics(PushState(emptySet(), registered = false), now)
-            }
+            } == Step.DONE
         }
         if (!stale && before == wanted) return@withLock true
         val done = if (stale) mutableSetOf() else before.toMutableSet()
-        if (!step { push.register() }) return@withLock false
+        // Отбелязано като недовършено още преди първата стъпка: спрян процес или изтекло време по средата — Google
+        // може вече да я е приел. Следващият път всичко се прави наново (или регистрацията се маха).
+        c.settings.setPushTopics(PushState(before, registered = true), 0)
+        when (step { push.register() }) {
+            Step.DONE -> Unit
+            Step.TIMED_OUT -> return@withLock false
+            Step.REFUSED -> {
+                c.settings.setPushTopics(known, known?.at ?: 0)
+                return@withLock false
+            }
+        }
         var ok = true
-        for (t in wanted - done) if (step { push.subscribe(t) }) done += t else ok = false
-        for (t in before - wanted) if (step { push.unsubscribe(t) }) done -= t else { ok = false; done += t }
+        for (t in wanted - done) if (step { push.subscribe(t) } == Step.DONE) done += t else ok = false
+        for (t in before - wanted) if (step { push.unsubscribe(t) } == Step.DONE) done -= t else { ok = false; done += t }
         c.settings.setPushTopics(PushState(done, registered = true), if (ok) now else 0)
         ok
     }
 
-    private suspend fun step(block: suspend () -> Unit): Boolean = try {
+    /** [TIMED_OUT] — не се знае дали е стигнало до Google; [REFUSED] — не е. */
+    private enum class Step { DONE, TIMED_OUT, REFUSED }
+
+    private suspend fun step(block: suspend () -> Unit): Step = try {
         withTimeout(CALL_TIMEOUT_MS) { block() }
-        true
+        Step.DONE
     } catch (e: TimeoutCancellationException) {
         Diagnostics.record("push.topics", e)
-        false
+        Step.TIMED_OUT
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
         Diagnostics.record("push.topics", e)
-        false
+        Step.REFUSED
     }
 }
 

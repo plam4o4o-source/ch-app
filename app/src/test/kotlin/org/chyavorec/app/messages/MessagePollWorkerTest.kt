@@ -27,6 +27,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import java.time.Instant
+import java.time.LocalDateTime
 import java.time.ZoneId
 import java.util.UUID
 import kotlin.test.assertEquals
@@ -47,7 +48,7 @@ class MessagePollWorkerTest {
     private val nm get() = app.getSystemService(NotificationManager::class.java)
     private val wm get() = WorkManager.getInstance(app)
     private val backend = TestBackend()
-    private val clock = FixedClock(Instant.parse("2026-10-17T07:00:00Z"))
+    private val clock = FixedClock(Instant.parse("2026-10-17T10:00:00Z"))
     /** Уникално за теста — настройките (DataStore) се споделят между тестовете в процеса. */
     private val id = "poll-" + UUID.randomUUID()
     private val now get() = clock.now().toEpochMilli()
@@ -201,6 +202,58 @@ class MessagePollWorkerTest {
         assertEquals(MessagePollPolicy.BASE_MILLIS, next()!!.initialDelayMillis)
     }
 
+    /** По часа на телефона, както са тихите часове. */
+    private fun clockTo(day: Int, hour: Int, minute: Int = 0) =
+        clock.advanceSeconds(LocalDateTime.of(2026, 10, day, hour, minute).atZone(ZoneId.systemDefault()).toEpochSecond() - clock.now().epochSecond)
+
+    /** Публикувано вечерта: нощем — нито заявка, нито известие; сутринта — точно едно. */
+    @Test fun eveningMessageWaitsForTheMorning() = runBlocking<Unit> {
+        clockTo(17, 23)
+        app.container.settings.markAppOpened(now, MessagePollPolicy.BASE_MILLIS, 0)
+        assertIs<ListenableWorker.Result.Success>(run())
+        assertEquals(0, backend.count("/data/app-messages.json"))
+        assertTrue(ours().isEmpty())
+        assertEquals(0L, app.container.settings.messagePoll().lastPoll, "нощем нищо не се записва")
+        assertEquals(9 * 60 * 60 * 1000L, next()!!.initialDelayMillis)
+        clockTo(18, 8, 5)
+        run()
+        assertEquals(1, ours().size)
+        nm.cancelAll()
+        clockTo(18, 10)
+        run()
+        assertTrue(ours().isEmpty())
+        // Дължимото в 21:30 също чака 8:00.
+        clockTo(18, 20, 30)
+        run()
+        assertEquals((11 * 60 + 30) * 60 * 1000L, next()!!.initialDelayMillis)
+    }
+
+    private fun block(channel: Channel) =
+        nm.createNotificationChannel(android.app.NotificationChannel(channel.id, "x", NotificationManager.IMPORTANCE_NONE))
+
+    /** Спрян в системата канал: известието не би се видяло — сайтът не се пита напразно. */
+    @Test fun channelsBlockedInTheSystemAreNotPolled() = runBlocking<Unit> {
+        block(Channel.MESSAGES)
+        run()
+        assertEquals(1, backend.count("/data/app-messages.json"), "важните още се показват")
+        block(Channel.MESSAGES_IMPORTANT)
+        MessagePollWorker.schedule(app, app.container)
+        assertNull(next())
+        clock.advanceSeconds(2 * 60 * 60)
+        run()
+        assertEquals(1, backend.count("/data/app-messages.json"))
+        // И новините.
+        onlyNews("old-$id")
+        try {
+            block(Channel.NEWS)
+            run()
+            assertEquals(0, backend.count("/data/news.json"))
+            assertNull(next())
+        } finally {
+            app.container.settings.setNotifyMessages(true)
+        }
+    }
+
     // --- Новините (по обяд — извън тихите часове и по UTC, и по София) ---
 
     private fun article(newsId: String) = """{"id":"$newsId","title":"Новина $newsId","date":"2026-10-16","excerpt":"Покана","content":"<p>Текст</p>"}"""
@@ -257,7 +310,7 @@ class MessagePollWorkerTest {
     @Test fun newsAreNotCheckedAtNight() = runBlocking<Unit> {
         onlyNews("old-$id")
         try {
-            clock.advanceSeconds(12 * 60 * 60) // 23:00 UTC
+            clock.advanceSeconds(12 * 60 * 60) // 2:00 UTC
             assertIs<ListenableWorker.Result.Success>(run())
             assertEquals(0, backend.count("/data/news.json"))
             val expected = NewsPollPolicy.nextRunDelay(true, now, now, 0, ZoneId.systemDefault())

@@ -153,6 +153,16 @@ object Notifier {
             NotificationManagerCompat.from(context).areNotificationsEnabled()
 
     /**
+     * Може ли да се види известие от поне един от [channels]: разрешени са и каналът не е спрян в системните настройки
+     * (на Android това е най-лесният начин: задържане на известието). Липсващ канал тепърва ще се създаде.
+     */
+    fun canNotify(context: Context, vararg channels: Channel): Boolean {
+        if (!canNotify(context)) return false
+        val nm = NotificationManagerCompat.from(context)
+        return channels.any { nm.getNotificationChannelCompat(it.id)?.importance != NotificationManagerCompat.IMPORTANCE_NONE }
+    }
+
+    /**
      * Показва известие. Текстът е кратък и НЕ съдържа лични данни извън заглавието на книгата
      * или личното съобщение. За скритите известия има публична версия с общ текст
      * ([lockScreenTitle]), но Android я показва на заключен екран само при системната настройка

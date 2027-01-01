@@ -44,7 +44,6 @@ import androidx.compose.ui.unit.dp
 import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
-import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
 import org.chyavorec.app.push.PushTopicSync
 import org.chyavorec.app.ui.components.AppAlertDialog
@@ -54,6 +53,7 @@ import org.chyavorec.app.messages.MessagePollWorker
 import org.chyavorec.app.notifications.Channel
 import org.chyavorec.app.notifications.DayNoticeWork
 import org.chyavorec.app.notifications.Notifier
+import org.chyavorec.app.notifications.ReminderAlarm
 import org.chyavorec.core.logFailure
 
 /** Отговорът при искане на разрешение за известия. */
@@ -82,7 +82,6 @@ fun rememberNotificationPermission(): NotificationPermissionRequester {
     val context = LocalContext.current
     val activity = LocalActivity.current
     val pending = remember { arrayOfNulls<(NotificationAccess) -> Unit>(1) }
-    val scope = rememberCoroutineScope()
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         val access = when {
             Notifier.canNotify(context) -> NotificationAccess.GRANTED
@@ -93,14 +92,16 @@ fun rememberNotificationPermission(): NotificationPermissionRequester {
                 activity?.shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS) == true -> NotificationAccess.DENIED
             else -> NotificationAccess.BLOCKED
         }
-        // Току-що разрешени — фоновата проверка за съобщения и утринното известие (ако са включени) се планират веднага.
+        // Току-що разрешени — проверката за съобщения, алармите и абонаментът се поставят веднага. Върви в приложението,
+        // не в екрана: „Напред“ във въведението идва секунда по-късно. Последна е единствената стъпка с мрежа.
         val app = context.applicationContext
         val container = (app as? AppContainerOwner)?.appContainer
         if (access == NotificationAccess.GRANTED && container != null) {
-            scope.launch {
+            container.appScope.launch {
                 runCatching { MessagePollWorker.schedule(app, container) }.logFailure("permission.schedule-poll")
-                runCatching { PushTopicSync.syncOrSchedule(app, container) }.logFailure("permission.push-topics")
                 runCatching { DayNoticeWork.run(app, container) }.logFailure("permission.day-notice")
+                runCatching { ReminderAlarm.run(app, container) }.logFailure("permission.reminders")
+                PushTopicSync.request(app, container)
             }
         }
         pending[0]?.invoke(access)

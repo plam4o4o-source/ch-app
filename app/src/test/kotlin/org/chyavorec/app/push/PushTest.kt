@@ -10,10 +10,21 @@ import androidx.work.WorkManager
 import androidx.work.testing.SynchronousExecutor
 import androidx.work.testing.TestListenableWorkerBuilder
 import androidx.work.testing.WorkManagerTestInitHelper
+import androidx.work.workDataOf
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
+import okhttp3.mockwebserver.MockResponse
 import org.chyavorec.app.TestBackend
 import org.chyavorec.app.WorkerTestApp
 import org.chyavorec.app.di.AppContainer
@@ -39,6 +50,8 @@ import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.util.UUID
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
@@ -62,9 +75,14 @@ class PushTest {
         val calls = mutableListOf<String>()
         var offline = false
         override var available = true
-        private fun call(name: String) {
+        /** Стъпката [name] стига до Google, но отговорът ѝ чака. */
+        var waiting: String? = null
+        val reached = CompletableDeferred<Unit>()
+        val answer = CompletableDeferred<Unit>()
+        private suspend fun call(name: String) {
             if (offline) throw IOException("offline")
             calls += name
+            if (name == waiting) { reached.complete(Unit); answer.await() }
         }
         override suspend fun register() = call("register")
         override suspend fun subscribe(topic: PushTopic) = call("+" + topic.id)
@@ -187,7 +205,8 @@ class PushTest {
         assertTrue(shown().isEmpty())
         val work = wm.getWorkInfosForUniqueWork("push-show-" + m.sendId).get().single()
         assertEquals(WorkInfo.State.ENQUEUED, work.state)
-        assertEquals(9 * 60 * 60 * 1000L, work.initialDelayMillis)
+        // Със секунда запас — да не тръгне миг преди края на тихите часове.
+        assertEquals(9 * 60 * 60 * 1000L + 1_000, work.initialDelayMillis)
         // Изрично спешното — веднага.
         assertEquals(PushInbox.Result.SHOWN, receive(push("message", "s-u-$id", "urgent" to "1", "id" to "$id-u")))
         nm.cancelAll()
@@ -195,6 +214,81 @@ class PushTest {
         containerAt(night.plusSeconds(9 * 60 * 60))
         repeat(2) { TestListenableWorkerBuilder<PushWorker>(app).setInputData(PushWorker.data(PushWorker.MODE_SHOW, m)).build().doWork() }
         assertEquals(DeepLinks.article(id), link(shown().single().notification))
+    }
+
+    /** Тръгнала още в тихите часове (часовникът на телефона е сверен назад), задачата се отлага пак, а не се губи. */
+    @Test fun taskStartedTooEarlyIsPutOffAgain() = runBlocking<Unit> {
+        val night = LocalDateTime.of(2026, 10, 17, 23, 0).atZone(ZoneId.systemDefault()).toInstant()
+        containerAt(night)
+        val m = push("news")
+        receive(m)
+        val name = "push-show-" + m.sendId
+        containerAt(night.plusSeconds(8 * 60 * 60 + 59 * 60)) // 7:59
+        WorkManagerTestInitHelper.getTestDriver(app)!!.setInitialDelayMet(wm.getWorkInfosForUniqueWork(name).get().single().id)
+        await { wm.getWorkInfosForUniqueWork(name).get().let { l -> l.size == 2 && l.count { it.state.isFinished } == 1 } }
+        assertTrue(shown().isEmpty())
+        val again = wm.getWorkInfosForUniqueWork(name).get().single { !it.state.isFinished }
+        assertEquals(61_000L, again.initialDelayMillis)
+        containerAt(night.plusSeconds(9 * 60 * 60 + 1))
+        WorkManagerTestInitHelper.getTestDriver(app)!!.setInitialDelayMet(again.id)
+        await { shown().size == 1 }
+    }
+
+    private suspend fun await(condition: () -> Boolean) = withTimeout(10_000) { while (!condition()) delay(20) }
+
+    /** Бавна проверка на сайта държи реда, а услугата на FCM има секунди: известието се поема от задачата и излиза веднъж. */
+    @Test fun noticeDuringASlowCheckIsNotLost() = runBlocking<Unit> {
+        val asked = CountDownLatch(1)
+        val release = CountDownLatch(1)
+        backend.routes["/data/news.json"] = {
+            asked.countDown()
+            release.await(8, TimeUnit.SECONDS)
+            MockResponse().setBody("""[{"id":"old","title":"Стара","date":"2026-10-01","category":"Новини","excerpt":"","content":"<p>x</p>"}]""")
+        }
+        val check = launch(Dispatchers.Default) { NewsCheck.run(app, c) { _, _ -> true } }
+        withContext(Dispatchers.IO) { asked.await(5, TimeUnit.SECONDS) }
+        val m = push("news")
+        assertEquals(PushInbox.Result.DEFERRED, PushInbox.deliver(app, c, m, 200))
+        assertTrue(shown().isEmpty())
+        release.countDown()
+        check.join()
+        await { shown().size == 1 }
+        nm.cancelAll()
+        assertEquals(PushInbox.Result.IGNORED, receive(m))
+        assertTrue(NewsCheck.run(app, c) { _, _ -> true })
+        assertTrue(shown().isEmpty())
+    }
+
+    /** Спрян процес/изтекло време между „отбелязано“ и „показано“ — известието пак излиза. */
+    @Test fun claimedNoticeIsAlwaysShown() = runBlocking<Unit> {
+        for (announce in listOf(NewsCheck::announcePush, MessageWorker::announcePush)) {
+            val claimed = CompletableDeferred<Unit>()
+            val go = CompletableDeferred<Unit>()
+            var shown = 0
+            val job = launch(Dispatchers.Default) { announce(c, "$id-c", false, { claimed.complete(Unit); go.await(); true }) { shown++ } }
+            claimed.await()
+            job.cancel()
+            go.complete(Unit)
+            job.join()
+            assertEquals(1, shown)
+        }
+    }
+
+    /** Извикано от Firebase през нощта: обикновеното чака сутринта, изрично спешното — не. */
+    @Test fun nightSyncShowsOnlyTheUrgent() = runBlocking<Unit> {
+        containerAt(LocalDateTime.of(2026, 10, 17, 23, 0).atZone(ZoneId.systemDefault()).toInstant())
+        backend.json("/data/app-messages.json", """[{"id":"$id","title":"Събрание","body":"Утре","audience":"all","createdAt":"$noon"}]""")
+        suspend fun sync(urgent: Boolean) = TestListenableWorkerBuilder<PushWorker>(app)
+            .setInputData(workDataOf("mode" to PushWorker.MODE_SYNC, "urgentSync" to urgent)).build().doWork()
+        sync(urgent = false)
+        assertEquals(0, backend.count("/data/app-messages.json"))
+        assertTrue(shown().isEmpty())
+        sync(urgent = true)
+        assertEquals(NotificationIds.message(id), shown().single().id)
+        // Спешното за членове носи знака до задачата.
+        receive(push("message", "s-mu-$id", "members" to "1", "urgent" to "1", "title" to "", "body" to ""))
+        assertEquals(1, wm.getWorkInfosForUniqueWork(PushWorker.SYNC_NAME + "-urgent").get().size)
+        assertTrue(wm.getWorkInfosForUniqueWork(PushWorker.SYNC_NAME).get().isEmpty())
     }
 
     @Test fun switchedOffKindPermissionAndStaleAreIgnored() = runBlocking<Unit> {
@@ -257,6 +351,41 @@ class PushTest {
         firebase.offline = false
         TestListenableWorkerBuilder<PushTopicWorker>(app).build().doWork()
         assertEquals(setOf(PushTopic.NEWS, PushTopic.EVENTS, PushTopic.ANNOUNCEMENTS), c.settings.pushTopics()?.topics)
+    }
+
+    /** Затворен екран (или спрян процес) по средата: регистрацията е стигнала до Google — при изключване пак се маха. */
+    @Test fun interruptedRegistrationIsRemembered() = runBlocking<Unit> {
+        firebase.waiting = "register"
+        val job = launch(Dispatchers.Default) { PushTopicSync.sync(app, c) }
+        firebase.reached.await()
+        job.cancelAndJoin()
+        firebase.waiting = null
+        with(c.settings) { setNotifyNews(false); setNotifyEvents(false); setNotifyMessages(false) }
+        assertTrue(PushTopicSync.sync(app, c))
+        assertEquals(listOf("register", "unregister"), firebase.calls)
+    }
+
+    /** „Напред“ във въведението секунда след разрешението: започнатото продължава в приложението. */
+    @Test fun leavingTheScreenDoesNotStopTheSubscription() = runBlocking<Unit> {
+        firebase.waiting = "register"
+        val screen = CoroutineScope(Job() + Dispatchers.Default)
+        val started = CompletableDeferred<Job>()
+        screen.launch { started.complete(PushTopicSync.request(app, c)) }
+        firebase.reached.await()
+        screen.cancel()
+        firebase.answer.complete(Unit)
+        started.await().join()
+        assertEquals(setOf(PushTopic.NEWS, PushTopic.EVENTS, PushTopic.ANNOUNCEMENTS), c.settings.pushTopics()?.topics)
+    }
+
+    /** Спрян в системните настройки канал — без темата му: известието само би събудило телефона. */
+    @Test fun channelBlockedInTheSystemHasNoTopic() = runBlocking<Unit> {
+        fun block(channel: Channel) = nm.createNotificationChannel(android.app.NotificationChannel(channel.id, "x", NotificationManager.IMPORTANCE_NONE))
+        block(Channel.EVENTS)
+        block(Channel.MESSAGES)
+        assertEquals(setOf(PushTopic.NEWS, PushTopic.ANNOUNCEMENTS), PushTopicSync.wanted(app, c))
+        block(Channel.MESSAGES_IMPORTANT)
+        assertEquals(setOf(PushTopic.NEWS), PushTopicSync.wanted(app, c))
     }
 
     @Test fun onlyAChangedRegistrationSubscribesAgain() = runBlocking<Unit> {

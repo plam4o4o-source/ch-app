@@ -13,6 +13,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.di.AppContainerOwner
+import org.chyavorec.app.notifications.Channel
 import org.chyavorec.app.notifications.NewsCheck
 import org.chyavorec.app.notifications.Notifier
 import org.chyavorec.core.Diagnostics
@@ -26,7 +27,8 @@ import java.util.concurrent.TimeUnit
  * Честата проверка на сайта — с едно събуждане за двете:
  * - съобщенията от читалището (важни и обикновени), адаптивно ([MessagePollPolicy]): непроменен файл
  *   удвоява интервала (1 → 6 ч.), ново съобщение или отваряне на приложението го връща на 1 ч.;
- * - новините ([NewsPollPolicy], [NewsCheck]) — на ~1 ч. през деня, нощем — не.
+ * - новините ([NewsPollPolicy], [NewsCheck]) — на ~1 ч.
+ * И двете — само през деня: между 21:00 и 8:00 не се пита нищо, новото идва сутринта.
  *
  * Задачата е ЕДНОКРАТНА и е планирана точно за следващата дължима проверка
  * (само с интернет и достатъчно батерия); в края на всяка проверка се планира следващата.
@@ -85,7 +87,8 @@ class MessagePollWorker(context: Context, params: WorkerParameters) : CoroutineW
         val state = c.settings.messagePoll()
         if (state.lastOpen == 0L) c.settings.setLastAppOpenIfMissing(now)
         // Дотук — само четене на настройките: без мрежа, без Keystore, без разчитане.
-        if (MessagePollPolicy.isDormant(now, state.lastOpen)) return true
+        // Нощем съобщенията чакат сутринта, както новините.
+        if (MessagePollPolicy.isDormant(now, state.lastOpen) || !NewsPollPolicy.isAllowed(now, ZoneId.systemDefault())) return true
         val base = c.settings.current().remote.pollMessagesMillis
         if (!MessagePollPolicy.isDue(now, state.lastPoll, state.interval, base)) return true
         // Без force: ако приложението/общата задача току-що са свалили файла (до 10 мин.) — без нова заявка.
@@ -113,13 +116,13 @@ class MessagePollWorker(context: Context, params: WorkerParameters) : CoroutineW
             return c.settings.current().remote.maintenanceAt(now)?.until?.let { it.toEpochMilli() - now.toEpochMilli() }
         }
 
-        /** Известията за съобщения са включени и разрешени. */
+        /** Известията за съобщения са включени и разрешени (и поне един от двата им канала не е спрян в системата). */
         private suspend fun enabled(context: Context, c: AppContainer): Boolean =
-            c.settings.current().notifyMessages && Notifier.canNotify(context)
+            c.settings.current().notifyMessages && Notifier.canNotify(context, Channel.MESSAGES, Channel.MESSAGES_IMPORTANT)
 
-        /** Известията за новини са включени и разрешени. */
+        /** Известията за новини са включени, разрешени и каналът им не е спрян в системата. */
         private suspend fun newsEnabled(context: Context, c: AppContainer): Boolean =
-            c.settings.current().notifyNews && Notifier.canNotify(context)
+            c.settings.current().notifyNews && Notifier.canNotify(context, Channel.NEWS)
 
         /**
          * Планира следващата проверка за момента, в който съобщенията или новините станат дължими (по-ранното)
@@ -147,6 +150,7 @@ class MessagePollWorker(context: Context, params: WorkerParameters) : CoroutineW
             val state = c.settings.messagePoll()
             val remote = c.settings.current().remote
             val messages = MessagePollPolicy.nextRunDelay(on, now, state.lastOpen, state.lastPoll, state.interval, minDelayMillis, remote.pollMessagesMillis)
+                ?.let { NewsPollPolicy.afterQuiet(now, it, ZoneId.systemDefault()) }
             val news = NewsPollPolicy.nextRunDelay(
                 newsEnabled(context, c), now, state.lastOpen, c.settings.lastSyncStep(NewsCheck.STEP), ZoneId.systemDefault(), minDelayMillis,
                 interval = remote.pollNewsMillis,

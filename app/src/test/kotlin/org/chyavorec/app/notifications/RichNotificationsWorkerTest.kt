@@ -15,6 +15,10 @@ import coil3.annotation.DelicateCoilApi
 import coil3.annotation.ExperimentalCoilApi
 import coil3.network.ConnectivityChecker
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.MockResponse
 import okio.Buffer
@@ -35,6 +39,7 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.ByteArrayOutputStream
 import java.time.Instant
 import java.util.UUID
+import java.util.concurrent.TimeUnit
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
@@ -118,6 +123,22 @@ class RichNotificationsWorkerTest {
         assertNotNull(n.getLargeIcon())
         assertEquals(listOf(app.getString(R.string.action_share)), n.actions.map { it.title.toString() })
         assertEquals("Изложба на шевици", n.extras.getCharSequence(Notification.EXTRA_TEXT).toString())
+    }
+
+    /** Спряна, докато чака снимката (изгубена мрежа): новината не е „видяна“ — следващата проверка я обявява, веднъж. */
+    @Test fun stoppedDuringTheDownloadAnnouncesNextTime() = runBlocking<Unit> {
+        val asked = CompletableDeferred<Unit>()
+        backend.routes[cover] = { asked.complete(Unit); MockResponse().setHeadersDelay(2, TimeUnit.SECONDS).setResponseCode(404) }
+        val job = launch(Dispatchers.Default) { NewsCheck.run(app, app.container) { _, _ -> true } }
+        asked.await()
+        job.cancelAndJoin()
+        assertTrue(nm.activeNotifications.none { it.id == NotificationIds.NEWS })
+        serveCover()
+        assertTrue(NewsCheck.run(app, app.container) { _, _ -> true })
+        assertEquals("Изложба на шевици", news().extras.getCharSequence(Notification.EXTRA_TEXT).toString())
+        nm.cancelAll()
+        assertTrue(NewsCheck.run(app, app.container) { _, _ -> true })
+        assertTrue(nm.activeNotifications.none { it.id == NotificationIds.NEWS })
     }
 
     @Test fun missingCoverFallsBackToText() {

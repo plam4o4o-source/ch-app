@@ -30,11 +30,13 @@ class PushWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
     override suspend fun doWork(): Result {
         val c = (applicationContext as? AppContainerOwner)?.appContainer ?: return Result.success()
         when (inputData.getString(KEY_MODE)) {
-            MODE_SHOW -> message()?.let { runCatchingWork("push.show") { PushInbox.receive(applicationContext, c, it) } }
+            MODE_SHOW -> message()?.let { runCatchingWork("push.show") { PushInbox.receive(applicationContext, c, it, fromWorker = true) } }
             MODE_ENRICH -> message()?.let { runCatchingWork("push.enrich") { PushInbox.enrich(applicationContext, c, it) } }
             MODE_SYNC -> {
                 val quiet = PushPolicy.quietDelayMillis(c.clock.now(), ZoneId.systemDefault()) > 0
-                runCatchingWork("push.sync") { MessageWorker.refreshAndNotify(applicationContext, c, includePersonal = false) }
+                runCatchingWork("push.sync") {
+                    MessageWorker.refreshAndNotify(applicationContext, c, includePersonal = false, urgent = inputData.getBoolean(KEY_URGENT, false))
+                }
                 if (!quiet && c.settings.current().notifyNews) runCatchingWork("push.sync") { NewsCheck.run(applicationContext, c) { _, _ -> true } }
             }
         }
@@ -57,6 +59,7 @@ class PushWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
 
     companion object {
         private const val KEY_MODE = "mode"
+        private const val KEY_URGENT = "urgentSync"
         internal const val MODE_SHOW = "show"
         internal const val MODE_ENRICH = "enrich"
         internal const val MODE_SYNC = "sync"
@@ -65,10 +68,13 @@ class PushWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
         internal fun data(mode: String, m: PushMessage): Data =
             workDataOf(*(m.toData().map { (k, v) -> k to v } + (KEY_MODE to mode)).toTypedArray())
 
-        /** За след [delayMillis] — без мрежа: всичко нужно е в самото съобщение. KEEP: повторно пристигнало не удвоява. */
-        fun defer(context: Context, m: PushMessage, delayMillis: Long) {
+        /**
+         * За след [delayMillis] — без мрежа: всичко нужно е в самото съобщение. KEEP: повторно пристигнало не удвоява;
+         * [fromWorker] — от самата задача (още върви и KEEP не би поставил нищо): следващата се реди след нея.
+         */
+        fun defer(context: Context, m: PushMessage, delayMillis: Long, fromWorker: Boolean = false) {
             WorkManager.getInstance(context).enqueueUniqueWork(
-                "push-show-" + m.sendId, ExistingWorkPolicy.KEEP,
+                "push-show-" + m.sendId, if (fromWorker) ExistingWorkPolicy.APPEND_OR_REPLACE else ExistingWorkPolicy.KEEP,
                 OneTimeWorkRequestBuilder<PushWorker>()
                     .setInputData(data(MODE_SHOW, m))
                     .setInitialDelay(delayMillis, TimeUnit.MILLISECONDS)
@@ -78,7 +84,9 @@ class PushWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
 
         fun enrich(context: Context, m: PushMessage) = now(context, "push-enrich-" + m.sendId, data(MODE_ENRICH, m))
 
-        fun sync(context: Context) = now(context, SYNC_NAME, workDataOf(KEY_MODE to MODE_SYNC))
+        /** [urgent] — и нощем; с отделно име, за да не го замени следващата обикновена проверка. */
+        fun sync(context: Context, urgent: Boolean = false) =
+            now(context, if (urgent) "$SYNC_NAME-urgent" else SYNC_NAME, workDataOf(KEY_MODE to MODE_SYNC, KEY_URGENT to urgent))
 
         private fun now(context: Context, name: String, data: Data) {
             WorkManager.getInstance(context).enqueueUniqueWork(

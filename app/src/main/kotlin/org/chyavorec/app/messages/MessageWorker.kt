@@ -1,11 +1,14 @@
 package org.chyavorec.app.messages
 
 import android.content.Context
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import org.chyavorec.app.R
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.notifications.Channel
+import org.chyavorec.app.notifications.NewsCheck
 import org.chyavorec.app.notifications.NotificationIds
 import org.chyavorec.app.notifications.Notifier
 import org.chyavorec.app.notifications.PeriodicSyncWorker
@@ -15,6 +18,8 @@ import org.chyavorec.data.site.AppMessagesParser
 import org.chyavorec.domain.model.AppMessage
 import org.chyavorec.domain.model.Inbox
 import org.chyavorec.domain.model.MessagePriority
+import org.chyavorec.domain.model.PushPolicy
+import java.time.ZoneId
 
 /**
  * Известия за нови съобщения от читалището — общите от сайта и, при влязъл
@@ -40,14 +45,17 @@ object MessageWorker {
 
     /**
      * Общо съобщение [id], пратено от читалището през Firebase: [show] го показва, ако не е вече известено или
-     * прочетено (или [resend] — изрично повторено). Записва се преди показването.
+     * прочетено (или [resend] — изрично повторено). Записва се преди показването; [claim] — както в [NewsCheck.announcePush].
      * @return дали е показано.
      */
-    suspend fun announcePush(c: AppContainer, id: String, resend: Boolean, show: suspend () -> Unit): Boolean = lock.withLock {
-        if (!resend && (id in c.settings.notifiedMessageIds() || id in c.settings.readMessageIdsNow())) return@withLock false
-        c.settings.setNotifiedMessages(setOf(id))
-        show()
-        true
+    suspend fun announcePush(c: AppContainer, id: String, resend: Boolean, claim: suspend () -> Boolean, show: suspend () -> Unit): Boolean = lock.withLock {
+        withContext(NonCancellable) {
+            if (!claim()) return@withContext false
+            if (!resend && (id in c.settings.notifiedMessageIds() || id in c.settings.readMessageIdsNow())) return@withContext false
+            c.settings.setNotifiedMessages(setOf(id))
+            show()
+            true
+        }
     }
 
     /**
@@ -55,6 +63,9 @@ object MessageWorker {
      * новите. Без включена настройка „Съобщения“ не прави нищо (и не пита сървъра).
      * [force] = false — пресният кеш (до 10 мин.) не се тегли отново.
      * [includeSite] = false — само личните (14 дни без отваряне: файлът от сайта не се пита).
+     *
+     * Нощем ([PushPolicy], по часа на телефона) — нищо: нито заявка, нито запис; новото идва сутринта. Само
+     * [urgent] (изрично спешно съобщение, дошло през Firebase) не чака.
      * @return свежите съобщения от сайта (за отпечатъка на [MessagePollWorker]) или `null`.
      */
     suspend fun refreshAndNotify(
@@ -63,8 +74,10 @@ object MessageWorker {
         includePersonal: Boolean = true,
         force: Boolean = true,
         includeSite: Boolean = true,
+        urgent: Boolean = false,
     ): List<AppMessage>? = lock.withLock {
         if (!c.settings.current().notifyMessages) return@withLock null
+        if (!urgent && PushPolicy.quietDelayMillis(c.clock.now(), ZoneId.systemDefault()) > 0) return@withLock null
         if (!includeSite) {
             if (includePersonal) {
                 c.messages.refreshPersonalOnly(force)
@@ -84,15 +97,18 @@ object MessageWorker {
                 .filter { !firstRun && AppMessagesParser.createdAt(it).isAfter(cutoff) }
                 .take(MAX_PER_RUN)
             // Първо се записва, после се показва: друго опресняване (или рестарт) не повтаря известието.
-            c.settings.setNotifiedMessages(list.map { it.id }.toSet())
-            c.settings.setMessagesInitialized()
-            fresh.forEach { m ->
-                Notifier.show(
-                    context,
-                    if (m.priority == MessagePriority.HIGH) Channel.MESSAGES_IMPORTANT else Channel.MESSAGES,
-                    NotificationIds.message(m.id),
-                    m.title, m.body.ifBlank { m.title }, DeepLinks.message(m.id),
-                )
+            // Двете са неделими — спряна между тях задача би изгубила известието.
+            withContext(NonCancellable) {
+                c.settings.setNotifiedMessages(list.map { it.id }.toSet())
+                c.settings.setMessagesInitialized()
+                fresh.forEach { m ->
+                    Notifier.show(
+                        context,
+                        if (m.priority == MessagePriority.HIGH) Channel.MESSAGES_IMPORTANT else Channel.MESSAGES,
+                        NotificationIds.message(m.id),
+                        m.title, m.body.ifBlank { m.title }, DeepLinks.message(m.id),
+                    )
+                }
             }
         }
         if (includePersonal) notifyPersonalLocked(context, c)
@@ -109,8 +125,8 @@ object MessageWorker {
         lock.withLock { notifyPersonalLocked(context, c) }
     }
 
-    private suspend fun notifyPersonalLocked(context: Context, c: AppContainer) {
-        if (!c.settings.current().notifyMessages) return
+    private suspend fun notifyPersonalLocked(context: Context, c: AppContainer): Unit = withContext(NonCancellable) {
+        if (!c.settings.current().notifyMessages) return@withContext
         // takePersonalToNotify записва „известено“, преди да върне списъка.
         val fresh = c.messages.takePersonalToNotify(c.clock.now().minusSeconds(RECENT_SECONDS), MAX_PER_RUN)
         val fallbackTitle = context.getString(R.string.messages_personal_notification_title)

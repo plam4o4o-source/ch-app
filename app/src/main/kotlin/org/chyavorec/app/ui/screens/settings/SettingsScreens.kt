@@ -812,21 +812,21 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
                 enable(it, { v ->
                     c.settings.setNotifyMessages(v)
                     runCatching { MessagePollWorker.schedule(context.applicationContext, c) }.logFailure("settings.schedule-poll")
-                    runCatching { PushTopicSync.syncOrSchedule(context.applicationContext, c) }.logFailure("settings.push-topics")
+                    PushTopicSync.request(context, c)
                 })
             }
             SwitchItem(stringResource(R.string.channel_news), stringResource(R.string.channel_news_desc), s.notifyNews) {
                 enable(it, { v ->
                     c.settings.setNotifyNews(v)
                     runCatching { MessagePollWorker.schedule(context.applicationContext, c) }.logFailure("settings.schedule-poll")
-                    runCatching { PushTopicSync.syncOrSchedule(context.applicationContext, c) }.logFailure("settings.push-topics")
+                    PushTopicSync.request(context, c)
                 })
             }
             // „Събития“ спира и звънчетата на събитията, и живото известие (Android 16) — виж EventReminderWorker.
             SwitchItem(stringResource(R.string.channel_events), stringResource(R.string.settings_events_switch_desc), s.notifyEvents) { 
                 enable(it, { v ->
                     c.settings.setNotifyEvents(v)
-                    runCatching { PushTopicSync.syncOrSchedule(context.applicationContext, c) }.logFailure("settings.push-topics")
+                    PushTopicSync.request(context, c)
                 })
              }
             SwitchItem(

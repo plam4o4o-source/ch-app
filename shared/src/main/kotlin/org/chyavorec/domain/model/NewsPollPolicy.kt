@@ -38,10 +38,10 @@ object NewsPollPolicy {
     ): Long? {
         val wait = MessagePollPolicy.nextRunDelay(enabled, nowMillis, lastOpenMillis, lastPollMillis, interval, minDelayMillis, base = interval)
             ?: return null
-        val at = Instant.ofEpochMilli(nowMillis + wait)
-        if (!LoanReminderPlan.isQuiet(at, zone)) return wait
-        val local = at.atZone(zone)
-        val day = if (local.toLocalTime() >= LoanReminderPlan.QUIET_FROM) local.toLocalDate().plusDays(1) else local.toLocalDate()
-        return day.atTime(LoanReminderPlan.QUIET_UNTIL).atZone(zone).toInstant().toEpochMilli() - nowMillis
+        return afterQuiet(nowMillis, wait, zone)
     }
+
+    /** [waitMillis] след [nowMillis], но не в тихите часове: такъв момент се отлага за края им. */
+    fun afterQuiet(nowMillis: Long, waitMillis: Long, zone: ZoneId): Long =
+        waitMillis + PushPolicy.quietDelayMillis(Instant.ofEpochMilli(nowMillis + waitMillis), zone)
 }
