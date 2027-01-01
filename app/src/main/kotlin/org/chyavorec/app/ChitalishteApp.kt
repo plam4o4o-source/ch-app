@@ -302,7 +302,7 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
         MemoryTrim.onTrimMemory(level, imageLoader?.memoryCache) {
-            if (::container.isInitialized) container.catalogRepository.trimMemory()
+            if (::container.isInitialized) container.trimCatalogMemory()
         }
     }
 

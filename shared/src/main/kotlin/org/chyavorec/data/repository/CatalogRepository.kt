@@ -411,8 +411,8 @@ class CatalogRepository(
 
     private suspend fun loadShrunk(): ShrunkCatalog? {
         if (!shrunkLoaded) {
+            shrunk = readSmall(SHRUNK_KEY) { cacheJson.decodeFromString(ShrunkCatalog.serializer(), it) }
             shrunkLoaded = true
-            shrunk = runCatching { cache.read(SHRUNK_KEY)?.text?.let { cacheJson.decodeFromString(ShrunkCatalog.serializer(), it) } }.getOrNull()
         }
         return shrunk
     }
@@ -767,8 +767,8 @@ class CatalogRepository(
 
     private suspend fun loadMeta(): CatalogMeta? {
         if (!metaLoaded) {
+            meta = readSmall(META_KEY) { cacheJson.decodeFromString(CatalogMeta.serializer(), it) }
             metaLoaded = true
-            meta = runCatching { cache.read(META_KEY)?.text?.let { cacheJson.decodeFromString(CatalogMeta.serializer(), it) } }.getOrNull()
         }
         return meta
     }
@@ -781,10 +781,22 @@ class CatalogRepository(
 
     private suspend fun loadFetchedAt(): Long? {
         if (!fetchedAtLoaded) {
+            lastFetchMillis = readSmall(FETCHED_AT_KEY) { it.trim().toLongOrNull() }
             fetchedAtLoaded = true
-            lastFetchMillis = runCatching { cache.read(FETCHED_AT_KEY)?.text?.trim()?.toLongOrNull() }.getOrNull()
         }
         return lastFetchMillis
+    }
+
+    /**
+     * Малък запис за каталога; `null` — няма го или не се чете. Отмяната (бързо излязъл от екрана) се препредава: иначе
+     * „няма“ оставаше до края на процеса и следващото опресняване теглеше целия каталог вместо „няма промяна“.
+     */
+    private suspend fun <T> readSmall(key: String, decode: (String) -> T?): T? = try {
+        cache.read(key)?.text?.let(decode)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        null
     }
 
     private suspend fun saveFetchedAt(millis: Long) {

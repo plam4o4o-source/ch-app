@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Build
+import androidx.annotation.VisibleForTesting
 import androidx.core.content.ContextCompat
 import androidx.work.WorkManager
 import kotlinx.coroutines.CancellationException
@@ -282,7 +283,16 @@ class AppContainer(
 
     val newsRepository by lazy { NewsRepository(siteService, publicCache, clock) }
     val eventsRepository by lazy { EventsRepository(siteService, publicCache, clock, onFresh = { fresh, previous -> reminders.reconcile(fresh, previous) }) }
-    val catalogRepository by lazy { CatalogRepository(catalogService, publicCache, clock, index = RoomCatalogIndexStore(recreate = { CatalogDatabase.recreate(context) }) { catalogDatabase }) }
+    private val catalogLazy = lazy { CatalogRepository(catalogService, publicCache, clock, index = RoomCatalogIndexStore(recreate = { CatalogDatabase.recreate(context) }) { catalogDatabase }) }
+    val catalogRepository by catalogLazy
+
+    /** Освобождава паметта на каталога, ако изобщо е ползван в този процес (фоновите задачи често минават без него). */
+    fun trimCatalogMemory() {
+        if (catalogLazy.isInitialized()) catalogRepository.trimMemory()
+    }
+
+    @VisibleForTesting
+    internal val catalogCreated: Boolean get() = catalogLazy.isInitialized()
     val siteRepository by lazy { SiteRepository(siteService, publicCache, clock, newsRepository) }
 
     /**

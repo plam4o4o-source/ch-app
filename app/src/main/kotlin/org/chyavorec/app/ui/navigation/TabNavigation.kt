@@ -159,7 +159,7 @@ private fun NavBackStackEntry.detailRoute(): String? {
             val inv = args.getLong("inv", 0L).takeIf { it > 0L } ?: args.getString("inv")?.toLongOrNull() ?: return null
             Routes.book(inv, args.getBoolean("personal", false))
         }
-        Routes.ARTICLE -> args.getString("id")?.let { Routes.article(Uri.decode(it)) }
+        Routes.ARTICLE -> args.getString("id")?.let { Routes.article(it) }
         else -> null
     }
 }
@@ -182,3 +182,9 @@ fun NavController.moveDetailIntoPane(): Boolean {
     details.forEach(host.savedStateHandle::pushDetail)
     return popBackStack(list, inclusive = false)
 }
+
+/**
+ * Аргументът на маршрута, какъвто е бил подаден: навигацията вече го е декодирала. Второ декодиране разваля „100%“ в
+ * заглавие и прави „%20“ в адрес на интервал (такъв адрес проверката за доверени връзки отказва).
+ */
+internal fun NavBackStackEntry.arg(name: String): String = arguments?.getString(name).orEmpty()

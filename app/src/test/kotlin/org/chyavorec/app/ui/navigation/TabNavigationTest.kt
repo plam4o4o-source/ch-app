@@ -300,6 +300,16 @@ class TabNavigationTest {
         assertEquals(listOf("home", "catalog"), stack())
     }
 
+    /** „100%“ и „%20“ стигат до екрана, каквито са подадени — и на цял екран, и в панела на таблет. */
+    @Test fun argumentsArriveExactlyAsSent() {
+        start()
+        val id = "Конкурс „100% лен“/a%20b"
+        act { navigateTab(Routes.NEWS); navigate(Routes.article(id)) }
+        assertEquals(id, compose.runOnIdle { nav.currentBackStackEntry!!.arg("id") })
+        act { assertTrue(moveDetailIntoPane()) }
+        assertEquals(Routes.article(id), detailOf(Routes.NEWS))
+    }
+
     @Test fun bookInvFromRoute() {
         assertEquals(624L, Routes.bookInv(Routes.book(624)))
         assertEquals(624L, Routes.bookInv(Routes.book(624, personal = true)))

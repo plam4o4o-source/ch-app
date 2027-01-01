@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.navigation.NavController
 import org.chyavorec.app.ui.components.LocalSeasonalDecor
 import org.chyavorec.app.remote.LocalRemoteLook
+import org.chyavorec.app.ui.navigation.arg
 import org.chyavorec.domain.model.RemoteSeason
 import org.chyavorec.app.ui.components.LocalRequireUnlock
 import org.chyavorec.app.ui.components.UnlockGate
@@ -878,13 +879,12 @@ private fun AppNavHost(
         }
 
         screen(Routes.ARTICLE, arguments = listOf(navArgument("id") { type = NavType.StringType })) {
-            val id = Uri.decode(it.arguments?.getString("id").orEmpty())
             DetailIntoPane(nav, it)
-            ArticleScreen(id, back, navigate, openLink)
+            ArticleScreen(it.arg("id"), back, navigate, openLink)
         }
         screen(Routes.EVENTS) { EventsScreen(back, navigate) }
         screen(Routes.EVENT, arguments = listOf(navArgument("id") { type = NavType.StringType })) {
-            EventDetailScreen(Uri.decode(it.arguments?.getString("id").orEmpty()), back, openLink)
+            EventDetailScreen(it.arg("id"), back, openLink)
         }
         screen(
             Routes.BOOK,
@@ -900,8 +900,7 @@ private fun AppNavHost(
         }
         screen(Routes.SEARCH) { SearchScreen(back, navigate, openExternal, openLink) }
         screen(Routes.SEARCH_FOR, arguments = listOf(navArgument("q") { type = NavType.StringType })) {
-            // Аргументът вече е декодиран от навигацията (втори път „100%“ би се развалило).
-            SearchScreen(back, navigate, openExternal, openLink, initialQuery = it.arguments?.getString("q").orEmpty())
+            SearchScreen(back, navigate, openExternal, openLink, initialQuery = it.arg("q"))
         }
         screen(Routes.YAVORA) { YavoraScreen(back, navigate, openLink, openExternal) }
         screen(Routes.SCAN) { ScanScreen(back, navigate) }
@@ -951,14 +950,14 @@ private fun AppNavHost(
                 navArgument("title") { type = NavType.StringType; defaultValue = "" },
             ),
         ) {
-            val url = Uri.decode(it.arguments?.getString("url").orEmpty())
-            val title = Uri.decode(it.arguments?.getString("title").orEmpty())
+            val url = it.arg("url")
+            val title = it.arg("title")
             SitePageScreen(url, title, back, navigate, openLink, onLeave = backNow)
         }
         screen(Routes.GALLERY) { GalleryScreen(back, navigate) }
         screen(Routes.EMBROIDERY) { org.chyavorec.app.ui.screens.embroidery.EmbroideryScreen(back) }
         screen(Routes.ALBUM, arguments = listOf(navArgument("name") { type = NavType.StringType })) {
-            AlbumScreen(Uri.decode(it.arguments?.getString("name").orEmpty()), back, navigate)
+            AlbumScreen(it.arg("name"), back, navigate)
         }
         screen(
             Routes.VIEWER,
@@ -973,7 +972,7 @@ private fun AppNavHost(
                 navArgument("title") { type = NavType.StringType; defaultValue = "" },
             ),
         ) {
-            fun arg(name: String) = Uri.decode(it.arguments?.getString(name).orEmpty())
+            fun arg(name: String) = it.arg(name)
             val raw = arg("url").split('\n')
             // Описанията вървят в реда на адресите (празните адреси се махат заедно с тях).
             val alts = arg("alt").split('\n')
@@ -994,7 +993,7 @@ private fun AppNavHost(
                 navArgument("sub") { type = NavType.StringType; defaultValue = "" },
             ),
         ) {
-            fun arg(name: String) = Uri.decode(it.arguments?.getString(name).orEmpty())
+            fun arg(name: String) = it.arg(name)
             org.chyavorec.app.ui.screens.newspaper.NewspaperReaderScreen(arg("url"), arg("title"), arg("sub"), back, openLink)
         }
         screen(Routes.TIMELINE) { org.chyavorec.app.ui.screens.timeline.TimelineScreen(back, navigate) }
@@ -1005,7 +1004,7 @@ private fun AppNavHost(
         screen(Routes.MESSAGES) { UnlockGate(leavePersonal, required = signedIn) { MessagesScreen(back, openLink) } }
         screen(Routes.MESSAGE, arguments = listOf(navArgument("id") { type = NavType.StringType })) {
             UnlockGate(leavePersonal, required = signedIn) {
-                MessagesScreen(back, openLink, focusId = Uri.decode(it.arguments?.getString("id").orEmpty()).ifBlank { null })
+                MessagesScreen(back, openLink, focusId = it.arg("id").ifBlank { null })
             }
         }
         screen(Routes.SETTINGS) { SettingsScreen(back, navigate) }

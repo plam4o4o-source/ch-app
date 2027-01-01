@@ -2,6 +2,9 @@ package org.chyavorec.data
 
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.yield
 import kotlinx.serialization.builtins.ListSerializer
@@ -190,6 +193,28 @@ class CachingTest {
         assertFalse(r.fromCache)
         assertEquals(clock.now(), r.syncedAt)
         assertNull(restarted.inMemory(), "началният екран не строи индекса за търсене")
+    }
+
+    /** Първото четене е прекъснато (бързо излязъл екран): следващото опресняване пак е условно, не тегли всичко. */
+    @Test fun aCancelledFirstReadDoesNotForgetTheEtag() = runTest {
+        val kept = InMemoryPayloadCache { clock.now().toEpochMilli() }
+        val svc = ConditionalCatalog()
+        CatalogRepository(svc, kept, clock).catalog(force = true)
+        clock.advanceSeconds(3600)
+        val reading = CompletableDeferred<Unit>()
+        val cache = object : PayloadCache by kept {
+            override suspend fun read(key: String): CachedPayload? {
+                if (key == CatalogRepository.META_KEY && !reading.isCompleted) { reading.complete(Unit); awaitCancellation() }
+                return kept.read(key)
+            }
+        }
+        val restarted = CatalogRepository(svc, cache, clock)
+        val left = launch { restarted.refreshHomeSummary(force = false) }
+        reading.await()
+        left.cancelAndJoin()
+        svc.lastKnown = null
+        restarted.refreshHomeSummary(force = false)
+        assertEquals("\"e1\"", svc.lastKnown?.etag)
     }
 
     @Test fun metaWithoutDateFromOlderVersionUsesSummaryDate() = runTest {

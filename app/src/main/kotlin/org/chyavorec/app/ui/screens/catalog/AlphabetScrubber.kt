@@ -116,7 +116,7 @@ internal fun AlphabetScrubber(
     val current by remember(letters, listState) {
         derivedStateOf { letterAt(letters, (listState.firstVisibleItemIndex - 1).coerceAtLeast(0)) }
     }
-    val highlighted = touched?.let { display[it] } ?: current
+    val highlighted = touched?.let { display.getOrNull(it) } ?: current
     val other = stringResource(R.string.catalog_letters_other)
     val description = stringResource(R.string.catalog_letters)
     fun label(c: Char?): String = when (c) {
@@ -170,15 +170,19 @@ internal fun AlphabetScrubber(
                                 jump(i)
                             }
                         }
-                        at(down.position.y)
-                        while (true) {
-                            val event = awaitPointerEvent()
-                            val change = event.changes.firstOrNull { it.id == down.id } ?: break
-                            if (!change.pressed) break
-                            change.consume()
-                            at(change.position.y)
+                        // И при прекъснат жест (нови резултати или друга височина под пръста) буквата не остава да виси.
+                        try {
+                            at(down.position.y)
+                            while (true) {
+                                val event = awaitPointerEvent()
+                                val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                                if (!change.pressed) break
+                                change.consume()
+                                at(change.position.y)
+                            }
+                        } finally {
+                            touched = null
                         }
-                        touched = null
                     }
                 },
         ) {

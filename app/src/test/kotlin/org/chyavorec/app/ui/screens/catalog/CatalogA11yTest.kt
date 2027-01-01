@@ -1,10 +1,13 @@
 package org.chyavorec.app.ui.screens.catalog
 
 import android.app.Application
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -18,6 +21,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.ComposeUiTestConfig
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -25,6 +29,7 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.chyavorec.app.ui.theme.ChitalishteTheme
+import org.chyavorec.data.catalog.CatalogLetter
 import org.chyavorec.domain.model.CatalogBook
 import org.junit.Rule
 import org.junit.Test
@@ -95,5 +100,26 @@ class CatalogA11yTest {
         val x = first.center.x + with(compose.density) { 12.dp.toPx() }
         compose.onRoot().performTouchInput { click(Offset(x, first.center.y)) }
         assertEquals(listOf(2L, 1L), opened)
+    }
+
+    /** Височината се сменя под пръста (клавиатурата се скрива): буквата не остава „натисната“ и следващото докосване пак скача. */
+    @Test fun scrubberForgetsTheLetterOfAnInterruptedTouch() {
+        val jumps = mutableListOf<Int>()
+        var height by mutableStateOf(600.dp)
+        val letters = ('А'..'Я').filter { it != 'Ъ' && it != 'Ь' }.mapIndexed { i, c -> CatalogLetter(c, i * 10) }
+        compose.setContent {
+            ChitalishteTheme { Box(Modifier.size(200.dp, height)) { AlphabetScrubber(letters, rememberLazyListState(), onJump = { jumps += it }) } }
+        }
+        val scrubber = compose.onNodeWithContentDescription("Азбучен показалец")
+        scrubber.performTouchInput { down(Offset(centerX, bottom - 8.dp.toPx())) }
+        compose.waitForIdle()
+        assertEquals(listOf(letters.last().position), jumps)
+        height = 400.dp
+        compose.waitForIdle()
+        scrubber.performTouchInput { up() }
+        compose.waitForIdle()
+        scrubber.performTouchInput { down(Offset(centerX, bottom - 8.dp.toPx())); up() }
+        compose.waitForIdle()
+        assertEquals(List(2) { letters.last().position }, jumps)
     }
 }

@@ -5,14 +5,19 @@ import android.content.ComponentCallbacks2
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Density
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import coil3.Image
 import coil3.memory.MemoryCache
+import java.time.Instant
+import okhttp3.OkHttpClient
+import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.ui.components.FolkMotif
 import org.chyavorec.app.ui.components.FolkPlateBitmaps
 import org.chyavorec.app.ui.components.ShevitsaPalettes
 import org.chyavorec.app.ui.components.ShevitsaStill
 import org.chyavorec.app.ui.components.WeaveSpec
+import org.chyavorec.core.FixedClock
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
@@ -93,5 +98,19 @@ class MemoryTrimTest {
         var other = 0
         assertTrue(MemoryTrim.onTrimMemory(ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN, null) { other++ })
         assertEquals(1, other)
+    }
+
+    /** Процес само за уиджет или известие: каталогът не се създава на главната нишка, за да бъде „освободен“. */
+    @Test fun trimmingDoesNotCreateTheCatalogue() {
+        val config = AppConfig(
+            siteBaseUrl = "https://chyavorec.org", catalogUrls = emptyList(), inflibApiUrl = "",
+            environment = "test", useMockData = true, versionName = "test", versionCode = 1,
+        )
+        val container = AppContainer(ApplicationProvider.getApplicationContext(), config, FixedClock(Instant.parse("2026-11-14T10:00:00Z")), XorTestCipher(), OkHttpClient())
+        container.trimCatalogMemory()
+        assertFalse(container.catalogCreated)
+        container.catalogRepository
+        container.trimCatalogMemory()
+        assertTrue(container.catalogCreated)
     }
 }
