@@ -19,6 +19,8 @@ import com.google.zxing.common.BitMatrix
 import com.google.zxing.oned.Code39Writer
 import com.google.zxing.qrcode.QRCodeWriter
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
+import kotlin.math.floor
+import kotlin.math.roundToInt
 
 /**
  * Генериране на баркодове с ZXing (само кодиране, без камера и без мрежа). Пишещите
@@ -41,15 +43,26 @@ object Barcodes {
     }.getOrNull()
 }
 
-/** Линеен баркод, изчертан векторно — остър при всяка плътност на екрана. */
+/** Бялото поле на Code 39 от двете страни, в тънки черти (ISO/IEC 16388): без него четецът пропуска първата черта. */
+private const val CODE39_QUIET = 10
+
+/**
+ * Линеен баркод с бялото му поле. Тънката черта е цял брой пиксели (когато се събират поне два), а ръбовете
+ * са по пикселите: размит ръб или черти с различна ширина пречат на четеца при дълги номера. Каквото остане
+ * от ширината, отива за полето.
+ */
 @Composable
 fun LinearBarcode(value: String, description: String, modifier: Modifier = Modifier, height: Dp = 72.dp, color: Color = Color.Black) {
     val matrix = remember(value) { Barcodes.code39(value) } ?: return
     Canvas(modifier.fillMaxWidth().height(height).semantics { contentDescription = description }) {
-        val quiet = 10f
-        val module = (size.width - 2 * quiet) / matrix.width
+        val fit = size.width / (matrix.width + 2 * CODE39_QUIET)
+        val module = if (fit >= 2f) floor(fit) else fit
+        val left = (size.width - module * matrix.width) / 2
         for (x in 0 until matrix.width) {
-            if (matrix.get(x, 0)) drawRect(color, Offset(quiet + x * module, 0f), Size(module + 0.5f, size.height))
+            if (!matrix.get(x, 0)) continue
+            val from = (left + x * module).roundToInt()
+            val to = (left + (x + 1) * module).roundToInt()
+            drawRect(color, Offset(from.toFloat(), 0f), Size((to - from).toFloat(), size.height))
         }
     }
 }

@@ -340,7 +340,7 @@ internal fun LibraryCard(
                 data.barcode,
                 description = stringResource(R.string.card_barcode_desc, data.number),
                 height = if (large) 70.dp else 44.dp,
-                modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+                modifier = Modifier.padding(vertical = 6.dp),
             )
         }
     }

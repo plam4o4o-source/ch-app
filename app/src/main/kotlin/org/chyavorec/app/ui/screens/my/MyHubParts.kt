@@ -169,7 +169,7 @@ internal fun ReaderHeaderCard(
                     if (code != null) {
                         Spacer(Modifier.width(12.dp))
                         Surface(color = Color.White, shape = MaterialTheme.shapes.extraSmall, modifier = Modifier.clearAndSetSemantics { }) {
-                            LinearBarcode(code, description = "", height = 30.dp, modifier = Modifier.width(MiniBarcodeWidth).padding(horizontal = 4.dp, vertical = 5.dp))
+                            LinearBarcode(code, description = "", height = 30.dp, modifier = Modifier.width(MiniBarcodeWidth).padding(vertical = 5.dp))
                         }
                     }
                 }
