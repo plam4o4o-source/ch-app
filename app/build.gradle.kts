@@ -311,7 +311,7 @@ composeCompiler {
  * важи за всички release варианти (prodRelease, prodPlay, devRelease), а се генерира само
  * от prodRelease (реални данни, без демо) чрез build типа nonMinifiedRelease, който
  * плъгинът създава. Генерираният профил е в хранилището (замени ръчния с wildcard правила);
- * обновява се седмично от .github/workflows/baseline-profile.yml (клон baseline-profile/update).
+ * обновява го Auto release преди издание, ако кодът е променян (.github/workflows/baseline-profile.yml).
  */
 baselineProfile {
     mergeIntoMain = true

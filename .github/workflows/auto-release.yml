@@ -69,6 +69,8 @@ jobs:
           # Историята без съдържанието на файловете (то идва при нужда): иначе се теглят и
           # всички клонове с резултати (emulator-results, screenshots) — минути вместо секунди.
           filter: blob:none
+          # Хранилището е публично: четенето не иска токен, а планът нищо не качва през git.
+          persist-credentials: false
       - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
@@ -224,6 +226,7 @@ jobs:
           ref: ${{ needs.plan.outputs.ref }}
           fetch-depth: 0
           filter: blob:none
+          persist-credentials: false
       - id: resolve
         env:
           REF: ${{ needs.plan.outputs.ref }}

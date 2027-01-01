@@ -155,7 +155,8 @@ License, с български форми на буквите. Лицензит�
 Narwhal/по-нова го инсталира автоматично).
 
 ```bash
-git clone https://github.com/plam4o4o-source/ch-app.git
+# Само main (~40 MB): пълното хранилище носи и клоновете със снимки и резултати от емулатора (гигабайти).
+git clone --single-branch --branch main https://github.com/plam4o4o-source/ch-app.git
 cd ch-app
 cp .env.example .env          # по желание — стойностите по подразбиране работят
 ./gradlew assembleProdDebug   # APK: app/build/outputs/apk/prod/debug/

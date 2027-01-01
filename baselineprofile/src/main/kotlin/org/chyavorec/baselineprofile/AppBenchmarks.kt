@@ -2,7 +2,10 @@ package org.chyavorec.baselineprofile
 
 import androidx.benchmark.macro.BaselineProfileMode
 import androidx.benchmark.macro.CompilationMode
+import androidx.benchmark.macro.ExperimentalMetricApi
 import androidx.benchmark.macro.FrameTimingMetric
+import androidx.benchmark.macro.MacrobenchmarkScope
+import androidx.benchmark.macro.MemoryUsageMetric
 import androidx.benchmark.macro.StartupMode
 import androidx.benchmark.macro.StartupTimingMetric
 import androidx.benchmark.macro.junit4.MacrobenchmarkRule
@@ -14,8 +17,10 @@ import org.junit.runner.RunWith
 
 /**
  * Измерване (Macrobenchmark) на build-а `benchmarkRelease` на :app (минифициран като release,
- * създаден от Baseline Profile плъгина): студен старт без и с Baseline профила и плавността на
- * превъртането в каталога. Без проверки на числата — само отчет (в CI: macrobenchmark.yml, ръчно).
+ * създаден от Baseline Profile плъгина): старт — студен без и с Baseline профила, топъл (процесът е жив,
+ * екранът се прави наново) и горещ (връщане от заден план) — и плавност и памет при превъртане на
+ * „Начало“ и на каталога. Без проверки на числата — само отчет (в CI: baseline-profile.yml с
+ * „benchmark“, ръчно). Измерване без съдържание на екрана пропада с грешка, вместо да отчете нула кадри.
  *
  * Не върви в обикновения CI (няма устройство; android.yml само го компилира). Ръчно, на свързано
  * устройство или емулатор с API 33+:
@@ -34,43 +39,55 @@ class AppBenchmarks {
 
     /** Студен старт без AOT компилация — както след инсталиране без профил. */
     @Test
-    fun startupWithoutBaselineProfile() = startup(CompilationMode.None())
+    fun startupWithoutBaselineProfile() = startup(CompilationMode.None(), StartupMode.COLD)
 
     /** Студен старт с Baseline профила (както след инсталиране от Google Play или с ProfileInstaller). */
     @Test
-    fun startupWithBaselineProfile() = startup(CompilationMode.Partial(baselineProfileMode = BaselineProfileMode.Require))
+    fun startupWithBaselineProfile() = startup(WITH_PROFILE, StartupMode.COLD)
 
-    /** Плавността (времето на кадрите) при превъртане на каталога, с Baseline профила. */
+    /** Топъл старт: процесът е жив, екранът се създава наново (напр. след „Назад“). */
     @Test
-    fun catalogScroll() {
-        var loaded = false
-        rule.measureRepeated(
-            packageName = targetPackage(),
-            metrics = listOf(FrameTimingMetric()),
-            compilationMode = CompilationMode.Partial(baselineProfileMode = BaselineProfileMode.Require),
-            iterations = SCROLL_ITERATIONS,
-            setupBlock = {
-                // Въведението и обяснението за известията — само първия път (пазят се в приложението).
-                coldStartToHome()
-                loaded = openCatalogForBenchmark()
-            },
-        ) {
-            // Без зареден каталог (няма мрежа) — нищо за превъртане; измерването остава празно.
-            if (loaded) scrollCatalogForBenchmark()
-        }
-    }
+    fun startupWarm() = startup(WITH_PROFILE, StartupMode.WARM)
 
-    private fun startup(mode: CompilationMode) {
+    /** Горещ старт: приложението се връща от заден план. */
+    @Test
+    fun startupHot() = startup(WITH_PROFILE, StartupMode.HOT)
+
+    /** Плавност и памет при превъртане на „Начало“ (картите, редовете с книги, събитията, новините). */
+    @Test
+    fun homeScroll() = scroll(open = { true }) { scrollHomeForBenchmark() }
+
+    /** Плавност и памет при превъртане на каталога. */
+    @Test
+    fun catalogScroll() = scroll(open = { openCatalogForBenchmark() }) { scrollCatalogForBenchmark() }
+
+    @OptIn(ExperimentalMetricApi::class)
+    private fun scroll(open: MacrobenchmarkScope.() -> Boolean, block: MacrobenchmarkScope.() -> Unit) = rule.measureRepeated(
+        packageName = targetPackage(),
+        metrics = listOf(FrameTimingMetric(), MemoryUsageMetric(MemoryUsageMetric.Mode.Max)),
+        compilationMode = WITH_PROFILE,
+        iterations = SCROLL_ITERATIONS,
+        setupBlock = {
+            // Нов процес всеки път: иначе след първото измерване отгоре остава превъртеният екран,
+            // съдържанието не се намира и останалите измервания са с нула кадри.
+            killProcess()
+            coldStartToHome()
+            check(open()) { "Екранът за измерване не се зареди (виж logcat, BaselineProfile)" }
+        },
+        measureBlock = block,
+    )
+
+    private fun startup(mode: CompilationMode, startup: StartupMode) {
         var prepared = false
         rule.measureRepeated(
             packageName = targetPackage(),
             metrics = listOf(StartupTimingMetric()),
             compilationMode = mode,
             iterations = STARTUP_ITERATIONS,
-            startupMode = StartupMode.COLD,
+            startupMode = startup,
             setupBlock = {
-                // Веднъж: въведението да не влиза в измерването (след това процесът се спира и
-                // всяко измерване е истински студен старт към „Начало“).
+                // Веднъж: въведението да не влиза в измерването (при студен старт след това процесът се
+                // спира и всяко измерване е истински студен старт към „Начало“).
                 if (!prepared) {
                     coldStartToHome()
                     prepared = true
@@ -91,5 +108,6 @@ class AppBenchmarks {
     private companion object {
         const val STARTUP_ITERATIONS = 10
         const val SCROLL_ITERATIONS = 5
+        val WITH_PROFILE = CompilationMode.Partial(baselineProfileMode = BaselineProfileMode.Require)
     }
 }

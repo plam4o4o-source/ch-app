@@ -909,6 +909,12 @@ fun MacrobenchmarkScope.openCatalogForBenchmark(): Boolean {
     return true
 }
 
+/** Превъртането на „Начало“ за FrameTimingMetric: три бързи плъзгания надолу и три нагоре. */
+fun MacrobenchmarkScope.scrollHomeForBenchmark() {
+    repeat(3) { flingUp() }
+    repeat(3) { flingDown() }
+}
+
 /** Превъртането на каталога за FrameTimingMetric: три бързи плъзгания надолу и три нагоре. */
 fun MacrobenchmarkScope.scrollCatalogForBenchmark() {
     repeat(3) { flingUp() }

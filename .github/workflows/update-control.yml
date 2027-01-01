@@ -32,8 +32,7 @@ on:
         required: false
         default: false
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: update-control
@@ -43,6 +42,8 @@ jobs:
   update-control:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write # update.json и описанието на изданието
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
