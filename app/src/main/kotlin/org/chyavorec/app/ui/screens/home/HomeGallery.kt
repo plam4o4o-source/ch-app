@@ -38,7 +38,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.chyavorec.app.R
+import org.chyavorec.app.ui.components.INK_TEXT_VEIL
 import org.chyavorec.app.ui.components.ScreenGutter
+import org.chyavorec.app.ui.components.photoVeil
 import org.chyavorec.app.ui.components.sharedElementKey
 import org.chyavorec.app.ui.components.shimmer
 import org.chyavorec.app.ui.navigation.Routes
@@ -173,8 +175,8 @@ private fun GalleryTile(album: GalleryAlbum, photo: GalleryPhoto, index: Int, wi
 private fun AlbumCaption(album: GalleryAlbum, modifier: Modifier) {
     val count = album.photos.size
     Column(
-        modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Brand.Ink.copy(alpha = 0f), Brand.Ink.copy(alpha = 0.82f))))
-            .padding(start = 14.dp, end = 14.dp, top = 28.dp, bottom = 12.dp),
+        modifier.fillMaxWidth().photoVeil(Brand.Ink, fade = CaptionFade, text = INK_TEXT_VEIL, edge = 0.82f, up = true)
+            .padding(start = 14.dp, end = 14.dp, top = CaptionFade, bottom = 12.dp),
     ) {
         Text(
             album.name, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Normal), color = Brand.Parchment,
@@ -185,6 +187,9 @@ private fun AlbumCaption(album: GalleryAlbum, modifier: Modifier) {
 }
 
 private val Gap = 8.dp
+
+/** Над текста воалът прелива в снимката. */
+private val CaptionFade = 28.dp
 
 /** До този мащаб на шрифта заглавието на албума е върху голямата снимка, над него — под снимките. */
 private const val CAPTION_OVERLAY_MAX_FONT = 1.3f

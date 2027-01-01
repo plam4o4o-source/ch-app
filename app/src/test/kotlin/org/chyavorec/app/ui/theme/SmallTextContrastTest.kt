@@ -3,7 +3,14 @@ package org.chyavorec.app.ui.theme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.toArgb
+import org.chyavorec.app.ui.components.BLACK_TEXT_VEIL
+import org.chyavorec.app.ui.components.INK_TEXT_VEIL
 import org.chyavorec.app.ui.components.STATUS_PILL_ALPHA
+import org.chyavorec.app.ui.components.VeilStop
+import org.chyavorec.app.ui.components.coverColor
+import org.chyavorec.app.ui.components.photoVeilStops
+import org.chyavorec.app.ui.screens.catalog.SpineText
+import org.chyavorec.domain.model.CatalogBook
 import org.junit.Test
 import kotlin.test.assertTrue
 
@@ -73,6 +80,48 @@ class SmallTextContrastTest {
         }
         assertTrue(failures.isEmpty(), failures.joinToString("\n"))
         assertTrue(ratio(Brand.GoldText, Brand.Burgundy) < 3.0)
+    }
+
+    /** Плътността на воала на височина [at] от [height] (по спирките му, с равномерно преливане между тях). */
+    private fun alphaAt(stops: List<VeilStop>, at: Float, height: Float): Float {
+        val f = at / height
+        val next = stops.indexOfFirst { it.fraction >= f }.coerceAtLeast(1)
+        val a = stops[next - 1]
+        val b = stops[next]
+        val t = if (b.fraction > a.fraction) (f - a.fraction) / (b.fraction - a.fraction) else 1f
+        return a.alpha + (b.alpha - a.alpha) * t
+    }
+
+    /**
+     * Текст върху снимка: и бяла снимка отдолу не го прави нечетим. Албумът на „Начало“ — заглавие (пергамент) и
+     * брой снимки под него (светло злато), на един и на два реда; прегледът — бял текст в горната лента, чак до долния край на бутоните.
+     */
+    @Test fun textOverAWhitePhotoIsReadable() {
+        val failures = mutableListOf<String>()
+        // Височините са в dp: 28 над текста, заглавие 28 на ред, броят 20, отстъп 12 отдолу.
+        for (lines in 1..2) {
+            val height = 28f + 28f * lines + 20f + 12f
+            val stops = photoVeilStops(height, fade = 28f, text = INK_TEXT_VEIL, edge = 0.82f, up = true)
+            failures.check("албум, заглавие на $lines", Brand.Parchment, Brand.Ink.copy(alpha = alphaAt(stops, 28f, height)).compositeOver(Color.White))
+            failures.check("албум, брой под $lines", Brand.GoldLight, Brand.Ink.copy(alpha = alphaAt(stops, 28f + 28f * lines, height)).compositeOver(Color.White))
+        }
+        // Горната лента: 24 системна + 8 + 48 бутон и 32 преливане под него.
+        val height = 24f + 8f + 48f + 32f
+        val stops = photoVeilStops(height, fade = 32f, text = BLACK_TEXT_VEIL, edge = 0.7f, up = false)
+        for (at in listOf(24f, 52f, 80f)) {
+            failures.check("преглед на $at dp", Color.White, Color.Black.copy(alpha = alphaAt(stops, at, height)).compositeOver(Color.White))
+        }
+        assertTrue(failures.isEmpty(), failures.joinToString("\n"))
+    }
+
+    /** Заглавието и авторът (8 sp) по гръбчетата на рафта — върху цвета на всеки раздел. */
+    @Test fun spineTextIsReadableInEverySection() {
+        val failures = mutableListOf<String>()
+        for (section in 0..9) {
+            val base = coverColor(CatalogBook(inv = 1, author = "Вазов, Иван", title = "Под игото", udc = "$section"))
+            failures.check("раздел $section", SpineText.compositeOver(base), base)
+        }
+        assertTrue(failures.isEmpty(), failures.joinToString("\n"))
     }
 
     /** Числата от анализа (за отчета): старите стойности не минаваха, новите — да. */

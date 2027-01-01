@@ -13,6 +13,7 @@ import kotlinx.coroutines.launch
 import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.AppOutlinedButton
 import org.chyavorec.app.ui.components.LargeTitleTopBar
+import org.chyavorec.app.ui.components.BLACK_TEXT_VEIL
 import org.chyavorec.app.ui.components.largeTitleScroll
 import org.chyavorec.app.ui.components.rememberLargeTitleBehavior
 import android.content.Context
@@ -107,6 +108,7 @@ import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.components.rememberIsTouchExplorationEnabled
 import org.chyavorec.app.ui.components.rememberReducedMotion
+import org.chyavorec.app.ui.components.photoVeil
 import org.chyavorec.app.ui.theme.ImmersiveSystemBars
 import org.chyavorec.app.ui.theme.SystemBarIcons
 import kotlin.math.abs
@@ -545,8 +547,8 @@ internal fun PhotoViewer(photos: List<GalleryPhoto>, index: Int, onClose: () -> 
             modifier = Modifier.graphicsLayer { alpha = 1f - (dragFraction * 4f).coerceAtMost(1f) },
         ) {
             Row(
-                Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.7f), Color.Transparent)))
-                    .statusBarsPadding().padding(8.dp),
+                Modifier.fillMaxWidth().photoVeil(Color.Black, fade = ViewerVeilFade, text = BLACK_TEXT_VEIL, edge = 0.7f, up = false)
+                    .statusBarsPadding().padding(start = 8.dp, top = 8.dp, end = 8.dp, bottom = ViewerVeilFade),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 AppIconButton(Icons.Outlined.Close, stringResource(R.string.action_close), onClick = onClose, tint = Color.White)
@@ -582,6 +584,9 @@ internal fun PhotoViewer(photos: List<GalleryPhoto>, index: Int, onClose: () -> 
         }
     }
 }
+
+/** Колко под бутоните избледнява воалът на горната лента. */
+private val ViewerVeilFade = 32.dp
 
 /** Снимките по адрес: описанието е заглавието им, а страницата — статията, от която са. */
 internal fun viewerPhotos(urls: List<String>, alts: List<String>, pageUrl: String): List<GalleryPhoto> =

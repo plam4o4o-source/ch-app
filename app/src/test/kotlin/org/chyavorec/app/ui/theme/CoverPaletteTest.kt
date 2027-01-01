@@ -1,5 +1,6 @@
 package org.chyavorec.app.ui.theme
 
+import androidx.compose.ui.graphics.toArgb
 import org.junit.Test
 import kotlin.math.abs
 import kotlin.test.assertEquals
@@ -82,6 +83,24 @@ class CoverPaletteTest {
         }
         // Почти всички цветове дават схема (откази — само при невъзможен контраст).
         assertTrue(derived >= total * 0.9, "derived $derived / $total")
+    }
+
+    /** „Отмени“ в известието (inversePrimary върху обърнатата повърхност на „Яворец“) — четимо за всяка корица. */
+    @Test fun undoInTheSnackbarIsReadableForEveryCover() {
+        val worst = mutableListOf<String>()
+        // Обърнатата повърхност: в светла тема — мастило, в тъмна и черна — пергамент (Theme.kt).
+        for ((base, snackbar) in listOf(light to Brand.Ink, dark to Brand.Parchment, oled to Brand.Parchment)) {
+            var h = 0f
+            while (h < 360f) {
+                for (s in floatArrayOf(0.25f, 0.5f, 0.8f, 1f)) for (l in floatArrayOf(0.2f, 0.45f, 0.7f)) {
+                    val tones = CoverPalette.derive(ColorMath.fromHsl(h, s, l), base) ?: continue
+                    val c = ColorMath.contrast(tones.inversePrimary, snackbar.toArgb())
+                    if (c < ColorMath.MIN_TEXT_CONTRAST) worst += "h=$h s=$s l=$l dark=${base.dark}: ${"%.2f".format(c)}"
+                }
+                h += 5f
+            }
+        }
+        assertTrue(worst.isEmpty(), "${worst.size}: ${worst.take(5)}")
     }
 
     @Test fun derivedPrimaryKeepsTheCoverHue() {

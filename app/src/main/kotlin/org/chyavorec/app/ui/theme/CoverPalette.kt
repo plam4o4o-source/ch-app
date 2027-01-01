@@ -111,7 +111,8 @@ object CoverPalette {
             val secondaryContainer = fromHsl(hue, sat * 0.3f, 0.22f)
             val onSecondaryContainer = searchLightness(hue, sat * 0.3f, 0.88f, 0.98f) { readable(it, secondaryContainer) } ?: return null
             Roles(
-                primary, onPrimary, primaryContainer, onPrimaryContainer, fromHsl(hue, sat, 0.35f),
+                // inversePrimary — „Отмени“ върху светлия снекбар: при 0,24 е поне 4,5:1 за всяка корица.
+                primary, onPrimary, primaryContainer, onPrimaryContainer, fromHsl(hue, sat, 0.24f),
                 secondary, onSecondary, secondaryContainer, onSecondaryContainer,
             )
         }

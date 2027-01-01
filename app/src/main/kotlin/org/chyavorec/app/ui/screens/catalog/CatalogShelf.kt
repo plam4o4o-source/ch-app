@@ -203,6 +203,9 @@ internal fun copyNumbers(books: List<CatalogBook>): Map<Long, Pair<Int, Int>> {
     return out
 }
 
+/** Надписите по гръбчето — чисто бяло: с 85 % плътност авторът (8 sp) беше до 3,8:1 върху някои раздели. */
+internal val SpineText = Color.White
+
 /** Минималната зона за докосване и за TalkBack. */
 private val TOUCH_WIDTH = 48.dp
 
@@ -272,7 +275,7 @@ private fun BookSpineFace(b: CatalogBook, base: Color, w: Dp, h: Dp, isSelected:
         ) {
             Text(
                 b.title,
-                color = Color.White,
+                color = SpineText,
                 fontFamily = SofiaSans,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = if (w >= 36.dp) 11.sp else 10.sp,
@@ -284,7 +287,7 @@ private fun BookSpineFace(b: CatalogBook, base: Color, w: Dp, h: Dp, isSelected:
                 Spacer(Modifier.width(6.dp))
                 Text(
                     b.author.substringBefore(',').substringBefore(';'),
-                    color = Color.White.copy(alpha = 0.85f),
+                    color = SpineText,
                     fontFamily = SofiaSans,
                     fontSize = 8.sp,
                     maxLines = 1,
