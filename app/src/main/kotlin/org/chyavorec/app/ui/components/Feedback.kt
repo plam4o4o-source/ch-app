@@ -15,16 +15,20 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CollectionsBookmark
 import androidx.compose.material.icons.outlined.Construction
@@ -496,10 +500,23 @@ fun <T> StateContent(
         Box(Modifier.fillMaxSize().then(if (target == StatePhase.CONTENT) Modifier else Modifier.padding(LocalUnderBottomBar.current))) {
             when (target) {
                 StatePhase.SKELETON -> skeleton()
-                StatePhase.ERROR -> state.error?.let { ErrorView(it, onRetry, Modifier.align(Alignment.Center), errorSubject) }
-                StatePhase.EMPTY -> empty()
+                StatePhase.ERROR -> state.error?.let { MessageArea(Alignment.Center) { ErrorView(it, onRetry, subject = errorSubject) } }
+                StatePhase.EMPTY -> MessageArea(Alignment.TopCenter) { empty() }
                 StatePhase.CONTENT -> data?.let { content(it) }
             }
         }
+    }
+}
+
+/**
+ * Мястото на съобщение (грешка, празно състояние). Не стигне ли височината — нисък или разделен екран, едър текст —
+ * съобщението се превърта, за да се стига до „Опитай отново“. В колона, която вече се превърта („Членство“), е без
+ * второ превъртане.
+ */
+@Composable
+internal fun MessageArea(alignment: Alignment, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    BoxWithConstraints(modifier.fillMaxSize()) {
+        val scroll = if (constraints.hasBoundedHeight) Modifier.verticalScroll(rememberScrollState()).heightIn(min = maxHeight) else Modifier
+        Box(scroll.fillMaxWidth(), contentAlignment = alignment) { content() }
     }
 }

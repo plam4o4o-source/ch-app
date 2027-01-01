@@ -13,6 +13,7 @@ import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.ContentHeading
 import org.chyavorec.app.ui.components.LottieSpec
 import org.chyavorec.app.ui.components.AppLottie
+import org.chyavorec.app.ui.components.MessageArea
 import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.showAnimated
 import org.chyavorec.app.ui.rememberAppSettings
@@ -538,10 +539,12 @@ fun CatalogScreen(navigate: (String) -> Unit) {
                             // Каталогът е тук, но първото търсене още върви — не „Не открихме книги“.
                             SkeletonList()
                         } else if (state.results.isEmpty() && !state.searching) {
-                            EmptyView(
-                                stringResource(R.string.catalog_no_results), stringResource(R.string.catalog_no_results_hint),
-                                modifier = Modifier.padding(LocalUnderBottomBar.current), icon = Icons.Outlined.SearchOff,
-                            )
+                            MessageArea(Alignment.TopCenter, Modifier.padding(LocalUnderBottomBar.current)) {
+                                EmptyView(
+                                    stringResource(R.string.catalog_no_results), stringResource(R.string.catalog_no_results_hint),
+                                    icon = Icons.Outlined.SearchOff,
+                                )
+                            }
                         } else if (shelf) {
                             HideBottomBarOnScroll(shelfState)
                             CatalogShelfView(
