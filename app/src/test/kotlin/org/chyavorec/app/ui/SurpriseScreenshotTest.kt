@@ -3,16 +3,31 @@ package org.chyavorec.app.ui
 import android.app.Application
 import android.graphics.Bitmap
 import android.provider.Settings
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.input.InputModeManager
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.KeyInjectionScope
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isFocused
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.withKeyDown
+import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -73,7 +88,9 @@ class SurpriseScreenshotTest {
         server.shutdown()
     }
 
-    private fun launch(mode: ThemeMode = ThemeMode.LIGHT) {
+    private var inputMode: InputModeManager? = null
+
+    private fun launch(mode: ThemeMode = ThemeMode.LIGHT, fontScale: Float = 1f) {
         val base = server.url("/").toString().trimEnd('/')
         val config = AppConfig(
             siteBaseUrl = base, catalogUrls = listOf("$base/katalog.json"), inflibApiUrl = "",
@@ -83,8 +100,12 @@ class SurpriseScreenshotTest {
             ApplicationProvider.getApplicationContext(), config, FixedClock(Instant.parse("2026-09-26T10:00:00Z")), XorTestCipher(), OkHttpClient(),
         )
         compose.setContent {
-            ChitalishteTheme(mode = mode) {
-                ChitalishteRoot(container, AppSettings(onboardingDone = true, introShown = true), MutableStateFlow(null), showIntro = false)
+            inputMode = LocalInputModeManager.current
+            val d = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale)) {
+                ChitalishteTheme(mode = mode) {
+                    ChitalishteRoot(container, AppSettings(onboardingDone = true, introShown = true), MutableStateFlow(null), showIntro = false)
+                }
             }
         }
         val tab = hasText("Каталог") and isSelectable()
@@ -189,6 +210,63 @@ class SurpriseScreenshotTest {
         val buttons = compose.onAllNodes(hasText("Към книгата") and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
         val centre = (buttons.top + buttons.bottom) / 2
         check(centre > root.height * 0.3f && centre < root.height * 0.85f) { "бутоните са на $centre от ${root.height}" }
+    }
+
+    /** Тесен телефон и едър текст: надписите на двата бутона са цели („Още една“), а не до първата дума. */
+    private fun buttonsKeepTheirText(fontScale: Float, name: String) {
+        launch(fontScale = fontScale)
+        surprise()
+        awaitReveal()
+        compose.assertNoMidWordBreak("Още една", maxLines = 1)
+        compose.assertNoMidWordBreak("Към книгата", maxLines = 1)
+        val root = compose.onRoot().fetchSemanticsNode().boundsInRoot
+        for (text in listOf("Още една", "Към книгата")) {
+            val b = compose.onAllNodes(hasText(text) and hasClickAction()).onFirst().fetchSemanticsNode()
+            check(b.boundsInRoot.width >= b.size.width - 1 && b.boundsInRoot.right <= root.right) { "„$text“ излиза от екрана: ${b.boundsInRoot}" }
+        }
+        shot(name)
+    }
+
+    @Config(qualifiers = "bg-w360dp-h800dp-xhdpi")
+    @Test fun buttonsKeepTheirTextWhenLarge() = buttonsKeepTheirText(1.3f, "w48-surprise-font13")
+
+    @Config(qualifiers = "bg-w360dp-h800dp-xhdpi")
+    @Test fun buttonsKeepTheirTextWithTheLargestText() = buttonsKeepTheirText(2f, "w48-surprise-font200")
+
+    /** Надписите на бутоните на фокус в сцената; извън нея (в скрития под нея списък) не бива да има. */
+    private fun focusedInStage(step: String): String {
+        compose.waitForIdle()
+        val outside = compose.onAllNodes(isFocused() and hasClickAction() and !hasAnyAncestor(hasTestTag("surprise"))).fetchSemanticsNodes()
+        check(outside.isEmpty()) { "$step: фокусът е под сцената — ${outside.first().config}" }
+        val n = compose.onAllNodes(isFocused() and hasClickAction()).fetchSemanticsNodes().singleOrNull() ?: error("$step: нищо не е на фокус")
+        return (n.config.getOrElse(SemanticsProperties.Text) { emptyList() }.map { it.text } +
+            n.config.getOrElse(SemanticsProperties.ContentDescription) { emptyList() }).joinToString()
+    }
+
+    /** Бутон само с икона показва надписа си в свой прозорец — клавишите са за екрана. */
+    private fun keys(block: KeyInjectionScope.() -> Unit) = compose.onAllNodes(isRoot()).onFirst().performKeyInput(block)
+
+    /** От клавиатура: фокусът е в сцената и Tab обикаля само нея, и след „Още една“ — не скритите под нея книги. */
+    @Test fun keyboardFocusStaysInTheStage() {
+        launch()
+        compose.runOnIdle { inputMode!!.requestInputMode(InputMode.Keyboard) }
+        surprise()
+        awaitReveal()
+        val round = listOf(focusedInStage("отваряне")) + List(3) { i -> keys { pressKey(Key.Tab) }; focusedInStage("Tab ${i + 1}") }
+        check(round == listOf("Затвори", "Още една", "Към книгата", "Затвори")) { "с Tab: $round" }
+        val backwards = List(3) { i -> keys { withKeyDown(Key.ShiftLeft) { pressKey(Key.Tab) } }; focusedInStage("Shift+Tab ${i + 1}") }
+        check(backwards == listOf("Към книгата", "Още една", "Затвори")) { "с Shift+Tab: $backwards" }
+        // „Още една“ с Enter: бутоните изчезват, докато картите се разбъркват — фокусът не слиза под сцената.
+        keys { pressKey(Key.Tab) }
+        check(focusedInStage("пред „Още една“") == "Още една")
+        keys { pressKey(Key.Enter) }
+        repeat(20) { i ->
+            compose.mainClock.advanceTimeBy(100)
+            focusedInStage("разбъркване ${i * 100} ms")
+        }
+        awaitReveal()
+        keys { pressKey(Key.Tab) }
+        check(focusedInStage("следващата") == "Още една")
     }
 
     /** Намалено движение: без тесте — резултатът просто се появява. */

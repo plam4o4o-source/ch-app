@@ -10,9 +10,11 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -50,6 +52,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
@@ -247,9 +253,25 @@ fun SurpriseOverlay(
     // Тъмната сцена се появява за ~0,2 s; зад тестето — топъл отблясък (бордо и злато).
     val appear = remember { Animatable(0f) }
     LaunchedEffect(Unit) { appear.animateTo(1f, tween(AppMotion.ShortMs)) }
+    // От клавиатура: фокусът влиза в сцената и Tab обикаля само нея — не слиза в скрития списък отдолу. При докосване — нищо.
+    val closeFocus = remember { FocusRequester() }
+    val againFocus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { closeFocus.requestFocus() }
     Box(
         Modifier
             .fillMaxSize()
+            .focusProperties {
+                onExit = {
+                    // „Затвори“ е последен: след него е първият бутон под картата, а преди първия — „Затвори“.
+                    val next = when (requestedFocusDirection) {
+                        FocusDirection.Next -> againFocus
+                        FocusDirection.Previous -> closeFocus
+                        else -> null
+                    }
+                    if (next?.requestFocus() != true) cancelFocusChange()
+                }
+            }
+            .focusGroup()
             .graphicsLayer { alpha = appear.value }
             .drawWithCache {
                 val glow = Brush.radialGradient(
@@ -352,7 +374,11 @@ fun SurpriseOverlay(
             ) {
                 val pick = ui.pick
                 if (pick != null) {
-                    SurpriseDetails(pick, onOpen = { onOpen(pick) }, onAgain = onAgain)
+                    SurpriseDetails(
+                        pick, againFocus, onOpen = { onOpen(pick) },
+                        // Бутонът изчезва с резултата — фокусът остава в сцената.
+                        onAgain = { closeFocus.requestFocus(); onAgain() },
+                    )
                 } else {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
@@ -392,14 +418,15 @@ fun SurpriseOverlay(
         }
         AppIconButton(
             Icons.Outlined.Close, stringResource(R.string.action_close),
-            onClick = onClose, modifier = Modifier.align(Alignment.TopEnd).systemBarsPadding().padding(8.dp), tint = Brand.Cream,
+            onClick = onClose, tint = Brand.Cream,
+            modifier = Modifier.align(Alignment.TopEnd).systemBarsPadding().padding(8.dp).focusRequester(closeFocus),
         )
     }
 }
 
 /** Заглавието, авторът, разделът и бутоните под обърнатата карта. */
 @Composable
-private fun SurpriseDetails(book: CatalogBook, onOpen: () -> Unit, onAgain: () -> Unit) {
+private fun SurpriseDetails(book: CatalogBook, againFocus: FocusRequester, onOpen: () -> Unit, onAgain: () -> Unit) {
     Column(
         Modifier.widthIn(max = 420.dp).fillMaxWidth()
             // Докосванията тук не затварят изненадата.
@@ -433,12 +460,17 @@ private fun SurpriseDetails(book: CatalogBook, onOpen: () -> Unit, onAgain: () -
             )
         }
         Spacer(Modifier.height(20.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally), modifier = Modifier.fillMaxWidth()) {
+        // Един до друг, а при едър текст — един под друг: надписът не се реже до „Още“ и „Към“.
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
             AppOutlinedButton(
                 onClick = onAgain,
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = Brand.GoldLight),
                 border = androidx.compose.foundation.BorderStroke(1.dp, Brand.Gold.copy(alpha = 0.7f)),
-                modifier = Modifier.weight(1f, fill = false),
+                modifier = Modifier.focusRequester(againFocus),
             ) {
                 ButtonIcon(Icons.Outlined.Casino)
                 Text(stringResource(R.string.surprise_again), maxLines = 1)
@@ -446,7 +478,6 @@ private fun SurpriseDetails(book: CatalogBook, onOpen: () -> Unit, onAgain: () -
             AppButton(
                 onClick = onOpen,
                 colors = ButtonDefaults.buttonColors(containerColor = Brand.Gold, contentColor = Brand.Ink),
-                modifier = Modifier.weight(1f, fill = false),
             ) {
                 Text(stringResource(R.string.surprise_open), fontWeight = FontWeight.SemiBold, maxLines = 1)
             }
