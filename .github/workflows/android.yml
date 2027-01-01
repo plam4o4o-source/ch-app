@@ -202,10 +202,14 @@ jobs:
           bash .github/scripts/check-scanner-orientation.sh "$M"
           echo "Merged manifest OK ($M)"
 
-      # Измерването на „Моето“ след вход (dev, само ръчно в baseline-profile.yml) — да не остарее тихо.
-      - name: Dev benchmark (compile)
+      # Измерванията (само ръчно в baseline-profile.yml) — да не остареят тихо: кодът им се компилира, а вариантите им
+      # не качват файла на R8 в Crashlytics (там няма google-services.json и build-ът спираше чак при измерването).
+      - name: Benchmarks (compile, no Crashlytics upload)
         if: steps.plan.outputs.code == 'true'
-        run: bash .github/scripts/gradle-retry.sh ./gradlew -PdevBenchmark=true :baselineprofile:compileDevBenchmarkReleaseKotlin
+        run: |
+          bash .github/scripts/gradle-retry.sh ./gradlew -PdevBenchmark=true :baselineprofile:compileDevBenchmarkReleaseKotlin
+          ./gradlew -PdevBenchmark=true --dry-run :app:assembleProdBenchmarkRelease :app:assembleDevBenchmarkRelease > "$RUNNER_TEMP/benchmark-tasks.txt"
+          if grep uploadCrashlytics "$RUNNER_TEMP/benchmark-tasks.txt"; then echo "::error::The benchmark variants must not upload the R8 mapping to Crashlytics"; exit 1; fi
 
       # ---------- Резултати ----------
 

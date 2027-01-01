@@ -153,6 +153,11 @@ android {
             }
             configure<com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension> { mappingFileUploadEnabled = crashlyticsMapping }
         }
+        // Вариантите за профила и измерванията (benchmarkRelease, nonMinifiedRelease — създава ги androidx.baselineprofile):
+        // без това Crashlytics качва и техния файл на R8, а там няма google-services.json и build-ът спира.
+        matching { it.name.startsWith("benchmark") || it.name.startsWith("nonMinified") }.configureEach {
+            configure<com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension> { mappingFileUploadEnabled = false }
+        }
     }
 
     compileOptions {
