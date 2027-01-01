@@ -26,6 +26,7 @@ import org.chyavorec.app.di.AppContainer
 import org.chyavorec.core.FixedClock
 import org.chyavorec.core.Outcome
 import org.chyavorec.domain.model.LoanReminderKind
+import org.chyavorec.domain.model.MessagePollPolicy
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -35,6 +36,7 @@ import org.robolectric.annotation.Config
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
+import java.util.TimeZone
 import java.util.UUID
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -59,6 +61,7 @@ class ReminderAlarmTest {
     /** И проявата — звънналите звънчета се помнят в същия DataStore. */
     private val title = "Вечер " + UUID.randomUUID().toString().take(8)
     private lateinit var eventId: String
+    private val zoneBefore: TimeZone = TimeZone.getDefault()
 
     private fun at(local: String): Instant = LocalDateTime.parse(local).atZone(ZoneId.of("Europe/Sofia")).toInstant()
     private fun clockTo(local: String) = clock.advanceSeconds((at(local).toEpochMilli() - clock.now().toEpochMilli()) / 1000)
@@ -95,6 +98,7 @@ class ReminderAlarmTest {
     private fun eventNotices() = nm.activeNotifications.filter { it.id == NotificationIds.event(eventId) }.map { it.notification }
 
     @Before fun setUp() = runBlocking<Unit> {
+        TimeZone.setDefault(TimeZone.getTimeZone("Europe/Sofia")) // телефонът е в България
         WorkManagerTestInitHelper.initializeTestWorkManager(app, Configuration.Builder().setExecutor(SynchronousExecutor()).build())
         backend.start()
         TestBackend.allowNotificationsAndNetwork(app)
@@ -114,6 +118,7 @@ class ReminderAlarmTest {
         await("изходът маха напомнянията") { c.settings.loanReminderTimes().orEmpty().isEmpty() }
         c.database.reminders().all().forEach { c.reminders.cancel(it.eventId) }
         backend.shutdown()
+        TimeZone.setDefault(zoneBefore)
     }
 
     private fun loan(due: String = "2026-10-20") =
@@ -270,6 +275,17 @@ class ReminderAlarmTest {
         assertTrue(!isSilent(eventNotices().single()))
     }
 
+    /** Ранна екскурзия: часът на самото звънче е нощем и човекът го е видял, когато го е сложил — звъни нормално. */
+    @Test fun bellSetForAnEarlyHourRingsWithSound() = runBlocking<Unit> {
+        clockTo("2026-10-16T19:30:00")
+        bell(time = "08:30")
+        awaitAlarm("2026-10-17T06:30:00")
+        clockTo("2026-10-17T06:30:01")
+        fireAlarm()
+        await("звънчето") { eventNotices().size == 1 }
+        assertTrue(!isSilent(eventNotices().single()), "обещаното за 6:30 е дошло без звук")
+    }
+
     private fun isSilent(n: Notification) = NotificationCompat.getGroupAlertBehavior(n) == NotificationCompat.GROUP_ALERT_SUMMARY
 
     @Test fun withoutPermissionThePhoneIsNotWoken() = runBlocking<Unit> {
@@ -310,4 +326,37 @@ class ReminderAlarmTest {
         assertTrue(!c.settings.morningSync(), "денем няма какво да чака")
     }
 
+    /** Извън България нощта на телефона и тази на читалището се разминават: отложеното чака да е ден и на двете места. */
+    @Test fun outsideBulgariaTheMorningCheckWaitsForTheDayOnThePhone() = runBlocking<Unit> {
+        borrow(due = "2026-10-30")
+        bucket(UsageStatsManager.STANDBY_BUCKET_RARE)
+        for ((zone, night, morning) in listOf(
+            Triple("Europe/Berlin", "2026-10-17T08:20:00", "2026-10-17T10:00:00"), // там е 7:20
+            Triple("America/New_York", "2026-10-18T09:30:00", "2026-10-18T15:00:00"), // там е 2:30; 10:00 в София е 3:00
+        )) {
+            TimeZone.setDefault(TimeZone.getTimeZone(zone))
+            clockTo(night)
+            sync()
+            awaitAlarm(morning)
+            assertEquals(0, morningTasks(), "$zone: там още е нощ")
+            clockTo(morning.replace(":00:00", ":00:01"))
+            fireAlarm()
+            await("сутрешната проверка, $zone") { morningTasks() == 1 }
+            sync()
+            assertTrue(!c.settings.morningSync(), zone)
+            WorkManager.getInstance(app).cancelUniqueWork(PeriodicSyncWorker.MORNING_NAME).result.get()
+        }
+    }
+
+    /** Гост, който не е отварял приложението от две седмици: сайтът вече не се пита за него — няма защо да се буди телефонът. */
+    @Test fun aGuestWhoLeftLongAgoIsNotWokenInTheMorning() = runBlocking<Unit> {
+        bucket(UsageStatsManager.STANDBY_BUCKET_RARE)
+        c.settings.markAppOpened(clock.now().toEpochMilli(), MessagePollPolicy.BASE_MILLIS, 0)
+        clockTo("2026-10-17T02:00:00")
+        sync()
+        awaitAlarm("2026-10-17T10:00:00")
+        clockTo("2026-10-31T02:00:00")
+        sync()
+        assertTrue(alarms().isEmpty(), "алармата ${alarmAt()} няма какво да свърши")
+    }
 }

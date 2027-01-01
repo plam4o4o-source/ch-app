@@ -67,12 +67,12 @@ class PeriodicSyncWorker(context: Context, params: WorkerParameters) : Coroutine
 
     override suspend fun doWork(): Result {
         val c = (applicationContext as? AppContainerOwner)?.appContainer ?: return Result.success()
-        // Дистанционните настройки (най-много веднъж на 12 часа) — и без отваряне на приложението, докато то не „спи“.
-        if (!MessagePollPolicy.isDormant(c.clock.now().toEpochMilli(), c.settings.messagePoll().lastOpen)) {
-            step("sync.remote") { RemoteSettings.refreshAndApply(applicationContext, c) }
-        }
-        val settings = c.settings.current()
         val now = c.clock.now().toEpochMilli()
+        // Не е отваряно 14 дни („спи“).
+        val dormant = MessagePollPolicy.isDormant(now, c.settings.messagePoll().lastOpen)
+        // Дистанционните настройки (най-много веднъж на 12 часа) — и без отваряне на приложението, докато то не „спи“.
+        if (!dormant) step("sync.remote") { RemoteSettings.refreshAndApply(applicationContext, c) }
+        val settings = c.settings.current()
         // Техническа профилактика: сайтът и библиотеката не се питат до края ѝ; без мрежа вървят само местните напомняния.
         if (settings.remote.maintenanceAt(c.clock.now()) != null) {
             step("sync.day-notice") { DayNoticeWork.run(applicationContext, c) }
@@ -81,8 +81,11 @@ class PeriodicSyncWorker(context: Context, params: WorkerParameters) : Coroutine
         }
         val canNotify = Notifier.canNotify(applicationContext)
         // Нощем нищо не звъни. На отдавна неотваряно приложение системата обикновено пуска задачите само нощем —
-        // тогава същата проверка тръгва и сутринта, от алармата ([ReminderAlarm]); денем няма какво да чака.
-        c.settings.setMorningSync(canNotify && LoanReminderPlan.isQuiet(c.clock.now(), c.clock.zone()) && StandbyBucket.isRare(applicationContext))
+        // тогава същата проверка тръгва и сутринта, от алармата ([ReminderAlarm]); денем няма какво да чака. Гостът на „спящо“
+        // приложение не се буди: за него остават само новините, а те идват и през Firebase.
+        c.settings.setMorningSync(
+            canNotify && ReminderAlarm.isNight(c.clock.now()) && StandbyBucket.isRare(applicationContext) && (!dormant || c.settings.readerTraces()),
+        )
         val widget = WidgetUpdater.hasInstances(applicationContext)
         // „Моята карта“ показва само срока — тя е повод за заемането, но не и за събитията.
         val cardWidget = WidgetUpdater.hasCardInstances(applicationContext)
@@ -92,7 +95,6 @@ class PeriodicSyncWorker(context: Context, params: WorkerParameters) : Coroutine
         // Приложението не е отваряно 14 дни — файлът от сайта не се пита (както в MessagePollWorker и
         // според политиката за поверителност); личните съобщения на влезлия читател — да.
         if (settings.notifyMessages && Notifier.canNotify(applicationContext, Channel.MESSAGES, Channel.MESSAGES_IMPORTANT)) {
-            val dormant = MessagePollPolicy.isDormant(now, c.settings.messagePoll().lastOpen)
             step("sync.messages") { MessageWorker.refreshAndNotify(applicationContext, c, force = false, includeSite = !dormant) }
         }
 
@@ -108,14 +110,12 @@ class PeriodicSyncWorker(context: Context, params: WorkerParameters) : Coroutine
 
         // „Кажи ми, когато е на рафта“ — само ако има такава книга, известията „Отново на рафта“ са включени и
         // приложението не „спи“ (14 дни неотваряно — както съобщенията от сайта). Каталогът — условна заявка (ETag).
-        if (settings.notifyLibrary && canNotify && !MessagePollPolicy.isDormant(now, c.settings.messagePoll().lastOpen)) {
+        if (settings.notifyLibrary && canNotify && !dormant) {
             step("sync.want-to-read") { WantToReadAlerts.refreshAndCheck(applicationContext, c) }
         }
 
         // Седмичен преглед и „Утре: …“ — по желание (изключени по подразбиране), не и ако приложението „спи“.
-        if ((settings.weeklyDigest || settings.tomorrowReminder) && canNotify &&
-            !MessagePollPolicy.isDormant(now, c.settings.messagePoll().lastOpen)
-        ) {
+        if ((settings.weeklyDigest || settings.tomorrowReminder) && canNotify && !dormant) {
             if (settings.weeklyDigest) step("sync.digest") { WeeklyDigestStep.run(applicationContext, c) }
             if (settings.tomorrowReminder) step("sync.tomorrow") { WeeklyDigestStep.runTomorrow(applicationContext, c) }
         }

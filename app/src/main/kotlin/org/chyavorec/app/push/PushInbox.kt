@@ -31,7 +31,7 @@ import java.time.ZoneId
 object PushInbox {
     enum class Result { SHOWN, DEFERRED, SYNC, IGNORED }
 
-    private const val MARGIN_MS = 1_000L
+    internal const val MARGIN_MS = 1_000L
 
     /**
      * От услугата на FCM, която има само няколко секунди. Ако редовната проверка на сайта държи заключването по-дълго,

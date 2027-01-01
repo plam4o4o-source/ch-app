@@ -223,7 +223,8 @@ internal object EventBell {
         // Събитието от кеша (без мрежа) — за снимката и бутоните; без него — само текст.
         val event = if (id.isNotBlank() && Notifier.canNotify(context)) legacyMatch ?: safely { c.eventsRepository.find(id) } else null
         val now = c.clock.now()
-        val start = event?.let { EventLiveWindow.startMillis(it, c.clock.zone()) }
+        val zone = c.clock.zone()
+        val start = event?.let { EventLiveWindow.startMillis(it, zone) }
         // Закъсняло до след началото (телефонът е бил изключен) — вече няма за какво да напомня.
         if (start != null && start <= now.toEpochMilli()) {
             forget(c, eventId)
@@ -240,10 +241,10 @@ internal object EventBell {
                 context, Channel.EVENTS, notificationId,
                 context.getString(R.string.notif_event_reminder), title,
                 if (id.isNotBlank()) DeepLinks.event(id) else DeepLinks.EVENTS,
-                actions = event?.let { RichNotifications.eventActions(context, it, c.clock.zone(), notificationId) }.orEmpty(),
+                actions = event?.let { RichNotifications.eventActions(context, it, zone, notificationId) }.orEmpty(),
                 image = image,
-                // Закъсняло до нощта — без звук; сутринта е в лентата.
-                silent = LoanReminderPlan.isQuiet(now, c.clock.zone()),
+                // Закъсняло до нощта — без звук; сутринта е в лентата. Но ако самият обещан час е нощем (ранна екскурзия) — звъни.
+                silent = LoanReminderPlan.isQuiet(now, zone) && (at == null || !LoanReminderPlan.isQuiet(Instant.ofEpochMilli(at), zone)),
             )
             // Напомнянето звънна — звънчето се изключва (живото известие преди началото не зависи от записа).
             if (legacyMatch == null) forget(c, eventId)

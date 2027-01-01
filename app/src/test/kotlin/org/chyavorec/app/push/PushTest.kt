@@ -46,6 +46,7 @@ import org.junit.runner.RunWith
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.io.IOException
+import java.time.Duration
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
@@ -274,7 +275,7 @@ class PushTest {
         }
     }
 
-    /** Извикано от Firebase през нощта: обикновеното чака сутринта, изрично спешното — не. */
+    /** Извикано от Firebase през нощта: обикновеното се проверява сутринта, изрично спешното — веднага. */
     @Test fun nightSyncShowsOnlyTheUrgent() = runBlocking<Unit> {
         containerAt(LocalDateTime.of(2026, 10, 17, 23, 0).atZone(ZoneId.systemDefault()).toInstant())
         backend.json("/data/app-messages.json", """[{"id":"$id","title":"Събрание","body":"Утре","audience":"all","createdAt":"$noon"}]""")
@@ -283,12 +284,14 @@ class PushTest {
         sync(urgent = false)
         assertEquals(0, backend.count("/data/app-messages.json"))
         assertTrue(shown().isEmpty())
+        val morning = wm.getWorkInfosForUniqueWork(PushWorker.SYNC_NAME).get().single()
+        assertEquals(Duration.ofHours(9).toMillis() + PushInbox.MARGIN_MS, morning.initialDelayMillis, "отложената проверка не е насрочена за 8:00")
         sync(urgent = true)
         assertEquals(NotificationIds.message(id), shown().single().id)
         // Спешното за членове носи знака до задачата.
         receive(push("message", "s-mu-$id", "members" to "1", "urgent" to "1", "title" to "", "body" to ""))
         assertEquals(1, wm.getWorkInfosForUniqueWork(PushWorker.SYNC_NAME + "-urgent").get().size)
-        assertTrue(wm.getWorkInfosForUniqueWork(PushWorker.SYNC_NAME).get().isEmpty())
+        assertEquals(listOf(morning.id), wm.getWorkInfosForUniqueWork(PushWorker.SYNC_NAME).get().map { it.id })
     }
 
     @Test fun switchedOffKindPermissionAndStaleAreIgnored() = runBlocking<Unit> {

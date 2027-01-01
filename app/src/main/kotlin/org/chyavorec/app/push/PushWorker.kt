@@ -24,7 +24,8 @@ import java.util.concurrent.TimeUnit
  * Работата след пристигнало известие, която не бива да е в самата услуга на FCM (няколко секунди):
  * - [MODE_SHOW] — дошлото нощем се показва сутринта;
  * - [MODE_ENRICH] — публикацията и снимката към вече показаното;
- * - [MODE_SYNC] — обикновената проверка на сайта веднага (съобщение за членове; изгубени известия).
+ * - [MODE_SYNC] — обикновената проверка на сайта веднага (съобщение за членове; изгубени известия). Стигне ли до
+ *   нощта (телефонът е бил без връзка), същата проверка се насрочва за сутринта — спешната не чака.
  */
 class PushWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
@@ -33,11 +34,14 @@ class PushWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
             MODE_SHOW -> message()?.let { runCatchingWork("push.show") { PushInbox.receive(applicationContext, c, it, fromWorker = true) } }
             MODE_ENRICH -> message()?.let { runCatchingWork("push.enrich") { PushInbox.enrich(applicationContext, c, it) } }
             MODE_SYNC -> {
-                val quiet = PushPolicy.quietDelayMillis(c.clock.now(), ZoneId.systemDefault()) > 0
-                runCatchingWork("push.sync") {
-                    MessageWorker.refreshAndNotify(applicationContext, c, includePersonal = false, urgent = inputData.getBoolean(KEY_URGENT, false))
+                val urgent = inputData.getBoolean(KEY_URGENT, false)
+                val untilMorning = PushPolicy.quietDelayMillis(c.clock.now(), ZoneId.systemDefault())
+                if (untilMorning > 0 && !urgent) {
+                    syncInTheMorning(applicationContext, untilMorning + PushInbox.MARGIN_MS)
+                    return Result.success()
                 }
-                if (!quiet && c.settings.current().notifyNews) runCatchingWork("push.sync") { NewsCheck.run(applicationContext, c) { _, _ -> true } }
+                runCatchingWork("push.sync") { MessageWorker.refreshAndNotify(applicationContext, c, includePersonal = false, urgent = urgent) }
+                if (untilMorning == 0L && c.settings.current().notifyNews) runCatchingWork("push.sync") { NewsCheck.run(applicationContext, c) { _, _ -> true } }
             }
         }
         return Result.success()
@@ -87,6 +91,18 @@ class PushWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
         /** [urgent] — и нощем; с отделно име, за да не го замени следващата обикновена проверка. */
         fun sync(context: Context, urgent: Boolean = false) =
             now(context, if (urgent) "$SYNC_NAME-urgent" else SYNC_NAME, workDataOf(KEY_MODE to MODE_SYNC, KEY_URGENT to urgent))
+
+        /** Реди се след самата задача (още върви); следващо известие от Firebase преди това я заменя с проверка веднага. */
+        private fun syncInTheMorning(context: Context, delayMillis: Long) {
+            WorkManager.getInstance(context).enqueueUniqueWork(
+                SYNC_NAME, ExistingWorkPolicy.APPEND_OR_REPLACE,
+                OneTimeWorkRequestBuilder<PushWorker>()
+                    .setInputData(workDataOf(KEY_MODE to MODE_SYNC))
+                    .setInitialDelay(delayMillis, TimeUnit.MILLISECONDS)
+                    .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
+                    .build(),
+            )
+        }
 
         private fun now(context: Context, name: String, data: Data) {
             WorkManager.getInstance(context).enqueueUniqueWork(

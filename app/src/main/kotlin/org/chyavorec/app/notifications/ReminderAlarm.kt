@@ -14,6 +14,8 @@ import org.chyavorec.domain.model.LoanReminderPlan
 import org.chyavorec.domain.model.LoanReminderTimes
 import java.time.Instant
 import java.time.LocalTime
+import java.time.ZoneId
+import java.time.temporal.ChronoUnit
 
 /**
  * Обещаният час: срокът на заета книга и звънчето на проява излизат от собствена аларма. Задачите на WorkManager
@@ -54,7 +56,7 @@ object ReminderAlarm {
             step("loans") { unreadable = !loans(app, c, early) }
             step("bells") { bells(app, c, early) }
             step("morning") {
-                if (c.settings.morningSync() && !LoanReminderPlan.isQuiet(c.clock.now())) PeriodicSyncWorker.morning(app)
+                if (c.settings.morningSync() && !isNight(c.clock.now())) PeriodicSyncWorker.morning(app)
             }
         }
         setNext(app, c, if (unreadable && !again) AGAIN_MS else null)
@@ -93,10 +95,17 @@ object ReminderAlarm {
         )
     }
 
+    /**
+     * Нощ — в Яворец или там, където е телефонът: едни известия гледат първото, други второто. В България съвпадат;
+     * за читател в чужбина отложеното чака да е ден и на двете места.
+     */
+    internal fun isNight(now: Instant): Boolean = LoanReminderPlan.isQuiet(now) || LoanReminderPlan.isQuiet(now, ZoneId.systemDefault())
+
     private fun nextMorning(now: Instant): Long {
         val local = now.atZone(LoanReminderPlan.ZONE)
         val day = if (local.toLocalTime() < MORNING) local.toLocalDate() else local.toLocalDate().plusDays(1)
-        return day.atTime(MORNING).atZone(LoanReminderPlan.ZONE).toInstant().toEpochMilli()
+        val morning = day.atTime(MORNING).atZone(LoanReminderPlan.ZONE).toInstant()
+        return (0L..23L).map { morning.plus(it, ChronoUnit.HOURS) }.firstOrNull { !isNight(it) }.let { it ?: morning }.toEpochMilli()
     }
 
     private fun endOfDay(c: AppContainer, now: Instant): Long {
