@@ -169,7 +169,7 @@ private class WidgetFitter(private val context: Context, private val state: Widg
         fun rows(share: Float, count: Boolean): LoansFit? {
             val size = text.size(TEXT_SP, share)
             val row = text.height(size) + 2 * CHIP_PAD_VERTICAL + ROW_GAP
-            val shown = state.groups.take(minOf(if (tall) 3 else 2, (height / row).toInt()))
+            val shown = state.groups.take(minOf(if (tall) 3 else 2, (height / row).toInt()).coerceAtLeast(0))
             if (shown.isEmpty()) return null
             val lines = shown.map { g ->
                 val room = width - text.width(g.countdown, size, bold = true) - 2 * CHIP_PAD_HORIZONTAL - CHIP_GAP

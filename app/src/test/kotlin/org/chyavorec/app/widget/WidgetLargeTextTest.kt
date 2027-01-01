@@ -181,6 +181,22 @@ class WidgetLargeTextTest {
         assertNoProblems(found)
     }
 
+    /** Плочка под най-малкия размер (гъста решетка, легнал телефон): уиджетът пак се опреснява и казва главното. */
+    @Test fun tilesBelowTheSmallestSizeStillUpdate() {
+        val found = mutableListOf<String>()
+        forEach(tiles = listOf(520 to 35, 260 to 20, 110 to 40, 60 to 60, 40 to 110)) { scale, w, h ->
+            for ((name, state) in states(app)) {
+                val main = state.groups.firstOrNull()?.countdown ?: state.events?.firstOrNull()?.title ?: app.getString(R.string.widget_no_events)
+                runCatching { main(state, w, h) }.fold(
+                    { if (!it.has(main)) found += "$scale $name $w×$h: ${it.texts().map { t -> t.text }}" },
+                    { found += "$scale $name $w×$h: $it" },
+                )
+            }
+            for ((name, state) in books) runCatching { book(state, w, h) }.onFailure { found += "$scale $name $w×$h: $it" }
+        }
+        assertNoProblems(found)
+    }
+
     /** Каквото и да отпадне, най-близкият срок с датата, събитието без заемания и „Сканирай“ (поне 48×48 dp) остават. */
     @Test fun dueDateEventAndScanAlwaysStay() {
         val target = (48 * density).roundToInt()
