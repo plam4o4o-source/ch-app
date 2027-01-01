@@ -245,6 +245,7 @@ fun HomeSearchBar(
             // Полето е източникът на текста; търсенето го следва.
             LaunchedEffect(vm) { snapshotFlow { text.text.toString() }.collect { if (it != vm.ui.value.query) vm.setQuery(it) } }
             SideEffect { searchVm.value = vm }
+            LaunchedEffect(vm) { vm.refresh() }
             // Полето може да взима фокуса едва след като разгъването е свършило (и опитът на
             // SearchBar да го фокусира при отваряне е минал) — докосването му после работи.
             LaunchedEffect(Unit) {

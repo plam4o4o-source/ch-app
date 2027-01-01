@@ -152,6 +152,27 @@ class SiteUnchangedTest {
         assertEquals(4, svc.indexParses)
     }
 
+    /** ЯВОРА и търсенето четат кеша — новата страница стига до тях само ако при отваряне се пита и сайтът. */
+    @Test fun searchDataIsRefreshedOnOpening() = runTest {
+        val svc = site()
+        val repo = SiteRepository(svc, InMemoryPayloadCache { clock.now().toEpochMilli() }, clock)
+        index = """{"docs":[{"id":"h1","type":"history","title":"История","url":"/history","text":"Основано през 1922 г."}]}"""
+        repo.refreshSearchData()
+        assertEquals(listOf("История"), repo.cachedSearchIndex()!!.map { it.title })
+        // В рамките на часа сайтът не се пита; после — един път, а същият файл не се разчита наново.
+        val asked = server.requestCount
+        clock.advanceSeconds(30 * 60)
+        repo.refreshSearchData()
+        assertEquals(asked, server.requestCount)
+        clock.advanceSeconds(2 * 3_600)
+        repo.refreshSearchData()
+        assertEquals(1, svc.indexParses)
+        index = index.replace("]}", """,{"id":"s1","type":"page","title":"Самодейност","url":"/samodeinost","text":"Групи и състави."}]}""")
+        clock.advanceSeconds(2 * 3_600)
+        repo.refreshSearchData()
+        assertEquals(listOf("История", "Самодейност"), repo.cachedSearchIndex()!!.map { it.title })
+    }
+
     /** Нова проява минута след предишното теглене: изричното опресняване пита сайта, а не запаса в паметта. */
     @Test fun explicitRefreshSkipsTheMemo() = runTest {
         val events = EventsRepository(site(), InMemoryPayloadCache { clock.now().toEpochMilli() }, clock)

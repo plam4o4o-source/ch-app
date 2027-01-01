@@ -135,6 +135,9 @@ sealed interface YavoraLocalAnswer {
     data class OpenSearch(val query: String) : YavoraLocalAnswer { override val offer get() = YavoraAiOffer.NONE }
 
     data class Nothing(val query: String) : YavoraLocalAnswer { override val offer get() = YavoraAiOffer.FULL }
+
+    /** Данните от сайта още ги няма на телефона и не можаха да се изтеглят — не е „няма такова“. */
+    data object NoData : YavoraLocalAnswer { override val offer get() = YavoraAiOffer.FULL }
 }
 
 /** Периодът от въпроса („този уикенд“, „през декември“): [from]..[to] включително и как го е нарекъл читателят. */

@@ -1628,6 +1628,7 @@
     <string name="yavora_language_note">ЯВОРА разбира въпроси на български и отговаря на български.</string>
     <string name="yavora_near">Най-близкото до въпроса, което намерих на сайта:</string>
     <string name="yavora_new">Нов разговор</string>
+    <string name="yavora_no_data">Данните от сайта още не са на телефона и сега не успях да ги изтегля. Проверете връзката и опитайте пак.</string>
     <string name="yavora_nothing">Не открих нищо за „%1$s“. Опитайте с друга дума — разбирам само каквото наистина има на сайта.</string>
     <string name="yavora_offer_small">Питахте за друго?</string>
     <string name="yavora_offer_text">BgGPT ще прочете новините и страниците на сайта, а ако отговорът не е там — и Уикипедия.</string>

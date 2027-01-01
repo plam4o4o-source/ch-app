@@ -34,23 +34,24 @@ import java.time.YearMonth
  * - [quickAnswers], [siteDocs] — бързите отговори и индексът на сайта;
  * - [events] — целият календар, И С МИНАЛИТЕ прояви (`EventsRepository.cached()`, не `cachedCurrent()`):
  *   „кога беше Лазаровден“ и „какво имаше през май“ питат за тях;
+ * - `null` от [siteDocs] или [events] — още нищо не е изтеглено: „нямам данните“, а не „няма такова“;
  * - [catalog] — `null`, докато каталогът не е зареден (тогава отговаря без книги).
  *
  * Подготвеното за търсене се пази, докато данните са същите.
  */
 class YavoraLocalBrain(
     private val quickAnswers: suspend () -> List<QuickAnswer>,
-    private val siteDocs: suspend () -> List<SiteSearchDoc>,
-    private val events: suspend () -> List<Event>,
+    private val siteDocs: suspend () -> List<SiteSearchDoc>?,
+    private val events: suspend () -> List<Event>?,
     private val catalog: suspend () -> CatalogSearcher?,
     private val clock: AppClock = SystemClock,
     private val work: CoroutineDispatcher = Dispatchers.Default,
 ) : YavoraBrain {
 
-    private class Prepared(val answers: List<QuickAnswer>, val docs: List<SiteSearchDoc>, val events: List<Event>) {
+    private class Prepared(val answers: List<QuickAnswer>, val docs: List<SiteSearchDoc>?, val events: List<Event>?) {
         val quick = QuickAnswerMatcher.prepare(answers)
-        val search by lazy { YavoraSiteSearch(docs, events) }
-        val retriever by lazy { YavoraRetriever.build(docs, answers) }
+        val search by lazy { YavoraSiteSearch(docs.orEmpty(), events.orEmpty()) }
+        val retriever by lazy { YavoraRetriever.build(docs.orEmpty(), answers) }
     }
 
     /** Паметта на разговора: последният въпрос с резултат. „Нов разговор“ я сменя, така че закъснял отговор не я пълни. */
@@ -113,7 +114,7 @@ class YavoraLocalBrain(
         }
         q = YavoraQuestions.withoutPoliteness(q)
 
-        val time = YavoraQuestions.time(q, today) { calendarYear(data.events, it, today) }
+        val time = YavoraQuestions.time(q, today) { calendarYear(data.events.orEmpty(), it, today) }
 
         // 3. „Кога е Коледа?“ → датата от културния календар
         val subject = YavoraQuestions.whenSubject(q)
@@ -154,7 +155,7 @@ class YavoraLocalBrain(
             }
             if (rest.isEmpty() && !time.oneDay) {
                 memory.lastQuery = ""
-                return noEvents(time, data.search, today, offer)
+                return noEvents(time, data, today, offer)
             }
         }
 
@@ -170,9 +171,9 @@ class YavoraLocalBrain(
         val hits = found?.let { c -> guarded { booksMatching(c, q) } } ?: BookHits(emptyList(), 0)
         val empty = pages.isEmpty() && hits.total == 0
         memory.lastQuery = if (empty) "" else q
-        if (empty && time != null) return noEvents(time, data.search, today, offer)
+        if (empty && time != null) return noEvents(time, data, today, offer)
         if (YavoraQuestions.QUESTION.containsMatchIn(q)) near(q, data, today)?.let { return it }
-        if (empty) return YavoraLocalAnswer.Nothing(q)
+        if (empty) return if (data.docs == null) YavoraLocalAnswer.NoData else YavoraLocalAnswer.Nothing(q)
         return results(q, pages, hits)
     }
 
@@ -195,8 +196,10 @@ class YavoraLocalBrain(
             .filter { i -> words.all { it in i.textKey } }.mapNotNull { it.event }
     }
 
-    private fun noEvents(time: YavoraWhen, search: YavoraSiteSearch, today: LocalDate, offer: YavoraAiOffer): YavoraLocalAnswer.Events {
-        val upcoming = search.between(today, today.plusDays(UPCOMING_DAYS), wholeMonth = false).take(SHOWN_UPCOMING).mapNotNull { it.event }
+    private fun noEvents(time: YavoraWhen, data: Prepared, today: LocalDate, offer: YavoraAiOffer): YavoraLocalAnswer {
+        // „Няма обявени прояви“ се казва само от истински календар.
+        if (data.events == null) return YavoraLocalAnswer.NoData
+        val upcoming = data.search.between(today, today.plusDays(UPCOMING_DAYS), wholeMonth = false).take(SHOWN_UPCOMING).mapNotNull { it.event }
         return YavoraLocalAnswer.Events(time.period, emptyList(), 0, upcoming, offer)
     }
 

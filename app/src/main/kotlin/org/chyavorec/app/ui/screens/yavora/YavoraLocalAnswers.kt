@@ -6,11 +6,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -79,10 +81,17 @@ internal object YavoraSamples {
 
 /**
  * Собственият отговор на ЯВОРА: изречение и под него редовете на приложението — събития, книги,
- * новини и страници, — всеки води към своя екран. [today] — за „беше“ и „след N дни“.
+ * новини и страници, — всеки води към своя екран. [today] — за „беше“ и „след N дни“, [onAsk] — същият въпрос пак.
  */
 @Composable
-internal fun YavoraLocalView(message: YavoraMessage.Local, today: LocalDate, links: YavoraLinks, onSeen: () -> Unit, modifier: Modifier = Modifier) {
+internal fun YavoraLocalView(
+    message: YavoraMessage.Local,
+    today: LocalDate,
+    links: YavoraLinks,
+    onSeen: () -> Unit,
+    modifier: Modifier = Modifier,
+    onAsk: (String) -> Unit = {},
+) {
     val fresh = remember(message.id) { !message.seen }
     LaunchedEffect(message.id) { onSeen() }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -117,6 +126,12 @@ internal fun YavoraLocalView(message: YavoraMessage.Local, today: LocalDate, lin
                 LinkButton(stringResource(R.string.yavora_show_all)) { links.navigate(Routes.search(a.query)) }
             }
             is YavoraLocalAnswer.Nothing -> Said(stringResource(R.string.yavora_nothing, a.query), fresh)
+            YavoraLocalAnswer.NoData -> {
+                Said(stringResource(R.string.yavora_no_data), fresh)
+                TextButton(onClick = { onAsk(message.question) }, modifier = Modifier.padding(horizontal = 4.dp).heightIn(min = 48.dp)) {
+                    Text(stringResource(R.string.action_retry))
+                }
+            }
         }
     }
 }

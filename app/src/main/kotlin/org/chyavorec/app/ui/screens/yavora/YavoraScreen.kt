@@ -88,6 +88,7 @@ import org.chyavorec.app.ui.components.ReadingMaxWidth
 import org.chyavorec.app.ui.components.centredColumn
 import org.chyavorec.app.ui.components.limitedInput
 import org.chyavorec.app.ui.components.rememberReducedMotion
+import org.chyavorec.app.ui.components.rememberToday
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.theme.AppSpacing
 import org.chyavorec.app.ui.theme.FolkTokens
@@ -106,8 +107,12 @@ fun YavoraScreen(onBack: () -> Unit, navigate: (String) -> Unit, openLink: (Stri
     val ui by controller.ui.collectAsStateWithLifecycle()
     val consent by c.settings.yavoraConsent.collectAsStateWithLifecycle(initialValue = YavoraConsent())
     val online by c.connectivity.online.collectAsStateWithLifecycle(initialValue = true)
-    // При отваряне и при върната връзка — кой е включен.
-    LaunchedEffect(controller, online) { if (online) controller.checkReady() else controller.offline() }
+    // При отваряне и при върната връзка — кой е включен, и новото от сайта за следващите отговори.
+    LaunchedEffect(controller, online) {
+        if (!online) return@LaunchedEffect controller.offline()
+        controller.checkReady()
+        c.siteRepository.refreshSearchData()
+    }
     val go by rememberUpdatedState(navigate)
     LaunchedEffect(ui.openSearch) {
         val query = ui.openSearch ?: return@LaunchedEffect
@@ -116,7 +121,7 @@ fun YavoraScreen(onBack: () -> Unit, navigate: (String) -> Unit, openLink: (Stri
     }
     val links = remember(navigate, openLink, openExternal) { YavoraLinks(navigate, openLink, openExternal) }
     YavoraContent(
-        ui, consent, controller, links, today = remember { c.clock.today() }, onBack = onBack,
+        ui, consent, controller, links, today = rememberToday(), onBack = onBack,
         reportEmail = c.fallbackContacts.emails.firstOrNull().orEmpty(),
     )
 }
@@ -205,7 +210,7 @@ internal fun YavoraContent(
                         YavoraRow.Greeting -> GreetingView(engine.takeIf { ui.ready }, tryLabel = ui.messages.isEmpty(), modifier)
                         is YavoraRow.Message -> when (val m = row.message) {
                             is YavoraMessage.Question -> QuestionBubble(m.text, modifier)
-                            is YavoraMessage.Local -> YavoraLocalView(m, today, links, { controller.seen(m.id) }, modifier)
+                            is YavoraMessage.Local -> YavoraLocalView(m, today, links, { controller.seen(m.id) }, modifier, onAsk = { controller.ask(it) })
                             is YavoraMessage.Ai -> YavoraAiCard(m, links, { controller.seen(m.id) }, { reporting = m.id }, modifier)
                         }
                         YavoraRow.Thinking -> YavoraThinking(

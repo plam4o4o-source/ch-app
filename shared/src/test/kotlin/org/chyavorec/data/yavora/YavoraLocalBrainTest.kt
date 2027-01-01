@@ -274,6 +274,21 @@ class YavoraLocalBrainTest {
         assertNull((b.answer("кога е Коледа") as? YavoraLocalAnswer.When)?.event)
     }
 
+    /** Първо отваряне без връзка: „данните ги няма“, а не „няма такова“ и „няма обявени прояви“. */
+    @Test fun withoutDownloadedDataItSaysSo() = runTest {
+        var docs: List<SiteSearchDoc>? = null
+        var events: List<Event>? = null
+        val b = YavoraLocalBrain({ emptyList() }, { docs }, { events }, { null }, clock("2026-12-05"))
+        for (q in listOf("устав", "Кой е председателят на читалището?", "какво има през декември")) assertEquals(YavoraLocalAnswer.NoData, b.answer(q), q)
+        assertEquals(YavoraLocalAnswer.Greeting, b.answer("здравей"))
+        // Данните идват — същите въпроси вече имат отговор, а празният календар е честно „няма“.
+        docs = pages
+        events = emptyList()
+        assertIs<YavoraLocalAnswer.Results>(b.answer("устав"))
+        assertTrue(assertIs<YavoraLocalAnswer.Events>(b.answer("какво има през декември")).events.isEmpty())
+        assertIs<YavoraLocalAnswer.Nothing>(b.answer("хеликоптер"))
+    }
+
     @Test fun preparesOnceWhileTheDataIsTheSame() = runTest {
         var reads = 0
         val counting = object : AbstractList<SiteSearchDoc>() {

@@ -432,9 +432,9 @@ class AppContainer(
             ai = SwitchableYavora(YavoraAiService(okHttp, userAgent, config.siteBaseUrl, attestation = attestation)) { settings.current().remote.yavora },
             brain = YavoraLocalBrain(
                 quickAnswers = { siteRepository.cachedQuickAnswers() ?: siteRepository.quickAnswers() },
-                siteDocs = { siteRepository.cachedSearchIndex() ?: (siteRepository.searchIndex(false) as? Outcome.Success)?.value?.data.orEmpty() },
+                siteDocs = { siteRepository.cachedSearchIndex() ?: (siteRepository.searchIndex(false) as? Outcome.Success)?.value?.data },
                 // Целият календар, и с миналите прояви („кога беше Лазаровден“).
-                events = { eventsRepository.cached()?.data ?: eventsRepository.events(false).let { eventsRepository.cached()?.data.orEmpty() } },
+                events = { eventsRepository.cached()?.data ?: eventsRepository.events(false).let { eventsRepository.cached()?.data } },
                 catalog = { catalogRepository.lookupSearcher()?.data },
                 clock = clock,
             ),

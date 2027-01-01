@@ -115,6 +115,9 @@ import org.chyavorec.data.SearchResults
 import org.chyavorec.data.site.QuickAnswer
 import org.chyavorec.data.site.QuickAnswerMatcher
 import org.chyavorec.data.site.SiteLinkClassifier
+import org.chyavorec.domain.model.Event
+import org.chyavorec.domain.model.NewsArticle
+import org.chyavorec.domain.model.SiteSearchDoc
 import org.chyavorec.domain.model.SiteSection
 
 enum class SearchScope { ALL, BOOKS, NEWS, EVENTS, PAGES }
@@ -128,6 +131,9 @@ data class SearchUi(
     val searching: Boolean = false,
     val answer: QuickAnswer? = null,
 )
+
+/** От какво е подготвено търсенето — за да не се подготвя наново същото. */
+private data class SearchSources(val news: List<NewsArticle>, val events: List<Event>, val docs: List<SiteSearchDoc>)
 
 /**
  * Глобално търсене: каталог, автори, новини, събития и страници на сайта.
@@ -147,10 +153,17 @@ class GlobalSearchViewModel(
     )
     val recent = c.settings.recentSearches.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     private val query = MutableStateFlow(ui.value.query)
+    private var loaded: SearchSources? = null
     // Новините, събитията и страниците се четат/декодират и нормализират веднъж, а не при всеки клавиш.
     @Volatile private var corpus: SearchCorpus = SearchCorpus.EMPTY
     // Бързите отговори на сайта (/javora/quick-answers.json), с фразите им вече нормализирани.
     @Volatile private var answers: QuickAnswerMatcher.Prepared = QuickAnswerMatcher.prepare(emptyList())
+
+    /** Каталогът се зарежда през индекса в базата; без него — от кеша, при нужда от мрежата. */
+    private val loading = viewModelScope.launch {
+        c.catalogRepository.lookupSearcher()
+        prepare()
+    }
 
     init {
         viewModelScope.launch {
@@ -158,20 +171,36 @@ class GlobalSearchViewModel(
             c.siteRepository.cachedQuickAnswers()?.let { setAnswers(it) }
             setAnswers(c.siteRepository.quickAnswers())
         }
-        viewModelScope.launch {
-            // Зареждаме данните за търсене (каталогът — през индекса в базата; без него — от кеша, при нужда от мрежата).
-            c.catalogRepository.lookupSearcher()
-            val news = c.newsRepository.cached()?.data
-                ?: (c.newsRepository.latest(false) as? Outcome.Success)?.value?.data.orEmpty()
-            val events = c.eventsRepository.cachedRolled()?.data
-                ?: (c.eventsRepository.events(false) as? Outcome.Success)?.value?.data.orEmpty()
-            val siteDocs = c.siteRepository.cachedSearchIndex()
-                ?: (c.siteRepository.searchIndex(false) as? Outcome.Success)?.value?.data.orEmpty()
-            corpus = withContext(Dispatchers.Default) { SearchAggregator.prepare(news, events, siteDocs) }
-            run(query.value)
-        }
         // Нова заявка отменя още незавършеното търсене на старата.
         viewModelScope.launch(Dispatchers.Default) { query.debounce(180).collectLatest { run(it) } }
+    }
+
+    /**
+     * При всяко отваряне: търси се веднага в запазеното, а новото от сайта влиза, щом дойде (в прозореца на
+     * свежест сайтът не се пита). Иначе страница, публикувана след първото търсене, не се намираше.
+     */
+    fun refresh() {
+        viewModelScope.launch {
+            loading.join()
+            c.siteRepository.refreshSearchData()
+            c.siteRepository.cachedQuickAnswers()?.let { setAnswers(it) }
+            prepare()
+        }
+    }
+
+    /** Новините, събитията и страниците — от кеша (без него — от мрежата); същите като досегашните — нищо. */
+    private suspend fun prepare() {
+        val news = c.newsRepository.cached()?.data
+            ?: (c.newsRepository.latest(false) as? Outcome.Success)?.value?.data.orEmpty()
+        val events = c.eventsRepository.cachedRolled()?.data
+            ?: (c.eventsRepository.events(false) as? Outcome.Success)?.value?.data.orEmpty()
+        val siteDocs = c.siteRepository.cachedSearchIndex()
+            ?: (c.siteRepository.searchIndex(false) as? Outcome.Success)?.value?.data.orEmpty()
+        val sources = SearchSources(news, events, siteDocs)
+        if (sources == loaded) return
+        corpus = withContext(Dispatchers.Default) { SearchAggregator.prepare(news, events, siteDocs) }
+        loaded = sources
+        run(query.value)
     }
 
     fun setQuery(q: String) {
@@ -226,14 +255,19 @@ fun SearchScreen(
     navigate: (String) -> Unit,
     openExternal: (String) -> Unit,
     openLink: (String) -> Unit,
-    /** Готова заявка („Покажи всички“ от ЯВОРА) — резултатите се виждат веднага, без клавиатура върху тях. */
+    /**
+     * Готова заявка („Покажи всички“ от ЯВОРА) — резултатите се виждат веднага, без клавиатура върху тях. Въпросът
+     * от разговора не влиза в „Последни търсения“ (разговорът не се пази на телефона), докато не бъде променен тук.
+     */
     initialQuery: String? = null,
 ) {
     val container = LocalAppContainer.current
     val vm = appViewModelWithState { c, saved ->
         GlobalSearchViewModel(c, saved).also { if (initialQuery != null && it.ui.value.query.isEmpty()) it.setQuery(initialQuery) }
     }
+    LaunchedEffect(vm) { vm.refresh() }
     val ui by vm.ui.collectAsStateWithLifecycle()
+    val commit = { if (ui.query.trim() != initialQuery?.trim()) vm.commit() }
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { if (initialQuery == null) runCatching { focus.requestFocus() } }
     SearchShortcutEffect(if (initialQuery == null) Routes.SEARCH else Routes.SEARCH_FOR) { runCatching { focus.requestFocus() } }
@@ -251,14 +285,14 @@ fun SearchScreen(
                     if (ui.query.isNotEmpty()) AppIconButton(Icons.Outlined.Clear, stringResource(R.string.action_clear), onClick = { vm.setQuery("") })
                 },
                 // „Търси“ на клавиатурата я скрива — резултатите се виждат целите.
-                keyboardActions = KeyboardActions(onSearch = { vm.commit(); keyboard?.hide() }),
+                keyboardActions = KeyboardActions(onSearch = { commit(); keyboard?.hide() }),
                 modifier = Modifier.fillMaxWidth().focusRequester(focus),
             )
         }
     }) { padding ->
         val recent by vm.recent.collectAsStateWithLifecycle()
         GlobalSearchContent(
-            ui, recent, vm::setScope, onCommit = { vm.commit() }, onClearRecent = vm::clearRecent, onRestoreRecent = { vm.restoreRecent(it) },
+            ui, recent, vm::setScope, onCommit = commit, onClearRecent = vm::clearRecent, onRestoreRecent = { vm.restoreRecent(it) },
             navigate, openExternal, openLink, onRecent = vm::setQuery, onYavora = { q -> openYavora(container, q, navigate) },
             // Над клавиатурата (резултатите и „Отмени“ не остават под нея), без двоен отстъп отдолу —
             // както в JoinScreen; встрани — от изрязването за камерата, като полето отгоре.
