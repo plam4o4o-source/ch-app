@@ -83,6 +83,7 @@ import org.chyavorec.app.ui.components.PageEndMark
 import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.SecureScreen
 import org.chyavorec.app.ui.components.errorMessage
+import org.chyavorec.app.ui.components.isServerSilent
 import org.chyavorec.app.ui.components.waitText
 import org.chyavorec.app.ui.screens.scan.ScannerState
 import org.chyavorec.app.ui.theme.Cormorant
@@ -170,7 +171,7 @@ internal fun VerifierLoginForm(
             err == null -> null
             err == AppError.Unauthorized -> stringResource(R.string.verify_login_wrong)
             err is AppError.RateLimited -> stringResource(R.string.verify_login_locked, waitText(err.retryAfterSeconds))
-            err == AppError.Network -> stringResource(R.string.verify_login_offline)
+            err == AppError.Network && !isServerSilent(err) -> stringResource(R.string.verify_login_offline)
             err is AppError.Server && err.httpCode == 503 -> stringResource(R.string.verify_error_unavailable)
             else -> errorMessage(err)
         }

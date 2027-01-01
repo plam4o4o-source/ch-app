@@ -87,6 +87,7 @@ import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.ChLoadingIndicator
 import org.chyavorec.app.ui.components.Emblem
 import org.chyavorec.app.ui.components.InlineNotice
+import org.chyavorec.app.ui.components.LocalOnline
 import org.chyavorec.app.ui.components.PageEndMark
 import org.chyavorec.app.ui.components.QrCodeView
 import org.chyavorec.app.ui.components.ReadingMaxWidth
@@ -94,6 +95,7 @@ import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.SecureScreen
 import org.chyavorec.app.ui.components.StatusPill
 import org.chyavorec.app.ui.components.errorMessage
+import org.chyavorec.app.ui.components.isServerSilent
 import org.chyavorec.app.ui.components.sharedBoundsKey
 import org.chyavorec.app.ui.components.waitText
 import org.chyavorec.app.ui.navigation.Routes
@@ -406,15 +408,21 @@ internal fun MemberCardBody(
 internal fun MemberNotice(ui: MemberUi, onRetry: () -> Unit) {
     val err = ui.error ?: return
     if (ui.refreshing) return
-    val text = when (err) {
-        AppError.Network -> stringResource(if (ui.card != null) R.string.member_offline_note else R.string.error_network)
-        else -> memberErrorText(err)
+    val silent = isServerSilent(err)
+    val text = when {
+        err != AppError.Network || ui.card == null -> memberErrorText(err)
+        else -> stringResource(if (silent) R.string.stale_banner else R.string.member_offline_note)
     }
     InlineNotice(
-        if (err == AppError.Network) FolkIcons.Offline else Icons.Outlined.Info, text,
+        if (err == AppError.Network && !silent) FolkIcons.Offline else Icons.Outlined.Info, text,
         actionLabel = stringResource(R.string.action_retry), onAction = onRetry, announce = true,
     )
 }
+
+/** Защо няма код: без интернет — нужен е за нов; с интернет — сървърът не е дал. */
+@Composable
+internal fun qrMissingText(): String =
+    stringResource(if (LocalOnline.current == true) R.string.member_qr_no_response else R.string.member_qr_offline)
 
 /**
  * Кой код е на екрана: живият (докато е валиден), иначе офлайн пропускът (докато е валиден), иначе
@@ -493,7 +501,7 @@ internal fun MemberQrFullscreen(card: MemberCard, ui: MemberUi, qrShown: Boolean
                     if (!qrShown) passLabel(ui)?.let { Text(it, color = Color.Black, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleSmall) }
                 } else {
                     Text(
-                        stringResource(R.string.member_qr_offline), color = Color.Black, textAlign = TextAlign.Center,
+                        qrMissingText(), color = Color.Black, textAlign = TextAlign.Center,
                         style = MaterialTheme.typography.bodyLarge, modifier = Modifier.widthIn(max = 360.dp),
                     )
                 }

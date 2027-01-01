@@ -313,7 +313,7 @@ internal fun MemberCardBack(
                 }
             }
             !ui.refreshing -> Text(
-                stringResource(R.string.member_qr_offline), style = MaterialTheme.typography.bodyMedium, color = MemberCardColors.Parchment,
+                qrMissingText(), style = MaterialTheme.typography.bodyMedium, color = MemberCardColors.Parchment,
                 textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
             )
         }

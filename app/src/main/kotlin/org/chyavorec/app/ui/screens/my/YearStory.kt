@@ -146,6 +146,7 @@ import org.chyavorec.app.ui.components.ScreenState
 import org.chyavorec.app.ui.components.ShevitsaStrip
 import org.chyavorec.app.ui.components.addShevitsaMotif
 import org.chyavorec.app.ui.components.rememberIsTouchExplorationEnabled
+import org.chyavorec.app.ui.components.isServerSilent
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.share.CardEmblem
 import org.chyavorec.app.ui.share.ShareCard
@@ -283,12 +284,16 @@ fun YearStoryScreen(year: Int, onClose: () -> Unit) {
         when (val s = state) {
             YearStoryState.Loading -> DelayedLoader()
             YearStoryState.Empty -> StoryMessage(stringResource(R.string.year_empty), text = null, onClose = onClose)
-            is YearStoryState.Error -> StoryMessage(
-                stringResource(if (s.error == AppError.Network) R.string.error_offline_title else R.string.year_error_title),
-                text = stringResource(if (s.error == AppError.Network) R.string.year_offline_text else R.string.error_temporary),
-                onClose = onClose,
-                onRetry = vm::load,
-            )
+            is YearStoryState.Error -> {
+                val silent = isServerSilent(s.error)
+                val offline = s.error == AppError.Network && !silent
+                StoryMessage(
+                    stringResource(if (offline) R.string.error_offline_title else R.string.year_error_title),
+                    text = stringResource(if (offline) R.string.year_offline_text else if (silent) R.string.error_no_response else R.string.error_temporary),
+                    onClose = onClose,
+                    onRetry = vm::load,
+                )
+            }
             is YearStoryState.Ready -> {
                 val c = LocalAppContainer.current
                 val confetti = LocalConfetti.current

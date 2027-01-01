@@ -98,6 +98,7 @@ import org.chyavorec.app.ui.components.FolkMotif
 import org.chyavorec.app.ui.components.GroupLabel
 import org.chyavorec.app.ui.components.HapticSignature
 import org.chyavorec.app.ui.components.InlineNotice
+import org.chyavorec.app.ui.components.LocalOnline
 import org.chyavorec.app.ui.components.PageEndMark
 import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.SecureScreen
@@ -376,10 +377,14 @@ private fun ReadyHeart(state: JoinFormState) {
 private fun StatusNotice(status: JoinStatus, onRetry: () -> Unit, onEmail: () -> Unit, onOpenSite: () -> Unit) {
     val modifier = Modifier.padding(start = ScreenGutter, end = ScreenGutter, top = 12.dp)
     when (status) {
-        JoinStatus.Offline -> InlineNotice(
-            FolkIcons.Offline, stringResource(R.string.join_offline), modifier,
-            actionLabel = stringResource(R.string.action_retry), onAction = onRetry, announce = true,
-        )
+        JoinStatus.Offline -> {
+            val silent = LocalOnline.current == true
+            InlineNotice(
+                if (silent) Icons.Outlined.ErrorOutline else FolkIcons.Offline,
+                stringResource(if (silent) R.string.join_no_response else R.string.join_offline), modifier,
+                actionLabel = stringResource(R.string.action_retry), onAction = onRetry, announce = true,
+            )
+        }
         JoinStatus.TryAgain -> InlineNotice(Icons.Outlined.ErrorOutline, stringResource(R.string.join_try_again), modifier, announce = true)
         JoinStatus.RateLimited -> InlineNotice(Icons.Outlined.Schedule, stringResource(R.string.join_rate_limited), modifier, announce = true)
         JoinStatus.Unavailable -> Column(modifier) {

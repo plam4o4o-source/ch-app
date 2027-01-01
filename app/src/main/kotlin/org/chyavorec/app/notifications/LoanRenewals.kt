@@ -268,7 +268,7 @@ class RenewActionWorker(context: Context, params: WorkerParameters) : CoroutineW
     /** Причината с думи (като в „Моите книги“, без Compose). */
     private fun errorText(error: AppError): String = applicationContext.getString(
         when (error) {
-            AppError.Network -> R.string.error_network
+            AppError.Network -> if (container?.connectivity?.isOnline() == true) R.string.error_no_response else R.string.error_network
             AppError.Unauthorized -> R.string.error_unauthorized
             AppError.NotFound -> R.string.error_not_found
             is AppError.NotAvailable -> R.string.na_renew

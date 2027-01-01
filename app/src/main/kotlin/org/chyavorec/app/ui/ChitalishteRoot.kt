@@ -143,6 +143,7 @@ import org.chyavorec.app.ui.components.LocalBookFold
 import org.chyavorec.app.ui.components.LocalEnteringUnseen
 import org.chyavorec.app.ui.components.LocalNavAnimatedScope
 import org.chyavorec.app.ui.components.rememberBookFold
+import org.chyavorec.app.ui.components.LocalOnline
 import org.chyavorec.app.ui.components.LocalOnlineCovers
 import org.chyavorec.app.ui.components.LocalCoverNetwork
 import org.chyavorec.app.ui.components.observeCoverNetwork
@@ -165,6 +166,7 @@ import org.chyavorec.app.ui.components.SearchShortcutBus
 import org.chyavorec.app.ui.components.isTwoPaneWindow
 import org.chyavorec.app.ui.components.TabReselectBus
 import org.chyavorec.app.ui.components.rememberReducedMotion
+import org.chyavorec.app.ui.components.rememberSettledOnline
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -549,6 +551,7 @@ private fun MainScaffold(
                         LocalTabReselect provides reselect,
                         LocalSearchShortcut provides searchShortcut,
                         LocalAppChromeHidden provides chromeHidden,
+                        LocalOnline provides rememberSettledOnline(online),
                         LocalBottomBarSpace provides BottomBarSpace(padding, autoHide),
                         LocalBottomBarAutoHide provides bar.takeIf { autoHide },
                         // Таблет: емблемата е в страничната лента — не и в заглавката на раздела.

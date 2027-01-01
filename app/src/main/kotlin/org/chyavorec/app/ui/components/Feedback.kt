@@ -48,10 +48,18 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -61,6 +69,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 import org.chyavorec.app.R
 import androidx.compose.foundation.BorderStroke
 import org.chyavorec.app.ui.theme.AppMotion
@@ -72,10 +81,36 @@ import org.chyavorec.core.Feature
 import org.chyavorec.core.WaitDuration
 import java.time.Instant
 
+/**
+ * Дали телефонът е с интернет, потвърден от системата. Тогава мрежова грешка значи, че сървърът не отговаря — „провери
+ * връзката си“ би пратило човека да търси причината у себе си. `null` — не се знае (екран извън корена): като без интернет.
+ */
+val LocalOnline = compositionLocalOf<Boolean?> { null }
+
+/** Мрежова грешка, макар телефонът да е с интернет ([LocalOnline]): сървърът не отговаря. */
+@Composable
+fun isServerSilent(error: AppError?): Boolean = error == AppError.Network && LocalOnline.current == true
+
+/**
+ * [online] за текста на грешките: след върната връзка — чак след [ONLINE_SETTLE_MS]. Дотогава грешката на екрана още е от
+ * времето без интернет, а екраните се презареждат сами — текстът не бива да се смени за миг на „сървърът не отговаря“.
+ */
+@Composable
+internal fun rememberSettledOnline(online: Boolean): Boolean {
+    var settled by remember { mutableStateOf(online) }
+    LaunchedEffect(online) {
+        if (online && !settled) delay(ONLINE_SETTLE_MS)
+        settled = online
+    }
+    return settled
+}
+
+internal const val ONLINE_SETTLE_MS = 10_000L
+
 /** Ясно, нетехническо съобщение за всяка грешка — без stack traces. */
 @Composable
 fun errorMessage(error: AppError, subject: String? = null): String = when (error) {
-    AppError.Network -> stringResource(R.string.error_network)
+    AppError.Network -> stringResource(if (isServerSilent(error)) R.string.error_no_response else R.string.error_network)
     is AppError.Server, is AppError.Parse, is AppError.Unexpected ->
         if (subject != null) stringResource(R.string.error_temporary_subject, subject) else stringResource(R.string.error_temporary)
     AppError.Unauthorized -> stringResource(R.string.error_unauthorized)
@@ -254,14 +289,15 @@ private fun StaticIllustration(illustration: Illustration) = androidx.compose.fo
 
 @Composable
 fun ErrorView(error: AppError, onRetry: (() -> Unit)?, modifier: Modifier = Modifier, subject: String? = null) {
+    val silent = isServerSilent(error)
     val icon = when (error) {
-        AppError.Network -> FolkIcons.Offline
+        AppError.Network -> if (silent) Icons.Outlined.ErrorOutline else FolkIcons.Offline
         is AppError.NotAvailable -> Icons.Outlined.Lock
         AppError.Maintenance -> Icons.Outlined.Construction
         else -> Icons.Outlined.ErrorOutline
     }
     val title = when (error) {
-        AppError.Network -> stringResource(R.string.error_offline_title)
+        AppError.Network -> stringResource(if (silent) R.string.error_no_response_title else R.string.error_offline_title)
         is AppError.NotAvailable -> stringResource(R.string.na_title)
         AppError.Maintenance -> stringResource(R.string.error_maintenance_title)
         else -> stringResource(R.string.error_title)
@@ -273,6 +309,8 @@ fun ErrorView(error: AppError, onRetry: (() -> Unit)?, modifier: Modifier = Modi
         modifier = modifier,
         actionLabel = if (error is AppError.NotAvailable) null else stringResource(R.string.action_retry),
         onAction = onRetry,
+        // Под филтрите на малък телефон съобщението с илюстрацията не се събира и „Опитай отново“ остава под екрана.
+        compact = isCompactMessageHeight(windowHeight()) || onRetry != null && LocalMessageHeight.current < fullMessageHeight(),
     )
 }
 
@@ -296,8 +334,8 @@ fun EmptyView(
 private val EmptyBand: StitchChart = StitchCharts.band(4)
 
 /**
- * Лента „Няма интернет връзка. Показваме последно наличните данни.“ + кога е
- * последната синхронизация. Задължителна за кеширани данни — те не бива да
+ * Лента „Няма интернет връзка. Показваме последно наличните данни.“ (с интернет — „Временно не можем да
+ * обновим данните“) + кога е последната синхронизация. Задължителна за кеширани данни — те не бива да
  * изглеждат като актуални.
  */
 @Composable
@@ -323,7 +361,7 @@ fun SyncBanner(fromCache: Boolean, syncedAt: Instant?, refreshError: AppError?, 
                 Spacer(Modifier.width(10.dp))
                 Column {
                     Text(
-                        if (refreshError == AppError.Network || refreshError == null) stringResource(R.string.offline_banner)
+                        if ((refreshError == AppError.Network || refreshError == null) && LocalOnline.current != true) stringResource(R.string.offline_banner)
                         else stringResource(R.string.stale_banner),
                         style = MaterialTheme.typography.bodySmall,
                     )
@@ -516,7 +554,17 @@ fun <T> StateContent(
 @Composable
 internal fun MessageArea(alignment: Alignment, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     BoxWithConstraints(modifier.fillMaxSize()) {
-        val scroll = if (constraints.hasBoundedHeight) Modifier.verticalScroll(rememberScrollState()).heightIn(min = maxHeight) else Modifier
-        Box(scroll.fillMaxWidth(), contentAlignment = alignment) { content() }
+        val height = if (constraints.hasBoundedHeight) maxHeight else Dp.Infinity
+        val scroll = if (height != Dp.Infinity) Modifier.verticalScroll(rememberScrollState()).heightIn(min = height) else Modifier
+        Box(scroll.fillMaxWidth(), contentAlignment = alignment) {
+            CompositionLocalProvider(LocalMessageHeight provides height, content = content)
+        }
     }
 }
+
+/** Височината на мястото за съобщението ([MessageArea]). */
+private val LocalMessageHeight = compositionLocalOf { Dp.Infinity }
+
+/** Колко заема съобщението с илюстрация, заглавие, два-три реда и бутон: отстъпите и рисунката — постоянни, останалото — по шрифта. */
+@Composable
+private fun fullMessageHeight(): Dp = 250.dp + 140.dp * LocalDensity.current.fontScale

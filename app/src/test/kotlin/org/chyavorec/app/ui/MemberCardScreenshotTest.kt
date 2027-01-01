@@ -84,10 +84,16 @@ class MemberCardScreenshotTest {
         }
         server.start()
         // В мрежата (без лентата „Няма интернет връзка“ в снимките).
+        network(online = true)
+    }
+
+    private fun network(online: Boolean) {
         val cm = ApplicationProvider.getApplicationContext<Application>().getSystemService(ConnectivityManager::class.java)
         val caps = ShadowNetworkCapabilities.newInstance()
-        shadowOf(caps).addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-        shadowOf(caps).addCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+        if (online) {
+            shadowOf(caps).addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+            shadowOf(caps).addCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+        }
         shadowOf(cm).setNetworkCapabilities(cm.activeNetwork, caps)
     }
 
@@ -108,13 +114,17 @@ class MemberCardScreenshotTest {
         )
     }
 
-    /** [signedIn] — вход преди показването; [offline] — после мостът „изчезва“ (запазената карта без код). */
+    /**
+     * [signedIn] — вход преди показването; [offline] — после телефонът остава без интернет (запазената карта без код);
+     * [silent] — интернет има, но сървърът не отговаря.
+     */
     private fun launch(
         deepLink: String? = "my/member-card",
         dark: Boolean = false,
         palette: ThemePalette? = null,
         signedIn: Boolean = true,
         offline: Boolean = false,
+        silent: Boolean = false,
     ) {
         val container = container()
         runBlocking {
@@ -122,13 +132,14 @@ class MemberCardScreenshotTest {
             repo.logout()
             if (signedIn) {
                 assertIs<Outcome.Success<Unit>>(repo.login("7", FakeMemberBridge.PIN))
-                if (offline) {
+                if (offline || silent) {
                     repo.card()
                     repo.dues()
                 }
             }
         }
-        if (offline) server.shutdown()
+        if (offline || silent) server.shutdown()
+        if (offline) network(online = false)
         val style = palette?.let { ThemeStyle(it) } ?: ThemeStyle()
         val mode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT
         runBlocking {
@@ -260,6 +271,20 @@ class MemberCardScreenshotTest {
         flip()
         waitFor("Свържете се с интернет за нов код")
         shot("member-card-offline-dark")
+    }
+
+    /** Сървърът не отговаря, а телефонът е с интернет — без „няма връзка“ и без молба за интернет. */
+    @Test fun silentServerIsNotCalledOffline() {
+        bridge.passExpiresAt = "2026-12-18T09:00:00Z"
+        launch(silent = true)
+        waitForDescription("Мария Петрова Иванова")
+        waitFor("Временно не можем да обновим данните")
+        flip()
+        waitFor("Временно няма нов код")
+        for (text in listOf("Няма връзка", "Няма интернет", "Свържете се с интернет")) {
+            assertEquals(0, compose.onAllNodes(hasText(text, substring = true)).fetchSemanticsNodes().size, text)
+        }
+        shot("w48-member-card-silent-server")
     }
 
     @Test fun passFullscreen() {

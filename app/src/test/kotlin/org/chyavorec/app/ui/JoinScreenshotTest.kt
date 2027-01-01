@@ -20,6 +20,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Density
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.chyavorec.app.ui.components.LocalOnline
 import org.chyavorec.app.ui.components.LocalReducedMotion
 import org.chyavorec.app.ui.screens.membership.JoinContent
 import org.chyavorec.app.ui.screens.membership.JoinFormState
@@ -75,10 +76,10 @@ class JoinScreenshotTest {
         const val MINOR_NOTE = "За член до 18 г. заявлението попълва и изпраща родител или настойник."
     }
 
-    private fun show(state: JoinFormState, mode: ThemeMode = ThemeMode.LIGHT, fontScale: Float = 1f) {
+    private fun show(state: JoinFormState, mode: ThemeMode = ThemeMode.LIGHT, fontScale: Float = 1f, online: Boolean? = null) {
         compose.setContent {
             FontScale(fontScale) {
-                CompositionLocalProvider(LocalReducedMotion provides true) {
+                CompositionLocalProvider(LocalReducedMotion provides true, LocalOnline provides online) {
                     ChitalishteTheme(mode = mode) {
                         JoinContent(
                             state, onBack = {}, onSend = { sends++; state.validate() }, onOpenPrivacy = {}, onOpenContacts = {},
@@ -155,8 +156,15 @@ class JoinScreenshotTest {
 
     @Test fun offlineKeepsTheDraft() {
         show(filled().apply { status = JoinStatus.Offline })
-        compose.onNodeWithText("Заявлението е запазено", substring = true).assertExists()
+        compose.onNodeWithText("Няма връзка с интернет. Заявлението е запазено", substring = true).assertExists()
         shot("w27-join-06-offline-light")
+    }
+
+    /** Сайтът не отговаря, а телефонът е с интернет. */
+    @Test fun silentServerKeepsTheDraft() {
+        show(filled().apply { status = JoinStatus.Offline }, online = true)
+        compose.onNodeWithText("Сървърът не отговаря. Заявлението е запазено — опитай отново след малко.").assertExists()
+        compose.onNodeWithText("Няма връзка", substring = true).assertDoesNotExist()
     }
 
     @Test fun sendingDisablesTheForm() {

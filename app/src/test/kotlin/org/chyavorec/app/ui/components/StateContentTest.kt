@@ -9,9 +9,13 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
@@ -97,6 +101,75 @@ class StateContentTest {
         val title = compose.onNodeWithText("Няма връзка").fetchSemanticsNode().boundsInRoot
         val button = compose.onNode(hasText("Опитай отново") and hasClickAction()).fetchSemanticsNode().boundsInRoot
         assertTrue(title.top > area.height * 0.3f && button.bottom < area.height * 0.8f, "заглавие $title, бутон $button в $area")
+    }
+
+    private fun texts() = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text)).fetchSemanticsNodes()
+        .flatMap { n -> n.config[SemanticsProperties.Text].map { it.text } }
+
+    /** Сайтът не отговаря, а телефонът е с интернет: без „провери връзката си“ — причината не е у човека. */
+    @Test fun aSilentServerIsNotBlamedOnThePhone() {
+        show(DpSize(400.dp, 800.dp), 1f, failed) { content ->
+            CompositionLocalProvider(LocalOnline provides true) {
+                Column {
+                    SyncBanner(fromCache = true, syncedAt = null, refreshError = AppError.Network)
+                    content()
+                }
+            }
+        }
+        assertEquals(
+            listOf(
+                "Временно не можем да обновим данните. Показваме последно наличните.", "Последна синхронизация: никога",
+                "Няма отговор", "Телефонът е с интернет, но сървърът не отговаря. Опитай отново след малко.", "Опитай отново",
+            ),
+            texts(),
+        )
+    }
+
+    @Test fun withoutInternetTheReasonIsTheConnection() {
+        show(DpSize(400.dp, 800.dp), 1f, failed) { content ->
+            CompositionLocalProvider(LocalOnline provides false) {
+                Column {
+                    SyncBanner(fromCache = true, syncedAt = null, refreshError = AppError.Network)
+                    content()
+                }
+            }
+        }
+        assertEquals(
+            listOf(
+                "Няма интернет връзка. Показваме последно наличните данни.", "Последна синхронизация: никога",
+                "Няма връзка", "Провери интернет връзката си и опитай отново.", "Опитай отново",
+            ),
+            texts(),
+        )
+    }
+
+    /** Върне ли се връзката, екраните се презареждат сами — дотогава текстът не се сменя за миг на „сървърът не отговаря“. */
+    @Test fun afterReconnectingTheReasonWaitsForTheReload() {
+        val online = mutableStateOf(false)
+        val seen = mutableListOf<Boolean>()
+        compose.setContent { rememberSettledOnline(online.value).let { now -> SideEffect { seen += now } } }
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+        fun frame() = repeat(2) { compose.waitForIdle(); compose.mainClock.advanceTimeByFrame() }
+        fun after(millis: Long): Boolean {
+            frame()
+            compose.mainClock.advanceTimeBy(millis)
+            frame()
+            return seen.last()
+        }
+        online.value = true
+        assertEquals(false, after(ONLINE_SETTLE_MS - 1_000))
+        assertEquals(true, after(2_000))
+        online.value = false
+        assertEquals(false, after(200))
+    }
+
+    /** „Новини“ на малък телефон (320–360×640 dp): под филтрите остават около 310 dp — „Опитай отново“ се вижда веднага. */
+    @Test fun retryIsVisibleUnderTheFiltersOfASmallPhone() {
+        show(DpSize(320.dp, 310.dp), 1f, failed)
+        val area = compose.onNodeWithTag("място").fetchSemanticsNode().boundsInRoot
+        val button = compose.onNode(hasText("Опитай отново") and hasClickAction()).fetchSemanticsNode()
+        assertTrue(button.boundsInRoot.height >= button.size.height - 1 && button.boundsInRoot.bottom <= area.bottom + 1, "${button.boundsInRoot} в $area")
     }
 
     /** „Членство“: състоянието е в колона, която вече се превърта — без второ превъртане и без срив. */
