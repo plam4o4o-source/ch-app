@@ -70,7 +70,7 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
 
     override fun onCreate() {
         super.onCreate()
-        if (BuildConfig.DEBUG) detectLeaks()
+        if (BuildConfig.DEBUG) watchForMistakes()
         // Локалният дневник на грешките (само на устройството) — и за сривовете.
         container = AppContainer(this)
         AppDiagnostics.install(this, reports = container.config.isProduction)
@@ -82,11 +82,12 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
     }
 
     /**
-     * Само в debug: незатворен ресурс (курсор, поток, отговор на OkHttp, Surface…) или
-     * неотписан приемник — в logcat със стека на мястото, където е отворен (тагът StrictMode).
+     * Само в debug: незатворен ресурс (курсор, поток, отговор на OkHttp, Surface…), неотписан приемник и
+     * четене, писане или мрежа на главната нишка — в logcat със стека на мястото (тагът StrictMode).
      * В release е изрязано (BuildConfig.DEBUG е константа).
      */
-    private fun detectLeaks() {
+    private fun watchForMistakes() {
+        StrictMode.setThreadPolicy(StrictMode.ThreadPolicy.Builder().detectDiskReads().detectDiskWrites().detectNetwork().penaltyLog().build())
         StrictMode.setVmPolicy(
             StrictMode.VmPolicy.Builder()
                 .detectLeakedClosableObjects()

@@ -14,6 +14,7 @@ import re
 import sys
 import time
 
+import emu
 from emu import *  # noqa: F403
 
 API = int(sys.argv[1]) if len(sys.argv) > 1 else 36
@@ -498,11 +499,51 @@ def background_work():
         print("   ", line.strip()[:160], flush=True)
 
 
+def main_thread_is_free():
+    """Пробният вариант (devDebug): чете ли или пише нещо наше на главната нишка"""
+    apk = glob.glob("apks/*dev-debug.apk")
+    if not apk:
+        return report(None, "главна нишка: няма devDebug (входът tasks: „release devDebug“)")
+    sh(f"am force-stop {PKG}")
+    assert "Success" in run("adb", "install", "-r", "-g", apk[0], timeout=240)
+    emu.PKG = PKG + ".dev"
+    try:
+        sh("logcat -c")
+        start()
+        assert welcome(), "началният екран не се показа"
+        places = {"старт и „Начало“": None, "каталог": CATALOG, "новини": NEWS, "Моето": MY, "Още": MORE}
+        ours, total = {}, 0
+        for place, words in places.items():
+            if words:
+                tab(words)
+            time.sleep(4)
+            swipe_up(2)
+            log = sh("logcat -d -s StrictMode:D", timeout=60)
+            sh("logcat -c")
+            for one in re.split(r"(?=[^\n]*StrictMode policy violation)", log):
+                kind = re.search(r"(?:strictmode\.|StrictMode\$StrictMode)(\w+)Violation", one)  # Android 9+ и Android 8
+                if not kind:
+                    continue
+                total += 1
+                mine = re.search(r"at (org\.chyavorec\.[\w.$]+)\(([\w.]+:\d+|[^)]*)\)", one)
+                if mine:
+                    ms = re.search(r"~duration=(\d+)", one)
+                    at = ours.setdefault(f"{kind[1]} {mine[1].removeprefix('org.chyavorec.')} ({mine[2]}) — {place}", [0, 0])
+                    at[0] += 1
+                    at[1] = max(at[1], int(ms[1]) if ms else 0)
+        for where, (times, ms) in sorted(ours.items(), key=lambda x: -x[1][1]):
+            print(f"   ×{times}, до {ms} ms: {where}", flush=True)
+        report(not any(w.startswith(("Network", "LeakedClosable")) for w in ours), "главна нишка: няма мрежа и незатворени файлове", f"места с наш код: {len(ours)}, общо записа със системните: {total}")
+    finally:
+        emu.PKG = PKG
+        run("adb", "uninstall", PKG + ".dev")
+
+
 print(f"=== Android {sh('getprop ro.build.version.release').strip()} (API {API}), root: {root()}", flush=True)
 sh("settings put secure immersive_mode_confirmations confirmed; settings put system screen_off_timeout 1800000")
 sh("logcat -G 16M; logcat -c")
 for s in (old_version_data, update_keeps_everything, one_task, process_death, low_memory, rotation, offline, reminder_in_restricted_mode, background_work,
-          denied_notifications, site_down, slow_network, no_reports_without_consent):
+          denied_notifications, site_down, slow_network, no_reports_without_consent, main_thread_is_free):
     step(s)
 proxy.off()
 bad = crashes()
