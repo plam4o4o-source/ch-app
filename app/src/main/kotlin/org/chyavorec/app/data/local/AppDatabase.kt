@@ -163,6 +163,10 @@ abstract class ReadingDiaryDao {
     @Query("SELECT * FROM reading_diary WHERE bookKey = :key OR (:inv IS NOT NULL AND inv = :inv) ORDER BY ratedAtMillis DESC LIMIT 1")
     abstract fun observeFor(key: String, inv: Long?): Flow<ReadingDiaryEntity?>
 
+    /** Ключът на показания запис ([observeFor]) — действията пипат него, не нов запис с поправеното заглавие. */
+    @Query("SELECT bookKey FROM reading_diary WHERE bookKey = :key OR (:inv IS NOT NULL AND inv = :inv) ORDER BY ratedAtMillis DESC LIMIT 1")
+    abstract suspend fun keyOf(key: String, inv: Long?): String?
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     abstract suspend fun upsert(item: ReadingDiaryEntity)
 
@@ -200,8 +204,9 @@ abstract class ReadingDiaryDao {
         updateMeta(blank.bookKey, blank.inv, blank.readYear, at)
     }
 
-    @Query("DELETE FROM reading_diary WHERE bookKey = :key")
-    abstract suspend fun delete(key: String)
+    /** Всичко за книгата — иначе на мястото на махнатия запис би излязъл друг със същия инв. №. */
+    @Query("DELETE FROM reading_diary WHERE bookKey = :key OR (:inv IS NOT NULL AND inv = :inv)")
+    abstract suspend fun delete(key: String, inv: Long?)
 
     @Query("DELETE FROM reading_diary")
     abstract suspend fun clear()

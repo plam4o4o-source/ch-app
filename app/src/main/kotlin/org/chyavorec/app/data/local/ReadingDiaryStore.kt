@@ -30,22 +30,23 @@ class ReadingDiaryStore(private val dao: ReadingDiaryDao, private val clock: App
         runCatching { ReadingDiary.ratings(dao.all().map { it.toEntry() }) }.getOrDefault(emptyMap())
 
     /** Оценка 1–5; бележката на книгата се пази. Един атомарен запис, който пипа само оценката. */
-    suspend fun rate(book: DiaryBook, rating: Int) = write { dao.saveRating(blank(book), ReadingDiary.clampRating(rating), now()) }
+    suspend fun rate(book: DiaryBook, rating: Int) = write { dao.saveRating(entryOf(book), ReadingDiary.clampRating(rating), now()) }
 
     /** Бележка (един ред, най-много [ReadingDiary.MAX_NOTE] знака); без оценка се записва като „пропусната“ (0). Пипа само бележката. */
-    suspend fun setNote(book: DiaryBook, note: String) = write { dao.saveNote(blank(book), ReadingDiary.cleanNote(note), now()) }
+    suspend fun setNote(book: DiaryBook, note: String) = write { dao.saveNote(entryOf(book), ReadingDiary.cleanNote(note), now()) }
 
     /** „Не сега“ — повече не се пита за тази книга; оценка няма. */
-    suspend fun dismiss(book: DiaryBook) = write { dao.touch(blank(book), now()) }
+    suspend fun dismiss(book: DiaryBook) = write { dao.touch(entryOf(book), now()) }
 
     suspend fun remove(book: DiaryBook) {
-        dbWrite { dao.delete(book.key) }
+        dbWrite { dao.delete(book.key, book.inv) }
     }
 
     private fun now() = clock.now().toEpochMilli()
 
-    private fun blank(book: DiaryBook) =
-        ReadingDiaryEntity(book.key, book.title, book.author, book.inv, rating = 0, note = "", readYear = book.readYear, ratedAtMillis = 0)
+    /** Празният запис за [book] — с ключа на вече записания, ако библиотеката е поправила заглавието (същият инв. №). */
+    private suspend fun entryOf(book: DiaryBook) =
+        ReadingDiaryEntity(dao.keyOf(book.key, book.inv) ?: book.key, book.title, book.author, book.inv, rating = 0, note = "", readYear = book.readYear, ratedAtMillis = 0)
 
     /** Записите вървят един по един, в реда на повикване (бързи докосвания не се разменят). */
     private val order = Mutex()

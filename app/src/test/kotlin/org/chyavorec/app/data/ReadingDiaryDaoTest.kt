@@ -142,6 +142,20 @@ class ReadingDiaryDaoTest {
         assertNull(store.observeFor(DiaryBook("Чичовци", "Вазов", 8L, null)).first())
     }
 
+    /** Библиотеката е поправила заглавието (ключът е друг): бележката и „Премахни“ работят със същия запис. */
+    @Test fun correctedTitleKeepsUsingTheSameEntry() = runBlocking<Unit> {
+        store.rate(book, 5)
+        val corrected = DiaryBook("Под игото. Роман", "Иван Вазов", 7L, 2026)
+        store.setNote(corrected, "Чудесна")
+        val e = db.readingDiary().all().single()
+        assertEquals(5, e.rating)
+        assertEquals("Чудесна", e.note)
+        store.rate(corrected, 4)
+        assertEquals(4, db.readingDiary().all().single().rating)
+        store.remove(corrected)
+        assertTrue(db.readingDiary().all().isEmpty(), "„Премахни“ не е премахнало нищо")
+    }
+
     @Test fun removeAndSignOutClearTheDiary() = runBlocking<Unit> {
         store.rate(book, 5)
         store.rate(DiaryBook("Чичовци", "Вазов", 8L, 2026), 3)
