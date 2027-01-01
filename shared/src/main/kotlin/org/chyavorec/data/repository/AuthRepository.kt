@@ -226,7 +226,7 @@ class AuthRepository(
         storeLock.withLock {
             val now = _state.value
             if ((now == AuthState.Unknown || now == AuthState.Unavailable) && store.load() == null) {
-                if (store.unreadableNow()) onUnreadableLocked(countLaunch) else clearLocked()
+                if (store.unreadableNow()) onUnreadableLocked(countLaunch) else clearLocked(expired = store.lost())
             }
         }
     }
@@ -378,7 +378,7 @@ class AuthRepository(
             // сесия не е изход ([AuthState.Unavailable]).
             storeLock.withLock {
                 if (store.load() == null && _state.value != AuthState.SignedOut) {
-                    if (store.unreadableNow()) onUnreadableLocked(countLaunch = false) else clearLocked()
+                    if (store.unreadableNow()) onUnreadableLocked(countLaunch = false) else clearLocked(expired = store.lost())
                 }
             }
             return Outcome.Failure(AppError.Unauthorized)

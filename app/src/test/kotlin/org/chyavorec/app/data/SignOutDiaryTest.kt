@@ -159,6 +159,45 @@ class SignOutDiaryTest {
         assertEquals(emptyMap(), other.readingGoals.goals("R1").first())
     }
 
+    /** Файлът на сесията е повреден (прекъснат запис, сменен ключ): изходът не е избран от читателя — писаното остава за него. */
+    private suspend fun brokenSessionFile(reader: String): AppContainer {
+        val before = signedIn(reader)
+        rated(before)
+        before.readingGoals.set(reader, 2026, 12, clock.today())
+        before.database.close()
+        File(context.noBackupFilesDir, "secure/session.bin").writeText("повредено")
+        val c = AppContainer(context, config, clock, XorTestCipher(), OkHttpClient())
+        c.watchReader()
+        // Файлът може да е прочетен и преди възстановяването (кешът на читателя пита чий е) — причината не се губи.
+        c.libraryRepository.cachedLoans()
+        c.authRepository.restore()
+        assertEquals(AuthState.SignedOut, c.authRepository.state.value)
+        assertTrue(c.authRepository.sessionExpired.value, "екранът не казва защо трябва нов вход")
+        c.awaitTracesCleared()
+        return c
+    }
+
+    @Test fun brokenSessionFileKeepsTheDiaryForTheSameReader(): Unit = runBlocking {
+        val c = brokenSessionFile("R1")
+        assertEquals(listOf(5), c.diary().map { it.rating }, "бележките са изтрити без решение на читателя")
+        assertEquals(KeptDiary.ownerKey("R1"), c.settings.keptDiaryOwner())
+        c.database.close()
+
+        val again = signedIn("R1")
+        withTimeout(5_000) { while (again.settings.keptDiaryOwner() != null) delay(20) }
+        assertEquals(listOf(5), again.diary().map { it.rating })
+        assertEquals(mapOf(2026 to 12), again.readingGoals.goals("R1").first())
+    }
+
+    @Test fun diaryAfterABrokenSessionFileIsNotForAnotherReader(): Unit = runBlocking {
+        val c = brokenSessionFile("R1")
+        c.database.close()
+        val other = signedIn("R2")
+        withTimeout(5_000) { while (other.settings.keptDiaryOwner() != null) delay(20) }
+        assertTrue(other.diary().isEmpty(), "чуждият дневник се вижда от следващия читател")
+        assertEquals(emptyMap(), other.readingGoals.goals("R1").first())
+    }
+
     /** Процесът спира, след като сесията е изтрита, но преди наблюдателят да довърши: изборът вече е на диска. */
     @Test fun keptDiarySurvivesAProcessKilledDuringSignOut(): Unit = runBlocking {
         val c = signedIn("R1")

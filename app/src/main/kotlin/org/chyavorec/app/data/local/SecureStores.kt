@@ -38,6 +38,7 @@ class SecureSessionStore(
     @Volatile private var memory: AuthSession? = null
     /** Последното четене е спряло на временна грешка (файлът е запазен). */
     @Volatile private var transientFailure = false
+    @Volatile private var lost = false
 
     /** Записът, повторният запис и изтриването — едно наведнъж: закъснял запис не връща сесията след изход. */
     private val writeLock = Mutex()
@@ -91,7 +92,10 @@ class SecureSessionStore(
             result.logFailure("auth.session-store")
             val error = result.exceptionOrNull()
             transientFailure = error != null && !isUnreadableForever(error)
-            if (error != null && !transientFailure) file.delete()
+            if (error != null && !transientFailure) {
+                lost = true
+                file.delete()
+            }
             result.getOrNull()?.also { memory = it }
         }
     }
@@ -100,6 +104,8 @@ class SecureSessionStore(
         runCatching { json.decodeFromString(AuthSession.serializer(), String(cipher.decrypt(file.readBytes()))) }
 
     override suspend fun unreadableNow(): Boolean = transientFailure && withContext(Dispatchers.IO) { file.exists() }
+
+    override suspend fun lost(): Boolean = lost
 
     /**
      * Сесията важи веднага в този процес, дори записът на диска да не успее (пълен диск, Keystore не
@@ -117,6 +123,7 @@ class SecureSessionStore(
         memory = session
         lastLoad = session
         transientFailure = false
+        lost = false
         unsaved = persist
         withContext(Dispatchers.IO) {
             if (persist) write(session)
@@ -146,6 +153,7 @@ class SecureSessionStore(
         memory = null
         lastLoad = null
         transientFailure = false
+        lost = false
         unsaved = false
         withContext(Dispatchers.IO) { file.deleteWithTemp() }
     }

@@ -227,17 +227,18 @@ internal class ReaderSessionWatcher(
      * [keepGoalFor] — читателят, чиято цел остава с дневника (`null` — не се знае; целта сама помни чия е).
      */
     private suspend fun clearReaderTraces(keepDiaryFor: String? = null, keepGoalFor: String? = null) {
-        // Първо началният екран: „Моята карта“ веднага спира да показва срока на излезлия читател.
+        // Преди всичко друго — чий дневник остава: спре ли процесът оттук нататък, следващото пускане го намира.
+        // Не се ли запише, дневникът не остава (иначе би го видял и следващият читател).
+        val kept = keepDiaryFor != null &&
+            runCatching { c.settings.setKeptDiaryOwner(keepDiaryFor) }.logFailure("signout.diary").isSuccess
+        // После началният екран: „Моята карта“ веднага спира да показва срока на излезлия читател.
         runCatching { WidgetUpdater.refreshCards(context) }.logFailure("signout.widget")
         // Личните съобщения изчезват веднага и от паметта (кешът им е в readerCache).
         runCatching { c.messages.clearPersonal() }.logFailure("signout.messages")
         runCatching { c.settings.clearPersonal() }.logFailure("signout.settings")
         runCatching { c.celebrations.clearReader() }.logFailure("signout.celebrations")
         // Читателският дневник (оценки и бележки) върви с историята на четенето — трие се при
-        // изход, освен ако остава за същия читател (тогава се помни чий е).
-        // Не се ли запише чий е, дневникът не остава (иначе би го видял и следващият читател).
-        val kept = keepDiaryFor != null &&
-            runCatching { c.settings.setKeptDiaryOwner(keepDiaryFor) }.logFailure("signout.diary").isSuccess
+        // изход, освен ако остава за същия читател.
         if (!kept) {
             runCatching { c.database.readingDiary().clear() }.logFailure("signout.diary")
             runCatching { c.settings.setKeptDiaryOwner(null) }.logFailure("signout.diary")

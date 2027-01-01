@@ -148,6 +148,10 @@ class SecureStorageTest {
             assertNull(failing.load(), "$error")
             assertEquals(!deleted, file.exists(), "$error")
             assertEquals(!deleted, failing.unreadableNow(), "$error")
+            // Изтритата сесия се помни и при следващото четене — до нов вход или изход.
+            assertNull(failing.load(), "$error")
+            assertEquals(deleted, failing.lost(), "$error")
+            attempts /= if (deleted) 1 else 2
             // Временна грешка — още един опит веднага; трайна — без повторение.
             assertEquals(if (deleted) 1 else 2, attempts, "$error")
             // Keystore се е възстановил — същата сесия, без нов вход.
