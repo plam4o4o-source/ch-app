@@ -3,10 +3,12 @@ package org.chyavorec.data.embroidery
 import org.chyavorec.domain.embroidery.EmbroideryTemplates
 import org.chyavorec.domain.embroidery.StitchPattern
 import java.io.File
+import java.io.IOException
 import java.nio.file.Files
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
@@ -50,6 +52,28 @@ class EmbroideryStoreTest {
         store.delete(oldest.id)
         assertNotNull(store.add(zig, 9_000))
         assertEquals(zig, store.list().first().pattern)
+    }
+
+    /** Пълен диск: „Запази“ казва, че не е станало, а старите шевици остават цели. */
+    @Test fun failedSaveIsReportedAndKeepsTheOldPatterns() {
+        store.add(tree, 1_000)
+        // Непразна папка на мястото на временния файл — записът се проваля.
+        val blocker = File(dir, "patterns.txt.tmp").apply { mkdirs() }
+        File(blocker, "x").writeText("x")
+        assertFailsWith<IOException> { store.add(zig, 2_000) }
+        assertEquals(listOf(tree), store.list().map { it.pattern })
+        assertFailsWith<IOException> { store.delete(store.list().single().id) }
+        assertEquals(listOf(tree), store.list().map { it.pattern })
+    }
+
+    /** Файл, който в момента не се чете, не е „няма шевици“: новото записване не го заменя само с новата. */
+    @Test fun unreadableFileIsNotReplacedByTheNewPattern() {
+        dir.mkdirs()
+        // Папка на мястото на файла — четенето хвърля, както при грешка на диска.
+        File(dir, "patterns.txt").mkdirs()
+        File(File(dir, "patterns.txt"), "keep").writeText("старите шевици")
+        assertFailsWith<IOException> { store.add(zig, 2_000) }
+        assertTrue(File(File(dir, "patterns.txt"), "keep").exists())
     }
 
     @Test fun deleteUnknownIdIsHarmless() {

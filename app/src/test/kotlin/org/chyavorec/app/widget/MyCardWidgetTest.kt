@@ -42,6 +42,7 @@ import org.chyavorec.app.ui.navigation.LaunchIntents
 import org.chyavorec.core.FixedClock
 import org.chyavorec.core.Outcome
 import org.chyavorec.data.repository.AuthState
+import org.chyavorec.data.repository.SelfCardSave
 import org.chyavorec.domain.model.DueStatus
 import org.chyavorec.domain.model.Loan
 import org.junit.After
@@ -438,7 +439,7 @@ class MyCardWidgetTest {
 
     @Test fun savedCardWithoutSignInHasOnlyTheBarcode() = runBlocking<Unit> {
         start()
-        assertTrue(app.container.selfCardRepository.save("R-0042", "Мария Петрова"))
+        assertEquals(SelfCardSave.SAVED, app.container.selfCardRepository.save("R-0042", "Мария Петрова"))
         WidgetUpdater.refreshCards(app)
         assertEquals("Читателска карта. Запазена на телефона. Отваря баркода.", shown())
         app.container.selfCardRepository.clear()

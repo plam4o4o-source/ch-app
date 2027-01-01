@@ -13,6 +13,7 @@ import org.chyavorec.app.R
 import org.chyavorec.app.XorTestCipher
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.ui.navigation.LaunchIntents
+import org.chyavorec.data.repository.SelfCardSave
 import org.junit.After
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -59,7 +60,7 @@ class CardTileServiceTest {
 
         // Картата се записва както от екрана — през хранилището на приложението (същият файл).
         val container = AppContainer(app, cipherOverride = XorTestCipher())
-        assertTrue(container.selfCardRepository.save("1024-5678", "Мария Петрова"))
+        assertEquals(SelfCardSave.SAVED, container.selfCardRepository.save("1024-5678", "Мария Петрова"))
         val active = listen()
         assertEquals(Tile.STATE_ACTIVE, active.state)
         assertEquals(app.getString(R.string.tile_card_subtitle), active.subtitle.toString())

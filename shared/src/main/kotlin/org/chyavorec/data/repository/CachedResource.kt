@@ -90,8 +90,9 @@ internal class CachedResource<T>(
             runCatching {
                 // Стойността вече не е разчетеното съдържание на файла — хешът не важи.
                 cache.remove(hashKey)
-                cache.write(key, withContext(work) { cacheJson.encodeToString(serializer, updated) })
-                remember(updated, current.syncedAt.toEpochMilli())
+                val syncedAt = current.syncedAt.toEpochMilli()
+                cache.writeAt(key, withContext(work) { cacheJson.encodeToString(serializer, updated) }, syncedAt)
+                remember(updated, syncedAt)
             }.logFailure("cache.write").onFailure { memo = null }.onSuccess { stored(updated) }
         }
     }

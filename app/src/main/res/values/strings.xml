@@ -141,6 +141,7 @@
     <string name="card_number_label">Номер на картата</string>
     <string name="card_qr_desc">QR код на картата</string>
     <string name="card_remove_title">Да премахнем ли картата от телефона?</string>
+    <string name="card_save_failed">Картата не е запазена. Провери свободното място на телефона и опитай отново.</string>
     <string name="card_self_note">Номерът е въведен от теб и не е проверен от библиотеката. Пази се шифрован само на този телефон.</string>
     <string name="card_show">Покажи картата</string>
     <string name="card_tile_add">Добави в бързите настройки</string>
@@ -300,6 +301,7 @@
     <string name="embroidery_cursor">Курсор</string>
     <string name="embroidery_cursor_pos">Ред %1$d, колона %2$d: %3$s</string>
     <string name="embroidery_delete">Изтрий</string>
+    <string name="embroidery_delete_failed">Шевицата не е изтрита. Опитай отново.</string>
     <string name="embroidery_deleted">Шевицата е изтрита</string>
     <string name="embroidery_down">Надолу</string>
     <string name="embroidery_hint">Докосни или плъзни по платното, за да сложиш бод. Докосване върху бод със същия цвят го премахва.</string>
@@ -317,6 +319,7 @@
     <string name="embroidery_right">Надясно</string>
     <string name="embroidery_save">Запази шевицата</string>
     <string name="embroidery_save_empty">Първо извези нещо.</string>
+    <string name="embroidery_save_failed">Шевицата не е запазена. Провери свободното място на телефона.</string>
     <string name="embroidery_save_full">Можеш да пазиш до %1$d шевици — изтрий някоя.</string>
     <string name="embroidery_saved">Шевицата е запазена</string>
     <string name="embroidery_share">Сподели като картичка</string>
@@ -1269,6 +1272,7 @@
     <string name="settings_events_switch_desc">Нови събития и напомнянията, зададени със звънчето</string>
     <string name="settings_language">Език</string>
     <string name="settings_legal">Информация</string>
+    <string name="settings_not_saved">Промяната не е запазена. Провери свободното място на телефона.</string>
     <string name="settings_notifications">Известия</string>
     <string name="settings_notifications_choose">Избери известията</string>
     <string name="settings_notifications_desc">Заемания, събития, съобщения и новини — кои да получаваш</string>

@@ -31,6 +31,12 @@ interface PayloadCache {
     suspend fun writeBytes(key: String, bytes: ByteArray) = write(key, String(bytes, Charsets.UTF_8))
 
     /**
+     * Като [write], но записът носи времето [savedAtMillis]: местна промяна (напр. „чака библиотеката“) не е
+     * нова синхронизация — и след рестарт „последно обновено“ остава вярно. По подразбиране — обикновен запис.
+     */
+    suspend fun writeAt(key: String, text: String, savedAtMillis: Long) = write(key, text)
+
+    /**
      * Отбелязва записа като току-що запазен, без да го презаписва (съдържанието е
      * същото). `false`, ако ключът липсва.
      */
@@ -100,6 +106,11 @@ class InMemoryPayloadCache(private val clock: () -> Long = System::currentTimeMi
         private set
     override suspend fun read(key: String) = map[key]
     override suspend fun write(key: String, text: String) { map[key] = CachedPayload(text, clock()); writes++; versions.bump(key) }
+    override suspend fun writeAt(key: String, text: String, savedAtMillis: Long) {
+        map[key] = CachedPayload(text, savedAtMillis)
+        writes++
+        versions.bump(key)
+    }
     override suspend fun remove(key: String) { map.remove(key); versions.bump(key) }
     override suspend fun clear() { map.clear(); versions.clear() }
     override suspend fun touch(key: String): Boolean {

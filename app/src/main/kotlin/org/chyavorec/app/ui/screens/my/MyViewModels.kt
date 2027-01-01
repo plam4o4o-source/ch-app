@@ -28,10 +28,12 @@ import org.chyavorec.core.AppError
 import org.chyavorec.core.Diagnostics
 import org.chyavorec.core.Outcome
 import org.chyavorec.core.Synced
+import org.chyavorec.core.logFailure
 import org.chyavorec.data.repository.AuthState
 import org.chyavorec.data.repository.RenewAllLoans
 import org.chyavorec.data.repository.CapabilitiesStatus
 import org.chyavorec.data.repository.CapabilitiesTracker
+import org.chyavorec.data.repository.SelfCardSave
 import org.chyavorec.domain.model.Contacts
 import org.chyavorec.domain.model.Loan
 import org.chyavorec.domain.model.Membership
@@ -125,7 +127,7 @@ class AccountViewModel(private val c: AppContainer) : ViewModel() {
     fun logout(keepDiary: Boolean = false) = viewModelScope.launch {
         withContext(NonCancellable) {
             c.signOut(keepDiary)
-            c.settings.clearPersonal()
+            runCatching { c.settings.clearPersonal() }.logFailure("signout.settings")
             // Изход — значи е имало вход: „картата се издава“ няма да се покаже при следващия.
             runCatching { c.settings.markCardIssueSeenIfReturning(signedIn = true) }
             _loadError.value = null
@@ -136,7 +138,7 @@ class AccountViewModel(private val c: AppContainer) : ViewModel() {
     suspend fun diaryHasEntries(): Boolean =
         runCatching { KeptDiary.hasEntries(c.database.readingDiary().all()) }.getOrDefault(false)
 
-    fun saveSelfCard(number: String, name: String, onResult: (Boolean) -> Unit) = viewModelScope.launch {
+    fun saveSelfCard(number: String, name: String, onResult: (SelfCardSave) -> Unit) = viewModelScope.launch {
         onResult(c.selfCardRepository.save(number, name))
     }
 

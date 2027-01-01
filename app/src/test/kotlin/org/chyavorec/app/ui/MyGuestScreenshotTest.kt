@@ -40,6 +40,7 @@ import org.chyavorec.app.ui.theme.ChitalishteTheme
 import org.chyavorec.app.ui.theme.ThemeMode
 import org.chyavorec.core.FixedClock
 import org.chyavorec.core.Outcome
+import org.chyavorec.data.repository.SelfCardSave
 import org.chyavorec.domain.model.ContentBlock
 import org.chyavorec.domain.model.Loan
 import org.chyavorec.domain.model.LoanSummary
@@ -161,7 +162,7 @@ class MyGuestScreenshotTest {
 
     /** Членството в библиотеката е при читателската карта (въведена без вход): редът под нея води към поканата. */
     @Test fun guestMembershipIsAnInvitation() {
-        runBlocking { assertTrue(container.selfCardRepository.save("R-0042", "")) }
+        runBlocking { assertEquals(SelfCardSave.SAVED, container.selfCardRepository.save("R-0042", "")) }
         launch()
         clickTab("Моето")
         waitFor("Читател на библиотеката")

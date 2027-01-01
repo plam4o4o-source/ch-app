@@ -62,6 +62,11 @@ class PersonalImageTrackingCache(
         remember(text)
     }
 
+    override suspend fun writeAt(key: String, text: String, savedAtMillis: Long) {
+        base.writeAt(key, text, savedAtMillis)
+        remember(text)
+    }
+
     override suspend fun writeBytes(key: String, bytes: ByteArray) {
         base.writeBytes(key, bytes)
         remember(String(bytes, Charsets.UTF_8))

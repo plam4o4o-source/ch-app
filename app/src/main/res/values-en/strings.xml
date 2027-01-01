@@ -141,6 +141,7 @@
     <string name="card_number_label">Card number</string>
     <string name="card_qr_desc">Card QR code</string>
     <string name="card_remove_title">Remove the card from this phone?</string>
+    <string name="card_save_failed">The card wasn’t saved. Check the free space on your phone and try again.</string>
     <string name="card_self_note">You entered this number; it hasn’t been verified by the library. It is stored encrypted on this phone only.</string>
     <string name="card_show">Show card</string>
     <string name="card_tile_add">Add to Quick Settings</string>
@@ -300,6 +301,7 @@
     <string name="embroidery_cursor">Cursor</string>
     <string name="embroidery_cursor_pos">Row %1$d, column %2$d: %3$s</string>
     <string name="embroidery_delete">Delete</string>
+    <string name="embroidery_delete_failed">The pattern wasn’t deleted. Try again.</string>
     <string name="embroidery_deleted">Pattern deleted</string>
     <string name="embroidery_down">Down</string>
     <string name="embroidery_hint">Tap or drag on the canvas to place a stitch. Tapping a stitch of the same colour removes it.</string>
@@ -317,6 +319,7 @@
     <string name="embroidery_right">Right</string>
     <string name="embroidery_save">Save the pattern</string>
     <string name="embroidery_save_empty">Stitch something first.</string>
+    <string name="embroidery_save_failed">The pattern wasn’t saved. Check the free space on your phone.</string>
     <string name="embroidery_save_full">You can keep up to %1$d patterns — delete one first.</string>
     <string name="embroidery_saved">Pattern saved</string>
     <string name="embroidery_share">Share as a card</string>
@@ -1269,6 +1272,7 @@
     <string name="settings_events_switch_desc">New events and the reminders you set with the bell</string>
     <string name="settings_language">Language</string>
     <string name="settings_legal">Information</string>
+    <string name="settings_not_saved">The change wasn’t saved. Check the free space on your phone.</string>
     <string name="settings_notifications">Notifications</string>
     <string name="settings_notifications_choose">Choose notifications</string>
     <string name="settings_notifications_desc">Loans, events, messages and news — which ones you get</string>

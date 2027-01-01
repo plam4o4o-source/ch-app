@@ -3,6 +3,7 @@ package org.chyavorec.app.data.local
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.chyavorec.app.data.security.BytesCipher
+import org.chyavorec.app.data.security.isUnreadableForever
 import org.chyavorec.core.Hashing
 import org.chyavorec.core.logFailure
 import org.chyavorec.domain.repository.CachedBytes
@@ -10,14 +11,17 @@ import org.chyavorec.domain.repository.CachedPayload
 import org.chyavorec.domain.repository.PayloadCache
 import org.chyavorec.domain.repository.PayloadVersions
 import java.io.File
+import java.io.IOException
 import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Файлов кеш: всеки ключ → отделен файл. Записът е атомарен (временен файл +
- * преименуване), така че прекъсване не оставя счупен кеш. Подходящ и за
+ * преименуване) и по един наведнъж за ключ, така че прекъсване, пълен диск или два
+ * едновременни записа не оставят счупен кеш и не губят предишния запис. Подходящ и за
  * големи стойности като katalog.json (SQLite CursorWindow е ограничен до 2 MB).
  *
- * С [cipher] съдържанието се шифрова — използва се за читателските данни.
+ * С [cipher] съдържанието се шифрова — използва се за читателските данни. Временна грешка на
+ * Keystore при четене е „няма кеш сега“: файлът остава за следващото четене.
  * Пътят на файла за ключ се смята веднъж (SHA-256), а [version] позволява на слоевете
  * в паметта да разберат кога записът е променен или изтрит.
  */
@@ -44,24 +48,36 @@ class FilePayloadCache(
             val savedAt = f.lastModified()
             val bytes = f.readBytes()
             CachedBytes(cipher?.decrypt(bytes) ?: bytes, savedAt)
-        }.logFailure("cache.read").getOrElse {
-            // Повреден или нечетим (напр. след смяна на ключа) — изтриваме го.
-            f.delete()
-            versions.bump(key)
+        }.logFailure("cache.read").getOrElse { e ->
+            // Нечетим завинаги (сменен ключ, повреден) — изтрива се. Заетият Keystore ще отговори после.
+            if (cipher != null && isUnreadableForever(e)) {
+                f.delete()
+                versions.bump(key)
+            }
             null
         }
     }
 
     override suspend fun write(key: String, text: String) = writeBytes(key, text.toByteArray(Charsets.UTF_8))
 
-    override suspend fun writeBytes(key: String, bytes: ByteArray) = withContext(Dispatchers.IO) {
-        dir.mkdirs()
+    override suspend fun writeBytes(key: String, bytes: ByteArray) = store(key, bytes, savedAtMillis = null)
+
+    override suspend fun writeAt(key: String, text: String, savedAtMillis: Long) = store(key, text.toByteArray(Charsets.UTF_8), savedAtMillis)
+
+    private suspend fun store(key: String, bytes: ByteArray, savedAtMillis: Long?) = withContext(Dispatchers.IO) {
+        val data = cipher?.encrypt(bytes) ?: bytes
         val target = fileFor(key)
-        val tmp = File(dir, target.name + ".tmp")
-        tmp.writeBytes(cipher?.encrypt(bytes) ?: bytes)
-        if (!tmp.renameTo(target)) {
-            target.delete()
-            tmp.renameTo(target)
+        // Един ключ — един запис: временният файл е общ за ключа (остатък от спрян процес се презаписва).
+        synchronized(target) {
+            dir.mkdirs()
+            val tmp = File(dir, target.name + ".tmp")
+            try {
+                tmp.writeBytes(data)
+                savedAtMillis?.let(tmp::setLastModified)
+                if (!tmp.renameTo(target)) throw IOException("cache rename failed")
+            } finally {
+                tmp.delete()
+            }
         }
         versions.bump(key)
     }

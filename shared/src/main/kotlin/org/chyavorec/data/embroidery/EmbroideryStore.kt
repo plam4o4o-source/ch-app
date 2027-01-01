@@ -1,7 +1,10 @@
 package org.chyavorec.data.embroidery
 
+import org.chyavorec.core.logFailure
 import org.chyavorec.domain.embroidery.StitchPattern
 import java.io.File
+import java.io.FileOutputStream
+import java.io.IOException
 
 /**
  * Шевиците на читателя — само на телефона, в малък текстов файл (до [MAX_SAVED] шевици по
@@ -15,15 +18,20 @@ class EmbroideryStore(private val dir: File) {
     private val patternsFile get() = File(dir, "patterns.txt")
     private val draftFile get() = File(dir, "draft.txt")
 
-    /** Запазените, най-новите първи. */
-    fun list(): List<Saved> = runCatching {
-        patternsFile.takeIf { it.isFile && it.length() < MAX_FILE_BYTES }?.readLines().orEmpty().mapNotNull(::parse)
-            .distinctBy { it.id }.sortedByDescending { it.savedAtMs }.take(MAX_SAVED)
-    }.getOrDefault(emptyList())
+    /** Запазените, най-новите първи; нечетим в момента файл — празно. */
+    fun list(): List<Saved> = runCatching(::read).logFailure("embroidery.read").getOrDefault(emptyList())
 
-    /** Добавя [pattern]; `null`, ако вече са [MAX_SAVED] (читателят изтрива сам). */
+    /** Като [list], но грешката при четене се хвърля: „не се чете“ не е „няма шевици“ — иначе записът би ги изтрил. */
+    private fun read(): List<Saved> =
+        (if (patternsFile.exists() && patternsFile.length() < MAX_FILE_BYTES) patternsFile.readLines() else emptyList()).mapNotNull(::parse)
+            .distinctBy { it.id }.sortedByDescending { it.savedAtMs }.take(MAX_SAVED)
+
+    /**
+     * Добавя [pattern]; `null`, ако вече са [MAX_SAVED] (читателят изтрива сам).
+     * @throws IOException записът не е станал (пълен диск, нечетим файл) — запазените досега остават цели.
+     */
     fun add(pattern: StitchPattern, nowMs: Long): Saved? {
-        val all = list()
+        val all = read()
         if (all.size >= MAX_SAVED) return null
         // Идентификаторът е времето; при две запазвания в една милисекунда — следващото число.
         var id = nowMs
@@ -33,8 +41,9 @@ class EmbroideryStore(private val dir: File) {
         return saved
     }
 
+    /** @throws IOException изтриването не се е записало — шевицата остава. */
     fun delete(id: String) {
-        val all = list()
+        val all = read()
         if (all.none { it.id == id }) return
         write(all.filterNot { it.id == id })
     }
@@ -49,10 +58,9 @@ class EmbroideryStore(private val dir: File) {
             if (pattern.isEmpty) {
                 draftFile.delete()
             } else {
-                dir.mkdirs()
                 atomicWrite(draftFile, pattern.encode())
             }
-        }
+        }.logFailure("embroidery.draft")
     }
 
     /** Изтрива всичко (напр. при „Изчисти временните данни“, ако някога се иска). */
@@ -60,12 +68,8 @@ class EmbroideryStore(private val dir: File) {
         runCatching { dir.deleteRecursively() }
     }
 
-    private fun write(items: List<Saved>) {
-        runCatching {
-            dir.mkdirs()
-            atomicWrite(patternsFile, items.joinToString("\n") { "${it.id}|${it.savedAtMs}|${it.pattern.encode()}" })
-        }
-    }
+    private fun write(items: List<Saved>) =
+        atomicWrite(patternsFile, items.joinToString("\n") { "${it.id}|${it.savedAtMs}|${it.pattern.encode()}" })
 
     private fun parse(line: String): Saved? {
         val parts = line.split('|')
@@ -76,12 +80,19 @@ class EmbroideryStore(private val dir: File) {
         return Saved(id, at, pattern)
     }
 
+    /** Временен файл и преименуване: прекъснат или неуспешен запис оставя предишния файл цял. */
     private fun atomicWrite(target: File, text: String) {
-        val tmp = File(target.parentFile, target.name + ".tmp")
-        tmp.writeText(text)
-        if (!tmp.renameTo(target)) {
-            target.delete()
-            check(tmp.renameTo(target)) { "rename" }
+        dir.mkdirs()
+        val tmp = File(dir, target.name + ".tmp")
+        try {
+            FileOutputStream(tmp).use {
+                it.write(text.toByteArray())
+                // Без това след внезапно изключване преименуваният файл може да е празен.
+                it.fd.sync()
+            }
+            if (!tmp.renameTo(target)) throw IOException("rename failed")
+        } finally {
+            tmp.delete()
         }
     }
 

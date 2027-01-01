@@ -133,7 +133,6 @@ class LoanRenewTest {
         s.library.loans(force = false)
         val before = s.library.cachedLoans()!!.data
         val errors = listOf(
-            AppError.Conflict(AppError.Conflict.PENDING),
             AppError.Conflict(AppError.Conflict.NOT_ALLOWED),
             AppError.RateLimited(30),
             AppError.NotFound,
@@ -147,6 +146,23 @@ class LoanRenewTest {
             // Отказът не е изход.
             assertEquals(AuthState.SignedIn("R1"), s.auth.state.value)
         }
+    }
+
+    /**
+     * Отговорът на първата заявка се е загубил по пътя, а втората получава „вече е заявено“: за читателя
+     * удължаването е заявено — не е неуспех, и списъкът показва, че чака библиотеката.
+     */
+    @Test fun alreadyPendingCountsAsRequested() = runTest {
+        val s = Setup()
+        s.auth.restore()
+        s.library.loans(force = false)
+        s.reader.renewResult = { _, _ -> Outcome.Failure(AppError.Conflict(AppError.Conflict.PENDING)) }
+        val r = s.library.renew("L1")
+        assertTrue((r as Outcome.Success).value.renewPending)
+        assertEquals("Под игото", r.value.title)
+        assertEquals(listOf(true, false), s.library.cachedLoans()!!.data.map { it.renewPending })
+        // Непознато заемане (списъкът още не е зареждан) — отказът остава отказ.
+        assertTrue(s.library.renew("L9") is Outcome.Failure)
     }
 
     @Test fun expiredTokenIsRefreshedAndRenewRetried() = runTest {

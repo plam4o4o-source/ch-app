@@ -399,6 +399,8 @@ class AppContainer(
             SecureMemberSessionStore(File(context.noBackupFilesDir, "secure/member-session.bin"), cipher),
             clock,
             memberCache,
+            // Изходът не чака мрежата: сървърът научава за него във фона (и ако екранът вече е затворен).
+            revokeScope = appScope,
         ).also(::onMembersCreated)
     }
     private val membersBaseUrl get() = "${config.siteBaseUrl.trimEnd('/')}/api/members/$MEMBERS_ORG"
@@ -605,24 +607,32 @@ class AppContainer(
 
     /**
      * Изборът от потвърждението на ръчния „Изход“ ([signOut]): читателският дневник остава на
-     * телефона. Взима се (и се нулира) от наблюдателя при прехода към изход; всеки друг изход
-     * (изтекла сесия, премахнат профил, нечетима сесия) го намира `false` и трие дневника.
+     * телефона. Взима се (и се нулира) от наблюдателя при прехода към изход. Изходът, който не е по желание
+     * на читателя ([AuthRepository.sessionExpired]), пази дневника и без този избор.
      */
     private val keepDiaryOnSignOut = AtomicBoolean(false)
 
     /**
      * Ръчният „Изход“ от „Моето“. [keepDiary] — читателят е махнал отметката „Изтрий и бележките
      * от читателския дневник“: дневникът остава за следващ вход на същия читател ([KeptDiary]).
-     * Не чака мрежата: мостът научава за изхода във фона ([AuthRepository.logout]).
+     * Не чака мрежата: мостът научава за изхода във фона ([AuthRepository.logout]). Изборът се записва преди
+     * изхода — спре ли процесът по средата, следващият старт знае дали дневникът остава и чий е.
      */
     suspend fun signOut(keepDiary: Boolean) {
+        val reader = (authRepository.state.value as? AuthState.SignedIn)?.readerId
         keepDiaryOnSignOut.set(keepDiary)
+        if (reader != null) {
+            runCatching { settings.setKeptDiaryOwner(if (keepDiary) KeptDiary.ownerKey(reader) else null) }.logFailure("signout.diary")
+        }
         try {
             authRepository.logout()
         } finally {
             // Изходът не е станал (напр. вече е бил излязъл) — изборът не бива да остане за
             // следващ, принудителен изход. Станал ли е, наблюдателят го е взел или ще го вземе.
-            if (authRepository.state.value !is AuthState.SignedOut) keepDiaryOnSignOut.set(false)
+            if (authRepository.state.value !is AuthState.SignedOut) {
+                keepDiaryOnSignOut.set(false)
+                if (keepDiary) runCatching { settings.setKeptDiaryOwner(null) }.logFailure("signout.diary")
+            }
         }
     }
 
@@ -632,8 +642,10 @@ class AppContainer(
      * без сесия, ако предишният процес е имал вход („не ме помни“ и спрян процес — следващият
      * на същия телефон не бива да види нищо), и при вход на друг читател без изход между двата.
      * Временно нечетима сесия ([AuthState.Unavailable]) НЕ е изход — нищо не се изчиства; нов вход
-     * на нейно място — да (чия е била, не се знае). Читателският дневник остава само при ръчния
-     * изход с махната отметка ([signOut]) и само за същия читател: вход на друг го изтрива.
+     * на нейно място — само ако не е на същия читател. Читателският дневник и целта остават при ръчния
+     * изход с махната отметка ([signOut]) и когато сесията е прекратена не от читателя (изтекла, отказана,
+     * нечетима) — копие няма и писаното от него не бива да изчезва без негово решение. Остават само за
+     * същия читател: без вход не се показват, а вход на друг ги изтрива.
      */
     private fun watchSignOut(auth: AuthRepository) {
         appScope.launch { runCatching { evictLegacyReaderHttpCache() }.logFailure("signout.http-cache") }
@@ -660,20 +672,29 @@ class AppContainer(
                     // Целта за годината, оставена с дневника от друг читател, също не е за този.
                     runCatching { readingGoals.signIn(s.readerId) }.logFailure("signin.reading-goal")
                     // Unavailable може и да не е видяно (StateFlow пропуска междинни стойности).
-                    val replaced = before !is AuthState.SignedIn && auth.loginReplacedUnreadable
+                    val replaced = before !is AuthState.SignedIn && auth.loginReplacedUnreadable &&
+                        runCatching { settings.tracesOwner() }.getOrNull() != KeptDiary.ownerKey(s.readerId)
                     if ((before is AuthState.SignedIn && before.readerId != s.readerId) || replaced) clearReaderTraces()
                     // Само при истински вход (SignedOut → SignedIn) или прочетена най-после сесия.
                     // Възстановената при студен старт (Unknown → SignedIn) не променя уиджета.
                     if (before is AuthState.SignedOut || before is AuthState.Unavailable) WidgetUpdater.refresh(context)
                     wasSignedIn = true
-                    runCatching { settings.setReaderTraces(true) }
+                    runCatching { settings.setReaderTraces(true, KeptDiary.ownerKey(s.readerId)) }.logFailure("signin.traces")
                 } else if (s is AuthState.SignedOut) {
                     val traces = wasSignedIn || runCatching { settings.readerTraces() }.getOrDefault(false)
                     wasSignedIn = false
-                    // Само ръчният изход с махната отметка и само ако се знае чий е дневникът.
-                    val keepFor = reader?.takeIf { keepDiaryOnSignOut.getAndSet(false) }
+                    val of = reader
                     reader = null
-                    if (traces) clearReaderTraces(keepDiaryFor = keepFor)
+                    // Дневникът остава само ако се знае чий е.
+                    val owner = when {
+                        // Ръчният изход с махната отметка или сесия, прекратена не от читателя.
+                        keepDiaryOnSignOut.getAndSet(false) || auth.sessionExpired.value ->
+                            of?.let(KeptDiary::ownerKey) ?: runCatching { settings.tracesOwner() }.getOrNull()
+                        // Нов процес: предишният е спрял по средата на „Изход“, но изборът „остава“ е записан ([signOut]).
+                        of == null -> runCatching { settings.keptDiaryOwner() }.getOrNull()
+                        else -> null
+                    }
+                    if (traces) clearReaderTraces(keepDiaryFor = owner, keepGoalFor = of)
                 }
             }
         }
@@ -686,10 +707,10 @@ class AppContainer(
      * HTTP кеша. Шифрованият читателски кеш и сесията се трият в
      * [AuthRepository] — заедно с личните изображения (снимка в профила, корици на заети
      * книги; [readerCache], [evictPersonalImages]); останалите изображения остават.
-     * [keepDiaryFor] — читателят, оставил дневника си на телефона при ръчния „Изход“ ([signOut]):
-     * тогава дневникът остава (за следващия му вход); `null` — трие се (всички други пътища).
+     * [keepDiaryFor] — отпечатъкът на читателя, чийто дневник остава за следващия му вход ([KeptDiary]); `null` — трие се.
+     * [keepGoalFor] — читателят, чиято цел остава с дневника (`null` — не се знае; целта сама помни чия е).
      */
-    private suspend fun clearReaderTraces(keepDiaryFor: String? = null) {
+    private suspend fun clearReaderTraces(keepDiaryFor: String? = null, keepGoalFor: String? = null) {
         // Първо началният екран: „Моята карта“ веднага спира да показва срока на излезлия читател.
         runCatching { WidgetUpdater.refreshCards(context) }.logFailure("signout.widget")
         // Личните съобщения изчезват веднага и от паметта (кешът им е в readerCache).
@@ -697,16 +718,18 @@ class AppContainer(
         runCatching { settings.clearPersonal() }.logFailure("signout.settings")
         runCatching { celebrations.clearReader() }.logFailure("signout.celebrations")
         // Читателският дневник (оценки и бележки) върви с историята на четенето — трие се при
-        // изход, освен ако читателят изрично го е оставил (тогава се помни чий е).
+        // изход, освен ако остава за същия читател (тогава се помни чий е).
         // Не се ли запише чий е, дневникът не остава (иначе би го видял и следващият читател).
         val kept = keepDiaryFor != null &&
-            runCatching { settings.setKeptDiaryOwner(KeptDiary.ownerKey(keepDiaryFor)) }.logFailure("signout.diary").isSuccess
+            runCatching { settings.setKeptDiaryOwner(keepDiaryFor) }.logFailure("signout.diary").isSuccess
         if (!kept) {
             runCatching { database.readingDiary().clear() }.logFailure("signout.diary")
             runCatching { settings.setKeptDiaryOwner(null) }.logFailure("signout.diary")
         }
-        // Целта за годината — като дневника: остава само с него (за същия читател).
-        runCatching { readingGoals.signOut(keptFor = keepDiaryFor.takeIf { kept }) }.logFailure("signout.reading-goal")
+        // Целта за годината — като дневника: остава само с него.
+        if (!kept || keepGoalFor != null) {
+            runCatching { readingGoals.signOut(keptFor = keepGoalFor.takeIf { kept }) }.logFailure("signout.reading-goal")
+        }
         // Напомнянията за срок на предишния читател — отменени, списъкът му — забравен.
         storedLoans.value = null
         runCatching { loanReminders.cancelAll() }.logFailure("signout.reminders")

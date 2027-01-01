@@ -1,5 +1,7 @@
 package org.chyavorec.app.ui.screens.my
 
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import org.chyavorec.app.ui.components.AppAlertDialog
 import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppIconButton
@@ -140,6 +142,7 @@ import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import java.time.Month
 import org.chyavorec.data.repository.SelfCardRepository
+import org.chyavorec.data.repository.SelfCardSave
 import org.chyavorec.domain.model.MembershipEvaluator
 import org.chyavorec.domain.model.MembershipStatus
 
@@ -402,9 +405,9 @@ fun CardScreen(onBack: () -> Unit, onFullscreen: () -> Unit, onLogin: () -> Unit
                     initialNumber = data?.takeIf { !it.verified }?.number.orEmpty(),
                     initialName = data?.takeIf { !it.verified }?.holder.orEmpty(),
                     onSave = { n, name, done ->
-                        vm.saveSelfCard(n, name) { ok ->
-                            done(ok)
-                            if (ok) {
+                        vm.saveSelfCard(n, name) { result ->
+                            done(result)
+                            if (result == SelfCardSave.SAVED) {
                                 haptic.performHapticFeedback(HapticFeedbackType.Confirm)
                                 editing = false
                             }
@@ -454,7 +457,7 @@ fun CardScreen(onBack: () -> Unit, onFullscreen: () -> Unit, onLogin: () -> Unit
 private fun SelfCardForm(
     initialNumber: String,
     initialName: String,
-    onSave: (String, String, (Boolean) -> Unit) -> Unit,
+    onSave: (String, String, (SelfCardSave) -> Unit) -> Unit,
     onCancel: (() -> Unit)?,
 ) {
     val number = rememberTextFieldState(initialNumber)
@@ -462,6 +465,8 @@ private fun SelfCardForm(
     // Номерът, отхвърлен при запазване: грешката се вижда, докато не бъде поправен.
     var invalidFor by rememberSaveable { mutableStateOf<String?>(null) }
     val invalid = invalidFor != null && invalidFor == number.text.toString()
+    // Записът не е станал (пълна памет, заето хранилище) — до следващото „Запази“.
+    var failed by rememberSaveable { mutableStateOf(false) }
     // Знаците на Code 39 (главни букви), до 32; името — до 80.
     val numberInput = remember { limitedInput(32, map = Char::uppercaseChar, keep = { it in SelfCardRepository.CODE39_CHARS }) }
     val nameInput = remember { limitedInput(80) }
@@ -482,10 +487,22 @@ private fun SelfCardForm(
             state = name, inputTransformation = nameInput,
             label = { Text(stringResource(R.string.card_name_label)) }, lineLimits = TextFieldLineLimits.SingleLine, modifier = Modifier.fillMaxWidth(),
         )
+        if (failed) {
+            Text(
+                stringResource(R.string.card_save_failed), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            )
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             if (onCancel != null) AppOutlinedButton(onClick = onCancel, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.action_cancel)) }
             AppButton(
-                onClick = { val n = number.text.toString(); onSave(n, name.text.toString()) { ok -> invalidFor = if (ok) null else n } },
+                onClick = {
+                    val n = number.text.toString()
+                    onSave(n, name.text.toString()) { result ->
+                        invalidFor = n.takeIf { result == SelfCardSave.INVALID }
+                        failed = result == SelfCardSave.FAILED
+                    }
+                },
                 enabled = number.text.isNotBlank(),
                 modifier = Modifier.weight(1f),
             ) {

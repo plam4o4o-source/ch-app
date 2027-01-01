@@ -12,6 +12,7 @@ import org.chyavorec.app.di.AppContainer
 import org.chyavorec.core.FixedClock
 import org.chyavorec.core.Outcome
 import org.chyavorec.core.Synced
+import org.chyavorec.data.repository.SelfCardSave
 import org.chyavorec.domain.model.AppMessage
 import org.chyavorec.domain.model.Inbox
 import org.junit.After
@@ -69,7 +70,7 @@ class MessageCenterTest {
         assertFalse(c.messages.isMember())
         assertEquals(listOf(forAll), ids(c.messages.refresh(force = true)))
         // Въведена читателска карта — проверката е на телефона, нищо не се праща към сайта.
-        assertTrue(c.selfCardRepository.save("A-0042", ""))
+        assertEquals(SelfCardSave.SAVED, c.selfCardRepository.save("A-0042", ""))
         assertTrue(c.messages.isMember())
         assertEquals(listOf(forMembers, forAll), ids(c.messages.refresh(force = false)))
         assertEquals(1, backend.count("/data/app-messages.json"))

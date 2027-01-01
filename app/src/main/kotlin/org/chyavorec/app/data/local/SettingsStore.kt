@@ -19,15 +19,20 @@ import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import org.chyavorec.app.ui.theme.ThemeMode
 import org.chyavorec.app.ui.theme.ThemeStyle
+import org.chyavorec.core.Diagnostics
 import org.chyavorec.domain.occasion.DayNoticePlan
 import org.chyavorec.domain.occasion.DayNoticePrefs
 import org.chyavorec.domain.occasion.NoticePeople
+import java.io.IOException
 import java.time.LocalDate
 
 /**
@@ -46,6 +51,18 @@ private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
  */
 private suspend fun DataStore<Preferences>.edit(change: suspend (MutablePreferences) -> Unit): Preferences =
     withContext(Dispatchers.Unconfined) { editInCallersContext(change) }
+
+/**
+ * Като [edit], но пълната памет или грешка на диска не стига до извикалия: остава старата стойност и ред в локалния
+ * дневник ([name] — кое хранилище). `false` — не е записано.
+ */
+internal suspend fun DataStore<Preferences>.save(name: String, change: suspend (MutablePreferences) -> Unit): Boolean = try {
+    edit(change)
+    true
+} catch (e: IOException) {
+    Diagnostics.record("$name.write", e)
+    false
+}
 
 /** За всеки DataStore с Preferences в приложението (настройките, състоянието на уиджета). */
 internal fun resetOnCorruption(name: String): ReplaceFileCorruptionHandler<Preferences> = ReplaceFileCorruptionHandler { e ->
@@ -142,7 +159,26 @@ private const val MAX_HIDDEN_NOTICES = 20
 /** Същият като [org.chyavorec.domain.model.Inbox.PERSONAL_PREFIX]. */
 private const val PERSONAL_ID_PREFIX = org.chyavorec.domain.model.Inbox.PERSONAL_PREFIX
 
-class SettingsStore(private val context: Context) : YavoraConsentStore {
+class SettingsStore(
+    context: Context,
+    /** Хранилището — едно за процеса; тестовете подават такова, което не може да пише. */
+    private val store: DataStore<Preferences> = context.dataStore,
+) : YavoraConsentStore {
+    /**
+     * Промяна, поискана от човека, не е записана (пълна памет) — коренът на приложението го казва. Старата стойност остава,
+     * затова и превключвателят се връща на мястото си.
+     */
+    val writeFailures: SharedFlow<Unit> get() = failures
+    private val failures = MutableSharedFlow<Unit>(extraBufferCapacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
+
+    /**
+     * Запис, от който не зависи нищо друго: при пълна памет или грешка на диска — ред в дневника и `false`, а не срив на
+     * екрана. [tell] = false — записът не е поискан от човека и не му се съобщава. Където „записано“ решава нещо (`claim…`,
+     * показаните известия, съгласието за ЯВОРА, чий е оставеният дневник), се вика [edit] и грешката стига до извикалия.
+     */
+    private suspend fun save(tell: Boolean = true, change: suspend (MutablePreferences) -> Unit): Boolean =
+        store.save("settings", change).also { saved -> if (!saved && tell) failures.tryEmit(Unit) }
+
     private object Keys {
         val onboarding = booleanPreferencesKey("onboarding_done")
         val theme = stringPreferencesKey("theme_mode")
@@ -202,6 +238,7 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
         val messagePollInterval = longPreferencesKey("message_poll_interval")
         val messagesSignature = stringPreferencesKey("messages_signature")
         val readerTraces = booleanPreferencesKey("reader_traces")
+        val tracesOwner = stringPreferencesKey("reader_traces_owner")
         val keptDiaryOwner = stringPreferencesKey("kept_diary_owner")
         val readerHttpCacheEvicted = booleanPreferencesKey("reader_http_cache_evicted")
         val catalogHttpCacheEvicted = booleanPreferencesKey("catalog_http_cache_evicted")
@@ -241,7 +278,7 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
         val hiddenNotices = stringPreferencesKey("hidden_notices")
     }
 
-    val settings: Flow<AppSettings> = context.dataStore.data.map { p ->
+    val settings: Flow<AppSettings> = store.data.map { p ->
         AppSettings(
             onboardingDone = p[Keys.onboarding] ?: false,
             themeMode = p[Keys.theme]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: ThemeMode.SYSTEM,
@@ -290,15 +327,15 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
         return if (known.first == raw) known.second else RemoteFlags.decode(raw).also { parsedRemote = raw to it }
     }
 
-    suspend fun setShareCrashes(on: Boolean) = context.dataStore.edit { it[Keys.shareCrashes] = on }
-    suspend fun setSharePerformance(on: Boolean) = context.dataStore.edit { it[Keys.sharePerformance] = on }
+    suspend fun setShareCrashes(on: Boolean) = save { it[Keys.shareCrashes] = on }
+    suspend fun setSharePerformance(on: Boolean) = save { it[Keys.sharePerformance] = on }
 
     /** Кога дистанционните настройки са изтеглени успешно и кога последно е опитано (0 — никога). */
-    suspend fun remoteTimes(): Pair<Long, Long> = context.dataStore.data.first().let { (it[Keys.remoteAt] ?: 0L) to (it[Keys.remoteTriedAt] ?: 0L) }
-    suspend fun setRemoteTried(at: Long) = context.dataStore.edit { it[Keys.remoteTriedAt] = at }
-    suspend fun setRemote(raw: String, at: Long) = context.dataStore.edit { it[Keys.remote] = raw; it[Keys.remoteAt] = at }
+    suspend fun remoteTimes(): Pair<Long, Long> = store.data.first().let { (it[Keys.remoteAt] ?: 0L) to (it[Keys.remoteTriedAt] ?: 0L) }
+    suspend fun setRemoteTried(at: Long) = store.edit { it[Keys.remoteTriedAt] = at }
+    suspend fun setRemote(raw: String, at: Long) = store.edit { it[Keys.remote] = raw; it[Keys.remoteAt] = at }
 
-    suspend fun hideNotice(key: String) = context.dataStore.edit {
+    suspend fun hideNotice(key: String) = save {
         val kept = it[Keys.hiddenNotices]?.split('\n').orEmpty().filter { k -> k != key }
         it[Keys.hiddenNotices] = (kept + key).takeLast(MAX_HIDDEN_NOTICES).joinToString("\n")
     }
@@ -307,123 +344,123 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
 
     override val yavoraConsent: Flow<YavoraConsent> = settings.map { it.yavora }.distinctUntilChanged()
     override suspend fun acceptYavoraTerms(terms: String, onlyBgGpt: Boolean) {
-        context.dataStore.edit { it[Keys.yavoraTerms] = terms; it[Keys.yavoraOnlyBgGpt] = onlyBgGpt }
+        store.edit { it[Keys.yavoraTerms] = terms; it[Keys.yavoraOnlyBgGpt] = onlyBgGpt }
     }
-    override suspend fun withdrawYavoraTerms() { context.dataStore.edit { it.remove(Keys.yavoraTerms); it.remove(Keys.yavoraOnlyBgGpt) } }
-    override suspend fun setYavoraAuto(on: Boolean) { context.dataStore.edit { it[Keys.yavoraAuto] = on } }
+    override suspend fun withdrawYavoraTerms() { store.edit { it.remove(Keys.yavoraTerms); it.remove(Keys.yavoraOnlyBgGpt) } }
+    override suspend fun setYavoraAuto(on: Boolean) { save { it[Keys.yavoraAuto] = on } }
 
-    suspend fun setOnboardingDone() = context.dataStore.edit { it[Keys.onboarding] = true }
-    suspend fun setTheme(mode: ThemeMode) = context.dataStore.edit { it[Keys.theme] = mode.name }
-    suspend fun setThemeStyle(style: ThemeStyle) = context.dataStore.edit { it[Keys.themeStyle] = style.encode() }
-    suspend fun setDynamicColor(on: Boolean) = context.dataStore.edit { it[Keys.dynamic] = on }
-    suspend fun setNotifyNews(on: Boolean) = context.dataStore.edit { it[Keys.notifyNews] = on }
-    suspend fun setNotifyEvents(on: Boolean) = context.dataStore.edit { it[Keys.notifyEvents] = on }
-    suspend fun setNotifyLoans(on: Boolean) = context.dataStore.edit { it[Keys.notifyLoans] = on }
-    suspend fun setNotifyLibrary(on: Boolean) = context.dataStore.edit { it[Keys.notifyLibrary] = on }
-    suspend fun setNotifyMemberDues(on: Boolean) = context.dataStore.edit { it[Keys.notifyMemberDues] = on }
+    suspend fun setOnboardingDone() = save { it[Keys.onboarding] = true }
+    suspend fun setTheme(mode: ThemeMode) = save { it[Keys.theme] = mode.name }
+    suspend fun setThemeStyle(style: ThemeStyle) = save { it[Keys.themeStyle] = style.encode() }
+    suspend fun setDynamicColor(on: Boolean) = save { it[Keys.dynamic] = on }
+    suspend fun setNotifyNews(on: Boolean) = save { it[Keys.notifyNews] = on }
+    suspend fun setNotifyEvents(on: Boolean) = save { it[Keys.notifyEvents] = on }
+    suspend fun setNotifyLoans(on: Boolean) = save { it[Keys.notifyLoans] = on }
+    suspend fun setNotifyLibrary(on: Boolean) = save { it[Keys.notifyLibrary] = on }
+    suspend fun setNotifyMemberDues(on: Boolean) = save { it[Keys.notifyMemberDues] = on }
 
-    suspend fun setNotifyReaderCard(on: Boolean) = context.dataStore.edit { it[Keys.notifyReaderCard] = on }
+    suspend fun setNotifyReaderCard(on: Boolean) = save { it[Keys.notifyReaderCard] = on }
 
     /** Последното показано напомняне, че читателската карта изтича. */
     suspend fun cardExpiryReminded(): org.chyavorec.domain.model.CardExpiryReminder.Sent? =
-        org.chyavorec.domain.model.CardExpiryReminder.Sent.decode(context.dataStore.data.first()[Keys.cardExpiryReminded])
+        org.chyavorec.domain.model.CardExpiryReminder.Sent.decode(store.data.first()[Keys.cardExpiryReminded])
 
     suspend fun setCardExpiryReminded(sent: org.chyavorec.domain.model.CardExpiryReminder.Sent) =
-        context.dataStore.edit { it[Keys.cardExpiryReminded] = sent.encode() }
+        store.edit { it[Keys.cardExpiryReminded] = sent.encode() }
 
     /** Колко напомняния за членския внос са показани за [year] (за друга година — 0). */
     suspend fun memberDuesReminded(year: Int): Int {
-        val raw = context.dataStore.data.first()[Keys.memberDuesReminded] ?: return 0
+        val raw = store.data.first()[Keys.memberDuesReminded] ?: return 0
         val (y, n) = raw.split(':').let { it.getOrNull(0)?.toIntOrNull() to it.getOrNull(1)?.toIntOrNull() }
         return if (y == year) (n ?: 0).coerceAtLeast(0) else 0
     }
 
-    suspend fun setMemberDuesReminded(year: Int, count: Int) = context.dataStore.edit { it[Keys.memberDuesReminded] = "$year:$count" }
-    suspend fun setLastNewsId(id: String) = context.dataStore.edit { it[Keys.lastNewsId] = id }
+    suspend fun setMemberDuesReminded(year: Int, count: Int) = store.edit { it[Keys.memberDuesReminded] = "$year:$count" }
+    suspend fun setLastNewsId(id: String) = store.edit { it[Keys.lastNewsId] = id }
 
     /** Видените новини (най-новите първи, [org.chyavorec.domain.model.NewArticles]); `null` — още няма такъв списък. */
     suspend fun seenNewsIds(): List<String>? =
-        context.dataStore.data.first()[Keys.seenNewsIds]?.split('\n')?.filter { it.isNotEmpty() }
-    suspend fun setSeenNewsIds(ids: List<String>) = context.dataStore.edit { it[Keys.seenNewsIds] = ids.joinToString("\n") }
-    suspend fun setLastBackgroundSync(millis: Long) = context.dataStore.edit { it[Keys.lastBackgroundSync] = millis }
+        store.data.first()[Keys.seenNewsIds]?.split('\n')?.filter { it.isNotEmpty() }
+    suspend fun setSeenNewsIds(ids: List<String>) = store.edit { it[Keys.seenNewsIds] = ids.joinToString("\n") }
+    suspend fun setLastBackgroundSync(millis: Long) = store.edit { it[Keys.lastBackgroundSync] = millis }
 
     /** Кога за последно е минала успешно стъпка [step] на фоновата синхронизация (0 = никога). */
-    suspend fun lastSyncStep(step: String): Long = context.dataStore.data.first()[longPreferencesKey("bg_step_$step")] ?: 0L
-    suspend fun setLastSyncStep(step: String, millis: Long) = context.dataStore.edit { it[longPreferencesKey("bg_step_$step")] = millis }
+    suspend fun lastSyncStep(step: String): Long = store.data.first()[longPreferencesKey("bg_step_$step")] ?: 0L
+    suspend fun setLastSyncStep(step: String, millis: Long) = store.edit { it[longPreferencesKey("bg_step_$step")] = millis }
 
-    suspend fun setAutoUpdate(on: Boolean) = context.dataStore.edit { it[Keys.autoUpdate] = on }
-    val lastUpdateCheck: Flow<Long> = context.dataStore.data.map { it[Keys.lastUpdateCheck] ?: 0L }
-    suspend fun setLastUpdateCheck(millis: Long) = context.dataStore.edit { it[Keys.lastUpdateCheck] = millis }
-    suspend fun notifiedUpdateCode(): Int = context.dataStore.data.first()[Keys.notifiedUpdate] ?: 0
-    suspend fun setNotifiedUpdateCode(code: Int) = context.dataStore.edit { it[Keys.notifiedUpdate] = code }
-    suspend fun snoozeUpdate(code: Int, untilMillis: Long) = context.dataStore.edit {
+    suspend fun setAutoUpdate(on: Boolean) = save { it[Keys.autoUpdate] = on }
+    val lastUpdateCheck: Flow<Long> = store.data.map { it[Keys.lastUpdateCheck] ?: 0L }
+    suspend fun setLastUpdateCheck(millis: Long) = save(tell = false) { it[Keys.lastUpdateCheck] = millis }
+    suspend fun notifiedUpdateCode(): Int = store.data.first()[Keys.notifiedUpdate] ?: 0
+    suspend fun setNotifiedUpdateCode(code: Int) = save(tell = false) { it[Keys.notifiedUpdate] = code }
+    suspend fun snoozeUpdate(code: Int, untilMillis: Long) = save(tell = false) {
         it[Keys.snoozedUpdate] = code
         it[Keys.snoozedUntil] = untilMillis
     }
     suspend fun updateSnoozed(code: Int, nowMillis: Long): Boolean {
-        val p = context.dataStore.data.first()
+        val p = store.data.first()
         return p[Keys.snoozedUpdate] == code && (p[Keys.snoozedUntil] ?: 0L) > nowMillis
     }
 
     /** „Какво ново“ на инсталиращата се версия (JSON, виж AppUpdater) — показва се веднъж след обновяването. */
-    suspend fun pendingWhatsNew(): String? = context.dataStore.data.first()[Keys.pendingWhatsNew]
-    suspend fun setPendingWhatsNew(value: String?) = context.dataStore.edit {
+    suspend fun pendingWhatsNew(): String? = store.data.first()[Keys.pendingWhatsNew]
+    suspend fun setPendingWhatsNew(value: String?) = save(tell = false) {
         if (value == null) it.remove(Keys.pendingWhatsNew) else it[Keys.pendingWhatsNew] = value
     }
 
-    suspend fun setIntroShown() = context.dataStore.edit { it[Keys.introShown] = true }
-    suspend fun setCoversOnline(on: Boolean) = context.dataStore.edit { it[Keys.coversOnline] = on }
-    suspend fun setCoversWifiOnly(on: Boolean) = context.dataStore.edit { it[Keys.coversWifiOnly] = on }
-    suspend fun setSeasonal(on: Boolean) = context.dataStore.edit { it[Keys.seasonal] = on }
+    suspend fun setIntroShown() = save(tell = false) { it[Keys.introShown] = true }
+    suspend fun setCoversOnline(on: Boolean) = save { it[Keys.coversOnline] = on }
+    suspend fun setCoversWifiOnly(on: Boolean) = save { it[Keys.coversWifiOnly] = on }
+    suspend fun setSeasonal(on: Boolean) = save { it[Keys.seasonal] = on }
     /** Скритият с „×“ празничен поздрав — `ГГГГ-ММ-ДД|id`; на следващия ден вече не важи. */
-    val dismissedOccasion: Flow<String?> = context.dataStore.data.map { it[Keys.dismissedOccasion] }
-    suspend fun setDismissedOccasion(key: String) = context.dataStore.edit { it[Keys.dismissedOccasion] = key }
+    val dismissedOccasion: Flow<String?> = store.data.map { it[Keys.dismissedOccasion] }
+    suspend fun setDismissedOccasion(key: String) = save { it[Keys.dismissedOccasion] = key }
     /** Разрешението за известия (Android 13+) е поискано веднъж след въведението — не се пита отново. */
-    suspend fun notificationPermissionAsked(): Boolean = context.dataStore.data.first()[Keys.notificationPermissionAsked] ?: false
-    suspend fun setNotificationPermissionAsked() = context.dataStore.edit { it[Keys.notificationPermissionAsked] = true }
+    suspend fun notificationPermissionAsked(): Boolean = store.data.first()[Keys.notificationPermissionAsked] ?: false
+    suspend fun setNotificationPermissionAsked() = save(tell = false) { it[Keys.notificationPermissionAsked] = true }
     /** „Добави в бързите настройки“ под картата — отговорено в системния диалог или скрито с „×“; не се предлага отново. */
-    val cardTilePromptDone: Flow<Boolean> = context.dataStore.data.map { it[Keys.cardTilePromptDone] ?: false }
-    suspend fun setCardTilePromptDone(done: Boolean = true) = context.dataStore.edit { it[Keys.cardTilePromptDone] = done }
+    val cardTilePromptDone: Flow<Boolean> = store.data.map { it[Keys.cardTilePromptDone] ?: false }
+    suspend fun setCardTilePromptDone(done: Boolean = true) = save { it[Keys.cardTilePromptDone] = done }
     /** Предложението „Добави в бързите настройки“ за плочката на членската карта — вече отговорено. */
-    val memberTilePromptDone: Flow<Boolean> = context.dataStore.data.map { it[Keys.memberTilePromptDone] ?: false }
-    suspend fun setMemberTilePromptDone(done: Boolean = true) = context.dataStore.edit { it[Keys.memberTilePromptDone] = done }
+    val memberTilePromptDone: Flow<Boolean> = store.data.map { it[Keys.memberTilePromptDone] ?: false }
+    suspend fun setMemberTilePromptDone(done: Boolean = true) = save { it[Keys.memberTilePromptDone] = done }
     /**
      * „Имаш и другата карта?“ в „Моето“ — поканите, скрити с „×“ ([OTHER_CARD_HINT_MEMBER],
      * [OTHER_CARD_HINT_READER]). Само на телефона; не се предлагат отново.
      */
-    val otherCardHintsDismissed: Flow<Set<String>> = context.dataStore.data.map { it[Keys.otherCardHintDismissed] ?: emptySet() }
-    suspend fun dismissOtherCardHint(kind: String) = context.dataStore.edit {
+    val otherCardHintsDismissed: Flow<Set<String>> = store.data.map { it[Keys.otherCardHintDismissed] ?: emptySet() }
+    suspend fun dismissOtherCardHint(kind: String) = save {
         it[Keys.otherCardHintDismissed] = (it[Keys.otherCardHintDismissed] ?: emptySet()) + kind
     }
-    suspend fun setCatalogShelf(on: Boolean) = context.dataStore.edit { it[Keys.catalogShelf] = on }
-    suspend fun setShakeSurprise(on: Boolean) = context.dataStore.edit { it[Keys.shakeSurprise] = on }
+    suspend fun setCatalogShelf(on: Boolean) = save { it[Keys.catalogShelf] = on }
+    suspend fun setShakeSurprise(on: Boolean) = save { it[Keys.shakeSurprise] = on }
     /** Подразбиращата се стойност — само ако още не е избрана (първото ползване). */
-    suspend fun initShakeSurprise(on: Boolean) = context.dataStore.edit { if (it[Keys.shakeSurprise] == null) it[Keys.shakeSurprise] = on }
-    suspend fun setReaderFontSize(size: ReaderFontSize) = context.dataStore.edit { it[Keys.readerFontSize] = size.name }
-    suspend fun setReaderNarrow(on: Boolean) = context.dataStore.edit { it[Keys.readerNarrow] = on }
-    suspend fun setTextScale(scale: TextScale) = context.dataStore.edit { it[Keys.textScale] = scale.name }
-    suspend fun setRequireUnlock(on: Boolean) = context.dataStore.edit { it[Keys.requireUnlock] = on }
-    suspend fun setNotifyMessages(on: Boolean) = context.dataStore.edit { it[Keys.notifyMessages] = on }
-    val readMessageIds: Flow<Set<String>> = context.dataStore.data.map { it[Keys.readMessages].orEmpty() }
+    suspend fun initShakeSurprise(on: Boolean) = save(tell = false) { if (it[Keys.shakeSurprise] == null) it[Keys.shakeSurprise] = on }
+    suspend fun setReaderFontSize(size: ReaderFontSize) = save { it[Keys.readerFontSize] = size.name }
+    suspend fun setReaderNarrow(on: Boolean) = save { it[Keys.readerNarrow] = on }
+    suspend fun setTextScale(scale: TextScale) = save { it[Keys.textScale] = scale.name }
+    suspend fun setRequireUnlock(on: Boolean) = save { it[Keys.requireUnlock] = on }
+    suspend fun setNotifyMessages(on: Boolean) = save { it[Keys.notifyMessages] = on }
+    val readMessageIds: Flow<Set<String>> = store.data.map { it[Keys.readMessages].orEmpty() }
     suspend fun readMessageIdsNow(): Set<String> = readMessageIds.first()
     /** Пазят се най-много [MAX_MESSAGE_IDS] идентификатора (старите отпадат). */
-    suspend fun addReadMessages(ids: Collection<String>) = context.dataStore.edit {
+    suspend fun addReadMessages(ids: Collection<String>) = save(tell = false) {
         it[Keys.readMessages] = (it[Keys.readMessages].orEmpty() + ids).toList().takeLast(MAX_MESSAGE_IDS).toSet()
     }
 
     /** „Тестово устройство“ („Диагностика“): получава и пробните известия от админ панела. */
-    val pushTestFlow: Flow<Boolean> = context.dataStore.data.map { it[Keys.pushTest] ?: false }
+    val pushTestFlow: Flow<Boolean> = store.data.map { it[Keys.pushTest] ?: false }
     suspend fun pushTest(): Boolean = pushTestFlow.first()
-    suspend fun setPushTest(on: Boolean) = context.dataStore.edit { it[Keys.pushTest] = on }
+    suspend fun setPushTest(on: Boolean) = save { it[Keys.pushTest] = on }
 
     /** Направеното във Firebase ([org.chyavorec.app.push.PushTopicSync]); `null` — никога или след нова регистрация. */
     suspend fun pushTopics(): PushState? {
-        val p = context.dataStore.data.first()
+        val p = store.data.first()
         val raw = p[Keys.pushTopics] ?: return null
         val ids = raw.removePrefix(PUSH_OFF).split(',').toSet()
         return PushState(PushTopic.entries.filter { it.id in ids }.toSet(), registered = !raw.startsWith(PUSH_OFF), at = p[Keys.pushTopicsAt] ?: 0L)
     }
-    suspend fun setPushTopics(state: PushState?, atMillis: Long) = context.dataStore.edit { p ->
+    suspend fun setPushTopics(state: PushState?, atMillis: Long) = store.edit { p ->
         if (state == null) {
             p.remove(Keys.pushTopics)
             p.remove(Keys.pushTopicsAt)
@@ -434,13 +471,13 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
     }
 
     /** Отпечатък на регистрацията във Firebase — да се познае сменената. */
-    suspend fun pushRegistration(): String? = context.dataStore.data.first()[Keys.pushRegistration]
-    suspend fun setPushRegistration(mark: String) = context.dataStore.edit { it[Keys.pushRegistration] = mark }
+    suspend fun pushRegistration(): String? = store.data.first()[Keys.pushRegistration]
+    suspend fun setPushRegistration(mark: String) = store.edit { it[Keys.pushRegistration] = mark }
 
     /** Отбелязва изпращането като показано. @return false — вече е било (повторен опит на сървъра или на FCM). */
     suspend fun claimPush(sendId: String): Boolean {
         var fresh = false
-        context.dataStore.edit { p ->
+        store.edit { p ->
             val seen = p[Keys.pushHandled]?.split('\n')?.filter { it.isNotEmpty() }.orEmpty()
             fresh = sendId !in seen
             if (fresh) p[Keys.pushHandled] = (seen + sendId).takeLast(MAX_PUSH_IDS).joinToString("\n")
@@ -448,38 +485,38 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
         return fresh
     }
 
-    suspend fun notifiedMessageIds(): Set<String> = context.dataStore.data.first()[Keys.notifiedMessages].orEmpty()
+    suspend fun notifiedMessageIds(): Set<String> = store.data.first()[Keys.notifiedMessages].orEmpty()
     /**
      * Добавя [ids] към известените (обединение, не замяна — съобщение, временно липсващо във файла,
      * не се известява повторно). Подадените се преместват най-отзад, за да не отпаднат първи при
      * ограничението [MAX_MESSAGE_IDS], докато още са във файла.
      */
-    suspend fun setNotifiedMessages(ids: Set<String>) = context.dataStore.edit {
+    suspend fun setNotifiedMessages(ids: Set<String>) = store.edit {
         it[Keys.notifiedMessages] = ((it[Keys.notifiedMessages].orEmpty() - ids) + ids).toList().takeLast(MAX_MESSAGE_IDS).toSet()
     }
-    suspend fun messagesInitialized(): Boolean = context.dataStore.data.first()[Keys.messagesInitialized] ?: false
-    suspend fun setMessagesInitialized() = context.dataStore.edit { it[Keys.messagesInitialized] = true }
+    suspend fun messagesInitialized(): Boolean = store.data.first()[Keys.messagesInitialized] ?: false
+    suspend fun setMessagesInitialized() = store.edit { it[Keys.messagesInitialized] = true }
 
     /** Личните съобщения (от библиотеката) вече са били проверени поне веднъж след входа. */
-    suspend fun personalMessagesInitialized(): Boolean = context.dataStore.data.first()[Keys.personalMessagesInitialized] ?: false
-    suspend fun setPersonalMessagesInitialized() = context.dataStore.edit { it[Keys.personalMessagesInitialized] = true }
+    suspend fun personalMessagesInitialized(): Boolean = store.data.first()[Keys.personalMessagesInitialized] ?: false
+    suspend fun setPersonalMessagesInitialized() = store.edit { it[Keys.personalMessagesInitialized] = true }
 
     /** Id-та (в InvLib) на лични съобщения, чието „прочетено“ още не е стигнало до сървъра. */
-    suspend fun pendingPersonalReads(): Set<String> = context.dataStore.data.first()[Keys.personalReadPending].orEmpty()
-    suspend fun addPendingPersonalReads(ids: Collection<String>) = context.dataStore.edit {
+    suspend fun pendingPersonalReads(): Set<String> = store.data.first()[Keys.personalReadPending].orEmpty()
+    suspend fun addPendingPersonalReads(ids: Collection<String>) = save(tell = false) {
         it[Keys.personalReadPending] = (it[Keys.personalReadPending].orEmpty() + ids).toList().takeLast(MAX_PENDING_READS).toSet()
     }
-    suspend fun removePendingPersonalReads(ids: Collection<String>) = context.dataStore.edit {
+    suspend fun removePendingPersonalReads(ids: Collection<String>) = save(tell = false) {
         it[Keys.personalReadPending] = it[Keys.personalReadPending].orEmpty() - ids.toSet()
     }
 
     /** Кои заемания вече са получили известие за даден статус (ключ „loanId:STATUS“). */
-    suspend fun notifiedLoans(): Set<String> = context.dataStore.data.first()[Keys.notifiedLoans].orEmpty()
-    suspend fun setNotifiedLoans(keys: Set<String>) = context.dataStore.edit { it[Keys.notifiedLoans] = keys }
+    suspend fun notifiedLoans(): Set<String> = store.data.first()[Keys.notifiedLoans].orEmpty()
+    suspend fun setNotifiedLoans(keys: Set<String>) = store.edit { it[Keys.notifiedLoans] = keys }
 
     /** Показани известия за заемания ([org.chyavorec.domain.model.LoanNotificationLog]). */
-    suspend fun loanNotificationLog(): Set<String> = context.dataStore.data.first()[Keys.loanNotificationLog].orEmpty()
-    suspend fun addLoanNotification(entry: String, today: java.time.LocalDate) = context.dataStore.edit {
+    suspend fun loanNotificationLog(): Set<String> = store.data.first()[Keys.loanNotificationLog].orEmpty()
+    suspend fun addLoanNotification(entry: String, today: java.time.LocalDate) = store.edit {
         it[Keys.loanNotificationLog] = org.chyavorec.domain.model.LoanNotificationLog.add(it[Keys.loanNotificationLog].orEmpty(), entry, today)
     }
 
@@ -487,9 +524,9 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
      * Чакащите удължавания и показаните отговори на библиотеката
      * ([org.chyavorec.domain.model.RenewOutcomes]); наблюдаваните `null` — още неизвестни.
      */
-    suspend fun renewWatch(): Set<String>? = context.dataStore.data.first()[Keys.renewWatch]
-    suspend fun renewNotified(): Set<String> = context.dataStore.data.first()[Keys.renewNotified].orEmpty()
-    suspend fun setRenewState(watch: Set<String>, notified: Set<String>) = context.dataStore.edit {
+    suspend fun renewWatch(): Set<String>? = store.data.first()[Keys.renewWatch]
+    suspend fun renewNotified(): Set<String> = store.data.first()[Keys.renewNotified].orEmpty()
+    suspend fun setRenewState(watch: Set<String>, notified: Set<String>) = store.edit {
         it[Keys.renewWatch] = watch
         it[Keys.renewNotified] = notified
     }
@@ -498,12 +535,12 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
      * Запомненият план на напомнянията за срок ([org.chyavorec.domain.model.LoanReminderSync]):
      * `null` — неизвестен, празен — нищо не е планирано.
      */
-    suspend fun loanReminderPlan(): Set<String>? = context.dataStore.data.first()[Keys.loanReminderPlan]
+    suspend fun loanReminderPlan(): Set<String>? = store.data.first()[Keys.loanReminderPlan]
 
     /** Версията (versionCode), която е поставила задачите от плана; `null` — от 1.2.28 и по-старите. */
-    suspend fun loanReminderPlanVersion(): Int? = context.dataStore.data.first()[Keys.loanReminderPlanVersion]
+    suspend fun loanReminderPlanVersion(): Int? = store.data.first()[Keys.loanReminderPlanVersion]
 
-    suspend fun setLoanReminderPlan(plan: Set<String>, versionCode: Int? = null) = context.dataStore.edit {
+    suspend fun setLoanReminderPlan(plan: Set<String>, versionCode: Int? = null) = store.edit {
         it[Keys.loanReminderPlan] = plan
         if (versionCode != null) it[Keys.loanReminderPlanVersion] = versionCode
     }
@@ -514,7 +551,7 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
      */
     suspend fun <R> updateReturnStamps(block: (org.chyavorec.domain.model.ReturnStamps.State) -> Pair<org.chyavorec.domain.model.ReturnStamps.State, R>): R {
         var out: Any? = null
-        context.dataStore.edit {
+        store.edit {
             val (next, result) = block(returnStampsOf(it))
             val known = next.known
             if (known != null) it[Keys.returnStampKnown] = known else it.remove(Keys.returnStampKnown)
@@ -527,7 +564,7 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
     }
 
     /** Текущото състояние на печатите — без запис. */
-    suspend fun returnStamps(): org.chyavorec.domain.model.ReturnStamps.State = returnStampsOf(context.dataStore.data.first())
+    suspend fun returnStamps(): org.chyavorec.domain.model.ReturnStamps.State = returnStampsOf(store.data.first())
 
     private fun returnStampsOf(p: Preferences) = org.chyavorec.domain.model.ReturnStamps.State(
         known = p[Keys.returnStampKnown],
@@ -536,19 +573,19 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
     )
 
     /** „версия:език“, за която периодичните задачи и каналите за известия вече са настроени. */
-    suspend fun backgroundSetup(): String? = context.dataStore.data.first()[Keys.backgroundSetup]
-    suspend fun setBackgroundSetup(stamp: String) = context.dataStore.edit { it[Keys.backgroundSetup] = stamp }
+    suspend fun backgroundSetup(): String? = store.data.first()[Keys.backgroundSetup]
+    suspend fun setBackgroundSetup(stamp: String) = store.edit { it[Keys.backgroundSetup] = stamp }
 
     /** Състоянието на фоновата проверка за съобщения ([org.chyavorec.domain.model.MessagePollPolicy]). */
     data class MessagePoll(val lastOpen: Long, val lastPoll: Long, val interval: Long, val signature: String?)
 
-    suspend fun messagePoll(): MessagePoll = context.dataStore.data.first().let(::messagePollOf)
+    suspend fun messagePoll(): MessagePoll = store.data.first().let(::messagePollOf)
 
     private fun messagePollOf(p: Preferences) =
         MessagePoll(p[Keys.lastAppOpen] ?: 0L, p[Keys.messagePollAt] ?: 0L, p[Keys.messagePollInterval] ?: 0L, p[Keys.messagesSignature])
 
     /** След успешна проверка: кога, следващият интервал и отпечатъкът на съобщенията. */
-    suspend fun setMessagePoll(at: Long, interval: Long, signature: String) = context.dataStore.edit {
+    suspend fun setMessagePoll(at: Long, interval: Long, signature: String) = store.edit {
         it[Keys.messagePollAt] = at
         it[Keys.messagePollInterval] = interval
         it[Keys.messagesSignature] = signature
@@ -558,7 +595,7 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
      * Като [setMessagePoll], но интервалът се смята в същата транзакция от ЗАПИСАНОТО в момента
      * ([interval] получава него) — отваряне на приложението по време на заявката не се презаписва.
      */
-    suspend fun recordMessagePoll(at: Long, signature: String, interval: (stored: MessagePoll) -> Long) = context.dataStore.edit {
+    suspend fun recordMessagePoll(at: Long, signature: String, interval: (stored: MessagePoll) -> Long) = store.edit {
         val next = interval(messagePollOf(it))
         it[Keys.messagePollAt] = at
         it[Keys.messagePollInterval] = next
@@ -566,7 +603,7 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
     }
 
     /** Без запомнено отваряне (напр. след обновяване) — 14-дневният срок започва оттук. */
-    suspend fun setLastAppOpenIfMissing(millis: Long) = context.dataStore.edit {
+    suspend fun setLastAppOpenIfMissing(millis: Long) = save(tell = false) {
         if (it[Keys.lastAppOpen] == null) it[Keys.lastAppOpen] = millis
     }
 
@@ -574,29 +611,29 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
      * Приложението е отворено: проверките за съобщения отново на най-краткия интервал.
      * Записва се най-много веднъж на [minGapMillis] (DataStore не пише непроменени данни).
      */
-    suspend fun markAppOpened(millis: Long, baseInterval: Long, minGapMillis: Long) = context.dataStore.edit {
+    suspend fun markAppOpened(millis: Long, baseInterval: Long, minGapMillis: Long) = save(tell = false) {
         val last = it[Keys.lastAppOpen] ?: 0L
         if (last > millis || millis - last >= minGapMillis) it[Keys.lastAppOpen] = millis
         if ((it[Keys.messagePollInterval] ?: baseInterval) != baseInterval) it[Keys.messagePollInterval] = baseInterval
     }
 
-    val recentSearches: Flow<List<String>> = context.dataStore.data.map { p ->
+    val recentSearches: Flow<List<String>> = store.data.map { p ->
         p[Keys.recentSearches]?.split('\u001F')?.filter { it.isNotBlank() }.orEmpty()
     }
 
     suspend fun addRecentSearch(query: String) {
         val q = query.trim().take(80)
         if (q.length < 2) return
-        context.dataStore.edit { p ->
+        save(tell = false) { p ->
             val list = p[Keys.recentSearches]?.split('\u001F')?.filter { it.isNotBlank() }.orEmpty()
             p[Keys.recentSearches] = (listOf(q) + list.filterNot { it.equals(q, ignoreCase = true) }).take(10).joinToString("\u001F")
         }
     }
 
-    suspend fun clearRecentSearches() = context.dataStore.edit { it.remove(Keys.recentSearches) }
+    suspend fun clearRecentSearches() = save { it.remove(Keys.recentSearches) }
 
     /** „Отмени“ след изчистването: изчистените търсения се връщат след добавените междувременно. */
-    suspend fun restoreRecentSearches(cleared: List<String>) = context.dataStore.edit { p ->
+    suspend fun restoreRecentSearches(cleared: List<String>) = save { p ->
         val now = p[Keys.recentSearches]?.split('\u001F')?.filter { it.isNotBlank() }.orEmpty()
         val merged = (now + cleared.filterNot { q -> now.any { it.equals(q, ignoreCase = true) } }).take(10)
         if (merged.isNotEmpty()) p[Keys.recentSearches] = merged.joinToString("\u001F")
@@ -607,16 +644,24 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
      * Пази се на диска: при „не ме помни“ и спрян процес следващият старт е без сесия, но
      * следите на предишния читател трябва да се изчистят.
      */
-    suspend fun readerTraces(): Boolean = context.dataStore.data.first()[Keys.readerTraces] ?: false
-    suspend fun setReaderTraces(on: Boolean) = context.dataStore.edit { it[Keys.readerTraces] = on }
+    suspend fun readerTraces(): Boolean = store.data.first()[Keys.readerTraces] ?: false
+
+    /** [owner] — отпечатъкът на влезлия ([KeptDiary.ownerKey]): при изход, който не е по негово желание, се знае чий е дневникът. */
+    suspend fun setReaderTraces(on: Boolean, owner: String? = null) = store.edit {
+        it[Keys.readerTraces] = on
+        if (!on) it.remove(Keys.tracesOwner) else if (owner != null) it[Keys.tracesOwner] = owner
+    }
+
+    /** Чии са следите на телефона ([setReaderTraces]); `null` — няма или са от версия, която не го е помнила. */
+    suspend fun tracesOwner(): String? = store.data.first()[Keys.tracesOwner]
 
     /**
-     * Читателският дневник е оставен на телефона при „Изход“ (изборът в потвърждението) — чий е:
+     * Читателският дневник е оставен на телефона (изборът в потвърждението на „Изход“ или изтекла сесия) — чий е:
      * отпечатък на читателя ([KeptDiary.ownerKey]), не самият номер. При следващ вход на друг
      * читател дневникът се трие; `null` — нищо не е оставено.
      */
-    suspend fun keptDiaryOwner(): String? = context.dataStore.data.first()[Keys.keptDiaryOwner]
-    suspend fun setKeptDiaryOwner(owner: String?) = context.dataStore.edit {
+    suspend fun keptDiaryOwner(): String? = store.data.first()[Keys.keptDiaryOwner]
+    suspend fun setKeptDiaryOwner(owner: String?) = store.edit {
         if (owner == null) it.remove(Keys.keptDiaryOwner) else it[Keys.keptDiaryOwner] = owner
     }
 
@@ -626,7 +671,7 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
      */
     suspend fun claimCardIssue(): Boolean {
         var first = false
-        context.dataStore.edit {
+        store.edit {
             first = it[Keys.cardIssueShown] == null
             it[Keys.cardIssueShown] = true
         }
@@ -634,7 +679,7 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
     }
 
     /** Тестовете: като на нов телефон — анимацията още не е показвана. */
-    internal suspend fun forgetCardIssue() { context.dataStore.edit { it.remove(Keys.cardIssueShown) } }
+    internal suspend fun forgetCardIssue() { store.edit { it.remove(Keys.cardIssueShown) } }
 
     /**
      * Надграждане от версия без анимацията: читателят вече е влизал ([signedIn] — сесия сега, или
@@ -642,26 +687,26 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
      * не му се показва и при следващ вход. Без следа — нищо (първият вход тепърва предстои).
      */
     suspend fun markCardIssueSeenIfReturning(signedIn: Boolean) {
-        context.dataStore.edit {
+        store.edit {
             if (it[Keys.cardIssueShown] != null) return@edit
             if (signedIn || it[Keys.passwordManagerUsed] == true || it[Keys.keptDiaryOwner] != null) it[Keys.cardIssueShown] = true
         }
     }
 
     /** Еднократно: старите отговори на моста са изтрити от HTTP кеша (преди него нямаше `no-store`). */
-    suspend fun readerHttpCacheEvicted(): Boolean = context.dataStore.data.first()[Keys.readerHttpCacheEvicted] ?: false
-    suspend fun setReaderHttpCacheEvicted() = context.dataStore.edit { it[Keys.readerHttpCacheEvicted] = true }
+    suspend fun readerHttpCacheEvicted(): Boolean = store.data.first()[Keys.readerHttpCacheEvicted] ?: false
+    suspend fun setReaderHttpCacheEvicted() = store.edit { it[Keys.readerHttpCacheEvicted] = true }
 
     /** Еднократно: копията на katalog.json от по-старите версии са изтрити от HTTP кеша. */
-    suspend fun catalogHttpCacheEvicted(): Boolean = context.dataStore.data.first()[Keys.catalogHttpCacheEvicted] ?: false
-    suspend fun setCatalogHttpCacheEvicted() { context.dataStore.edit { it[Keys.catalogHttpCacheEvicted] = true } }
+    suspend fun catalogHttpCacheEvicted(): Boolean = store.data.first()[Keys.catalogHttpCacheEvicted] ?: false
+    suspend fun setCatalogHttpCacheEvicted() { store.edit { it[Keys.catalogHttpCacheEvicted] = true } }
 
     /**
      * Вход от приложението е запазван в мениджъра на пароли (самите данни са в него, не тук) —
      * само тогава екранът за вход го пита при отваряне (иначе без системен прозорец всеки път).
      */
-    suspend fun passwordManagerUsed(): Boolean = context.dataStore.data.first()[Keys.passwordManagerUsed] ?: false
-    suspend fun setPasswordManagerUsed(on: Boolean) { context.dataStore.edit { it[Keys.passwordManagerUsed] = on } }
+    suspend fun passwordManagerUsed(): Boolean = store.data.first()[Keys.passwordManagerUsed] ?: false
+    suspend fun setPasswordManagerUsed(on: Boolean) { save(tell = false) { it[Keys.passwordManagerUsed] = on } }
 
     // --- Седмичен преглед „Тази седмица в Яворец“ и напомняне „Утре“ (виж WeeklyDigestStep) ---
 
@@ -670,7 +715,7 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
      * и брои „нови“ само СЛЕД нея, затова включването не залива с вече познатото. Изключването
      * забравя състоянието (следващото включване пак е „първо“).
      */
-    suspend fun setWeeklyDigest(on: Boolean, nowMillis: Long, slotMillis: Long) = context.dataStore.edit {
+    suspend fun setWeeklyDigest(on: Boolean, nowMillis: Long, slotMillis: Long) = save {
         it[Keys.weeklyDigest] = on
         if (on) {
             it[Keys.digestBaseline] = nowMillis
@@ -683,10 +728,10 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
         it.remove(Keys.digestShown)
     }
 
-    suspend fun setDigestSections(sections: Set<String>) = context.dataStore.edit { it[Keys.digestSections] = sections }
+    suspend fun setDigestSections(sections: Set<String>) = save { it[Keys.digestSections] = sections }
 
     /** Началната точка и последният обработен слот на прегледа ([org.chyavorec.domain.model.WeeklyDigest.State]). */
-    suspend fun digestState(): org.chyavorec.domain.model.WeeklyDigest.State = context.dataStore.data.first().let {
+    suspend fun digestState(): org.chyavorec.domain.model.WeeklyDigest.State = store.data.first().let {
         org.chyavorec.domain.model.WeeklyDigest.State(it[Keys.digestBaseline], it[Keys.digestLastSlot])
     }
 
@@ -695,7 +740,7 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
      * [shown] — ключовете на вече показаното (виж [digestShown]); без него — непроменени. [resetShown] —
      * начална точка без история (първо пускане): следващият преглед е „първи“.
      */
-    suspend fun markDigestSlot(slotMillis: Long, baselineMillis: Long? = null, shown: List<String>? = null, resetShown: Boolean = false) = context.dataStore.edit {
+    suspend fun markDigestSlot(slotMillis: Long, baselineMillis: Long? = null, shown: List<String>? = null, resetShown: Boolean = false) = store.edit {
         it[Keys.digestLastSlot] = slotMillis
         if (baselineMillis != null) it[Keys.digestBaseline] = baselineMillis
         if (resetShown) it.remove(Keys.digestShown)
@@ -707,41 +752,41 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
      * най-много [org.chyavorec.domain.model.WeeklyDigest.MAX_SHOWN]). `null` — още не е показван преглед
      * от това включване: първият преглед брои само СЛЕД началната точка (без наводняване).
      */
-    suspend fun digestShown(): List<String>? = context.dataStore.data.first()[Keys.digestShown]?.split('\n')?.filter { it.isNotEmpty() }
+    suspend fun digestShown(): List<String>? = store.data.first()[Keys.digestShown]?.split('\n')?.filter { it.isNotEmpty() }
 
-    suspend fun setTomorrowReminder(on: Boolean) = context.dataStore.edit { it[Keys.tomorrowReminder] = on }
-    suspend fun tomorrowReminded(): Set<String> = context.dataStore.data.first()[Keys.tomorrowReminded].orEmpty()
+    suspend fun setTomorrowReminder(on: Boolean) = save { it[Keys.tomorrowReminder] = on }
+    suspend fun tomorrowReminded(): Set<String> = store.data.first()[Keys.tomorrowReminded].orEmpty()
 
     /** Запомня напомнените събития („id|дата“); най-много [MAX_TOMORROW_KEYS] (старите отпадат). */
-    suspend fun addTomorrowReminded(keys: Collection<String>) = context.dataStore.edit {
+    suspend fun addTomorrowReminded(keys: Collection<String>) = store.edit {
         it[Keys.tomorrowReminded] = (it[Keys.tomorrowReminded].orEmpty() + keys).toList().takeLast(MAX_TOMORROW_KEYS).toSet()
     }
 
     // --- Празници и имени дни, 8:00 (виж DayNoticeWork) ---
 
-    suspend fun setNoticeHolidays(on: Boolean) = context.dataStore.edit { it[Keys.noticeHolidays] = on }
-    suspend fun setNoticeNameDays(on: Boolean) = context.dataStore.edit { it[Keys.noticeNameDays] = on }
-    suspend fun setNoticeOnlyMine(on: Boolean) = context.dataStore.edit { it[Keys.noticeOnlyMine] = on }
+    suspend fun setNoticeHolidays(on: Boolean) = save { it[Keys.noticeHolidays] = on }
+    suspend fun setNoticeNameDays(on: Boolean) = save { it[Keys.noticeNameDays] = on }
+    suspend fun setNoticeOnlyMine(on: Boolean) = save { it[Keys.noticeOnlyMine] = on }
 
     /** „Моите хора“; празен списък — ключът се маха. Изходът на читателя не го пипа ([clearPersonal]). */
-    suspend fun setNoticePeople(people: List<String>) = context.dataStore.edit {
+    suspend fun setNoticePeople(people: List<String>) = save {
         val clean = NoticePeople.sanitize(people)
         if (clean.isEmpty()) it.remove(Keys.noticePeople) else it[Keys.noticePeople] = clean.joinToString("\n")
     }
 
     /** За кой ден е поставена алармата; `null` — не е планирано (изключено, без разрешение, нова инсталация). */
-    suspend fun dayNoticePlanned(): LocalDate? = context.dataStore.data.first()[Keys.dayNoticePlanned]?.let(::parseDay)
-    suspend fun setDayNoticePlanned(date: LocalDate?) = context.dataStore.edit {
+    suspend fun dayNoticePlanned(): LocalDate? = store.data.first()[Keys.dayNoticePlanned]?.let(::parseDay)
+    suspend fun setDayNoticePlanned(date: LocalDate?) = store.edit {
         if (date == null) it.remove(Keys.dayNoticePlanned) else it[Keys.dayNoticePlanned] = date.toString()
     }
 
     /** Дните, за които известието вече е показано (последните [DayNoticePlan.MAX_SHOWN]). */
-    suspend fun dayNoticeShown(): Set<LocalDate> = shownDays(context.dataStore.data.first())
+    suspend fun dayNoticeShown(): Set<LocalDate> = shownDays(store.data.first())
 
     /** Отбелязва [date] като показан; `false` — вече е бил (в една транзакция — никога два пъти). */
     suspend fun claimDayNotice(date: LocalDate): Boolean {
         var first = false
-        context.dataStore.edit {
+        store.edit {
             val shown = shownDays(it)
             first = date !in shown
             if (first) it[Keys.dayNoticeShown] = DayNoticePlan.remember(shown, date).joinToString("\n")
@@ -750,7 +795,7 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
     }
 
     /** Тестовете: като на нов телефон — нищо не е планирано и показвано. */
-    internal suspend fun forgetDayNotices() { context.dataStore.edit { it.remove(Keys.dayNoticePlanned); it.remove(Keys.dayNoticeShown) } }
+    internal suspend fun forgetDayNotices() { store.edit { it.remove(Keys.dayNoticePlanned); it.remove(Keys.dayNoticeShown) } }
 
     private fun shownDays(p: Preferences): Set<LocalDate> = p[Keys.dayNoticeShown]?.split('\n')?.mapNotNull(::parseDay).orEmpty().toSet()
     private fun parseDay(s: String): LocalDate? = runCatching { LocalDate.parse(s) }.getOrNull()
@@ -759,7 +804,7 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
      * Изчистване на личните следи (история на търсенето, известия за заемания,
      * следите от личните съобщения: прочетени/известени „p:“ id-та и чакащите „прочетено“).
      */
-    suspend fun clearPersonal() = context.dataStore.edit {
+    suspend fun clearPersonal() = store.edit {
         it.remove(Keys.recentSearches)
         it.remove(Keys.notifiedLoans)
         it.remove(Keys.loanNotificationLog)

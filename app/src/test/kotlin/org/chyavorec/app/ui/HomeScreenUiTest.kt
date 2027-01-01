@@ -38,6 +38,7 @@ import org.chyavorec.app.data.local.AppSettings
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.ui.theme.ChitalishteTheme
 import org.chyavorec.core.FixedClock
+import org.chyavorec.data.repository.SelfCardSave
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -89,7 +90,7 @@ class HomeScreenUiTest {
             ApplicationProvider.getApplicationContext(), config,
             FixedClock(Instant.parse("2026-09-26T10:00:00Z")), XorTestCipher(), OkHttpClient(),
         )
-        if (card) runBlocking { assertTrue(container.selfCardRepository.save("R-0042", "")) }
+        if (card) runBlocking { assertEquals(SelfCardSave.SAVED, container.selfCardRepository.save("R-0042", "")) }
         compose.setContent {
             val d = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale = fontScale)) {

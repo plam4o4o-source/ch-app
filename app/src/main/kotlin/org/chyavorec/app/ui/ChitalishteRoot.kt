@@ -1,5 +1,6 @@
 package org.chyavorec.app.ui
 
+import android.widget.Toast
 import org.chyavorec.app.ui.components.HemState
 import org.chyavorec.app.ui.components.LocalTouchExploration
 import org.chyavorec.app.ui.components.observeTouchExploration
@@ -267,6 +268,11 @@ fun ChitalishteRoot(
         LocalRemoteLook provides look,
         LocalRequireUnlock provides settings.requireUnlock,
     ) {
+        // Промяна в настройките, която не се е записала (пълна памет) — казва се, вместо само да се върне.
+        val writeContext = LocalContext.current
+        LaunchedEffect(container) {
+            container.settings.writeFailures.collect { Toast.makeText(writeContext, R.string.settings_not_saved, Toast.LENGTH_LONG).show() }
+        }
         // Един приемник за режима за пестене на батерията — за всички шевици под корена.
         ProvidePowerSaveMode {
         // Конфетито за успех (заявка, удължаване…) — над всички екрани, от мястото на докосването.

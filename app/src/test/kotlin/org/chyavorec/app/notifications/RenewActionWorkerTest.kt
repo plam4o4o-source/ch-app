@@ -18,6 +18,8 @@ import androidx.work.workDataOf
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.SocketPolicy
 import org.chyavorec.app.R
 import org.chyavorec.app.TestBackend
 import org.chyavorec.app.TestBackend.Companion.API
@@ -121,6 +123,19 @@ class RenewActionWorkerTest {
         val n = shown()
         assertEquals(app.getString(R.string.notif_renew_failed), n.title())
         assertTrue(app.getString(R.string.renew_conflict_not_allowed) in n.text(), n.text())
+    }
+
+    /** Слаба връзка: сървърът е приел заявката, но отговорът се е загубил — повторният опит казва „изпратена“, не „неуспех“. */
+    @Test fun lostAnswerThenAlreadyPendingIsShownAsSent() = runBlocking<Unit> {
+        signIn()
+        backend.loans(loan())
+        app.container.libraryRepository.loans(force = true)
+        backend.routes[renewPath] = { MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST) }
+        assertIs<ListenableWorker.Result.Retry>(run(reader = "R1"))
+        backend.json(renewPath, """{"error":"pending"}""", code = 409)
+        assertIs<ListenableWorker.Result.Success>(run(attempt = 1, reader = "R1"))
+        assertEquals(app.getString(R.string.notif_renew_sent), shown().title())
+        assertTrue(app.container.libraryRepository.cachedLoans()!!.data.single().renewPending)
     }
 
     /** „Изпраща се…“ със заглавието, както го оставя приемникът. */

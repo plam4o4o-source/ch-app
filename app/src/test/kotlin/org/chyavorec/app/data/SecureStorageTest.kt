@@ -1,5 +1,7 @@
 package org.chyavorec.app.data
 
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.test.runTest
 import org.chyavorec.app.FailingWriteCipher
 import org.chyavorec.app.XorTestCipher
@@ -40,11 +42,56 @@ class SecureStorageTest {
         val dir = tmp.newFolder("c")
         val cache = FilePayloadCache(dir, object : org.chyavorec.app.data.security.BytesCipher {
             override fun encrypt(plain: ByteArray) = plain
-            override fun decrypt(data: ByteArray): ByteArray = throw IllegalStateException("bad key")
+            override fun decrypt(data: ByteArray): ByteArray = throw javax.crypto.AEADBadTagException("bad key")
         })
         cache.write("k", "v")
         assertNull(cache.read("k"))
         assertTrue(dir.listFiles()!!.isEmpty())
+    }
+
+    /** Keystore-ът не отговаря в момента: картата и заеманията не се изтриват — следващото четене ги връща. */
+    @Test fun temporaryReadErrorKeepsTheCachedData() = runTest {
+        val dir = tmp.newFolder("member")
+        var busy = true
+        val xor = XorTestCipher()
+        val cache = FilePayloadCache(dir, object : org.chyavorec.app.data.security.BytesCipher {
+            override fun encrypt(plain: ByteArray) = xor.encrypt(plain)
+            override fun decrypt(data: ByteArray): ByteArray =
+                if (busy) throw java.security.ProviderException("keystore busy") else xor.decrypt(data)
+        })
+        cache.write("members:card", "карта")
+        assertNull(cache.read("members:card"))
+        busy = false
+        assertEquals("карта", cache.read("members:card")?.text, "временна грешка е изтрила офлайн картата")
+    }
+
+    /** Два едновременни записа на един ключ: остава един от тях, цял — никога празно място или половин файл. */
+    @Test fun concurrentWritesOfOneKeyNeverLoseTheFile() = runTest {
+        val dir = tmp.newFolder("race")
+        val cache = FilePayloadCache(dir, XorTestCipher())
+        val values = List(4) { i -> "$i".repeat(20_000 + i * 7_000) }
+        repeat(60) { round ->
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                values.map { v -> async { runCatching { cache.write("k", v) } } }.awaitAll()
+            }
+            assertTrue(cache.read("k")?.text in values, "кръг $round: записът е загубен или смесен")
+        }
+        assertEquals(1, dir.list()!!.size, "остатъци: ${dir.list()!!.toList()}")
+    }
+
+    /** Пълен диск: старият запис остава цял, а недописаният временен файл не заема мястото. */
+    @Test fun failedCacheWriteKeepsTheOldValueAndLeavesNoTempFile() = runTest {
+        val dir = tmp.newFolder("full")
+        FilePayloadCache(dir, XorTestCipher()).write("k", "старо")
+        val name = dir.list()!!.single()
+        val child = File(File(dir, "$name.tmp").apply { mkdirs() }, "x").apply { writeText("x") }
+        val cache = FilePayloadCache(dir, XorTestCipher())
+        assertFailsWith<java.io.IOException> { cache.write("k", "ново") }
+        assertEquals("старо", cache.read("k")?.text)
+        child.delete(); File(dir, "$name.tmp").delete()
+        cache.write("k", "ново")
+        assertEquals("ново", cache.read("k")?.text)
+        assertEquals(listOf(name), dir.list()!!.toList())
     }
 
     @Test fun publicCacheRoundTripAndClear() = runTest {

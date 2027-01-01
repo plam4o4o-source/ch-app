@@ -1,5 +1,6 @@
 package org.chyavorec.data.repository
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -12,6 +13,7 @@ import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
 import org.chyavorec.core.AppClock
 import org.chyavorec.core.AppError
+import org.chyavorec.core.Diagnostics
 import org.chyavorec.core.Outcome
 import org.chyavorec.core.Synced
 import org.chyavorec.data.invlib.UnavailableInvLibServices
@@ -79,13 +81,23 @@ class LibraryRepository(
      * Заявка за удължаване. При успех (202) сървърът връща заемането с
      * `renewPending = true`; кешираният списък се обновява веднага (без нова заявка
      * за целия списък), за да не „изчезне“ чакащото състояние при следващо показване.
+     *
+     * „Вече е заявено“ (409 `pending`) също е успех: отговорът на предишната заявка се е загубил по
+     * пътя (слаба мрежа), а сървърът я е приел — повторението не бива да се покаже като отказ.
      */
     suspend fun renew(loanId: String): Outcome<Loan> {
-        val r = auth.withSession { service.renew(it, loanId) }
+        val r = alreadyRequested(loanId, auth.withSession { service.renew(it, loanId) })
         if (r is Outcome.Success) _renewals.tryEmit(r.value)
         if (r is Outcome.Success) data.updateCachedLoans { list -> list.map { if (it.loanId == loanId) r.value else it } }
         if (r is Outcome.Failure) noteUnexpected("loans.renew", r.error)
         return r
+    }
+
+    /** Отказът `pending` → заемането от кеша, отбелязано като чакащо; всичко друго — както е. */
+    private suspend fun alreadyRequested(loanId: String, r: Outcome<Loan>): Outcome<Loan> {
+        if ((r as? Outcome.Failure)?.error != AppError.Conflict(AppError.Conflict.PENDING)) return r
+        val loan = data.cachedLoans()?.data?.firstOrNull { it.loanId == loanId } ?: return r
+        return Outcome.Success(loan.copy(renewPending = true))
     }
 
     /** Изпратените от телефона заявки (инв. № → кога) — в кеша на читателя, изтриват се при изход. */
@@ -191,6 +203,9 @@ class MembershipRepository(
     suspend fun cached(): Synced<Membership>? = data.cachedMembership()
 }
 
+/** Как е завършило записването на ръчно въведената карта ([SelfCardRepository.save]). */
+enum class SelfCardSave { SAVED, INVALID, FAILED }
+
 /** Ръчно въведената карта — независима от онлайн API. */
 class SelfCardRepository(private val store: SelfCardStore) {
     private val _card = MutableStateFlow<SelfDeclaredCard?>(null)
@@ -204,13 +219,21 @@ class SelfCardRepository(private val store: SelfCardStore) {
         return n.length in 1..32 && n.all { it in CODE39_CHARS }
     }
 
-    suspend fun save(number: String, name: String): Boolean {
+    /** [SelfCardSave.FAILED] — номерът е верен, но картата не се е записала (пълен диск, Keystore не отговаря). */
+    suspend fun save(number: String, name: String): SelfCardSave {
         val n = number.trim().uppercase()
-        if (!validate(n)) return false
+        if (!validate(n)) return SelfCardSave.INVALID
         val card = SelfDeclaredCard(n, name.trim().take(80))
-        store.save(card)
+        try {
+            store.save(card)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Diagnostics.record("card-store", e)
+            return SelfCardSave.FAILED
+        }
         _card.value = card
-        return true
+        return SelfCardSave.SAVED
     }
 
     suspend fun clear() { store.clear(); _card.value = null }

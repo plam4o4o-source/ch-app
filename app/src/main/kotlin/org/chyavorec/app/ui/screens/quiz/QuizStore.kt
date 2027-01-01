@@ -3,7 +3,6 @@ package org.chyavorec.app.ui.screens.quiz
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
@@ -12,6 +11,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import org.chyavorec.app.data.local.resetOnCorruption
+import org.chyavorec.app.data.local.save
 import org.chyavorec.domain.quiz.Quiz
 import org.chyavorec.domain.quiz.QuizStreak
 
@@ -38,11 +38,11 @@ class QuizStore(private val context: Context) : QuizPersistence {
         context.quizDataStore.data.first()[todayKey]?.let { runCatching { json.decodeFromString(QuizProgress.serializer(), it) }.getOrNull() }
 
     override suspend fun saveProgress(p: QuizProgress) {
-        context.quizDataStore.edit { it[todayKey] = json.encodeToString(QuizProgress.serializer(), p.copy(answers = p.answers.take(MAX_QUESTIONS))) }
+        context.quizDataStore.save("quiz") { it[todayKey] = json.encodeToString(QuizProgress.serializer(), p.copy(answers = p.answers.take(MAX_QUESTIONS))) }
     }
 
     override suspend fun saveStreak(s: QuizStreak) {
-        context.quizDataStore.edit { it[streakKey] = json.encodeToString(QuizStreak.serializer(), s) }
+        context.quizDataStore.save("quiz") { it[streakKey] = json.encodeToString(QuizStreak.serializer(), s) }
     }
 
     private fun decodeStreak(raw: String?): QuizStreak =

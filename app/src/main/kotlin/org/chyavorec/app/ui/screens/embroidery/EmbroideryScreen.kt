@@ -124,12 +124,14 @@ import org.chyavorec.app.ui.share.rememberShareImageState
 import org.chyavorec.app.ui.theme.Brand
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.util.Formatters
+import org.chyavorec.core.Diagnostics
 import org.chyavorec.data.embroidery.EmbroideryStore
 import org.chyavorec.domain.embroidery.StitchColor
 import org.chyavorec.domain.embroidery.StitchGeometry
 import org.chyavorec.domain.embroidery.StitchPattern
 import org.chyavorec.domain.embroidery.Symmetry
 import java.io.File
+import java.io.IOException
 
 /** Платното и запазените шевици; черновата се пише след всяка завършена промяна (последователно). */
 class EmbroideryViewModel(private val store: EmbroideryStore) : ViewModel() {
@@ -149,17 +151,27 @@ class EmbroideryViewModel(private val store: EmbroideryStore) : ViewModel() {
         }
     }
 
-    enum class SaveResult { SAVED, EMPTY, FULL }
+    enum class SaveResult { SAVED, EMPTY, FULL, FAILED }
 
     suspend fun save(): SaveResult {
         val pattern = editor.board.snapshot()
         if (pattern.isEmpty) return SaveResult.EMPTY
-        val added = withContext(Dispatchers.IO) { store.add(pattern, System.currentTimeMillis())?.also { saved = store.list() } }
-        return if (added == null) SaveResult.FULL else SaveResult.SAVED
+        return try {
+            val added = withContext(Dispatchers.IO) { store.add(pattern, System.currentTimeMillis())?.also { saved = store.list() } }
+            if (added == null) SaveResult.FULL else SaveResult.SAVED
+        } catch (e: IOException) {
+            Diagnostics.record("embroidery.save", e)
+            SaveResult.FAILED
+        }
     }
 
-    suspend fun delete(id: String) {
+    /** `false` — изтриването не се е записало, шевицата остава. */
+    suspend fun delete(id: String): Boolean = try {
         withContext(Dispatchers.IO) { store.delete(id); saved = store.list() }
+        true
+    } catch (e: IOException) {
+        Diagnostics.record("embroidery.delete", e)
+        false
     }
 }
 
@@ -181,7 +193,9 @@ fun EmbroideryScreen(onBack: () -> Unit) {
     val emptyMsg = stringResource(R.string.embroidery_save_empty)
     val fullMsg = stringResource(R.string.embroidery_save_full, EmbroideryStore.MAX_SAVED)
     val shareEmpty = stringResource(R.string.embroidery_share_empty)
+    val failedMsg = stringResource(R.string.embroidery_save_failed)
     val deletedMsg = stringResource(R.string.embroidery_deleted)
+    val deleteFailedMsg = stringResource(R.string.embroidery_delete_failed)
     val subject = stringResource(R.string.embroidery_card_label)
     EmbroideryScaffold(
         editor = vm.editor,
@@ -195,6 +209,7 @@ fun EmbroideryScreen(onBack: () -> Unit) {
                         EmbroideryViewModel.SaveResult.SAVED -> savedMsg.also { completed++ }
                         EmbroideryViewModel.SaveResult.EMPTY -> emptyMsg
                         EmbroideryViewModel.SaveResult.FULL -> fullMsg
+                        EmbroideryViewModel.SaveResult.FAILED -> failedMsg
                     },
                 )
             }
@@ -214,7 +229,7 @@ fun EmbroideryScreen(onBack: () -> Unit) {
             vm.saved,
             onDismiss = { mine = false },
             onOpen = { vm.editor.load(it.pattern); mine = false },
-            onDelete = { scope.launch { vm.delete(it.id); snackbar.showSnackbar(deletedMsg) } },
+            onDelete = { scope.launch { snackbar.showSnackbar(if (vm.delete(it.id)) deletedMsg else deleteFailedMsg) } },
         )
     }
 }
