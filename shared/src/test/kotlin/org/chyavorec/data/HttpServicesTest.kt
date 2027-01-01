@@ -103,6 +103,31 @@ class HttpServicesTest {
         assertIs<CatalogFetch.Changed>((first as Outcome.Success).value)
     }
 
+    /** Отхвърленото по-старо копие не се тегли при всяко опресняване: пита се с неговия ETag и отговорът е без тяло. */
+    @Test fun rejectedOlderCopyIsNotDownloadedAgain() = runTest {
+        val svc = GitHubCatalogService(http, listOf(url("/k/raw"), url("/k/cdn")))
+        val known = CatalogValidators(hash = "cached", etag = "\"fresh\"", etagUrl = url("/k/raw"), generatedOn = "2026-10-01")
+        val sample = TestUtil.resource("katalog-sample.json")
+        server.enqueue(MockResponse().setResponseCode(429))
+        server.enqueue(MockResponse().setHeader("ETag", "\"old\"").setBody(sample))
+        server.enqueue(MockResponse().setResponseCode(429))
+        server.enqueue(MockResponse().setResponseCode(304).setHeader("ETag", "\"old\""))
+        repeat(2) { assertIs<AppError.RateLimited>((svc.fetchCatalogConditional(known) as Outcome.Failure).error, "опит $it") }
+        assertEquals(listOf("\"fresh\"", null, "\"fresh\"", "\"old\""), List(4) { server.takeRequest().getHeader("If-None-Match") })
+
+        // Резервният адрес вече има новия каталог — приема се.
+        server.enqueue(MockResponse().setResponseCode(429))
+        server.enqueue(MockResponse().setHeader("ETag", "\"new\"").setBody(sample.replace("2026-09-19", "2026-10-02")))
+        assertIs<CatalogFetch.Changed>((svc.fetchCatalogConditional(known) as Outcome.Success).value)
+        repeat(2) { server.takeRequest() }
+
+        // Изчистен кеш: и по-старото е по-добре от нищо — иска се цялото, не „само ако е друго“.
+        server.enqueue(MockResponse().setResponseCode(429))
+        server.enqueue(MockResponse().setHeader("ETag", "\"old\"").setBody(sample))
+        assertIs<CatalogFetch.Changed>((svc.fetchCatalogConditional(null) as Outcome.Success).value)
+        assertEquals(listOf(null, null), List(2) { server.takeRequest().getHeader("If-None-Match") })
+    }
+
     @Test fun catalogLegacyNotOlderThanCacheIsAccepted() = runTest {
         repeat(2) {
             server.enqueue(MockResponse().setResponseCode(404))

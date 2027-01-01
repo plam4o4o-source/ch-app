@@ -13,6 +13,7 @@ import org.chyavorec.domain.service.CatalogFetch
 import org.chyavorec.domain.service.CatalogService
 import org.chyavorec.domain.service.CatalogValidators
 import java.time.LocalDate
+import java.util.concurrent.ConcurrentHashMap
 
 /** SHA-256 (hex) на суровия текст на каталога (UTF-8) — за откриване на непроменено съдържание. */
 internal fun katalogHash(text: String): String = katalogHash(text.toByteArray(Charsets.UTF_8))
@@ -64,6 +65,15 @@ class GitHubCatalogService(
         }
     }
 
+    /** Отхвърленото по-старо копие на адрес: етикетът и датата му. */
+    private class OlderCopy(val etag: String, val generatedOn: String)
+
+    /**
+     * Докато запазеният каталог е по-нов, за същото копие се пита само с етикета му — иначе няколкото мегабайта се теглят
+     * при всяка проверка, само за да бъдат отхвърлени.
+     */
+    private val olderCopies = ConcurrentHashMap<String, OlderCopy>()
+
     /** Копията от по-старите версии (в HTTP кеша на OkHttp) — проверено/изтрито в този процес. */
     @Volatile private var httpCacheEvicted = false
 
@@ -95,12 +105,11 @@ class GitHubCatalogService(
                 runCatching { legacyCacheEvicted.set() }
             }
         }
-        val (primary, allNotFound) = fetchFrom(urls, known)
-        if (primary !is Outcome.Failure || !allNotFound || legacyUrls.isEmpty()) return primary
-        val legacy = fetchFrom(legacyUrls, known).first
-        val changed = (legacy as? Outcome.Success)?.value as? CatalogFetch.Changed ?: return legacy
+        val primary = fetchFrom(urls, known)
+        if (!primary.allNotFound || legacyUrls.isEmpty()) return primary.outcome
+        val legacy = fetchFrom(legacyUrls, known, trustFirst = false)
         // По-старо копие от `main` не заменя по-новото кеширано — остава кешът (с грешката на основния адрес).
-        return if (isOlder(changed.snapshot.generatedOn, known?.generatedOn)) primary else legacy
+        return if (legacy.olderOnly) primary.outcome else legacy.outcome
     }
 
     /** [candidate] е по-стара дата от [cached] (или неразчетима при известна [cached]). */
@@ -112,22 +121,31 @@ class GitHubCatalogService(
 
     private fun isoDate(text: String): LocalDate? = runCatching { LocalDate.parse(text.trim().take(10)) }.getOrNull()
 
-    /** Резултатът и дали ВСИЧКИ адреси са отговорили 404 (клонът/файлът липсва навсякъде). */
-    private suspend fun fetchFrom(list: List<String>, known: CatalogValidators?): Pair<Outcome<CatalogFetch>, Boolean> {
+    /** [allNotFound] — ВСИЧКИ адреси са отговорили 404 (клонът/файлът липсва навсякъде); [olderOnly] — намерено е само копие, по-старо от запазеното. */
+    private class Fetched(val outcome: Outcome<CatalogFetch>, val allNotFound: Boolean = false, val olderOnly: Boolean = false)
+
+    /** [trustFirst] — от първия адрес се приема и по-стар каталог (нарочно върнат); от останалите — не. */
+    private suspend fun fetchFrom(list: List<String>, known: CatalogValidators?, trustFirst: Boolean = true): Fetched {
         var notFound = 0
+        var older = false
         var lastError: AppError = AppError.Network
         for ((i, url) in list.withIndex()) {
+            val rejected = olderCopies[url]?.takeIf { isOlder(it.generatedOn, known?.generatedOn) }
             val headers = buildMap {
                 // no-store: без копие в HTTP кеша (файлът вече е на диска); заявката отива до сървъра.
                 put("Cache-Control", "no-store")
-                val etag = known?.etag
-                if (known?.hash != null && etag != null && known.etagUrl == url) put("If-None-Match", etag)
+                val etag = rejected?.etag ?: known?.etag?.takeIf { known.hash != null && known.etagUrl == url }
+                if (etag != null) put("If-None-Match", etag)
             }
             when (val result = http.get(url, headers, skipBodyIfNotModified = true)) {
                 is Outcome.Success -> {
                     val body = result.value
                     if (body.notModified) {
-                        if (known?.hash != null) return Outcome.Success(CatalogFetch.Unchanged(body.etag ?: known.etag, url)) to false
+                        if (rejected != null) { // там още е същото по-старо копие
+                            older = true
+                            continue
+                        }
+                        if (known?.hash != null) return Fetched(Outcome.Success(CatalogFetch.Unchanged(body.etag ?: known.etag, url)))
                         lastError = AppError.Parse("katalog.json")
                         continue
                     }
@@ -140,10 +158,14 @@ class GitHubCatalogService(
                     }
                     val fetched = parsed.getOrNull()
                     if (fetched != null) {
-                        // Резервният адрес (CDN) може да държи старо копие: по-старото не заменя кеша. Остава грешката
-                        // на първия; от него самия се приема и по-стар каталог (нарочно върнат).
-                        if (i > 0 && fetched is CatalogFetch.Changed && isOlder(fetched.snapshot.generatedOn, known?.generatedOn)) continue
-                        return Outcome.Success(fetched) to false
+                        // Резервният адрес (CDN) може да държи старо копие: по-старото не заменя кеша. Остава грешката на първия.
+                        if ((i > 0 || !trustFirst) && fetched is CatalogFetch.Changed && isOlder(fetched.snapshot.generatedOn, known?.generatedOn)) {
+                            older = true
+                            body.etag?.let { olderCopies[url] = OlderCopy(it, fetched.snapshot.generatedOn) }
+                            continue
+                        }
+                        olderCopies.remove(url)
+                        return Fetched(Outcome.Success(fetched))
                     }
                     // Повреден/сменен katalog.json — причината остава в локалния дневник.
                     parsed.onFailure { Diagnostics.record("catalog.download", it) }
@@ -155,6 +177,6 @@ class GitHubCatalogService(
                 }
             }
         }
-        return Outcome.Failure(lastError) to (list.isNotEmpty() && notFound == list.size)
+        return Fetched(Outcome.Failure(lastError), allNotFound = list.isNotEmpty() && notFound == list.size, olderOnly = older)
     }
 }
