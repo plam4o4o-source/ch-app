@@ -4,6 +4,8 @@ import android.app.Application
 import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import java.time.LocalDate
+import java.util.concurrent.CopyOnWriteArrayList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
@@ -54,9 +56,12 @@ class HomeViewModelTest {
     /** Пътищата, които сайтът няма (напр. без календар). */
     @Volatile private var missing: Set<String> = emptySet()
 
+    /** Поисканите адреси (без частта след „?“). */
+    private val asked = CopyOnWriteArrayList<String>()
+
     @Before fun start() {
         server.dispatcher = object : Dispatcher() {
-            override fun dispatch(request: RecordedRequest): MockResponse = when (val path = request.path?.substringBefore('?')) {
+            override fun dispatch(request: RecordedRequest): MockResponse = when (val path = request.path?.substringBefore('?')?.also { asked += it }) {
                 in missing -> MockResponse().setResponseCode(404)
                 "/data/news.json", "/katalog.json" -> {
                     slow?.await(15, TimeUnit.SECONDS)
@@ -217,6 +222,59 @@ class HomeViewModelTest {
         spinUntil { !vm.state.value.galleryPending }
         assertFalse(vm.state.value.galleryPending)
         assertNull(vm.state.value.gallery)
+    }
+
+    /** Всичко е заредено и нищо не се опреснява. */
+    private fun HomeViewModel.awaitQuiet() = spinUntil {
+        state.value.let { it.news.data != null && !it.news.refreshing && !it.eventsPending && it.newBooks.isNotEmpty() && it.feast != null && !it.galleryPending }
+    }
+
+    /** Процесът е останал жив през нощта (и през Нова година): „Начало“ е за днес, а не за деня на отварянето. */
+    @Test fun aNewDayDropsThePastAndCountsTheYear() {
+        val c = container()
+        val clock = c.clock as FixedClock
+        val vm = viewModel(c, coalesceMs = 100)
+        vm.awaitQuiet()
+        val before = vm.state.value
+        val first = before.upcoming.first { it.date != null }
+        assertEquals(104, before.yearsSinceFounding)
+        // Денят след първата проява; отговор от сайта няма — стига и това, което телефонът вече знае.
+        missing = setOf("/javora/index.json", "/data/news.json", "/rss.xml", "/katalog.json")
+        val next = LocalDate.parse(first.endDate ?: first.date).plusDays(1)
+        clock.advanceSeconds(Duration.between(clock.now(), next.atTime(9, 0).atZone(clock.zone()).toInstant()).seconds)
+        vm.onDay(clock.today())
+        spinUntil { vm.state.value.upcoming.none { it.id == first.id } }
+        assertTrue(vm.state.value.upcoming.none { it.id == first.id }, "„${first.title}“ е минала, а стои в предстоящите")
+        // След Нова година.
+        clock.advanceSeconds(Duration.between(clock.now(), LocalDate.of(2027, 1, 1).atTime(9, 0).atZone(clock.zone()).toInstant()).seconds)
+        vm.onDay(clock.today())
+        assertEquals(105, vm.state.value.yearsSinceFounding)
+    }
+
+    /** Връщане след час (например от известие за новина): новините се проверяват сами, без индикатора за дърпане. */
+    @Test fun returningAfterAnHourRefreshesQuietly() {
+        val c = container()
+        val clock = c.clock as FixedClock
+        val vm = viewModel(c, coalesceMs = 100)
+        vm.awaitQuiet()
+        fun news() = asked.count { it == "/data/news.json" }
+        val before = news()
+        clock.advanceSeconds(20 * 60)
+        vm.onReturn()
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(200))
+        assertEquals(before, news(), "кратко отсъствие — без заявки")
+        val states = Collections.synchronizedList(ArrayList<HomeUiState>())
+        val scope = CoroutineScope(Dispatchers.Unconfined)
+        vm.state.onEach { states += it }.launchIn(scope)
+        clock.advanceSeconds(41 * 60)
+        vm.onReturn()
+        spinUntil { news() > before }
+        vm.awaitQuiet()
+        scope.cancel()
+        assertEquals(before + 1, news())
+        assertTrue(states.none { it.news.refreshing }, "индикаторът за дърпане не се показва")
+        vm.onReturn()
+        assertEquals(before + 1, news(), "веднага след това — не пак")
     }
 
     private fun assertLoaded(s: HomeUiState, label: String) {

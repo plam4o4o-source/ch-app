@@ -4,6 +4,8 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.em
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.BookmarkIcon
 import org.chyavorec.app.ui.components.ContentHeading
@@ -159,6 +161,7 @@ import org.chyavorec.app.ui.share.ShareImageHost
 fun NewsListScreen(navigate: (String) -> Unit, segmentState: SavedStateHandle? = null) {
     val vm = appViewModel { NewsListViewModel(it.newsRepository, it.database.favorites(), it.clock) }
     val ui by vm.ui.collectAsStateWithLifecycle()
+    LifecycleEventEffect(Lifecycle.Event.ON_START) { vm.onReturn() }
     val scroll = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
     val listState = rememberLazyListState()
     // Мрежата с карти на таблет (виж NewsGrid) — със същите записи; мястото се пренася (KeepNewsPlace).

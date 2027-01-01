@@ -2,6 +2,8 @@ package org.chyavorec.app.ui.screens.news
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import java.time.Duration
+import java.time.Instant
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
@@ -102,6 +104,7 @@ class NewsListViewModel(
 
     private companion object {
         const val QUERY_DEBOUNCE_MS = 150L
+        val STALE_AFTER: Duration = Duration.ofHours(1)
     }
 
     init {
@@ -112,9 +115,23 @@ class NewsListViewModel(
     }
 
     fun refresh(force: Boolean = true) = viewModelScope.launch {
+        refreshedAt = clock.now()
         load.update { it.startRefresh() }
         val r = repo.latest(force)
         load.update { it.with(r) }
+    }
+
+    /** Кога е започнало последното зареждане (за [onReturn]). */
+    private var refreshedAt: Instant = clock.now()
+
+    /** Връщане в списъка след час и повече (процесът е останал жив): тихо, със срока на хранилището — без индикатора за дърпане. */
+    fun onReturn() {
+        if (Duration.between(refreshedAt, clock.now()) < STALE_AFTER) return
+        refreshedAt = clock.now()
+        viewModelScope.launch {
+            val r = repo.latest(false)
+            load.update { it.with(r) }
+        }
     }
 
     override val reconnectState: ScreenState<*> get() = load.value

@@ -26,6 +26,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -62,15 +65,19 @@ internal fun homeNotices(s: AppSettings, config: AppConfig, now: Instant): List<
 @Composable
 internal fun rememberRemoteNotices(): List<HomeNotice> {
     val c = LocalAppContainer.current
-    val notices by produceState(emptyList<HomeNotice>(), c) {
-        c.settings.settings.map { it.remote to it.hiddenNotices }.distinctUntilChanged().collectLatest {
-            val s = c.settings.current()
-            while (true) {
-                val now = c.clock.now()
-                value = homeNotices(s, c.config, now)
-                // Съобщение със срок изчезва само, и при отворен екран.
-                val end = value.mapNotNull { it.notice?.until }.minOrNull() ?: break
-                delay((end.toEpochMilli() - now.toEpochMilli()).coerceAtLeast(0) + 1_000)
+    val owner = LocalLifecycleOwner.current
+    val notices by produceState(emptyList<HomeNotice>(), c, owner) {
+        // При всяко връщане на преден план — наново спрямо часа: докато телефонът спи, delay не тече.
+        owner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            c.settings.settings.map { it.remote to it.hiddenNotices }.distinctUntilChanged().collectLatest {
+                val s = c.settings.current()
+                while (true) {
+                    val now = c.clock.now()
+                    value = homeNotices(s, c.config, now)
+                    // Съобщение със срок изчезва само, и при отворен екран.
+                    val end = value.mapNotNull { it.notice?.until }.minOrNull() ?: break
+                    delay((end.toEpochMilli() - now.toEpochMilli()).coerceAtLeast(0) + 1_000)
+                }
             }
         }
     }

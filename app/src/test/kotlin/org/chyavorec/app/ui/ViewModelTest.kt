@@ -15,6 +15,7 @@ import org.chyavorec.app.ui.screens.catalog.CatalogUiState
 import org.chyavorec.app.ui.screens.catalog.CatalogViewModel
 import org.chyavorec.app.ui.screens.news.ArticleViewModel
 import org.chyavorec.app.ui.screens.news.NewsListViewModel
+import org.chyavorec.app.ui.screens.news.NewsUiState
 import org.chyavorec.core.AppError
 import org.chyavorec.core.FixedClock
 import org.chyavorec.core.Outcome
@@ -218,6 +219,30 @@ class ViewModelTest {
         assertEquals(listOf("1"), favs.observeIds().first())
         vm.setQuery(""); vm.setFavoritesOnly(true); advanceUntilIdle()
         assertEquals(listOf("1"), vm.ui.value.visible.map { it.id })
+        job.cancel()
+    }
+
+    /** Новина, излязла, докато приложението е стояло отзад: при връщане след час е в списъка — без дърпане. */
+    @Test fun newsListRefreshesQuietlyAfterALongAbsence() = runTest(dispatcher) {
+        var asked = 0
+        var list = listOf(NewsArticle("1", "Стара", "u1"))
+        val service = object : NewsService {
+            override suspend fun fetchLatest() = Outcome.Success(list).also { asked++ }
+            override suspend fun fetchArticle(article: NewsArticle) = Outcome.Success(ArticleDetail(article, emptyList(), emptyList()))
+        }
+        val vm = NewsListViewModel(NewsRepository(service, InMemoryPayloadCache(), clock, dispatcher), InMemoryFavoritesDao(), clock, dispatcher)
+        val states = mutableListOf<NewsUiState>()
+        val job = launch { vm.ui.collect { states += it } }
+        advanceUntilIdle()
+        list = listOf(NewsArticle("2", "Нова", "u2")) + list
+        clock.advanceSeconds(20 * 60)
+        vm.onReturn(); advanceUntilIdle()
+        assertEquals(1, asked, "кратко отсъствие — без заявка")
+        states.clear()
+        clock.advanceSeconds(41 * 60)
+        vm.onReturn(); advanceUntilIdle()
+        assertEquals(listOf("2", "1"), vm.ui.value.visible.map { it.id })
+        assertTrue(states.none { it.state.refreshing }, "индикаторът за дърпане не се показва")
         job.cancel()
     }
 

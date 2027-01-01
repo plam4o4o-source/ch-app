@@ -2,6 +2,8 @@ package org.chyavorec.app.ui.screens.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import java.time.Duration
+import java.time.Instant
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -123,6 +125,9 @@ class HomeViewModel(
     /** Денят, за който е зареден празникът (при нов ден — наново). */
     private var feastDay: LocalDate? = null
 
+    /** Кога е започнало последното опресняване (за [onReturn]). */
+    private var refreshedAt: Instant = clock.now()
+
     init {
         viewModelScope.launch {
             // Кешът вече е прочетен във фонова нишка при старта (ChitalishteApp.warmData) и cached() се
@@ -175,6 +180,7 @@ class HomeViewModel(
 
     /** [started] — началото на опресняването вече е в състоянието (първото зареждане). */
     fun refresh(force: Boolean = true, started: Boolean = false) {
+        refreshedAt = clock.now()
         viewModelScope.launch {
             if (!started) _state.update { it.copy(news = it.news.startRefresh()) }
             val n = async { news.latest(force) }
@@ -266,9 +272,27 @@ class HomeViewModel(
     override val reconnectState: ScreenState<*> get() = _state.value.news
     override fun refreshOnReconnect() = refresh(force = false)
 
-    /** Нов ден (след полунощ или при връщане към приложението) — празникът за деня наново. */
+    /**
+     * Нов ден (след полунощ или при връщане към приложение, чийто процес е останал жив): празникът и годините от
+     * основаването наново, миналите прояви — вън още сега (от кеша), а после и от сайта, както при отваряне.
+     */
     fun onDay(today: LocalDate) {
-        if (today != feastDay) loadFeast(today)
+        if (today == feastDay) return
+        loadFeast(today)
+        _state.update { it.copy(yearsSinceFounding = today.year - FOUNDED) }
+        viewModelScope.launch {
+            val kept = orNull { events.cachedCurrent()?.data }
+            _state.update { it.withEvents(kept) }
+            refresh(force = false, started = true)
+        }
+    }
+
+    /**
+     * Връщане на „Начало“ (от друг раздел или от фонов режим): след час и повече — новините и събитията пак, тихо и със
+     * същите срокове като при отваряне. Иначе новината от известието я нямаше тук, докато човек не дръпне списъка.
+     */
+    fun onReturn() {
+        if (Duration.between(refreshedAt, clock.now()) >= STALE_AFTER) refresh(force = false, started = true)
     }
 
     private fun loadFeast(day: LocalDate) {
@@ -373,6 +397,9 @@ class HomeViewModel(
 
     private companion object {
         const val FOUNDED = 1922
+
+        /** След толкова време връщането на екрана е като ново отваряне ([onReturn]). */
+        val STALE_AFTER: Duration = Duration.ofHours(1)
 
         /** Колко най-много се чака закъснял източник, за да влезе в същата промяна (≈ 6 кадъра). */
         const val COALESCE_MS = 100L

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.runtime.derivedStateOf
+import androidx.lifecycle.compose.LifecycleEventEffect
 import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.PersonalCovers
@@ -298,6 +299,7 @@ fun HomeScreen(navigate: (String) -> Unit, openExternal: (String) -> Unit = {}, 
     // връщане към приложението и в полунощ; местните празници са в ViewModel-а (без „скок“).
     val today = rememberToday()
     LaunchedEffect(today) { vm.onDay(today) }
+    LifecycleEventEffect(Lifecycle.Event.ON_START) { vm.onReturn() }
     val decor = rememberDayDecor(state.occasions, today)
     val seasonalEnabled = rememberSeasonalEnabled()
     // При показан поздрав празникът за деня е ред в него, а не отделен ред под търсенето.

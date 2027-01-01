@@ -14,6 +14,10 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.LifecycleRegistry
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.runBlocking
@@ -99,4 +103,28 @@ class RemoteNoticesScreenshotTest {
     }
 
     @Test fun largeFont() = show("w46-notices-font16", ThemeMode.LIGHT, fontScale = 1.6f)
+
+    /** Екран, чието „на преден план“ се управлява от теста. */
+    private class Screen : LifecycleOwner {
+        override val lifecycle = LifecycleRegistry.createUnsafe(this).apply { currentState = Lifecycle.State.RESUMED }
+    }
+
+    /** Телефонът е спал, докато срокът е минал: при връщане „до 18:00 ч.“ вече не стои. */
+    @Test fun aNoticeThatExpiredWhileAwayIsGoneOnReturn() {
+        backend.start()
+        val clock = FixedClock(Instant.parse("2026-12-30T10:00:00Z"))
+        val c = backend.container(app, clock)
+        runBlocking { c.settings.setRemote(RemoteFlags.encode(mapOf(RemoteFlags.MAINTENANCE to """{"bg":"Сайтът се обновява до 18:00 ч.","until":"2026-12-30T18:00:00+02:00"}""")), 1) }
+        val screen = Screen()
+        compose.setContent {
+            CompositionLocalProvider(LocalAppContainer provides c, LocalLifecycleOwner provides screen) {
+                ChitalishteTheme { RemoteNoticeList(rememberRemoteNotices(), openLink = {}) }
+            }
+        }
+        compose.waitUntil(10_000) { count("Сайтът се обновява") == 1 }
+        compose.runOnUiThread { screen.lifecycle.currentState = Lifecycle.State.CREATED }
+        clock.advanceSeconds(24 * 3600L)
+        compose.runOnUiThread { screen.lifecycle.currentState = Lifecycle.State.RESUMED }
+        compose.waitUntil(10_000) { count("Сайтът се обновява") == 0 }
+    }
 }
