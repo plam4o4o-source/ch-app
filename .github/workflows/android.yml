@@ -1,160 +1,136 @@
 name: Android CI
 
 # Кога: push в main и в клоните за разработка (claude/**, wave*/**), всеки pull request и
-# ръчно. Клоните debug/** (временни проверки на емулатор със собствени workflow-и) не пускат
-# пълния CI. PR от клон, който вече се проверява при push (същият commit), не се проверява
-# втори път — остават PR-ите от fork-ове и от Dependabot (dependabot-automerge.yml чака тях).
+# ръчно. Клоните debug/** (временни проверки на емулатор) не пускат CI. PR от клон, който вече се
+# проверява при push (същият commit), не се проверява втори път — остават PR-ите от fork-ове и от
+# Dependabot (dependabot-automerge.yml чака тях).
+#
+# Без филтри paths/paths-ignore тук: те спират целия workflow, а тогава задължителната „checks“ не
+# излиза и commit-ът не може да влезе в main (и auto-release не тръгва). Вместо това първата стъпка
+# (.github/scripts/ci-plan.sh) решава дали има какво да се проверява: промяна само в документация
+# или вече проверен код завършват със зелена „checks“ за секунди, без Java, Gradle и компилация.
+# Какво кога върви и колко струва: docs/CI.md.
 on:
   push:
     branches: [main, "claude/**", "wave*/**"]
   pull_request:
   workflow_dispatch:
+    inputs:
+      full:
+        description: "Пълна проверка и release build, дори кодът вече да е проверен"
+        type: boolean
+        default: false
+      compose_reports:
+        description: "Отчет на Compose компилатора (стабилност) — отделна задача, само за сведение"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 # Нов push в същия клон / PR отменя още незавършената проверка на предишния (всички задачи,
-# вкл. release; „checks“ на отменения commit остава червена — виж по-долу).
+# вкл. release). Изместеният commit остава без зелена „checks“ и не може да влезе в main.
 concurrency:
   group: android-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
-# Проверките вървят в три паралелни задачи — tests, lint и build, всяка с права само за четене;
-# „checks“ ги събира в една (задължителната проверка за main). Успоредно с тях — подписаният
-# release build (R8 за prodPlay и prodRelease); след „checks“ — публикуването на снимките на
-# екраните (единствената задача с право за запис). Gradle daemon-ът остава жив между стъпките.
+# Две задачи: „checks“ (тестовете, lint и debug build — една след друга на ЕДНА машина, за да се
+# компилира всичко по веднъж; задължителната проверка за main) и след нея „release“ (R8 и проверките за
+# Google Play), само когато има непроверен с R8 код (виж ci-plan.sh). „release“ не тръгва при
+# червена „checks“ — без R8 за код, който и без това ще се поправя.
 # Всяка Gradle стъпка минава през .github/scripts/gradle-retry.sh: още един опит само при
 # грешка в свалянето на зависимости (мрежа / Maven Central), никога при компилация или тест.
-# Условието на задачите: PR от клон, който вече се проверява при push, се пропуска (виж по-горе).
 jobs:
-  # Тестовете на приложението (Robolectric, вкл. снимките на екраните) и схемите на Room.
-  tests:
+  # Името „checks“ е задължителната проверка за main; чакат го и baseline-profile-merge.sh и
+  # release.yml. Задачата върви винаги (освен повторен PR) и е зелена само ако всяка нужна стъпка е
+  # минала — никога „пропусната“ (пропусната задължителна проверка GitHub брои за минала).
+  # Само четене, и токенът не остава в .git/config: тестовете, lint и плъгините (вкл. слети
+  # от Dependabot) не могат да пишат в хранилището.
+  checks:
     if: >-
       github.event_name != 'pull_request' ||
       github.event.pull_request.head.repo.full_name != github.repository ||
       !(github.head_ref == 'main' || startsWith(github.head_ref, 'claude/') ||
         (startsWith(github.head_ref, 'wave') && contains(github.head_ref, '/')))
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    # Само четене, и токенът не остава в .git/config: тестовете, lint и плъгините (вкл. слети
-    # от Dependabot) не могат да пишат в хранилището. Снимките публикува publish-screenshots.
+    timeout-minutes: 45
     permissions:
       contents: read
+      checks: read
+    outputs:
+      code: ${{ steps.plan.outputs.code }}
+      r8: ${{ steps.plan.outputs.r8 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # Последните commit-и за ci-plan.sh — без съдържанието на файловете им.
+          fetch-depth: 40
+          filter: blob:none
           persist-credentials: false
 
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      # Кешът на Gradle се записва само от main. Тъй като вече провереният код там не се проверява пак,
+      # този малък знак показва дали кешът е от сегашните зависимости; липсва ли (нови версии или
+      # изтрит кеш) — main минава веднъж пълната проверка и го записва за всички клонове.
+      - name: Gradle cache marker
+        id: warm
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          distribution: temurin
-          java-version: "25"
+          path: .gradle-cache-marker
+          key: gradle-warm-${{ hashFiles('gradle/**', '**/*.gradle.kts', 'gradle.properties') }}
 
-      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-
-      # Тестовете не зависят от flavor-а — веднъж за prod (снимките на екраните са от него).
-      # Демо входът съществува само в dev, затова MainFlowsUiTest върви и за dev
-      # (опцията --tests важи само за задачата точно преди нея).
-      # Тест, който виси, спира след 5 мин (gradle/test-timeout.gradle.kts); стъпката — след 25.
-      - name: Unit, ViewModel, repository and UI (Robolectric) tests
-        timeout-minutes: 25
-        run: bash .github/scripts/gradle-retry.sh ./gradlew testProdDebugUnitTest testDevDebugUnitTest --tests 'org.chyavorec.app.ui.MainFlowsUiTest'
-
-      # Схемите на Room (app/schemas) се пазят в Git: компилацията по-горе изнася схемата на
-      # текущия код; ако тя се различава от записаната (или липсва), проверката спира с diff-а —
-      # новата схема се добавя в commit-а заедно с миграцията (виж AppDatabaseMigrationTest).
-      - name: Room schemas are committed
+      - name: What needs checking
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FULL: ${{ inputs.full }}
+          WARM: ${{ steps.warm.outcome != 'success' || steps.warm.outputs.cache-hit == 'true' }}
         run: |
-          git add --intent-to-add app/schemas
-          if ! git diff --exit-code -- app/schemas; then
-            echo "::error::Room schema in app/schemas differs from the code - commit the exported schema (and a migration)"
-            exit 1
-          fi
+          bash .github/scripts/ci-plan.sh
+          # Без ясно решение проверката пада — никога не минава за „няма какво да се проверява“.
+          grep -qxE 'code=(true|false)' "$GITHUB_OUTPUT" && grep -qxE 'r8=(true|false)' "$GITHUB_OUTPUT"
 
-      # Снимките на екраните (ScreenshotTest) — artifact; в клона „screenshots“ ги качва
-      # publish-screenshots, след като всички проверки са минали.
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: screenshots
-          path: app/build/reports/screenshots/*.png
-          if-no-files-found: ignore
-          retention-days: 7
+      # ---------- Бързите проверки — без Gradle, първи ----------
 
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
-        with:
-          name: reports
-          path: app/build/reports/
+      # Грешка в скрипт или workflow личи веднага, а не при следващото издание.
+      - name: Scripts and workflows parse
+        run: |
+          for f in .github/scripts/*.sh tools/*.sh; do bash -n "$f"; done
+          python3 - <<'PY'
+          import glob, yaml
+          for f in glob.glob(".github/**/*.yml", recursive=True):
+              yaml.safe_load(open(f, encoding="utf-8"))
+              print("OK", f)
+          PY
 
-  # Шрифтовете и Android lint.
-  lint:
-    if: >-
-      github.event_name != 'pull_request' ||
-      github.event.pull_request.head.repo.full_name != github.repository ||
-      !(github.head_ref == 'main' || startsWith(github.head_ref, 'claude/') ||
-        (startsWith(github.head_ref, 'wave') && contains(github.head_ref, '/')))
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin
-          java-version: "25"
-
-      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      # Lottie анимациите (res/raw/lottie_*.json) са изход на генератора — ръчно променен или
+      # остарял файл спира тук (само стандартната библиотека на Python).
+      - name: Lottie files match the generator
+        if: steps.plan.outputs.code == 'true'
+        run: python3 tools/lottie/generate_lottie.py --check
 
       # Подмножествата на шрифтовете (tools/subset_fonts.py) покриват всички букви от низовете
       # на приложението — нов текст със знак извън тях спира тук, не на екрана.
       - name: Fonts cover app strings
+        if: steps.plan.outputs.code == 'true'
         run: |
           python3 -m venv "$RUNNER_TEMP/fonttools"
           "$RUNNER_TEMP/fonttools/bin/pip" install --quiet fonttools==4.67.0
           "$RUNNER_TEMP/fonttools/bin/python" tools/subset_fonts.py --check
 
-      # Lottie анимациите (res/raw/lottie_*.json) са изход на генератора — ръчно променен или
-      # остарял файл спира тук (само стандартната библиотека на Python).
-      - name: Lottie files match the generator
-        run: python3 tools/lottie/generate_lottie.py --check
-
-      - name: Lint
-        run: bash .github/scripts/gradle-retry.sh ./gradlew lintDevDebug lintProdRelease
-
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
-        with:
-          name: reports-lint
-          path: app/build/reports/
-
-  # Тестовете на shared, debug APK-тата, слетият манифест и генераторът на профила.
-  build:
-    if: >-
-      github.event_name != 'pull_request' ||
-      github.event.pull_request.head.repo.full_name != github.repository ||
-      !(github.head_ref == 'main' || startsWith(github.head_ref, 'claude/') ||
-        (startsWith(github.head_ref, 'wave') && contains(github.head_ref, '/')))
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      # ---------- Gradle ----------
 
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: steps.plan.outputs.code == 'true'
         with:
           distribution: temurin
           java-version: "25"
 
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        if: steps.plan.outputs.code == 'true'
 
       - name: Shared core tests (JVM)
+        if: steps.plan.outputs.code == 'true'
         working-directory: shared
         timeout-minutes: 10
         run: bash ../.github/scripts/gradle-retry.sh ../gradlew test
@@ -162,15 +138,52 @@ jobs:
       # API-то на Android 8 в shared (shared/api-check.gradle.kts): нарушение — грешка; несвалена
       # приставка (Maven Central 429) — само предупреждение (виж скрипта).
       - name: Shared Android 8 API check
+        if: steps.plan.outputs.code == 'true'
         timeout-minutes: 10
         run: bash .github/scripts/api-check.sh
 
-      - name: Debug APKs
-        run: bash .github/scripts/gradle-retry.sh ./gradlew assembleDevDebug assembleProdDebug
+      # Тестовете — първи и сами: почти всички червени проверки са от тях, а някои чакат екрана с
+      # краен срок и падат, ако lint или R8 заемат процесора по същото време.
+      #   • за prod (Robolectric, вкл. снимките на екраните) — не зависят от flavor-а;
+      #   • MainFlowsUiTest и за dev: демо входът съществува само там (опцията --tests важи само за
+      #     задачата точно преди нея). Тест, който виси, спира след 5 мин (gradle/test-timeout.gradle.kts).
+      - name: Unit, ViewModel, repository and UI (Robolectric) tests
+        if: steps.plan.outputs.code == 'true'
+        timeout-minutes: 25
+        run: bash .github/scripts/gradle-retry.sh ./gradlew testProdDebugUnitTest testDevDebugUnitTest --tests 'org.chyavorec.app.ui.MainFlowsUiTest'
+
+      # Върху вече компилираното от тестовете (prodDebug и devDebug — по веднъж за цялата задача);
+      # --continue показва всички грешки от едно пускане:
+      #   • lintDevDebug (lintProdRelease е в „release“ — там се компилира release кодът);
+      #   • слетият манифест, повторени класове и генераторът на Baseline профила (самото
+      #     генериране, на емулатор, е в baseline-profile.yml).
+      # APK-тата се сглобяват, когато ще има и release build — в работен клон не трябват на никого.
+      - name: Lint and debug build
+        if: steps.plan.outputs.code == 'true'
+        timeout-minutes: 20
+        env:
+          APKS: ${{ steps.plan.outputs.r8 == 'true' && 'assembleDevDebug assembleProdDebug' || ':app:checkProdDebugDuplicateClasses :app:checkDevDebugDuplicateClasses' }}
+        run: |
+          # shellcheck disable=SC2086
+          bash .github/scripts/gradle-retry.sh ./gradlew --continue lintDevDebug \
+            :app:processProdDebugMainManifest $APKS :baselineprofile:assembleProdNonMinifiedRelease
+
+      # Схемите на Room (app/schemas) се пазят в Git: компилацията по-горе изнася схемата на
+      # текущия код; ако тя се различава от записаната (или липсва), проверката спира с diff-а —
+      # новата схема се добавя в commit-а заедно с миграцията (виж AppDatabaseMigrationTest).
+      - name: Room schemas are committed
+        if: steps.plan.outputs.code == 'true'
+        run: |
+          git add --intent-to-add app/schemas
+          if ! git diff --exit-code -- app/schemas; then
+            echo "::error::Room schema in app/schemas differs from the code - commit the exported schema (and a migration)"
+            exit 1
+          fi
 
       # Сливането на манифестите: EmojiCompat остава (новите емоджи на Android 8–10), а изтеглянето
       # на нова версия има вида на услугата (dataSync) и разрешението за него.
       - name: Merged manifest
+        if: steps.plan.outputs.code == 'true'
         run: |
           M=$(find app/build/intermediates -path '*prodDebug*' -name AndroidManifest.xml | grep merged_manifest | head -1)
           [ -f "$M" ] || { echo "::error::No merged prodDebug manifest"; exit 1; }
@@ -180,68 +193,59 @@ jobs:
           bash .github/scripts/check-scanner-orientation.sh "$M"
           echo "Merged manifest OK ($M)"
 
-      # Генераторът на Baseline профила се компилира при всяка промяна; самото
-      # генериране (на емулатор) е в baseline-profile.yml.
-      - name: Baseline profile generator (compile)
-        run: bash .github/scripts/gradle-retry.sh ./gradlew :baselineprofile:assembleProdNonMinifiedRelease
-
       # Измерването на „Моето“ след вход (dev, само ръчно в baseline-profile.yml) — да не остарее тихо.
       - name: Dev benchmark (compile)
+        if: steps.plan.outputs.code == 'true'
         run: bash .github/scripts/gradle-retry.sh ./gradlew -PdevBenchmark=true :baselineprofile:compileDevBenchmarkReleaseKotlin
 
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: debug-apks
-          path: app/build/outputs/apk/*/debug/*.apk
+      # ---------- Резултати ----------
 
+      # Снимките на екраните (ScreenshotTest) — за publish-screenshots и за преглед при ръчно пускане.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
+        if: steps.plan.outputs.code == 'true' && (steps.plan.outputs.r8 == 'true' || github.event_name == 'workflow_dispatch')
         with:
-          name: reports-build
+          name: screenshots
+          path: app/build/reports/screenshots/*.png
+          if-no-files-found: ignore
+          retention-days: 3
+
+      # Отчетите — само когато има какво да се търси в тях (при успех всичко важно е в лога).
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure() && steps.plan.outputs.code == 'true'
+        with:
+          name: reports
           path: |
             app/build/reports/
             shared/build/reports/
+          if-no-files-found: ignore
+          retention-days: 7
 
-  # Задължителната проверка за main (и тази, която чака baseline-profile-merge.sh): зелена само
-  # ако tests, lint и build са минали. !cancelled() — паднала задача дава „checks“ червена, не
-  # пропусната (пропусната задължителна проверка GitHub брои за минала). Изместено от нов push
-  # пускане (concurrency) не я пуска: иначе всеки бърз повторен push би бил „неуспешен“ (с
-  # имейл). Изместеният commit остава без зелена „checks“ (baseline-profile-merge.sh и
-  # auto-release искат success), а в main влиза само проверен commit.
-  checks:
-    needs: [tests, lint, build]
-    if: >-
-      !cancelled() && (
-      github.event_name != 'pull_request' ||
-      github.event.pull_request.head.repo.full_name != github.repository ||
-      !(github.head_ref == 'main' || startsWith(github.head_ref, 'claude/') ||
-        (startsWith(github.head_ref, 'wave') && contains(github.head_ref, '/'))))
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions: {}
-    steps:
-      - name: All checks passed
-        env:
-          TESTS: ${{ needs.tests.result }}
-          LINT: ${{ needs.lint.result }}
-          BUILD: ${{ needs.build.result }}
-        run: |
-          echo "tests: $TESTS, lint: $LINT, build: $BUILD"
-          [ "$TESTS" = success ] && [ "$LINT" = success ] && [ "$BUILD" = success ]
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.plan.outputs.code == 'true' && steps.plan.outputs.r8 == 'true'
+        with:
+          name: debug-apks
+          path: app/build/outputs/apk/*/debug/*.apk
+          retention-days: 7
+
+      # Знакът за кеша (виж по-горе) — само след успешна пълна проверка в main.
+      - if: steps.plan.outputs.code == 'true' && steps.warm.outcome == 'success' && steps.warm.outputs.cache-hit != 'true'
+        run: date -u > .gradle-cache-marker
+      - if: steps.plan.outputs.code == 'true' && steps.warm.outcome == 'success' && steps.warm.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .gradle-cache-marker
+          key: ${{ steps.warm.outputs.cache-primary-key }}
 
   # Снимките на екраните → клон „screenshots“, за да се виждат директно в GitHub:
-  # https://github.com/<repo>/tree/screenshots. Само при push в main и в клоните за разработка
-  # (не от pull request) и само ако всички проверки са минали. Не изпълнява нищо от кода на
-  # клона — сваля само PNG файловете (artifact-а от tests). Един клон за всички: всеки push
-  # го презаписва изцяло (commit-ът назовава sha и клона; push -f е атомарен — печели
-  # последният). Групата е за клона на кода: обща група за всички клонове би отменяла
-  # чакащите публикувания, а отменена задача прави цялата проверка „cancelled“ (за main —
-  # без автоматично издание).
+  # https://github.com/<repo>/tree/screenshots. Само при push на код, който отива към издание
+  # (с release build — виж ci-plan.sh), и само ако проверките са минали. Не изпълнява нищо от кода на
+  # клона — сваля само PNG файловете. Един клон за всички: всяко публикуване го презаписва
+  # изцяло (commit-ът назовава sha и клона; push -f е атомарен — печели последният). Отделна задача,
+  # защото е единствената с право за запис.
   publish-screenshots:
     needs: checks
-    if: >-
-      github.event_name == 'push' &&
-      (github.ref_name == 'main' || startsWith(github.ref_name, 'claude/') || startsWith(github.ref_name, 'wave'))
+    if: github.event_name == 'push' && needs.checks.outputs.code == 'true' && needs.checks.outputs.r8 == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -278,18 +282,17 @@ jobs:
             commit -qm "Screenshots: ${GITHUB_SHA::7} (${GITHUB_REF_NAME})"
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" screenshots
 
-  # Подписаният build — успоредно с проверките (не ги чака: R8 е най-дългата задача). Истинският
-  # ключ е само за main, а в main влиза само commit със зелен „checks“ (защитата на клона), т.е.
-  # кодът вече е проверен. Червен „checks“ или release прави цялото пускане неуспешно — без
-  # автоматично издание. Условието е като на проверките.
+  # Release build-ът (R8 за prodPlay и prodRelease), lintProdRelease и проверките за Google Play —
+  # преди кодът да стигне до издание: в wave*/integ, claude/**, pull request и ръчно, в main само ако
+  # същият код още не е минал оттук, а в останалите wave клонове — при промяна в манифести, Gradle,
+  # R8 или самообновяването (ci-plan.sh). Червена „release“ в main спира автоматичното издание.
+  # Подписва се ВИНАГИ с временен ключ (валиден 1 ден): истинският upload ключ е само в release.yml,
+  # при действително издание. Такъв AAB не се качва в Google Play и не се пази.
   release:
-    if: >-
-      github.event_name != 'pull_request' ||
-      github.event.pull_request.head.repo.full_name != github.repository ||
-      !(github.head_ref == 'main' || startsWith(github.head_ref, 'claude/') ||
-        (startsWith(github.head_ref, 'wave') && contains(github.head_ref, '/')))
+    needs: checks
+    if: needs.checks.outputs.r8 == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -312,160 +315,31 @@ jobs:
           if [ ! -f "$F" ] && [ -n "$GOOGLE_SERVICES_JSON" ]; then printf '%s' "$GOOGLE_SERVICES_JSON" > "$F"; fi
           [ -f "$F" ] || echo "::warning::Без google-services.json — този build е без известия през Firebase"
 
-      # Подписване. Истинският upload ключ (GitHub Secrets) се ползва САМО в main — при push
-      # и при ръчно пускане от main. Работните клонове (claude/**, wave*/**) и pull request-ите
-      # винаги подписват с временен ключ ci-test (валиден 1 ден; проверява само, че подписаният
-      # build работи — такъв AAB НЕ се качва в Google Play): изразите по-долу там дават празен
-      # низ, т.е. secrets не стигат до средата и код от непроверен клон (Gradle скрипт, тест,
-      # плъгин) не може да ги прочете или изнесе. Паролите са само в средата на тази стъпка (не
-      # в GITHUB_ENV), а keystore файлът се изтрива след build-а. Изданията (release.yml през
-      # auto-release.yml) вървят от main и също ползват истинския ключ.
-      # AAB за Google Play = prodPlay (без самообновяване); APK за директно
-      # инсталиране = prodRelease (със самообновяване от GitHub Releases).
-      - name: Release AAB (Play) + APK (prod)
-        env:
-          UPLOAD_KEYSTORE_BASE64: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && secrets.UPLOAD_KEYSTORE_BASE64 || '' }}
-          UPLOAD_STORE_PASSWORD: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && secrets.UPLOAD_STORE_PASSWORD || '' }}
-          UPLOAD_KEY_ALIAS: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && secrets.UPLOAD_KEY_ALIAS || '' }}
-          UPLOAD_KEY_PASSWORD: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && secrets.UPLOAD_KEY_PASSWORD || '' }}
+      # AAB за Google Play = prodPlay (без самообновяване); APK за директно инсталиране = prodRelease
+      # (със самообновяване от GitHub Releases). lintVital… се пропуска: той е част от пълния
+      # lintProdRelease, който върви в същата команда.
+      - name: Release AAB (Play) + APK (prod), lint
+        timeout-minutes: 25
         run: |
-          export SIGNING_STORE_FILE="$RUNNER_TEMP/upload.jks"
+          export SIGNING_STORE_FILE="$RUNNER_TEMP/ci-test.jks"
           trap 'rm -f "$SIGNING_STORE_FILE"' EXIT
-          if [ -n "$UPLOAD_KEYSTORE_BASE64" ]; then
-            echo "$UPLOAD_KEYSTORE_BASE64" | base64 -d > "$SIGNING_STORE_FILE"
-            export SIGNING_STORE_PASSWORD="$UPLOAD_STORE_PASSWORD" SIGNING_KEY_ALIAS="$UPLOAD_KEY_ALIAS" SIGNING_KEY_PASSWORD="$UPLOAD_KEY_PASSWORD"
-            KIND=upload
-          else
-            PASS=$(openssl rand -hex 16)
-            keytool -genkeypair -noprompt -keystore "$SIGNING_STORE_FILE" -storepass "$PASS" -keypass "$PASS" \
-              -alias ci-test -keyalg RSA -keysize 2048 -validity 1 -dname "CN=CI test key, O=not for release"
-            export SIGNING_STORE_PASSWORD="$PASS" SIGNING_KEY_ALIAS=ci-test SIGNING_KEY_PASSWORD="$PASS"
-            KIND=ci-test-only
-          fi
-          unset UPLOAD_KEYSTORE_BASE64 UPLOAD_STORE_PASSWORD UPLOAD_KEY_ALIAS UPLOAD_KEY_PASSWORD
-          echo "SIGNING_KIND=$KIND" >> "$GITHUB_ENV"
-          # Без daemon: паролите не остават в процес, който живее след стъпката.
-          bash .github/scripts/gradle-retry.sh ./gradlew --no-daemon bundleProdPlay assembleProdRelease
+          PASS=$(openssl rand -hex 16)
+          keytool -genkeypair -noprompt -keystore "$SIGNING_STORE_FILE" -storepass "$PASS" -keypass "$PASS" \
+            -alias ci-test -keyalg RSA -keysize 2048 -validity 1 -dname "CN=CI test key, O=not for release"
+          export SIGNING_STORE_PASSWORD="$PASS" SIGNING_KEY_ALIAS=ci-test SIGNING_KEY_PASSWORD="$PASS"
+          bash .github/scripts/gradle-retry.sh ./gradlew --no-daemon bundleProdPlay assembleProdRelease lintProdRelease \
+            -x lintVitalProdPlay -x lintVitalProdRelease
 
-      - name: Verify release signature and Play manifest
-        run: |
-          jarsigner -verify app/build/outputs/bundle/prodPlay/app-prod-play.aab | tail -1
-          echo "Signed with: $SIGNING_KIND"
-          M=app/build/intermediates/merged_manifest/prodPlay/processProdPlayMainManifest/AndroidManifest.xml
-          [ -f "$M" ] || M=$(find app/build/intermediates -path '*prodPlay*' -name AndroidManifest.xml | head -1)
-          if grep -q "REQUEST_INSTALL_PACKAGES\|UpdateInstallReceiver" "$M"; then
-            echo "::error::Play build must not contain self-update"; exit 1
-          fi
-          # Изтеглянето на нова версия (dataSync) — само в APK-а от GitHub. Атрибутите, не коментарите
-          # (сливането пази коментарите от AndroidManifest.xml).
-          if grep -n 'permission.FOREGROUND_SERVICE_DATA_SYNC"\|foregroundServiceType="dataSync"' "$M"; then
-            echo "::error::Play build must not contain the update download service type"; exit 1
-          fi
-          bash .github/scripts/check-scanner-orientation.sh "$M"
-          echo "Play manifest OK ($M)"
-          # Кодът за самообновяване изобщо не е в Play build-а (src/noSelfUpdate вместо src/selfUpdate,
-          # виж app/build.gradle.kts): в dex-а на AAB-а няма сесия на PackageInstaller (само
-          # SessionInfo/SessionParams от библиотеките на Google), адрес на update.json и приемника.
-          # Точният дескриптор с „;“ — иначе би хванал и PackageInstaller$SessionInfo.
-          AAB=app/build/outputs/bundle/prodPlay/app-prod-play.aab
-          DEX=$(mktemp -d)
-          unzip -q -o "$AAB" 'base/dex/*.dex' -d "$DEX"
-          ls "$DEX"/base/dex/*.dex >/dev/null || { echo "::error::No dex files in the Play AAB"; exit 1; }
-          for pattern in 'Landroid/content/pm/PackageInstaller$Session;' 'releases/latest/download/update.json' 'UpdateInstallReceiver'; do
-            if grep -l -a -F "$pattern" "$DEX"/base/dex/*.dex; then
-              echo "::error::Play AAB dex contains self-update code: $pattern"; exit 1
-            fi
-          done
-          # Firebase (docs/PUSH.md, docs/FIREBASE.md): Debug Provider на App Check, Analytics, рекламният
-          # идентификатор и пробите на сривовете нямат място в издание. „heap dump“ — Crashlytics 21.1+ качва снимка на
-          # цялата памет; затова версията е закована в gradle/libs.versions.toml.
-          for pattern in 'Lcom/google/firebase/appcheck/debug/' 'Lcom/google/firebase/analytics/FirebaseAnalytics;' 'Lcom/google/android/gms/ads/identifier/' 'org.chyavorec.app.firebase.CrashTestReceiver' 'Lorg/chyavorec/app/firebase/CrashTestReceiver;' 'uploading heap dump' 'X-Goog-Upload-'; do
-            if grep -l -a -F "$pattern" "$DEX"/base/dex/*.dex; then
-              echo "::error::Play AAB dex contains $pattern"; exit 1
-            fi
-          done
-          if grep -n 'com.google.android.gms.permission.AD_ID\|AppMeasurement\|DebugAppCheck\|CrashTestReceiver' "$M"; then
-            echo "::error::Analytics, advertising ID, the App Check debug provider or the crash test in the Play manifest"; exit 1
-          fi
-          grep -q 'org.chyavorec.app.push.PushService' "$M" || { echo "::error::PushService missing from the Play manifest"; exit 1; }
-          grep -A1 'firebase_messaging_auto_init_enabled' "$M" | grep -q 'false' || { echo "::error::FCM auto-init must stay off"; exit 1; }
-          # Отчетите за сривове и бързодействие тръгват само по избор на читателя.
-          for flag in firebase_crashlytics_collection_enabled firebase_performance_collection_enabled; do
-            grep -A1 "$flag" "$M" | grep -q 'false' || { echo "::error::$flag must be false in the manifest"; exit 1; }
-          done
-          rm -rf "$DEX"
-          echo "Play AAB dex OK (no self-update code)"
-          # Изискването на Play за DEX: R8 (shrinking, optimization, obfuscation) и mapping файлът в
-          # AAB-а, покритие поне 25 %; над 9 MB DEX — предупреждение в обобщението (границата е 10 MB).
-          python3 .github/scripts/play-dex-check.py "$AAB"
-          # USE_BIOMETRIC — за отключването на личните екрани (по избор); старото USE_FINGERPRINT
-          # не се ползва и AndroidManifest.xml го маха (tools:node="remove"); APK-ът — в следващата стъпка.
-          # Атрибутите, не коментарите (коментарът в AndroidManifest.xml споменава и двете).
-          if ! grep -q 'android:name="android.permission.USE_BIOMETRIC"' "$M"; then
-            echo "::error::USE_BIOMETRIC missing from the Play manifest"; exit 1
-          fi
-          if grep -q 'android:name="android.permission.USE_FINGERPRINT"' "$M"; then
-            echo "::error::Unused USE_FINGERPRINT permission in the Play manifest"; exit 1
-          fi
-          # Символите на native библиотеките за Google Play. Сегашните .so (Compose graphics-path,
-          # DataStore) идват от AAR-и вече без символи — тогава няма какво да се вгради
-          # и Play Console само информира; не е грешка на изданието.
-          if unzip -l app/build/outputs/bundle/prodPlay/app-prod-play.aab | grep "BUNDLE-METADATA/com.android.tools.build.debugsymbols/"; then
-            echo "Native debug symbols included"
-          else
-            echo "::notice::No native debug symbols in the AAB (prebuilt stripped .so from AndroidX)"
-          fi
-
-      # APK-ът от GitHub: native библиотеките са компресирани (useLegacyPackaging, виж
-      # app/build.gradle.kts) — тогава манифестът не бива да има extractNativeLibs=false,
-      # иначе инсталирането пропада. USE_BIOMETRIC — да, старото USE_FINGERPRINT — не.
-      - name: Verify GitHub APK native libraries and permissions
-        run: |
-          APK=$(ls app/build/outputs/apk/prod/release/*.apk | head -1)
-          ls -l "$APK"
-          unzip -v "$APK" 'lib/*' | grep -E '\.so$'
-          if unzip -v "$APK" 'lib/*' | grep -E '\.so$' | grep -q ' Stored '; then
-            echo "::error::Uncompressed .so in the GitHub APK (useLegacyPackaging)"; exit 1
-          fi
-          AAPT2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
-          if "$AAPT2" dump xmltree --file AndroidManifest.xml "$APK" | grep -i 'extractNativeLibs.*=false'; then
-            echo "::error::extractNativeLibs=false with compressed .so — the APK would not install"; exit 1
-          fi
-          echo "Native libraries compressed; extractNativeLibs OK"
-          # Настройката на Firebase наистина е влязла (без нея известията тихо не работят). Номерът на приложението не е тайна.
-          if [ -f app/src/prod/google-services.json ]; then
-            "$AAPT2" dump resources "$APK" | grep -A1 'string/google_app_id' | grep -q '1:427054285486:android:' || { echo "::error::Firebase config missing from the GitHub APK"; exit 1; }
-            echo "Firebase config OK"
-          fi
-          # Шрифтовете — некомпресирани (mmap направо от APK-а; noCompress в app/build.gradle.kts).
-          unzip -v "$APK" '*.ttf' | grep -E '\.ttf$'
-          if unzip -v "$APK" '*.ttf' | grep -E '\.ttf$' | grep -vq ' Stored '; then
-            echo "::error::Compressed fonts in the GitHub APK (androidResources.noCompress)"; exit 1
-          fi
-          PERMS=$("$AAPT2" dump permissions "$APK")
-          echo "$PERMS"
-          if ! grep -q "USE_BIOMETRIC" <<< "$PERMS"; then
-            echo "::error::USE_BIOMETRIC missing from the GitHub APK"; exit 1
-          fi
-          if grep -q "USE_FINGERPRINT" <<< "$PERMS"; then
-            echo "::error::Unused USE_FINGERPRINT permission in the GitHub APK"; exit 1
-          fi
-          # Обратната проверка на тази за AAB-а: APK-ът от GitHub има самообновяването (сесията на
-          # PackageInstaller, адреса на update.json, приемника и разрешението за инсталиране).
-          grep -q "REQUEST_INSTALL_PACKAGES" <<< "$PERMS" || { echo "::error::REQUEST_INSTALL_PACKAGES missing from the GitHub APK"; exit 1; }
-          DEX=$(mktemp -d)
-          unzip -q -o "$APK" 'classes*.dex' -d "$DEX"
-          for pattern in 'Landroid/content/pm/PackageInstaller$Session;' 'releases/latest/download/update.json' 'UpdateInstallReceiver'; do
-            grep -q -a -F "$pattern" "$DEX"/classes*.dex || { echo "::error::GitHub APK dex lacks the self-updater: $pattern"; exit 1; }
-          done
-          rm -rf "$DEX"
-          echo "GitHub APK self-updater present"
+      # Същият скрипт проверява и файловете, които release.yml публикува.
+      - name: Verify the Play AAB and the GitHub APK
+        env:
+          SIGNING_KIND: ci-test-only
+        run: bash .github/scripts/verify-release.sh
 
       # Размерът на APK-а и разликата спрямо последното издание (полето „size“ от update.json —
       # без теглене на APK-а) — в лога и в обобщението. Само за сведение: не спира build-а; над
       # +150 KB — предупреждение. Подписът тук е временен — разликата от него е няколко байта.
       - name: APK size vs latest release
-        if: always()
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -475,25 +349,22 @@ jobs:
       # отиват в изданието и в update.json). Тук само проверка, че profgen ги прави (съдържание
       # и размер — в лога и в обобщението); никога не спира build-а.
       - name: Dex metadata (.dm) dry run
-        if: always()
         continue-on-error: true
         run: bash .github/scripts/dex-metadata.sh app/build/outputs/apk/prod/release/app-prod-release.apk dm-dist app-prod-release
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
         with:
-          name: release-${{ env.SIGNING_KIND }}
-          path: |
-            app/build/outputs/bundle/prodPlay/*.aab
-            app/build/outputs/apk/prod/release/*.apk
-            dm-dist/
-            app/build/outputs/mapping/prodRelease/mapping.txt
-            app/build/outputs/mapping/prodPlay/mapping.txt
+          name: reports-release
+          path: app/build/reports/
+          if-no-files-found: ignore
+          retention-days: 7
 
   # Отчет на Compose компилатора (стабилност, skippable/restartable) за prodRelease — само
-  # при ръчно пускане (Actions → Android CI → Run workflow): прекомпилира release Kotlin
+  # с отметката „compose_reports“ (Actions → Android CI → Run workflow): прекомпилира release Kotlin
   # с други флагове и не е проверка. Конфигурацията: compose-stability.conf.
   compose-reports:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && inputs.compose_reports
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -552,3 +423,4 @@ jobs:
           name: compose-compiler-reports
           path: app/build/compose_compiler/
           if-no-files-found: ignore
+          retention-days: 7

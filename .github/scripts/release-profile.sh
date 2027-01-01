@@ -1,25 +1,24 @@
 #!/usr/bin/env bash
-# Свеж профил за бърз старт преди издание (виж auto-release.yml, задачата „profile“).
+# Свеж профил за бърз старт преди издание (виж auto-release.yml).
 #
 # Сегашният профил е генериран от commit-а в съобщението „Профил за бърз старт: генериран на
-# емулатор от <sha>“ (виж baseline-profile.yml). Ако кодът на приложението (app/src/main,
-# shared/src/main — без самия профил) не е променян след него, изданието е с този профил.
-# Иначе Baseline profile се пуска от main и изданието чака новия профил да влезе в main (до
-# WAIT_MINUTES), после се издава новият връх на main (commit-ът с профила е проверен от
-# baseline-profile-merge.sh). Неуспех, „профилът не се е променил“ или изтекло време —
-# издание с предишния профил (предупреждение): емулаторът никога не спира издание.
-# Ако междувременно в main влезе друг commit — без издание тук: Android CI на новия commit
-# пуска Auto release отново и то издава най-новото (и проверява профила наново).
+# емулатор от <sha>“ (виж baseline-profile.yml). Два режима:
 #
-# Вход: REF (commit-ът от плана, == origin/main), GH_TOKEN, GITHUB_REPOSITORY.
-# Изход ($GITHUB_OUTPUT): release=true|false, ref=<commit за издаване>.
+#   decide  — нужен ли е нов профил? Ако кодът на приложението (app/src/main, shared/src/main — без
+#             самия профил) не е променян след онзи commit: profile=fresh (изданието е със
+#             сегашния). Иначе profile=stale и auto-release.yml първо минава през Baseline profile.
+#   resolve — след Baseline profile: кой commit се издава. Върхът на main, ако след REF има само
+#             профил (новият, или никакъв — тогава предупреждение и издание с предишния: емулаторът
+#             никога не спира издание). Ако в main е влязъл друг commit — release=false: Android CI на
+#             него пуска Auto release отново и то издава най-новото.
+#
+# Вход: REF (commit-ът от плана, == origin/main). Изход ($GITHUB_OUTPUT): profile=fresh|stale или
+# release=true|false и ref=<commit за издаване>.
 set -euo pipefail
 
-WAIT_MINUTES=${WAIT_MINUTES:-120}
 PROFILE_DIR=app/src/main/generated/baselineProfiles
 NOT_PROFILE=":(exclude)$PROFILE_DIR"
 CODE_PATHS="app/src/main shared/src/main"
-WORKFLOW="repos/$GITHUB_REPOSITORY/actions/workflows/baseline-profile.yml"
 
 done_with() {
   echo "release=$1" >> "$GITHUB_OUTPUT"
@@ -52,59 +51,35 @@ only_profile_after_ref() {
   git merge-base --is-ancestor "$REF" "$1" && git diff --quiet "$REF" "$1" -- . "$NOT_PROFILE"
 }
 
-if fresh "$REF"; then
-  echo "Профилът е от $(git rev-parse --short "$(profile_source "$REF")"); кодът след това не е променян — издание с него."
-  done_with true "$REF"
-fi
-echo "Кодът е променен след commit-а на профила — нов профил преди изданието."
-
-START=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-if ! gh api -X POST "$WORKFLOW/dispatches" -f ref=main >/dev/null; then
-  echo "::warning::Baseline profile не можа да се пусне — издание с предишния профил."
-  done_with true "$REF"
-fi
-
-SEEN=false
-for minute in $(seq 1 "$WAIT_MINUTES"); do
-  sleep 60
-  git fetch -q origin main
-  HEAD=$(git rev-parse origin/main)
-  if ! only_profile_after_ref "$HEAD"; then
-    echo "В main влезе нов commit ($(git rev-parse --short "$HEAD")) — изданието ще е от следващото пускане на Auto release."
-    done_with false
-  fi
-  if [ "$HEAD" != "$REF" ] && fresh "$HEAD"; then
-    echo "Новият профил е в main ($(git rev-parse --short "$HEAD")) — издание от него."
-    echo "- профил за бърз старт: свеж, издание от \`$(git rev-parse --short "$HEAD")\`" >> "$GITHUB_STEP_SUMMARY"
-    done_with true "$HEAD"
-  fi
-  # Пусканията на Baseline profile от main след START (и нашето): още вървят ли?
-  # Неуспешно пускане — и генерирането, и отхвърлен профил (проверката на покритието).
-  RUNS=$(gh api "$WORKFLOW/runs?branch=main&created=%3E%3D$START&per_page=20" \
-    --jq '[.workflow_runs[]] | "\(length) \(map(select(.status != "completed")) | length) \(map(select(.conclusion == "failure")) | length)"' || echo "0 0 0")
-  read -r TOTAL ACTIVE FAILED <<< "$RUNS"
-  [ "$TOTAL" -gt 0 ] && SEEN=true
-  if [ "$SEEN" = true ] && [ "$ACTIVE" -eq 0 ]; then
-    if [ "${FAILED:-0}" -gt 0 ]; then
-      echo "::warning::Baseline profile пропадна (генерирането или проверката на покритието отхвърли профила) — издание с предишния."
+case "${1:-}" in
+  decide)
+    if fresh "$REF"; then
+      echo "Профилът е от $(git rev-parse --short "$(profile_source "$REF")"); кодът след това не е променян — издание с него."
+      echo "profile=fresh" >> "$GITHUB_OUTPUT"
     else
-      echo "Baseline profile завърши, без нов профил в main (непроменен или чака ръчно сливане)."
+      echo "Кодът е променен след commit-а на профила — нов профил преди изданието."
+      echo "profile=stale" >> "$GITHUB_OUTPUT"
     fi
-    break
-  fi
-  if [ "$SEEN" = false ] && [ "$minute" -ge 5 ]; then
-    echo "Пускането на Baseline profile не се появи."
-    break
-  fi
-done
-
-# Без свеж профил: върхът на main (REF или REF + по-стар профил, вече проверен).
-git fetch -q origin main
-HEAD=$(git rev-parse origin/main)
-if ! only_profile_after_ref "$HEAD"; then
-  echo "В main влезе нов commit — изданието ще е от следващото пускане на Auto release."
-  done_with false
-fi
-echo "::warning::Изданието е с предишния профил за бърз старт (новият не влезе в main навреме — виж Actions → Baseline profile)."
-echo "- профил за бърз старт: предишният (новият не влезе в main навреме)" >> "$GITHUB_STEP_SUMMARY"
-done_with true "$HEAD"
+    ;;
+  resolve)
+    git fetch -q origin main
+    HEAD=$(git rev-parse origin/main)
+    if ! only_profile_after_ref "$HEAD"; then
+      echo "В main влезе нов commit ($(git rev-parse --short "$HEAD")) — изданието ще е от следващото пускане на Auto release."
+      done_with false
+    fi
+    if fresh "$HEAD"; then
+      echo "Новият профил е в main ($(git rev-parse --short "$HEAD")) — издание от него."
+      echo "- профил за бърз старт: свеж, издание от \`$(git rev-parse --short "$HEAD")\`" >> "$GITHUB_STEP_SUMMARY"
+    else
+      # И когато новият профил е същият като стария: тогава няма какво да се слива.
+      echo "::warning::Изданието е с предишния профил за бърз старт (нов не влезе в main: непроменен, отхвърлен или с грешка — виж задачата „baseline“)."
+      echo "- профил за бърз старт: предишният" >> "$GITHUB_STEP_SUMMARY"
+    fi
+    done_with true "$HEAD"
+    ;;
+  *)
+    echo "Употреба: release-profile.sh decide|resolve" >&2
+    exit 2
+    ;;
+esac

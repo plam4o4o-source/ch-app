@@ -19,10 +19,10 @@ name: Baseline profile
 # право за четене и не вижда PROFILE_PUSH_TOKEN.
 # Само профил не прави нова версия (виж auto-release.yml).
 #
-# Кога: всяка неделя, ръчно и ПРЕДИ издание — Auto release го пуска (workflow_dispatch от
-# main) и чака новия профил, ако кодът на приложението е променен след commit-а, от който е
-# генериран сегашният (виж auto-release.yml, задачата „profile“). Така изданието съдържа
-# профил от собствения си код, а не от предишното издание.
+# Кога: ПРЕДИ издание — Auto release го извиква (workflow_call), ако кодът на приложението е
+# променен след commit-а, от който е генериран сегашният (виж auto-release.yml, задачата
+# „baseline“). Така изданието съдържа профил от собствения си код, а не от предишното издание.
+# И ръчно. Без седмично пускане: профилът стига до хората само с издание, а то си го генерира само.
 #
 # Ръчно пускане от друг клон (напр. за проверка на нови пътища в Journeys.kt) само генерира
 # профила, показва броя правила за ключовите екрани и резултата на всеки път (logcat) и го
@@ -43,9 +43,22 @@ on:
         description: "Macrobenchmark вместо профила (старт без/с профила, превъртане на каталога и „Моето“) — само отчет"
         type: boolean
         default: false
-  schedule:
-    # Всяка неделя, 02:23 UTC (по-рано от седмичните Dependabot обновления в понеделник).
-    - cron: "23 2 * * 0"
+  workflow_call:
+    inputs:
+      ref:
+        description: "Commit от main, от който се генерира профилът"
+        type: string
+        required: true
+      soft:
+        description: "Неуспехът е само предупреждение (изданието излиза с предишния профил)"
+        type: boolean
+        default: false
+      benchmark:
+        type: boolean
+        default: false
+    secrets:
+      PROFILE_PUSH_TOKEN:
+        required: false
 
 permissions:
   contents: read
@@ -60,20 +73,22 @@ concurrency:
 jobs:
   generate:
     if: ${{ !inputs.benchmark }}
+    continue-on-error: ${{ inputs.soft || false }}
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 100
     # Само четене, и токенът не остава в .git/config: Gradle, тестовете и емулаторът изпълняват
     # код от хранилището. Commit-ът и сливането са в задачата „merge“.
     permissions:
       contents: read
+    outputs:
+      ready: ${{ steps.ready.outputs.ready }}
     env:
       FROM_MAIN: ${{ github.ref == 'refs/heads/main' }}
     steps:
-      # Точно commit-ът на пускането (github.sha): при schedule — последният в main, при
-      # ръчно пускане — върхът на избрания клон. Профилът в него е мярката за проверката.
+      # Точно commit-ът за изданието (inputs.ref), а при ръчно пускане — върхът на избрания клон. Профилът в него е мярката за проверката.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ inputs.ref || github.sha }}
           persist-credentials: false
 
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -111,7 +126,7 @@ jobs:
       - name: Generate baseline + startup profile on emulator
         id: generate
         continue-on-error: true
-        timeout-minutes: 75
+        timeout-minutes: 45
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 33
@@ -131,7 +146,7 @@ jobs:
 
       - name: Generate baseline + startup profile on emulator (retry)
         if: steps.generate.outcome == 'failure'
-        timeout-minutes: 75
+        timeout-minutes: 45
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 34
@@ -172,31 +187,39 @@ jobs:
           name: baseline-profile
           path: app/src/main/generated/baselineProfiles/
           if-no-files-found: error
+          retention-days: 14
 
+      # „merge“ тръгва само по този знак: при soft неуспехът на задачата не личи от резултата ѝ.
+      - id: ready
+        run: echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      # Само при неуспех — пътищата и причината са и в лога.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
+        if: failure()
         with:
           name: baseline-profile-test-outputs
           path: |
             baselineprofile/build/outputs/
             baselineprofile/build/reports/
           if-no-files-found: ignore
+          retention-days: 14
 
   # Commit и сливане — само от main (профил, генериран от друг клон, никога не стига до main)
   # и само с проверен профил. Без Gradle и без емулатор: чисто копие на commit-а на пускането,
   # профилът — от artifact-а на „generate“, git hooks са изключени.
   merge:
     needs: generate
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && needs.generate.outputs.ready == 'true'
+    continue-on-error: ${{ inputs.soft || false }}
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 75
     permissions:
       contents: write
       actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ inputs.ref || github.sha }}
           fetch-depth: 0
           # Историята без съдържанието на файловете (то идва при нужда): иначе се теглят и
           # всички клонове с резултати (emulator-results, screenshots) — минути вместо секунди.
@@ -209,6 +232,8 @@ jobs:
 
       - name: Commit to branch baseline-profile/update
         id: commit
+        env:
+          SOURCE: ${{ inputs.ref || github.sha }}
         run: |
           git config core.hooksPath /dev/null
           git config user.name "github-actions[bot]"
@@ -222,7 +247,7 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git commit -q -m "Профил за бърз старт: генериран на емулатор от ${GITHUB_SHA::7}"
+          git commit -q -m "Профил за бърз старт: генериран на емулатор от ${SOURCE::7}"
           git push -f origin baseline-profile/update
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
@@ -241,13 +266,13 @@ jobs:
   benchmark:
     if: ${{ inputs.benchmark }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 75
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ inputs.ref || github.sha }}
           persist-credentials: false
 
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -276,7 +301,7 @@ jobs:
       - name: Macrobenchmark on emulator
         id: bench
         continue-on-error: true
-        timeout-minutes: 90
+        timeout-minutes: 45
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 33
@@ -306,6 +331,7 @@ jobs:
             baselineprofile/build/outputs/
             baselineprofile/build/reports/
           if-no-files-found: ignore
+          retention-days: 14
 
   # „Моето“ след вход: превъртане и Днес / Четене / Профил (MyHubBenchmarks) — на dev варианта с демо
   # данни (в prod няма демо вход). Само ръчно, със същата отметка „benchmark“ и успоредно с горната:
@@ -314,13 +340,13 @@ jobs:
   benchmark-my:
     if: ${{ inputs.benchmark }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 75
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ inputs.ref || github.sha }}
           persist-credentials: false
 
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -348,7 +374,7 @@ jobs:
       - name: Macrobenchmark on emulator
         id: bench
         continue-on-error: true
-        timeout-minutes: 90
+        timeout-minutes: 45
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 33
@@ -378,3 +404,4 @@ jobs:
             baselineprofile/build/outputs/
             baselineprofile/build/reports/
           if-no-files-found: ignore
+          retention-days: 14

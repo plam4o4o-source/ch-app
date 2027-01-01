@@ -30,20 +30,21 @@ run_checks() {
   sha=$(git rev-parse HEAD)
   echo "Android CI за ${sha::7}…"
   gh api -X POST "$API/workflows/android.yml/dispatches" -f ref="$BRANCH" >/dev/null
-  for _ in $(seq 1 30); do
-    sleep 10
+  for _ in $(seq 1 60); do
+    sleep 5
     run_id=$(gh api "$API/workflows/android.yml/runs?branch=$BRANCH&event=workflow_dispatch&head_sha=$sha&per_page=1" \
       --jq '.workflow_runs[0].id // empty')
     [ -n "$run_id" ] && break
   done
   if [ -z "$run_id" ]; then echo "::error::Пускането на Android CI не се появи."; return 1; fi
   echo "Run: https://github.com/$GITHUB_REPOSITORY/actions/runs/$run_id"
-  # До 60 минути (проверките са ~20–25).
-  for _ in $(seq 1 120); do
+  # Обикновено под минута: само профилът е нов, а кодът вече е проверен (ci-plan.sh) — затова
+  # първо се пита често. Ако не е — пълната проверка, до 60 минути.
+  for i in $(seq 1 140); do
     conclusion=$(gh api "$API/runs/$run_id/jobs" \
       --jq '[.jobs[] | select(.name == "checks") | select(.status == "completed") | .conclusion][0] // empty')
     [ -n "$conclusion" ] && break
-    sleep 30
+    if [ "$i" -le 24 ]; then sleep 5; else sleep 30; fi
   done
   echo "checks: ${conclusion:-не завърши}"
   [ "$conclusion" = "success" ]

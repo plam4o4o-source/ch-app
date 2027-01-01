@@ -1,0 +1,128 @@
+name: Emulator check
+
+# Проверка на приложението на емулатор — само ръчно, преди издание или при съмнение за конкретен
+# телефон. Замества временните workflow-и по клоновете debug/** (всеки сглобяваше APK-тата наново за
+# всяка версия на Android): тук се сглобяват веднъж и всяка версия само ги инсталира.
+# По подразбиране — една версия на Android (36); още версии — само когато промяната зависи от тях.
+# Всяко пускане с нов вид сценарий започва с една версия: грешка в самия сценарий не бива да се плаща
+# по пет пъти. Ключовите екрани така или иначе минават на емулатор преди всяко издание (генерирането на
+# Baseline профила, Journeys.kt).
+#     gh workflow run emulator-check.yml --ref <клон> -f api='[36]' -f script=.github/scripts/emulator-smoke.sh
+# Сценарият получава версията на Android като $1, APK-ите — в apks/, а резултатите остават в out/.
+on:
+  workflow_dispatch:
+    inputs:
+      api:
+        description: "Версии на Android (API) като JSON списък, напр. [36] или [26, 30, 36]"
+        default: "[36]"
+      script:
+        description: "Сценарий от хранилището"
+        default: ".github/scripts/emulator-smoke.sh"
+      tasks:
+        description: "Кои APK-та: release (R8, x86_64) и/или devDebug (демо данни)"
+        type: choice
+        options: [release, devDebug, "release devDebug"]
+        default: release
+
+permissions:
+  contents: read
+
+# Ново пускане от същия клон отменя старото.
+concurrency:
+  group: emulator-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      # Release build-ът е като за хората (R8), но с библиотеките за емулатора (x86_64) и временен ключ.
+      - name: Build APKs
+        env:
+          TASKS: ${{ inputs.tasks }}
+        run: |
+          mkdir -p apks
+          export SIGNING_STORE_FILE="$RUNNER_TEMP/ci-test.jks"
+          trap 'rm -f "$SIGNING_STORE_FILE"' EXIT
+          PASS=$(openssl rand -hex 16)
+          keytool -genkeypair -noprompt -keystore "$SIGNING_STORE_FILE" -storepass "$PASS" -keypass "$PASS" \
+            -alias ci-test -keyalg RSA -keysize 2048 -validity 1 -dname "CN=CI test key, O=not for release"
+          export SIGNING_STORE_PASSWORD="$PASS" SIGNING_KEY_ALIAS=ci-test SIGNING_KEY_PASSWORD="$PASS"
+          GRADLE=()
+          case " $TASKS " in *" release "*)
+            sed -i 's/^val releaseAbis = .*/val releaseAbis = listOf("x86_64")/' app/build.gradle.kts
+            GRADLE+=(:app:assembleProdRelease -x lintVitalProdRelease) ;;
+          esac
+          case " $TASKS " in *" devDebug "*) GRADLE+=(:app:assembleDevDebug) ;; esac
+          bash .github/scripts/gradle-retry.sh ./gradlew --no-daemon "${GRADLE[@]}"
+          find app/build/outputs/apk -name '*.apk' -exec cp {} apks/ \;
+          ls -l apks
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: emulator-apks
+          path: apks/*.apk
+          if-no-files-found: error
+          retention-days: 1
+
+  emulator:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      # Падне ли една версия, останалите се спират — първо се гледа причината.
+      fail-fast: true
+      matrix:
+        api: ${{ fromJSON(inputs.api) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: emulator-apks
+          path: apks
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      # GPU: swangle_indirect — виж baseline-profile.yml.
+      - name: Run on the emulator
+        timeout-minutes: 25
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        env:
+          SCRIPT: ${{ inputs.script }}
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          ram-size: 4096M
+          cores: 4
+          disk-size: 6000M
+          disable-animations: true
+          emulator-options: -no-window -no-snapshot -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: bash "$SCRIPT" ${{ matrix.api }}
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: emulator-results-${{ matrix.api }}
+          path: out/
+          if-no-files-found: ignore
+          retention-days: 7

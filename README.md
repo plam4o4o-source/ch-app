@@ -102,10 +102,10 @@ AGP 9.5 (вграден Kotlin) · Gradle 9.9 · Java 21 (build с JDK 25) · mi
    wrapper-ът. Промяна напр. само в `app/build.gradle.kts` (адреси, `minSdk`, R8) е
    истинско издание.
 
-`baseline-profile.yml` генерира наново Baseline/Startup профила на емулатор всяка
-неделя и **преди всяко издание**: ако `app/src/main` или `shared/src/main` са променени след
+`baseline-profile.yml` генерира наново Baseline/Startup профила на емулатор
+**преди всяко издание**: ако `app/src/main` или `shared/src/main` са променени след
 commit-а, от който е генериран сегашният профил („…генериран на емулатор от `<sha>`“),
-`auto-release.yml` пуска генерирането и чака новият профил да влезе в `main` (до 2 ч) —
+`auto-release.yml` първо минава през генерирането и сливането му в `main` (~30 мин) —
 после издава новия връх на `main`. Ако генерирането пропадне или закъснее, изданието
 излиза със стария профил (с предупреждение) — емулаторът не спира издание. Профил без
 правила за някой от ключовите екрани (Начало, Каталог, Съобщения, Новини, Календар,
@@ -219,16 +219,15 @@ cd shared && ../gradlew test && cd ..                 # ядро: парсери
 ./gradlew assembleProdRelease                          # APK за директно инсталиране (със самообновяване)
 ```
 
-GitHub Actions (`.github/workflows/android.yml`) пуска всичко това при push в `main`,
-`claude/**` и `wave*/**`, при pull request (без повторение за commit, проверен вече при push)
-и ръчно, и качва APK/AAB като artifacts. Успоредно, само с права за четене: `tests` (тестовете
-на приложението за prod и `MainFlowsUiTest` за dev — заради демо входа, проверка, че Room
-схемите в `app/schemas/` са commit-нати, снимките на екраните), `lint` (с проверката на
-шрифтовете) и `build` (тестове на `shared`, debug APK-та, проверка на слетия манифест,
-компилиране на генератора на профила); `checks` е зелена само ако и трите са минали — това е
-задължителната проверка за `main`. Също успоредно — `release` (подписаните AAB/APK и проверка
-на манифеста за Play). След `checks` — `publish-screenshots`: Robolectric снимките на екраните
-(`ScreenshotTest` и др.) от artifact-а на `tests` се публикуват при push в клона `screenshots`.
+Преди push — `tools/check.sh` (бързо) или `tools/check.sh --full` (всичко, което иска CI).
+
+GitHub Actions (`.github/workflows/android.yml`) — две задачи, само с права за четене: `checks`
+(тестовете на приложението за prod и `MainFlowsUiTest` за dev — заради демо входа, тестовете на
+`shared`, lint, шрифтовете, Room схемите в `app/schemas/`, слетият манифест, генераторът на профила) —
+задължителната проверка за `main`; и след нея `release` (R8, `lintProdRelease` и проверките на AAB-а и
+APK-а — `.github/scripts/verify-release.sh`). Вече проверен код и промени само в документация не се
+проверяват повторно — `checks` е зелена за секунди. Кое кога върви и защо: **[docs/CI.md](docs/CI.md)**.
+Снимките на екраните (`ScreenshotTest` и др.) от кода за издание се публикуват в клона `screenshots`.
 Изданието (`release.yml`) не пуска тестовете повторно, ако commit-ът вече има зелена `checks`.
 Действията в workflow-ите са закрепени по пълен SHA (Dependabot ги обновява). Отчетът на
 Compose компилатора е само при ръчно пускане.
@@ -253,8 +252,8 @@ Compose компилатора е само при ръчно пускане.
    ```
 3. **Build в GitHub Actions:** добавете secrets `UPLOAD_KEYSTORE_BASE64`
    (`base64 -w0 upload.jks`), `UPLOAD_STORE_PASSWORD`, `UPLOAD_KEY_ALIAS`,
-   `UPLOAD_KEY_PASSWORD`. Без тях CI подписва с временен тестов ключ
-   (artifact `release-ci-test-only`) — **такъв AAB не се качва в Play**.
+   `UPLOAD_KEY_PASSWORD`. Ползва ги само `release.yml`, при издание; без тях то
+   отказва. Android CI подписва с временен ключ и не пази такъв AAB.
 4. **Play Console:** включете Play App Signing, качете AAB, попълнете данните
    от [store/play-listing.md](store/play-listing.md) и формуляра Data safety;
    публикувайте [store/privacy-policy.md](store/privacy-policy.md) като
