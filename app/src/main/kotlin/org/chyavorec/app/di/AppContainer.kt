@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.Build
 import androidx.core.content.ContextCompat
+import androidx.work.WorkManager
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
@@ -58,6 +59,7 @@ import org.chyavorec.app.data.security.BytesCipher
 import org.chyavorec.app.data.security.KeystoreBytesCipher
 import org.chyavorec.app.network.ConnectivityObserver
 import org.chyavorec.app.network.NetworkModule
+import org.chyavorec.app.network.NetworkModule.onlyTo
 import org.chyavorec.app.notifications.LoanReminderScheduler
 import org.chyavorec.app.notifications.Notifier
 import org.chyavorec.app.notifications.ReminderAlarm
@@ -182,7 +184,7 @@ class AppContainer(
      * (профил, заемания, история, съобщения) не се пазят нешифровани в cacheDir/http.
      * Връзките и настройките се споделят с [okHttp].
      */
-    private val readerHttp by lazy { HttpFetcher(okHttp.newBuilder().cache(null).build(), userAgent) }
+    private val readerHttp by lazy { HttpFetcher(okHttp.newBuilder().cache(null).onlyTo(config.inflibApiUrl).build(), userAgent) }
     /**
      * PDF-ите от „Документи и архив“ за приложение на телефона — в cacheDir/documents (до 50 MB,
      * до седмица), само от сайта (и след пренасочванията). Без общия timeout на [okHttp]: той
@@ -393,7 +395,7 @@ class AppContainer(
      * номер и ПИН към моста в сайта (`/api/members/yavorec/v1/…`). Без HTTP кеш (отговорите са
      * лични); сесията — в свой шифрован файл, картата и вносът — в свой шифрован кеш (без QR кода).
      */
-    private val membersHttp by lazy { HttpFetcher(okHttp.newBuilder().cache(null).build(), userAgent) }
+    private val membersHttp by lazy { HttpFetcher(okHttp.newBuilder().cache(null).onlyTo(config.siteBaseUrl).build(), userAgent) }
     val memberCache: PayloadCache by lazy { FilePayloadCache(File(context.noBackupFilesDir, "cache/member"), cipher) }
     val memberCardRepository by lazy {
         MemberCardRepository(
@@ -413,7 +415,10 @@ class AppContainer(
      * без отговор до [VERIFIER_TIMEOUT_S] секунди кодът се проверява с ключовете на телефона.
      */
     val memberVerifierRepository by lazy {
-        val http = HttpFetcher(okHttp.newBuilder().cache(null).callTimeout(VERIFIER_TIMEOUT_S, java.util.concurrent.TimeUnit.SECONDS).build(), userAgent)
+        val http = HttpFetcher(
+            okHttp.newBuilder().cache(null).onlyTo(config.siteBaseUrl).callTimeout(VERIFIER_TIMEOUT_S, java.util.concurrent.TimeUnit.SECONDS).build(),
+            userAgent,
+        )
         MemberVerifierRepository(
             MemberVerifierClient(http, membersBaseUrl),
             SecureVerifierSessionStore(File(context.noBackupFilesDir, "secure/verifier-session.bin"), cipher),
@@ -737,6 +742,8 @@ class AppContainer(
         runCatching { loanReminders.cancelAll() }.logFailure("signout.reminders")
         // Чакащите „Удължи“ от известията — нито заявка от чуждо име, нито известие след изхода.
         runCatching { RenewActionWorker.cancelAll(context) }.logFailure("signout.renew-actions")
+        // Отменените задачи пазят заглавието на книгата и читателя още около ден — и те се махат.
+        runCatching { WorkManager.getInstance(context).pruneWork() }.logFailure("signout.work")
         // Разговорът с ЯВОРА — въпросите му са следа, като историята на търсенето (съгласието за BgGPT остава).
         runCatching { if (yavoraTalk.isInitialized()) withContext(Dispatchers.Main) { yavora.reset() } }.logFailure("signout.yavora")
         // „Последната книга“ на иконата — следа от разглеждането, като историята на търсенето.

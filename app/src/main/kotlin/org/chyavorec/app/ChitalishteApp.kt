@@ -1,6 +1,7 @@
 package org.chyavorec.app
 
 import android.app.Application
+import android.content.Context
 import android.os.StrictMode
 import androidx.activity.FullyDrawnReporter
 import androidx.compose.ui.text.font.FontListFontFamily
@@ -24,6 +25,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import org.chyavorec.app.ui.screens.donate.DonationPhotos
 import org.chyavorec.data.repository.AuthState
 import kotlinx.coroutines.withContext
 import okio.Path.Companion.toOkioPath
@@ -160,11 +162,7 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
         // Уиджетът: генерираният преглед в избора (Android 15+) и опресняване на копията — във фон.
         WidgetUpdater.onUiStart(this)
         appScope.launch(Dispatchers.IO) {
-            // Свалените PDF-и: по-старите от седмица, над 50 MB общо и прекъснатите (.part) — вън.
-            // Вестникът пази готовите статии година (офлайн четене), но недосвалените .part не бива да стоят толкова.
-            pruneDownloadsOnStart(container, startedAt)
-            // Картинките за споделяне (и личните слайдове от „Моята читателска година“) — по-старите от час.
-            runCatching { ShareFiles.prune(this@ChitalishteApp) }.logFailure("startup.share")
+            pruneFilesOnStart(this@ChitalishteApp, container, startedAt)
         }
     }
 
@@ -339,13 +337,17 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
 }
 
 /**
- * След старта на интерфейса ([startedAt], ms): документите и вестникът — без прекъснатите `.part`
- * от предишния процес и без остарелите по своя срок (документите — седмица, вестникът — година).
- * Започнатото междувременно сваляне остава. Блокиращо.
+ * Временните файлове след старта на интерфейса ([startedAt], ms). Документите и вестникът — без прекъснатите
+ * `.part` от предишния процес и без остарелите по своя срок (документите — седмица и до 50 MB общо, вестникът — година,
+ * за четене без връзка); започнатото междувременно сваляне остава. Личното стои най-кратко: картинките за споделяне (и
+ * слайдовете от „Моята читателска година“) — час, копията на снимките за „Дари спомен“ — ден (иначе стояха до
+ * следващото отваряне на екрана). Блокиращо.
  */
-internal fun pruneDownloadsOnStart(container: AppContainer, startedAt: Long) {
+internal fun pruneFilesOnStart(context: Context, container: AppContainer, startedAt: Long) {
     // Секунда по-рано: Android 8 дава времето на файла в цели секунди (надолу).
     val before = startedAt - 1_000
     runCatching { container.documents.prune(partialBefore = before) }.logFailure("startup.documents")
     runCatching { container.newspaper.prune(partialBefore = before) }.logFailure("startup.newspaper")
+    runCatching { ShareFiles.prune(context) }.logFailure("startup.share")
+    runCatching { DonationPhotos.cleanup(context) }.logFailure("startup.donate")
 }

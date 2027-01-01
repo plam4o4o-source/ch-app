@@ -133,11 +133,14 @@ class RenewActionReceiver : BroadcastReceiver() {
                 Diagnostics.record("renew.action.caps", e)
                 false
             }
-            return if (supported) listOf(action(context, loan, notificationId, reader)) else emptyList()
+            return if (supported) listOf(action(context, loan, notificationId, reader, c.settings.current().requireUnlock)) else emptyList()
         }
 
-        /** [readerId] — читателят на известието: заявката е само от негово име. */
-        internal fun action(context: Context, loan: Loan, notificationId: Int, readerId: String): NotificationCompat.Action {
+        /**
+         * [readerId] — читателят на известието: заявката е само от негово име. [unlockFirst] — „Искай отключване за
+         * личните екрани“: на заключен телефон бутонът първо иска отключване (Android 12+).
+         */
+        internal fun action(context: Context, loan: Loan, notificationId: Int, readerId: String, unlockFirst: Boolean = false): NotificationCompat.Action {
             val intent = Intent(context, RenewActionReceiver::class.java).apply {
                 action = ACTION_RENEW
                 putExtra(EXTRA_LOAN, loan.loanId)
@@ -149,7 +152,9 @@ class RenewActionReceiver : BroadcastReceiver() {
             val pending = PendingIntent.getBroadcast(
                 context, notificationId, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
-            return NotificationCompat.Action.Builder(R.drawable.ic_notification, context.getString(R.string.notif_action_renew), pending).build()
+            return NotificationCompat.Action.Builder(R.drawable.ic_notification, context.getString(R.string.notif_action_renew), pending)
+                .setAuthenticationRequired(unlockFirst)
+                .build()
         }
     }
 }

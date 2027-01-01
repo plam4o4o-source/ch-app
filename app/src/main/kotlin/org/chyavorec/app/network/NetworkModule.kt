@@ -1,8 +1,10 @@
 package org.chyavorec.app.network
 
 import android.content.Context
+import java.io.IOException
 import okhttp3.Cache
 import okhttp3.ConnectionSpec
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import java.io.File
@@ -45,5 +47,19 @@ object NetworkModule {
         }
     }
 
+    /**
+     * За личните заявки (номер и ПИН, токени): стигат само до сървърите от [baseUrls] (и с „www.“, и без него). Пренасочване
+     * към друг адрес спира тук, преди нещо да е изпратено: при 307/308 OkHttp би пратил и тялото там.
+     */
+    fun OkHttpClient.Builder.onlyTo(vararg baseUrls: String): OkHttpClient.Builder {
+        val own = baseUrls.mapNotNull { it.toHttpUrlOrNull() }.map { it.scheme to it.host.removePrefix(WWW) }.toSet()
+        return addNetworkInterceptor { chain ->
+            val url = chain.request().url
+            if ((url.scheme to url.host.removePrefix(WWW)) !in own) throw IOException("redirect to a foreign host")
+            chain.proceed(chain.request())
+        }
+    }
+
     private const val USER_AGENT = "User-Agent"
+    private const val WWW = "www."
 }

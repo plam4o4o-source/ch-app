@@ -103,6 +103,21 @@ class LoanReminderWorkerTest {
         assertEquals(android.app.Notification.CATEGORY_REMINDER, n.category)
         val action = n.actions.single()
         assertEquals(app.getString(org.chyavorec.app.R.string.notif_action_renew), action.title.toString())
+        assertTrue(!action.isAuthenticationRequired, "без настройката — както досега")
+    }
+
+    /** „Искай отключване за личните екрани“: от заключен екран „Удължи“ първо иска отключване. */
+    @Test fun renewActionAsksToUnlockWhenTheReaderWantsIt() = runBlocking<Unit> {
+        signIn()
+        backend.loans(loan(canRenew = true))
+        val settings = app.container.settings
+        try {
+            settings.setRequireUnlock(true)
+            this@LoanReminderWorkerTest.run(LoanReminderKind.BEFORE)
+            assertTrue(reminders().single().notification.actions.single().isAuthenticationRequired)
+        } finally {
+            settings.setRequireUnlock(false)
+        }
     }
 
     @Test fun nonRenewableLoanReminderHasNoAction() {

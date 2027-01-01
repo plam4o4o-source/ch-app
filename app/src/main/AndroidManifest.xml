@@ -101,10 +101,13 @@
              свързване или откачане на външна клавиатура/мишка (keyboard, keyboardHidden, navigation —
              Chromebook, таблет с калъф-клавиатура) — без пресъздаване на activity-то (изгубено
              превъртане, отворен диалог). Нищо в приложението не чете Configuration.keyboard/navigation;
-             LocalConfiguration се обновява. Езикът (locale) не е тук: смяната му пресъздава екрана. -->
+             LocalConfiguration се обновява. Езикът (locale) не е тук: смяната му пресъздава екрана.
+             Празен taskAffinity: на Android 8–10 чуждо приложение не може да заяви нашата задача и да
+             покаже свой екран (напр. фалшив вход) вместо нашия. -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:taskAffinity=""
             android:label="@string/launcher_name"
             android:launchMode="singleTask"
             android:theme="@style/Theme.Chitalishte.Splash"

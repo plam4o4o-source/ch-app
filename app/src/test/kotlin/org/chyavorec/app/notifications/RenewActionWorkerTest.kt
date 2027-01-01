@@ -163,7 +163,10 @@ class RenewActionWorkerTest {
         assertTrue(nm.activeNotifications.none { it.id == notificationId })
     }
 
-    /** Изход: чакащият повтор на „Удължи“ (WorkManager, пауза между опитите) се отменя по етикета. */
+    /**
+     * Изход: чакащият повтор на „Удължи“ (WorkManager, пауза между опитите) се отменя по етикета, а от базата на
+     * WorkManager се маха и следата му — в нея са заглавието на книгата и читателят.
+     */
     @Test fun signOutCancelsPendingRenewals() = runBlocking<Unit> {
         WorkManagerTestInitHelper.initializeTestWorkManager(
             app, Configuration.Builder().setExecutor(SynchronousExecutor()).build(),
@@ -178,7 +181,7 @@ class RenewActionWorkerTest {
             .build()
         wm.enqueueUniqueWork(RenewActionWorker.uniqueName(loanId), ExistingWorkPolicy.KEEP, waiting).result.get()
         app.container.authRepository.signOutLocally()
-        withTimeout(5_000) { while (wm.getWorkInfoById(waiting.id).get()?.state != WorkInfo.State.CANCELLED) delay(20) }
+        withTimeout(5_000) { while (wm.getWorkInfoById(waiting.id).get() != null) delay(20) }
         assertEquals(0, backend.count(renewPath))
     }
 

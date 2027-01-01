@@ -152,6 +152,7 @@ class DonateMemoryTest {
             listOf(
                 Uri.parse("file:///data/data/$own/shared_prefs/settings.xml"),
                 Uri.parse("content://$own.files/documents/abc/ustav.pdf"),
+                Uri.parse("content://0@$own.files/share/card.png"),
                 foreign.first(),
             ) + foreign,
         )

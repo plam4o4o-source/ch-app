@@ -12,6 +12,12 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
 import java.security.UnrecoverableKeyException
+import java.util.concurrent.Callable
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import kotlin.test.assertContentEquals
@@ -59,6 +65,33 @@ class KeystoreCipherTest {
         assertContentEquals(plain, cipher().decrypt(data))
         cipher().encrypt(plain)
         assertEquals(1, keys.created)
+    }
+
+    /** Два записа едновременно при негодни ключове: резервният се подменя веднъж и двата записа се четат. */
+    @Test fun twoWritesReplaceTheBrokenSpareKeyOnce() {
+        val bothFailed = CountDownLatch(2)
+        val created = AtomicInteger()
+        val replaced = ConcurrentHashMap<String, SecretKey>()
+        val source = object : KeySource {
+            /** И основният, и резервният са мъртви; резервният става, щом бъде подменен. */
+            override fun find(alias: String): SecretKey? = replaced[alias] ?: run {
+                if (alias != MAIN) bothFailed.countDown()
+                throw UnrecoverableKeyException("dead")
+            }
+            override fun create(alias: String): SecretKey {
+                // Кратко изчакване — за да е намерил и другият запис ключа негоден, преди този да го подмени.
+                bothFailed.await(1, TimeUnit.SECONDS)
+                created.incrementAndGet()
+                return KeyGenerator.getInstance("AES").apply { init(256) }.generateKey().also { replaced[alias] = it }
+            }
+        }
+        val cipher = KeystoreCipher(MAIN, source)
+        val pool = Executors.newFixedThreadPool(2)
+        val written = (1..2).map { pool.submit(Callable { cipher.encrypt("данни $it".toByteArray()) }) }.map { it.get() }
+        pool.shutdown()
+        assertEquals(1, created.get())
+        val next = KeystoreCipher(MAIN, source)
+        assertEquals(listOf("данни 1", "данни 2"), written.map { String(next.decrypt(it)) })
     }
 
     /** Заета услуга при четене: файлът и ключът остават; щом отговори — същата сесия. */

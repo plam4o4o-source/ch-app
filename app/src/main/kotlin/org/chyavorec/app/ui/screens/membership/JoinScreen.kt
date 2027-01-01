@@ -100,6 +100,7 @@ import org.chyavorec.app.ui.components.HapticSignature
 import org.chyavorec.app.ui.components.InlineNotice
 import org.chyavorec.app.ui.components.PageEndMark
 import org.chyavorec.app.ui.components.ScreenGutter
+import org.chyavorec.app.ui.components.SecureScreen
 import org.chyavorec.app.ui.components.appFilterChipColors
 import org.chyavorec.app.ui.components.rememberSuccessFeedback
 import org.chyavorec.app.ui.components.AppLottie
@@ -122,6 +123,8 @@ import java.time.format.DateTimeFormatter
  */
 @Composable
 fun JoinScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
+    // Име, адрес и телефон — не в „Скорошни“ и в снимки на екрана (както при входа).
+    SecureScreen()
     val context = LocalContext.current
     val container = LocalAppContainer.current
     val vm = appViewModel { c -> JoinViewModel(MembershipApplicationService(c.http, c.config.siteBaseUrl)) }

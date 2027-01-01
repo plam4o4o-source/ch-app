@@ -56,7 +56,7 @@ class FailingWriteCipher(@Volatile var failing: Boolean = true) : BytesCipher {
  */
 class TestBackend {
     val server = MockWebServer()
-    private val cert = HeldCertificate.Builder().addSubjectAlternativeName("localhost").build()
+    private val cert = HeldCertificate.Builder().addSubjectAlternativeName("localhost").addSubjectAlternativeName("127.0.0.1").build()
     private val serverTls = HandshakeCertificates.Builder().heldCertificate(cert).build()
     private val clientTls = HandshakeCertificates.Builder().addTrustedCertificate(cert.certificate).build()
     val client: OkHttpClient = OkHttpClient.Builder()

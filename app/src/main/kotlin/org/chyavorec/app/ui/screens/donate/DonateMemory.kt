@@ -210,7 +210,8 @@ object DonateIntake {
     }
 
     internal fun accepts(uri: Uri, ownPackage: String): Boolean {
-        val authority = uri.authority ?: return false
+        // „content://0@…“: пред @ е потребителят на телефона, системата го маха и отваря същия файл.
+        val authority = uri.authority?.substringAfterLast('@') ?: return false
         return uri.scheme == "content" && !authority.startsWith(ownPackage)
     }
 

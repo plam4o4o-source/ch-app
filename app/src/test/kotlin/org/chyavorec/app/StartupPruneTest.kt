@@ -15,7 +15,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /**
- * Стартът на интерфейса ([ChitalishteApp.onUiStart] → [pruneDownloadsOnStart]): прекъснатите
+ * Стартът на интерфейса ([ChitalishteApp.onUiStart] → [pruneFilesOnStart]): прекъснатите
  * сваляния (`.part`) от предишния процес на документите и на „Стария вестник“ се трият, а готовите
  * статии на вестника (пазят се година — офлайн четене) и започнатото след старта сваляне остават.
  */
@@ -51,7 +51,12 @@ class StartupPruneTest {
         val running = file("documents", "112233445566778899aabbcc/pokana.pdf.part", ageDays = 0)
         assertTrue(running.setLastModified(launch + 2_000))
 
-        pruneDownloadsOnStart(container, launch)
+        // Снимка за „Дари спомен“ от преди два дни и от днес; картинка за споделяне от вчера.
+        val oldPhoto = file("donate", "1.jpg", ageDays = 2)
+        val photo = file("donate", "2.jpg", ageDays = 0)
+        val shared = file("share", "year.png", ageDays = 1)
+
+        pruneFilesOnStart(app, container, launch)
 
         assertFalse(articlePart.exists(), "недосвалената статия на вестника — вън")
         assertFalse(articlePart.parentFile!!.exists(), "и празната ѝ папка")
@@ -60,5 +65,8 @@ class StartupPruneTest {
         assertTrue(running.exists(), "започнатото след старта сваляне остава")
         assertFalse(oldDocument.exists(), "документ по-стар от седмица — вън")
         assertTrue(document.exists())
+        assertFalse(oldPhoto.exists(), "копието на снимката — ден, и без да се отваря екранът")
+        assertTrue(photo.exists(), "писмото може още да е чернова")
+        assertFalse(shared.exists())
     }
 }

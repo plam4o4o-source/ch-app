@@ -52,7 +52,8 @@ class KeystoreCipher(
     private fun encryptWithSpare(plain: ByteArray): ByteArray = try {
         encryptWith(spareAlias, plain)
     } catch (_: Exception) {
-        cached[spareAlias] = keys.create(spareAlias)
+        // Един по един: вторият не бива да подмени ключа, с който първият току-що е записал нещо.
+        synchronized(this) { if (cached[spareAlias] == null) cached[spareAlias] = keys.create(spareAlias) }
         encryptWith(spareAlias, plain)
     }
 
@@ -80,11 +81,15 @@ class KeystoreCipher(
     }
 
     /** След грешка ключът се взима наново от Keystore: запомненият може да сочи към спряла услуга. */
-    private inline fun usingKey(alias: String, create: Boolean, block: (SecretKey) -> ByteArray): ByteArray = try {
-        block(key(alias, create))
-    } catch (e: Exception) {
-        cached.remove(alias)
-        throw e
+    private inline fun usingKey(alias: String, create: Boolean, block: (SecretKey) -> ByteArray): ByteArray {
+        val key = key(alias, create)
+        return try {
+            block(key)
+        } catch (e: Exception) {
+            // Само отказалият: междувременно друг може вече да е сложил нов.
+            cached.remove(alias, key)
+            throw e
+        }
     }
 
     /** Нов ключ се създава само за запис: при четене липсващият ключ значи, че данните са изгубени. */
