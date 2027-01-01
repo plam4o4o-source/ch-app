@@ -10,7 +10,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.Share
@@ -88,7 +90,7 @@ fun ShareActionButton(onShareLink: () -> Unit, image: () -> ShareImageRequest?, 
 @Composable
 private fun ShareChoiceSheet(request: ShareImageRequest, onDismiss: () -> Unit, onImage: () -> Unit, onLink: () -> Unit) {
     AppBottomSheet(onDismissRequest = onDismiss) {
-        Column(Modifier.fillMaxWidth().padding(bottom = 24.dp)) {
+        Column(Modifier.verticalScroll(rememberScrollState()).fillMaxWidth().padding(bottom = 24.dp)) {
             Text(
                 stringResource(R.string.action_share), style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.padding(horizontal = 24.dp).semantics { heading() },

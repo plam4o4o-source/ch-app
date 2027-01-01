@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -103,7 +105,7 @@ internal fun ReaderBadgesContent(badges: List<ReaderBadges.Badge>, modifier: Mod
     val shown = open?.let { k -> badges.firstOrNull { it.kind == k } }
     if (shown != null) {
         AppBottomSheet(onDismissRequest = { open = null }) {
-            BadgeSheetContent(shown, onClose = { open = null })
+            BadgeSheetContent(shown, onClose = { open = null }, modifier = Modifier.verticalScroll(rememberScrollState()))
         }
     }
 }

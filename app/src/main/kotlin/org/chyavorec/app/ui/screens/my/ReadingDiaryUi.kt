@@ -1,5 +1,7 @@
 package org.chyavorec.app.ui.screens.my
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.AppOutlinedButton
@@ -298,7 +300,7 @@ fun rememberDiaryActions(store: ReadingDiaryStore, book: DiaryBook): DiaryAction
 fun RecommendSheet(entry: ReadingDiaryEntity, onDismiss: () -> Unit, onShare: (includeNote: Boolean) -> Unit) {
     var includeNote by rememberSaveable { mutableStateOf(false) }
     AppBottomSheet(onDismissRequest = onDismiss) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp)) {
+        Column(Modifier.verticalScroll(rememberScrollState()).fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp)) {
             Text(stringResource(R.string.diary_share_title), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
             Text(entry.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp), maxLines = 2, overflow = TextOverflow.Ellipsis)
             RosetteRating(entry.rating, onRate = null, markSize = 24.dp)

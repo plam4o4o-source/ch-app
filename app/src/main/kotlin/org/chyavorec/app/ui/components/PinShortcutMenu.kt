@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AddHome
 import androidx.compose.material.icons.outlined.MoreVert
@@ -66,7 +68,7 @@ fun PinShortcutMenu(info: () -> ShortcutInfoCompat?, snackbar: SnackbarHostState
 fun PinSectionsSheet(onFailed: () -> Unit, onDismiss: () -> Unit) {
     val context = LocalContext.current
     AppBottomSheet(onDismissRequest = onDismiss) {
-        Column(Modifier.fillMaxWidth().padding(bottom = 24.dp)) {
+        Column(Modifier.verticalScroll(rememberScrollState()).fillMaxWidth().padding(bottom = 24.dp)) {
             Text(
                 stringResource(R.string.pin_add), style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.padding(horizontal = 24.dp).semantics { heading() },

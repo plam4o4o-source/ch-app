@@ -391,7 +391,7 @@ internal fun HitSheet(hit: ScanResult.Hit, onOpen: () -> Unit, onClose: () -> Un
     val availableCopies = hit.copies.count { it.available }
     // Този екземпляр не е на рафта, а други са — както на страницата на книгата.
     val othersOnShelf = if (b.available) 0 else hit.copies.count { it.available && it.inv != b.inv }
-    Column(Modifier.padding(horizontal = AppSpacing.Sheet).padding(bottom = 28.dp)) {
+    Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = AppSpacing.Sheet).padding(bottom = 28.dp)) {
         Row(verticalAlignment = Alignment.Top) {
             // Без sharedElementKey: листът е отделен прозорец и се затваря преди прехода —
             // корицата няма откъде да „прелети“.
@@ -437,7 +437,10 @@ internal fun HitSheet(hit: ScanResult.Hit, onOpen: () -> Unit, onClose: () -> Un
 
 @Composable
 private fun MissSheet(miss: ScanResult.Miss, onSearch: () -> Unit, onClose: () -> Unit) {
-    Column(Modifier.padding(horizontal = AppSpacing.Sheet).padding(bottom = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(
+        Modifier.verticalScroll(rememberScrollState()).padding(horizontal = AppSpacing.Sheet).padding(bottom = 28.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
         Icon(Icons.Outlined.SearchOff, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(40.dp))
         Spacer(Modifier.height(10.dp))
         Text(stringResource(R.string.scan_not_found_title), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })

@@ -86,12 +86,15 @@ fun rememberExpandedSheetState(): SheetState =
  * при лист, по-нисък от половината екран, и спира висок лист до средата. Новият
  * rememberBottomSheetState няма такова поведение: с „наполовина“ би показал наполовина и ниските
  * листове, без него — високите („Какво ново“ с едър шрифт) се отварят изцяло. Кое да остане — за решаване.
+ *
+ * В нисък прозорец (легнал телефон, разделен екран) половината са два-три реда, а бутонът за действието е под
+ * ръба — и за фокуса от клавиатура и от TalkBack. Там листът се отваря направо цял.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppBottomSheet(
     onDismissRequest: () -> Unit,
-    sheetState: SheetState = rememberModalBottomSheetState(),
+    sheetState: SheetState = rememberModalBottomSheetState(skipPartiallyExpanded = isCompactMessageHeight(windowHeight())),
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val density = LocalDensity.current
