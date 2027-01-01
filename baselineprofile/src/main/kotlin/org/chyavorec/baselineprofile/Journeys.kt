@@ -513,7 +513,9 @@ fun MacrobenchmarkScope.homeScrollJourney() {
 fun MacrobenchmarkScope.globalSearchJourney() {
     if (!openTab(TAB_HOME)) return
     // Подсказката в полето; ако полето пази предишно търсене — самото поле.
-    val pill = waitFor(By.text(HOME_SEARCH)) ?: device.findObject(EDIT_TEXT)
+    fun search() = waitFor(By.text(HOME_SEARCH)) ?: device.findObject(EDIT_TEXT)
+    // „Начало“ помни докъде е превъртяно — второто докосване на раздела връща най-горе, при полето.
+    val pill = search() ?: run { if (openTab(TAB_HOME)) search() else null }
     if (pill == null) {
         note("home search not found")
         return
