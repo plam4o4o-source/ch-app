@@ -219,11 +219,13 @@ object YavoraRules {
     private val IBAN = Regex("(^|[^A-Za-z0-9_])BG\\d{2}\\s?[A-Z]{4}", RegexOption.IGNORE_CASE)
 
     /**
-     * Имейл, ЕГН (10 цифри), телефон или IBAN — същите правила като `personal()` в `api/javora.js`.
+     * Имейл, ЕГН (10 цифри), телефон или IBAN — същите правила като `personal()` в `api/javora.js`, и отгоре
+     * необичайните изписвания, които те пропускат ([YavoraPersonalData]).
      * Интервалите първо стават обикновени („0888\u00A0123 456“ също е телефон — и на JVM, и на Android).
      */
     fun isPersonal(text: String): Boolean {
         val s = YavoraText.question(text)
-        return EMAIL.containsMatchIn(s) || TEN_DIGITS.containsMatchIn(s) || PHONE.containsMatchIn(s) || IBAN.containsMatchIn(s)
+        return EMAIL.containsMatchIn(s) || TEN_DIGITS.containsMatchIn(s) || PHONE.containsMatchIn(s) || IBAN.containsMatchIn(s) ||
+            YavoraPersonalData.isIn(s)
     }
 }

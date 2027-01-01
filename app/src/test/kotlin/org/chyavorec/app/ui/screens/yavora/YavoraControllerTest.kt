@@ -299,6 +299,18 @@ class YavoraControllerTest {
 
     // ── Лични данни ───────────────────────────────────────────────────────
 
+    @Test fun personalDataInUnusualWritingNeverLeaves() = runTest {
+        val c = controller(agreed = true)
+        for (q in listOf("Телефонът ми е (0888) 123 456, кога да дойда?", "Пишете ми на ivan @ abv.bg, моля", "ЕГН 75 0102 0018 записан ли е?")) {
+            c.ask(q)
+            c.askModel(q)
+            assertEquals(YavoraPanel.Personal, c.state.panel, q)
+        }
+        assertTrue(ai.sent.isEmpty())
+        c.ask(question)
+        assertEquals(listOf(FakeYavoraAi.Sent(question, emptyList())), ai.sent.toList())
+    }
+
     @Test fun personalDataNeverLeaves() = runTest {
         val c = controller(agreed = true)
         val personal = "Моят телефон е 0888 123 456, кога да дойда?"
