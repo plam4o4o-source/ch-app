@@ -34,14 +34,12 @@ import coil3.annotation.DelicateCoilApi
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
-import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
-import okhttp3.tls.HandshakeCertificates
-import okhttp3.tls.HeldCertificate
 import org.chyavorec.app.AppConfig
+import org.chyavorec.app.SiteServer
 import org.chyavorec.app.TestResources
 import org.chyavorec.app.XorTestCipher
 import org.chyavorec.app.data.local.AppSettings
@@ -82,21 +80,9 @@ class PlayScreenshotTest {
     @get:Rule val compose = createComposeRule()
     private val server = MockWebServer()
 
-    // Приложението включва читателския вход само за https:// адрес, затова тестовият
-    // сървър е с локален TLS сертификат, на който доверява само този OkHttpClient.
-    private val cert = HeldCertificate.Builder().addSubjectAlternativeName("localhost").build()
-    private val serverTls = HandshakeCertificates.Builder().heldCertificate(cert).build()
-    private val clientTls = HandshakeCertificates.Builder().addTrustedCertificate(cert.certificate).build()
-    private val client = OkHttpClient.Builder()
-        .sslSocketFactory(clientTls.sslSocketFactory(), clientTls.trustManager)
-        // В снимките е истинският адрес на сайта (напр. връзката за абонамент), а заявките
-        // към него отиват към тестовия сървър.
-        .addInterceptor { chain ->
-            val url = chain.request().url
-            val to = if (url.host == SITE_HOST) url.newBuilder().host("localhost").port(server.port).build() else url
-            chain.proceed(chain.request().newBuilder().url(to).build())
-        }
-        .build()
+    // Читателският вход е само за https:// адреса на сайта — той е на локалния сървър.
+    private val site = SiteServer(server)
+    private val client = site.client
     private val outDir = File("build/reports/screenshots").apply { mkdirs() }
 
     @OptIn(DelicateCoilApi::class)
@@ -121,8 +107,7 @@ class PlayScreenshotTest {
                 else -> MockResponse().setResponseCode(404)
             }
         }
-        server.useHttps(serverTls.sslSocketFactory(), false)
-        server.start()
+        site.start()
         // Кориците — през същия клиент (към тестовия сървър), не от истинския сайт.
         SingletonImageLoader.setUnsafe(
             ImageLoader.Builder(ApplicationProvider.getApplicationContext<Application>())
@@ -333,8 +318,7 @@ class PlayScreenshotTest {
     }
 
     private companion object {
-        const val SITE_HOST = "chyavorec.org"
-        const val SITE = "https://$SITE_HOST"
+        const val SITE = "https://${SiteServer.HOST}"
         const val API = "/api/invlib/yavorec"
         const val NOW = "2026-09-26T10:00:00Z"
         const val READER = "Мария Петрова"

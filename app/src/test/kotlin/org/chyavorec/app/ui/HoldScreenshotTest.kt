@@ -17,14 +17,12 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
-import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
-import okhttp3.tls.HandshakeCertificates
-import okhttp3.tls.HeldCertificate
 import org.chyavorec.app.AppConfig
+import org.chyavorec.app.SiteServer
 import org.chyavorec.app.TestResources
 import org.chyavorec.app.XorTestCipher
 import org.chyavorec.app.data.local.AppSettings
@@ -61,18 +59,9 @@ class HoldScreenshotTest {
     private val server = MockWebServer()
     private var holdRequests = 0
 
-    // Читателският вход е само за https:// адрес — тестовият сървър е с локален сертификат.
-    private val cert = HeldCertificate.Builder().addSubjectAlternativeName("localhost").build()
-    private val serverTls = HandshakeCertificates.Builder().heldCertificate(cert).build()
-    private val clientTls = HandshakeCertificates.Builder().addTrustedCertificate(cert.certificate).build()
-    private val client = OkHttpClient.Builder()
-        .sslSocketFactory(clientTls.sslSocketFactory(), clientTls.trustManager)
-        .addInterceptor { chain ->
-            val url = chain.request().url
-            val to = if (url.host == SITE_HOST) url.newBuilder().host("localhost").port(server.port).build() else url
-            chain.proceed(chain.request().newBuilder().url(to).build())
-        }
-        .build()
+    // Читателският вход е само за https:// адреса на сайта — той е на локалния сървър.
+    private val site = SiteServer(server)
+    private val client = site.client
     private val outDir = File("build/reports/screenshots").apply { mkdirs() }
 
     @Before fun start() {
@@ -93,8 +82,7 @@ class HoldScreenshotTest {
                 else -> MockResponse().setResponseCode(404)
             }
         }
-        server.useHttps(serverTls.sslSocketFactory(), false)
-        server.start()
+        site.start()
         // Без лентата „Няма интернет връзка“.
         val cm = ApplicationProvider.getApplicationContext<Application>().getSystemService(ConnectivityManager::class.java)
         val caps = ShadowNetworkCapabilities.newInstance()
@@ -163,8 +151,7 @@ class HoldScreenshotTest {
     }
 
     private companion object {
-        const val SITE_HOST = "chyavorec.org"
-        const val SITE = "https://$SITE_HOST"
+        const val SITE = "https://${SiteServer.HOST}"
         const val API = "/api/invlib/yavorec"
         const val NOW = "2026-09-26T10:00:00Z"
         /** „Ох...“ — налична в примерния каталог. */

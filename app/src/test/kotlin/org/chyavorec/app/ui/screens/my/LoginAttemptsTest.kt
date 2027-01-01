@@ -20,15 +20,13 @@ import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.runBlocking
-import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
-import okhttp3.tls.HandshakeCertificates
-import okhttp3.tls.HeldCertificate
 import org.chyavorec.app.AppConfig
 import org.chyavorec.app.FakeSystemPasswords
+import org.chyavorec.app.SiteServer
 import org.chyavorec.app.R
 import org.chyavorec.app.XorTestCipher
 import org.chyavorec.app.data.local.DataStoreThrottleStore
@@ -65,18 +63,9 @@ class LoginAttemptsTest {
     private val server = MockWebServer()
     private val app get() = ApplicationProvider.getApplicationContext<Application>()
 
-    // Читателският вход се включва само за https:// адрес — тестовият сървър е с локален сертификат.
-    private val cert = HeldCertificate.Builder().addSubjectAlternativeName("localhost").build()
-    private val serverTls = HandshakeCertificates.Builder().heldCertificate(cert).build()
-    private val clientTls = HandshakeCertificates.Builder().addTrustedCertificate(cert.certificate).build()
-    private val client = OkHttpClient.Builder()
-        .sslSocketFactory(clientTls.sslSocketFactory(), clientTls.trustManager)
-        .addInterceptor { chain ->
-            val url = chain.request().url
-            val to = if (url.host == "chyavorec.org") url.newBuilder().host("localhost").port(server.port).build() else url
-            chain.proceed(chain.request().newBuilder().url(to).build())
-        }
-        .build()
+    // Читателският вход е само за https:// адреса на сайта — той е на локалния сървър.
+    private val site = SiteServer(server)
+    private val client = site.client
 
     @Before fun start() {
         // Броячите на опитите се пазят на диска (общ DataStore за процеса) — от нула.
@@ -90,8 +79,7 @@ class LoginAttemptsTest {
                 else -> MockResponse().setResponseCode(404)
             }
         }
-        server.useHttps(serverTls.sslSocketFactory(), false)
-        server.start()
+        site.start()
         val cm = app.getSystemService(ConnectivityManager::class.java)
         val caps = ShadowNetworkCapabilities.newInstance()
         shadowOf(caps).addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)

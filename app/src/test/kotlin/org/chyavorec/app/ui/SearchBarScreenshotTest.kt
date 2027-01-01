@@ -22,14 +22,12 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
-import okhttp3.tls.HandshakeCertificates
-import okhttp3.tls.HeldCertificate
 import org.chyavorec.app.AppConfig
+import org.chyavorec.app.SiteServer
 import org.chyavorec.app.TestResources
 import org.chyavorec.app.XorTestCipher
 import org.chyavorec.app.data.local.AppSettings
@@ -65,18 +63,9 @@ class SearchBarScreenshotTest {
     @get:Rule val compose = createComposeRule(ComposeUiTestConfig(effectContext = UnconfinedTestDispatcher()))
     private val server = MockWebServer()
     private val outDir = File("build/reports/screenshots").apply { mkdirs() }
-
-    private val cert = HeldCertificate.Builder().addSubjectAlternativeName("localhost").build()
-    private val serverTls = HandshakeCertificates.Builder().heldCertificate(cert).build()
-    private val clientTls = HandshakeCertificates.Builder().addTrustedCertificate(cert.certificate).build()
-    private val client = OkHttpClient.Builder()
-        .sslSocketFactory(clientTls.sslSocketFactory(), clientTls.trustManager)
-        .addInterceptor { chain ->
-            val url = chain.request().url
-            val to = if (url.host == "chyavorec.org") url.newBuilder().host("localhost").port(server.port).build() else url
-            chain.proceed(chain.request().newBuilder().url(to).build())
-        }
-        .build()
+    // Читателският вход е само за https:// адреса на сайта — той е на локалния сървър.
+    private val site = SiteServer(server)
+    private val client = site.client
 
     @Before fun start() {
         server.dispatcher = object : Dispatcher() {
@@ -89,8 +78,7 @@ class SearchBarScreenshotTest {
                 else -> MockResponse().setResponseCode(404)
             }
         }
-        server.useHttps(serverTls.sslSocketFactory(), false)
-        server.start()
+        site.start()
         val cm = ApplicationProvider.getApplicationContext<Application>().getSystemService(ConnectivityManager::class.java)
         val caps = ShadowNetworkCapabilities.newInstance()
         shadowOf(caps).addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)

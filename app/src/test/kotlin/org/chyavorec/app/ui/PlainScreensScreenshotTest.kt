@@ -18,6 +18,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -25,6 +27,7 @@ import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
@@ -40,14 +43,12 @@ import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.flow.MutableStateFlow
-import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
-import okhttp3.tls.HandshakeCertificates
-import okhttp3.tls.HeldCertificate
 import org.chyavorec.app.AppConfig
+import org.chyavorec.app.SiteServer
 import org.chyavorec.app.TestResources
 import org.chyavorec.app.XorTestCipher
 import org.chyavorec.app.data.local.AppSettings
@@ -85,18 +86,9 @@ class PlainScreensScreenshotTest {
     private val server = MockWebServer()
     private val outDir = File("build/reports/screenshots").apply { mkdirs() }
 
-    // Онлайн входът се включва само за https:// адрес — тестовият сървър е с локален сертификат.
-    private val cert = HeldCertificate.Builder().addSubjectAlternativeName("localhost").build()
-    private val serverTls = HandshakeCertificates.Builder().heldCertificate(cert).build()
-    private val clientTls = HandshakeCertificates.Builder().addTrustedCertificate(cert.certificate).build()
-    private val client = OkHttpClient.Builder()
-        .sslSocketFactory(clientTls.sslSocketFactory(), clientTls.trustManager)
-        .addInterceptor { chain ->
-            val url = chain.request().url
-            val to = if (url.host == "chyavorec.org") url.newBuilder().host("localhost").port(server.port).build() else url
-            chain.proceed(chain.request().newBuilder().url(to).build())
-        }
-        .build()
+    // Читателският вход е само за https:// адреса на сайта — той е на локалния сървър.
+    private val site = SiteServer(server)
+    private val client = site.client
 
     private val messages = """[{"id":"msg-1","title":"Промяна в работното време","body":"От 1 октомври библиотеката работи до 17:00.",
         "audience":"all","priority":"high","createdAt":"2026-09-25T08:00:00Z"},
@@ -118,8 +110,7 @@ class PlainScreensScreenshotTest {
                 else -> MockResponse().setResponseCode(404)
             }
         }
-        server.useHttps(serverTls.sslSocketFactory(), false)
-        server.start()
+        site.start()
         val cm = ApplicationProvider.getApplicationContext<Application>().getSystemService(ConnectivityManager::class.java)
         val caps = ShadowNetworkCapabilities.newInstance()
         shadowOf(caps).addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
@@ -240,6 +231,20 @@ class PlainScreensScreenshotTest {
     @Test fun settingsFont13() {
         openSettings(fontScale = 1.3f)
         shot("w23p-05-settings-font13")
+    }
+
+    /** TalkBack: превключвателите казват „включено / изключено“, а не „избрано / не е избрано“. */
+    @Test fun settingsSwitchesSayOnOrOff() {
+        openSettings()
+        val row = compose.onAllNodes(hasText("Сезонни украси") and isToggleable()).onFirst()
+        row.performScrollTo().assertIsOn()
+        try {
+            row.performClick()
+            compose.waitUntil(5_000) { runCatching { row.assertIsOff() }.isSuccess }
+        } finally {
+            row.performClick()
+        }
+        compose.waitUntil(5_000) { runCatching { row.assertIsOn() }.isSuccess }
     }
 
     /** Ширината на мострата „Шевица“ спрямо екрана. */
