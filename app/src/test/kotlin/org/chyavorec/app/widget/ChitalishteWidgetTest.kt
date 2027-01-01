@@ -94,6 +94,9 @@ class ChitalishteWidgetTest {
     /** Работното време в заглавката (както „Отворено сега“ в приложението). */
     private val openNow get() = WidgetOpen("Отворено до 16:30", R.drawable.widget_dot_open)
 
+    /** Плочка 4×2 на повечето телефони — по-висока от най-малкия размер. */
+    private val tile = SizeF(345f, 130f)
+
     /** Без вход: две предстоящи събития (и покана за вход в широкия). */
     private fun signedOutState() = WidgetState(
         listOf(WidgetEvent("Литературна вечер", "18 октомври, 18:00"), WidgetEvent("Бенджамин Франклин", "17 януари 2027")),
@@ -191,15 +194,18 @@ class ChitalishteWidgetTest {
 
     @Test fun wideShowsGroupsByHeightEventAndButtons() {
         val state = signedInState()
-        val v = apply(WidgetViews.build(app, state, WidgetViews.FullWideSize))
+        val v = apply(WidgetViews.build(app, state, tile))
         assertEquals("5 книги за връщане", v.text(R.id.widget_loans_total))
         assertEquals("просрочена", v.text(R.id.widget_group1_chip))
         assertEquals("10.10", v.text(R.id.widget_group1_text))
         assertEquals("след 3 дни", v.text(R.id.widget_group2_chip))
         assertEquals(app.getColor(R.color.widget_soon_text), v.findViewById<TextView>(R.id.widget_group2_chip).currentTextColor)
         assertEquals("20.10 · 2 книги", v.text(R.id.widget_group2_text))
-        // 4×2 — два срока; по-високият — три.
+        // 4×2 — два срока; по-високият — три, а най-ниският — един (вторият би бил отрязан).
         assertFalse(v.visible(R.id.widget_group3))
+        val low = apply(WidgetViews.build(app, state, WidgetViews.FullWideSize))
+        assertTrue(low.visible(R.id.widget_group1))
+        assertFalse(low.visible(R.id.widget_group2))
         val tall = apply(WidgetViews.build(app, state, WidgetViews.FullWideTallSize))
         assertTrue(tall.visible(R.id.widget_group3))
         assertEquals("след 12 дни", tall.text(R.id.widget_group3_chip))
@@ -234,7 +240,7 @@ class ChitalishteWidgetTest {
     @Test fun tallSignedOutShowsTwoEvents() {
         val state = signedOutState()
         val density = app.resources.displayMetrics.density
-        for (size in listOf(WidgetViews.SmallTallSize, WidgetViews.WideTallSize, WidgetViews.FullWideTallSize)) {
+        for (size in listOf(SizeF(160f, 180f), WidgetViews.WideTallSize, WidgetViews.FullWideTallSize)) {
             val v = layOut(WidgetViews.build(app, state, size), size.width.roundToInt(), size.height.roundToInt())
             assertEquals("Предстоящи събития", v.text(R.id.widget_next_event_label))
             assertEquals("Литературна вечер", v.text(R.id.widget_event_title))
@@ -248,8 +254,8 @@ class ChitalishteWidgetTest {
         }
         // Ниските — едно; високият със заемания — също едно (колоната е половината).
         for (v in listOf(
-            apply(WidgetViews.build(app, state, WidgetViews.SmallSize)),
-            apply(WidgetViews.build(app, state, WidgetViews.FullWideSize)),
+            apply(WidgetViews.build(app, state, SizeF(160f, 140f))),
+            apply(WidgetViews.build(app, state, tile)),
             apply(WidgetViews.build(app, signedInState().copy(events = state.events), WidgetViews.FullWideTallSize)),
         )) {
             assertFalse(v.visible(R.id.widget_event2))
@@ -258,21 +264,16 @@ class ChitalishteWidgetTest {
     }
 
     @Test fun titleFollowsWidth() {
-        // Малкият и тесният широк — краткото име; най-тесният широк (3×2) — само емблемата, с описание.
-        val small = apply(WidgetViews.build(app, EmptyWidgetState, WidgetViews.SmallSize))
-        assertEquals("Читалище", small.text(R.id.widget_title))
-        val narrow = apply(WidgetViews.build(app, EmptyWidgetState, WidgetViews.WideSize))
-        assertFalse(narrow.visible(R.id.widget_title))
-        assertEquals("Читалище Яворец", narrow.findViewById<View>(R.id.widget_logo).contentDescription)
-        val medium = apply(WidgetViews.build(app, EmptyWidgetState, SizeF(300f, 100f)))
-        assertEquals("Читалище", medium.text(R.id.widget_title))
-        val full = apply(WidgetViews.build(app, EmptyWidgetState, WidgetViews.FullWideSize))
-        assertEquals("Читалище Яворец", full.text(R.id.widget_title))
-        assertEquals(null, full.findViewById<View>(R.id.widget_logo).contentDescription)
-        // Където е избрано, името се събира до бутоните (без „…“) — на най-тясната ширина на размера.
-        for ((size, wDp) in listOf(WidgetViews.FullWideSize to 345, SizeF(300f, 100f) to 344, SizeF(300f, 100f) to 300, WidgetViews.SmallSize to 150)) {
-            val title = layOut(WidgetViews.build(app, signedInState(), size), wDp, 130).findViewById<TextView>(R.id.widget_title)
-            assertEquals(0, title.layout.getEllipsisCount(0), "${title.text} в $wDp dp")
+        fun at(w: Float, h: Float) = layOut(WidgetViews.build(app, signedInState(), SizeF(w, h)), w.roundToInt(), h.roundToInt())
+        // Цялото име, където се събира до бутоните; по-тясно — краткото, а където и то не се събира — само емблемата, с описание.
+        for ((v, name) in listOf(at(345f, 130f) to "Читалище Яворец", at(300f, 130f) to "Читалище", at(150f, 130f) to "Читалище", at(250f, 130f) to null, at(110f, 110f) to null)) {
+            val title = v.findViewById<TextView>(R.id.widget_title)
+            assertEquals(name != null, v.visible(R.id.widget_title), "$name")
+            if (name != null) {
+                assertEquals(name, title.text.toString())
+                assertEquals(0, title.layout.getEllipsisCount(0), name)
+            }
+            assertEquals(if (name == null) "Читалище Яворец" else null, v.findViewById<View>(R.id.widget_logo).contentDescription)
         }
     }
 
@@ -280,7 +281,7 @@ class ChitalishteWidgetTest {
     @Test fun catalogPillKeepsItsPaddingAtEveryWidth() {
         val pad = (10 * app.resources.displayMetrics.density).roundToInt()
         for (wDp in listOf(420, 380, 360, 345, 344, 300, 250)) {
-            val v = layOut(WidgetViews.build(app, signedInState(), WidgetViews.pick(SizeF(wDp.toFloat(), 140f))), wDp, 140)
+            val v = layOut(WidgetViews.build(app, signedInState(), SizeF(wDp.toFloat(), 140f)), wDp, 140)
             val catalog = v.findViewById<TextView>(R.id.widget_catalog)
             // Отстъпът се задава след фона (фонът с отстъп иначе го нулира) — и при двата бутона.
             for (b in listOf(catalog, v.findViewById<TextView>(R.id.widget_scan))) {
@@ -324,12 +325,24 @@ class ChitalishteWidgetTest {
     /** „Отворено до 16:30“ под името — в широките и във високия малък; в ниския малък няма място. */
     @Test fun openingHoursLineSitsUnderTheName() {
         val state = signedInState()
-        for (size in listOf(WidgetViews.FullWideSize, SizeF(300f, 100f), WidgetViews.WideSize, WidgetViews.SmallTallSize)) {
+        for (size in listOf(WidgetViews.FullWideSize, SizeF(310f, 100f), SizeF(160f, 180f))) {
             val v = apply(WidgetViews.build(app, state, size))
             assertTrue(v.visible(R.id.widget_open), "$size")
             assertEquals("Отворено до 16:30", v.text(R.id.widget_open_text))
         }
         assertFalse(apply(WidgetViews.build(app, state, WidgetViews.SmallSize)).visible(R.id.widget_open))
+        // До бутоните на 3×2 целият надпис не се събира — само „Отворено“, не отрязан; четецът казва пълния.
+        val monday = Instant.parse("2026-10-19T07:00:00Z")
+        val hours = assertNotNull(org.chyavorec.domain.model.OpeningHours.parse(listOf("Понеделник – петък: 08:00 – 16:30")))
+        for ((now, word, full) in listOf(
+            Triple(monday, "Отворено", "Читалище · Отворено до 16:30"),
+            Triple(monday.minusSeconds(6 * 3600), "Затворено", "Читалище · Затворено · отваря днес в 08:00"),
+        )) {
+            val narrow = layOut(WidgetViews.build(app, state.copy(open = widgetOpen(app, hours, now)), SizeF(270f, 140f)), 270, 140)
+            assertEquals(word, narrow.text(R.id.widget_open_text))
+            assertEquals(0, narrow.findViewById<TextView>(R.id.widget_open_text).layout.getEllipsisCount(0))
+            assertEquals(full, narrow.findViewById<View>(R.id.widget_open_text).contentDescription)
+        }
         // Без работно време — редът е скрит.
         assertFalse(apply(WidgetViews.build(app, state.copy(open = null), WidgetViews.FullWideSize)).visible(R.id.widget_open))
         // До бутоните: не добавя височина — сроковете започват под бутоните, както без него.
@@ -524,15 +537,24 @@ class ChitalishteWidgetTest {
 
     /** Без вход широкият не стои наполовина празен: до събитията — покана за вход (към входа). */
     @Test fun signedOutWideInvitesToSignIn() {
-        val v = apply(WidgetViews.build(app, signedOutState(), WidgetViews.FullWideSize))
+        val v = layOut(WidgetViews.build(app, signedOutState(), SizeF(345f, 170f)), 345, 170)
         assertTrue(v.visible(R.id.widget_guest))
         assertTrue(v.visible(R.id.widget_event))
         assertEquals(app.getString(R.string.widget_sign_in_hint), v.text(R.id.widget_guest_text))
         assertEquals("Вход", v.text(R.id.widget_sign_in))
         assertLink("login", v.click(R.id.widget_guest))
+        assertTrue(v.visible(R.id.widget_guest_text))
+        assertEquals(null, v.findViewById<View>(R.id.widget_sign_in).contentDescription)
+        // По-ниският: текстът не се събира над бутона — остава само той, цял (48 dp), а четецът казва за какво е.
+        val density = app.resources.displayMetrics.density
+        val low = layOut(WidgetViews.build(app, signedOutState(), tile), 345, 130)
+        assertFalse(low.visible(R.id.widget_guest_text))
+        assertTrue(low.findViewById<View>(R.id.widget_sign_in).height >= (48 * density).roundToInt())
+        assertEquals("Вход. ${app.getString(R.string.widget_sign_in_hint)}", low.findViewById<View>(R.id.widget_sign_in).contentDescription)
+        assertLink("login", low.click(R.id.widget_guest))
         // Влязъл без заемания и най-тесният (3×2) — без поканата.
-        assertFalse(apply(WidgetViews.build(app, signedOutState().copy(signedOut = false), WidgetViews.FullWideSize)).visible(R.id.widget_guest))
-        assertFalse(apply(WidgetViews.build(app, signedOutState(), WidgetViews.WideSize)).visible(R.id.widget_guest))
+        assertFalse(apply(WidgetViews.build(app, signedOutState().copy(signedOut = false), tile)).visible(R.id.widget_guest))
+        assertFalse(apply(WidgetViews.build(app, signedOutState(), SizeF(250f, 170f))).visible(R.id.widget_guest))
         // Заключен екран — без покана.
         assertFalse(signedOutState().withoutLoans().signedOut)
     }
@@ -548,8 +570,6 @@ class ChitalishteWidgetTest {
         // Корицата никога не взима повече от ~40 % от ширината.
         val narrowTall = bookWidgetLook(SizeF(180f, 240f))
         assertTrue(narrowTall.coverWidthDp <= 180f * 0.4f + 0.01f, "$narrowTall")
-        assertEquals(BookWidgetViews.CompactSize, BookWidgetViews.pick(SizeF(200f, 120f)))
-        assertEquals(SizeF(250f, 200f), BookWidgetViews.pick(SizeF(270f, 220f)))
         // Изгледът: корицата е с размера за плочката (смалена от общия битмап), заглавието — по-едро.
         val density = app.resources.displayMetrics.density
         val v = layOut(BookWidgetViews.build(app, BookWidgetState(BookPick(42, "Под игото", "Иван Вазов")), SizeF(250f, 200f)), 260, 210)
@@ -558,19 +578,40 @@ class ChitalishteWidgetTest {
         assertEquals(tall.titleSp * app.resources.configuration.fontScale * density, v.findViewById<TextView>(R.id.widget_book_title).textSize, 1f)
     }
 
-    @Test fun sizesPickLargestThatFits() {
-        assertEquals(WidgetViews.SmallTallSize, WidgetViews.pick(SizeF(180f, 180f)))
-        assertEquals(WidgetViews.SmallSize, WidgetViews.pick(SizeF(180f, 120f)))
-        assertEquals(WidgetViews.WideSize, WidgetViews.pick(SizeF(260f, 120f)))
-        assertEquals(WidgetViews.WideTallSize, WidgetViews.pick(SizeF(260f, 200f)))
-        assertEquals(WidgetViews.FullWideSize, WidgetViews.pick(SizeF(390f, 120f)))
-        assertEquals(WidgetViews.FullWideTallSize, WidgetViews.pick(SizeF(390f, 200f)))
-        // 4 клетки на 360 dp: цялото име; по-тесните 4×N (под 345 dp) — краткото.
-        assertEquals(WidgetViews.FullWideSize, WidgetViews.pick(SizeF(360f, 120f)))
-        assertEquals(SizeF(300f, 100f), WidgetViews.pick(SizeF(340f, 120f)))
-        assertEquals(SizeF(300f, 150f), WidgetViews.pick(SizeF(340f, 200f)))
-        // По-малко от най-малкия — най-малкият.
-        assertEquals(WidgetViews.SmallSize, WidgetViews.pick(SizeF(60f, 60f)))
+    private fun options(minW: Int = 0, minH: Int = 0, maxW: Int = 0, maxH: Int = 0, sizes: List<SizeF>? = null) = Bundle().apply {
+        putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, minW)
+        putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, minH)
+        putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, maxW)
+        putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, maxH)
+        if (sizes != null) putParcelableArrayList(AppWidgetManager.OPTION_APPWIDGET_SIZES, ArrayList(sizes))
+    }
+
+    /** Изгледът е за точните размери на плочката; готовите са след тях (и само те — докато точните не са съобщени). */
+    @Test fun sizesAreTheExactOnesFirst() {
+        val portrait = SizeF(347.4f, 131.8f)
+        val landscape = SizeF(520f, 104f)
+        val ready = WidgetViews.Sizes
+        assertEquals(listOf(portrait, landscape) + ready, sizesOf(options(sizes = listOf(portrait, landscape)), ready, WidgetViews.WideSize))
+        assertEquals(ready, sizesOf(null, ready, WidgetViews.WideSize))
+        assertEquals(ready, sizesOf(options(sizes = emptyList()), ready, WidgetViews.WideSize))
+        // По-стар начален екран на Android 12+ съобщава само най-малкия и най-големия.
+        assertEquals(listOf(SizeF(520f, 104f), SizeF(347f, 131f)) + ready, sizesOf(options(347, 104, 520, 131, emptyList()), ready, WidgetViews.WideSize))
+        // RemoteViews приема до 16 — сгъваем телефон с много размери не бива да оставя уиджета без изглед.
+        val many = (1..20).map { SizeF(200f + it, 120f) }
+        assertEquals(16, sizesOf(options(sizes = many), ready, WidgetViews.WideSize).size)
+        assertNotNull(WidgetViews.forWidget(app, signedInState(), options(sizes = many)))
+        assertNotNull(BookWidgetViews.forWidget(app, BookWidgetState(null), options(sizes = many)))
+    }
+
+    /** До Android 12 — един изглед за легнал и един за изправен телефон; без размер — широкият. */
+    @Config(sdk = [30])
+    @Test fun sizesBeforeAndroid12AreTheTwoOrientations() {
+        assertEquals(listOf(SizeF(520f, 104f), SizeF(347f, 131f)), sizesOf(options(347, 104, 520, 131), WidgetViews.Sizes, WidgetViews.WideSize))
+        assertEquals(listOf(SizeF(347f, 131f)), sizesOf(options(347, 131, 347, 131), WidgetViews.Sizes, WidgetViews.WideSize))
+        assertEquals(listOf(WidgetViews.WideSize), sizesOf(null, WidgetViews.Sizes, WidgetViews.WideSize))
+        assertEquals(listOf(SizeF(520f, 104f), WidgetViews.WideSize), sizesOf(options(0, 104, 520, 0), WidgetViews.Sizes, WidgetViews.WideSize))
+        val v = apply(WidgetViews.forWidget(app, signedInState(), options(347, 104, 520, 131)))
+        assertEquals("Читалище Яворец", v.text(R.id.widget_title))
     }
 
     @Test fun receiverRefreshesAndSignOutClearsLoans() = runBlocking<Unit> {
@@ -629,6 +670,31 @@ class ChitalishteWidgetTest {
     }
 
     private fun shown(id: Int) = shadowOf(AppWidgetManager.getInstance(app)).getViewFor(id).texts()
+
+    /** Друг размер на системния шрифт — кое се събира в плочката, се преценява пак (процесът още живее или при отваряне). */
+    @Test fun textSizeChangeRefreshesTheWidgets() = runBlocking<Unit> {
+        val id = signedInWidget()
+        val manager = AppWidgetManager.getInstance(app)
+        val book = 8
+        shadowOf(manager).bindAppWidgetId(book, ComponentName(app, BookOfTheDayWidgetReceiver::class.java))
+        // Всяко опресняване прави нов изглед — по него се познава.
+        shadowOf(manager).setAlwaysRecreateViewsDuringUpdate(true)
+        WidgetUpdater.refresh(app)
+        val before = listOf(id, book).map { shadowOf(manager).getViewFor(it) }
+        WidgetUpdater.refreshForLanguage(app)
+        assertEquals(before, listOf(id, book).map { shadowOf(manager).getViewFor(it) })
+        try {
+            RuntimeEnvironment.setFontScale(1.5f)
+            WidgetUpdater.refreshForLanguage(app)
+            val after = listOf(id, book).map { shadowOf(manager).getViewFor(it) }
+            assertTrue(after[0] !== before[0] && after[1] !== before[1])
+            // Веднъж за новия размер.
+            WidgetUpdater.refreshForLanguage(app)
+            assertEquals(after, listOf(id, book).map { shadowOf(manager).getViewFor(it) })
+        } finally {
+            RuntimeEnvironment.setFontScale(1f)
+        }
+    }
 
     /** „Искай отключване за личните екрани“ — броят и сроковете ги няма и на началния екран; сменя се сам. */
     @Test fun requiredUnlockHidesTheDueDates() = runBlocking<Unit> {
@@ -715,7 +781,7 @@ class ChitalishteWidgetTest {
         assertEquals("3 books to return", state.loansTotal)
         assertEquals(listOf("overdue", "in 3 days"), state.groups.map { it.countdown })
         assertEquals("20 Oct · 2 books", state.groups[1].short)
-        val texts = apply(WidgetViews.build(text, state, WidgetViews.FullWideSize)).texts()
+        val texts = apply(WidgetViews.build(text, state, tile)).texts()
         listOf("Chitalishte Yavorets", "Scan", "Next event", "18 October 2026, 18:00", "in 3 days").forEach {
             assertTrue(it in texts, texts.toString())
         }
@@ -962,7 +1028,7 @@ class ChitalishteWidgetTest {
     @Test fun shotWideLight() = shot("90-widget-wide", WidgetViews.build(app, signedInState(), WidgetViews.FullWideTallSize), 345, 180)
 
     /** 4 клетки на по-тесен телефон (330 dp): краткото име до бутоните. */
-    @Test fun shotWideShort() = shot("90-widget-wide-330", WidgetViews.build(app, signedInState(), WidgetViews.pick(SizeF(330f, 180f))), 330, 180)
+    @Test fun shotWideShort() = shot("90-widget-wide-330", WidgetViews.build(app, signedInState(), SizeF(330f, 180f)), 330, 180)
 
     @Config(qualifiers = "+night")
     @Test fun shotWideDark() = shot("91-widget-wide-dark", WidgetViews.build(app, signedInState(), WidgetViews.FullWideSize), 380, 140)

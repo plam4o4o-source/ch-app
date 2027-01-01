@@ -29,6 +29,8 @@ internal data class DueGroup(
     val short: String,
     /** null — без срок. */
     val status: DueStatus?,
+    /** Само датата („15.10“) — където и [short] не се събира; null — без срок. */
+    val day: String? = null,
 )
 
 /** Събитие в уиджета: заглавие и дата (с часа). */
@@ -114,7 +116,7 @@ internal fun previewWidgetState(context: Context): WidgetState {
     return WidgetState(
         events = listOf(WidgetEvent(context.getString(R.string.widget_preview_event), context.getString(R.string.widget_preview_event_date))),
         loansTotal = context.getString(R.string.widget_preview_books),
-        groups = listOf(DueGroup(context.getString(R.string.widget_preview_due), date, date, DueStatus.DUE_SOON)),
+        groups = listOf(DueGroup(context.getString(R.string.widget_preview_due), date, date, DueStatus.DUE_SOON, date)),
     )
 }
 
@@ -126,7 +128,7 @@ internal fun dueGroups(context: Context, loans: List<Loan>, today: LocalDate): L
     val dated = byDate.map { (date, books) ->
         val day = dayMonth(context, date)
         val line = day + " · " + books(context, books)
-        DueGroup(countdown(context, calc.daysLeft(date, today), books), line, if (books > 1) line else day, calc.status(date, today))
+        DueGroup(countdown(context, calc.daysLeft(date, today), books), line, if (books > 1) line else day, calc.status(date, today), day)
     }
     val undated = loans.size - byDate.values.sum()
     if (undated == 0) return dated
@@ -183,13 +185,13 @@ class ChitalishteWidgetReceiver : AppWidgetProvider() {
     }
 
     /**
-     * Под Android 12 оформлението се избира по новия размер (от 12 — системата, от картата с размери);
-     * копие, преместено на заключения екран, получава изглед без заемания.
+     * Нов размер на копието — изгледът се прави точно за него ([sizedViews]); копие, преместено на заключения екран,
+     * получава изглед без заемания. От Android 12 дотогава стои най-близкият готов размер — не се чете ли нещо в
+     * момента, той остава.
      */
     override fun onAppWidgetOptionsChanged(context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int, newOptions: Bundle) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || WidgetViews.isKeyguard(newOptions)) {
-            inBackground { WidgetUpdater.update(context, intArrayOf(appWidgetId), fallback = true) }
-        }
+        val must = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || WidgetViews.isKeyguard(newOptions)
+        inBackground { WidgetUpdater.update(context, intArrayOf(appWidgetId), fallback = must) }
     }
 
     /** Извън главната нишка; приемникът живее, докато [block] свърши (goAsync — до ~10 с). */

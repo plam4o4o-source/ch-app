@@ -14,6 +14,7 @@ import android.widget.RemoteViews
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.annotation.IdRes
+import androidx.core.os.BundleCompat
 import org.chyavorec.app.MainActivity
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.navigation.LaunchIntents
@@ -24,11 +25,9 @@ import kotlin.math.roundToInt
  * RemoteViews на уиджета от оформленията layout/widget_small и layout/widget_wide.
  * Размери: малък 2×2 — един главен ред (следващ срок или събитие); широк 4×2 — срокове +
  * събитие + бутони; високите — до 3 реда срокове, а без заемания — 2 събития. Без вход широкият
- * кани към входа до събитията. Под името — работното време сега (в малкия — само във високия). Името в
- * заглавката — цяло само където се побира до бутоните; иначе кратко или само емблемата
- * (най-тесният, 3×2, показва при заемания само сроковете — датите не се събират в половин ширина).
- * От Android 12 — карта „размер → изглед“ (системата избира най-големия, който се побира);
- * по-рано — по размера от опциите на копието, отделно за хоризонтален и вертикален екран.
+ * кани към входа до събитията. Под името — работното време сега. Кое от тях се събира в плочката и колко
+ * едро, решава [WidgetFit] по измерения текст — и при едър системен шрифт; тук само се показва.
+ * Изгледите са за точните размери на копието ([sizedViews]).
  * Цветове: фирмените (пергамент, злато, бордо; ден/нощ) на всички версии; само при включено
  * „Цветове от тапета“ (Android 12+, [WidgetState.dynamic]) — динамичните на системата (widget_dyn_*).
  * Предпазен клон: ако домакинът въпреки това съобщи keyguard (OPTION_APPWIDGET_HOST_CATEGORY), копието е
@@ -36,23 +35,35 @@ import kotlin.math.roundToInt
  * Текстовете — от подадения контекст: той е с езика на приложението (WidgetUpdater).
  */
 internal object WidgetViews {
+    /** От тази ширина нагоре — широкият изглед. */
+    const val WIDE_WIDTH = 250f
+
+    /** От тази ширина нагоре — без вход и покана за вход до събитията. */
+    const val GUEST_WIDTH = 300f
+
+    /** От тази височина нагоре — до три срока или две събития. */
+    const val TALL_HEIGHT = 150f
+
+    // Обичайните размери на надписите (sp) — същите като в layout/widget_* и widget_styles.
+    const val TITLE_SP = 17f
+    const val LABEL_SP = 11f
+    const val TEXT_SP = 12f
+    const val COUNTDOWN_SP = 20f
+    const val EVENT_SP = 14f
+    const val SMALL_EVENT_SP = 15f
+    const val NO_EVENTS_SP = 13f
+
     val SmallSize = SizeF(110f, 100f)
     val SmallTallSize = SizeF(110f, 150f)
-    val WideSize = SizeF(250f, 100f)
-    val WideTallSize = SizeF(250f, 150f)
+    val WideSize = SizeF(WIDE_WIDTH, 100f)
+    val WideTallSize = SizeF(WIDE_WIDTH, 150f)
 
-    /** Широк с място за краткото име до бутоните (по-тесният — само емблемата). */
-    private const val SHORT_TITLE_WIDTH = 300f
+    /** 4 клетки на повечето телефони — с място за цялото име до бутоните. */
+    val FullWideSize = SizeF(345f, 100f)
+    val FullWideTallSize = SizeF(345f, 150f)
 
-    /** Широк с място за цялото име до бутоните (с полетата им) — 4 клетки на повечето телефони. */
-    private const val FULL_TITLE_WIDTH = 345f
-    val FullWideSize = SizeF(FULL_TITLE_WIDTH, 100f)
-    val FullWideTallSize = SizeF(FULL_TITLE_WIDTH, 150f)
-
-    private const val TALL_HEIGHT = 150f
-
-    private val Sizes = listOf(SmallSize, SmallTallSize) +
-        listOf(WideSize.width, SHORT_TITLE_WIDTH, FULL_TITLE_WIDTH).flatMap { w -> listOf(SizeF(w, 100f), SizeF(w, TALL_HEIGHT)) }
+    /** Готовите размери — докато точният не е съобщен или копието се преоразмерява ([sizedViews]). */
+    internal val Sizes = listOf(SmallSize.width, 145f, WIDE_WIDTH, GUEST_WIDTH, FullWideSize.width).flatMap { w -> listOf(SizeF(w, 100f), SizeF(w, TALL_HEIGHT)) }
 
     /** Един и същ код за всички PendingIntent-и на уиджета — различават се по intent-а (адрес/компонент). */
     private const val REQUEST_CODE = 900
@@ -67,174 +78,178 @@ internal object WidgetViews {
     fun forWidget(context: Context, shown: WidgetState, options: Bundle?): RemoteViews {
         // Заключен екран: само следващото събитие — срокове и брой заети книги не бива да се четат без отключване.
         val state = if (isKeyguard(options)) shown.withoutLoans() else shown
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            return RemoteViews(Sizes.associateWith { build(context, state, it) })
-        }
-        val minW = options?.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH) ?: 0
-        val minH = options?.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT) ?: 0
-        val maxW = options?.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH) ?: 0
-        val maxH = options?.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT) ?: 0
         // Без размер (още не е съобщен) — като минималния в widget_info (широкият).
-        if (minW <= 0 || minH <= 0) return build(context, state, WideSize)
-        val landscape = pick(SizeF(maxW.toFloat(), minH.toFloat()))
-        val portrait = pick(SizeF(minW.toFloat(), maxH.toFloat()))
-        return if (landscape == portrait) build(context, state, landscape)
-        else RemoteViews(build(context, state, landscape), build(context, state, portrait))
+        return sizedViews(sizesOf(options, Sizes, unknown = WideSize)) { build(context, state, it) }
     }
 
     /** Копието е на заключения екран (предпазно: уиджетът е само `home_screen`; домакин може да съобщи keyguard, напр. таблет със скрийнсейвър). */
     internal fun isKeyguard(options: Bundle?): Boolean =
         options?.getInt(AppWidgetManager.OPTION_APPWIDGET_HOST_CATEGORY, -1) == AppWidgetProviderInfo.WIDGET_CATEGORY_KEYGUARD
 
-    /** Най-големият от размерите, който се побира в [available]; ако никой — най-малкият. */
-    internal fun pick(available: SizeF): SizeF =
-        Sizes.filter { it.width <= available.width && it.height <= available.height }.maxByOrNull { it.width * it.height }
-            ?: Sizes.minBy { it.width * it.height }
-
-    /** Изгледът за размер [size] (един от [Sizes] или по-голям). */
+    /** Изгледът за размер [size]. */
     fun build(context: Context, state: WidgetState, size: SizeF): RemoteViews {
-        val tall = size.height >= TALL_HEIGHT
-        if (size.width < WideSize.width) return small(context, state, tall)
-        val title = when {
-            size.width >= FULL_TITLE_WIDTH -> Title.FULL
-            size.width >= SHORT_TITLE_WIDTH -> Title.SHORT
-            else -> Title.LOGO
-        }
-        return wide(context, state, maxGroups = if (tall) 3 else 2, tall = tall, title = title)
+        val fit = WidgetFit.of(context, state, size)
+        return if (size.width < WIDE_WIDTH) small(context, state, fit) else wide(context, state, fit)
     }
 
-    /** Името в заглавката: цяло, кратко („Читалище“) или само емблемата (с описание за TalkBack). */
-    private enum class Title { FULL, SHORT, LOGO }
-
     /** Малкият вариант (2×2): следващият срок, а без заемания — следващото събитие (високият — две). */
-    private fun small(context: Context, state: WidgetState, tall: Boolean): RemoteViews {
+    private fun small(context: Context, state: WidgetState, fit: WidgetFit): RemoteViews {
         val v = RemoteViews(context.packageName, R.layout.widget_small)
-        labels(context, v, Title.SHORT)
-        // Работното време — в по-високия (в ниския няма място под краткото име и срока).
-        openStatus(v, state.open.takeIf { tall })
-        v.setTextViewText(R.id.widget_next_due_label, context.getString(R.string.widget_next_due))
+        labels(context, v, fit)
+        openStatus(v, state.open, fit.open)
         v.setOnClickPendingIntent(android.R.id.background, openApp(context))
-        val nearest = state.groups.firstOrNull()
-        if (state.loansTotal != null && nearest != null) {
-            v.setViewVisibility(R.id.widget_loans, View.VISIBLE)
-            v.setViewVisibility(R.id.widget_event_column, View.GONE)
+        val loans = fit.loans
+        v.show(R.id.widget_loans, loans != null)
+        v.show(R.id.widget_event_column, fit.event != null)
+        if (loans != null) {
+            val nearest = state.groups.first()
+            v.show(R.id.widget_next_due_label, loans.label)
+            v.setTextViewText(R.id.widget_next_due_label, context.getString(R.string.widget_next_due))
             v.setTextViewText(R.id.widget_countdown, nearest.countdown)
+            v.labelled(R.id.widget_countdown, nearest.countdown, context.getString(R.string.widget_next_due), shown = loans.label)
+            v.textSize(R.id.widget_countdown, COUNTDOWN_SP, loans.countdownSize)
             v.textColor(context, R.id.widget_countdown, chipText(nearest.status, state.dynamic))
-            v.setTextViewText(R.id.widget_due_line, nearest.line)
-            v.setViewVisibility(R.id.widget_loans_total, if (state.groups.size > 1) View.VISIBLE else View.GONE)
+            v.due(R.id.widget_due_line, loans.lines.first(), nearest, loans.lineSize)
+            v.show(R.id.widget_loans_total, loans.total)
             v.setTextViewText(R.id.widget_loans_total, state.loansTotal)
             v.setOnClickPendingIntent(R.id.widget_loans, link(context, "my/loans"))
-        } else {
-            v.setViewVisibility(R.id.widget_loans, View.GONE)
-            v.setViewVisibility(R.id.widget_event_column, View.VISIBLE)
-            events(context, v, state, titleSp = 15f, max = if (tall) MAX_WIDGET_EVENTS else 1)
         }
+        fit.event?.let { events(context, v, state, it, SMALL_EVENT_SP) }
         skin(context, v, state.dynamic, small = true)
         return v
     }
 
-    /** Широкият вариант (4×2): бутони, до [maxGroups] срока и следващото събитие (без заемания и висок — две). */
-    private fun wide(context: Context, state: WidgetState, maxGroups: Int, tall: Boolean, title: Title): RemoteViews {
+    /** Широкият вариант (4×2): бутони, сроковете и следващото събитие (без заемания и висок — две). */
+    private fun wide(context: Context, state: WidgetState, fit: WidgetFit): RemoteViews {
         val v = RemoteViews(context.packageName, R.layout.widget_wide)
-        labels(context, v, title)
-        openStatus(v, state.open)
+        labels(context, v, fit)
+        openStatus(v, state.open, fit.open)
         v.setTextViewText(R.id.widget_scan, context.getString(R.string.shortcut_scan))
         v.setTextViewText(R.id.widget_catalog, context.getString(R.string.shortcut_catalog))
+        v.show(R.id.widget_catalog, fit.catalog)
         v.setOnClickPendingIntent(android.R.id.background, openApp(context))
         v.setOnClickPendingIntent(R.id.widget_scan, link(context, "scan"))
         v.setOnClickPendingIntent(R.id.widget_catalog, link(context, "catalog"))
-        val loans = state.hasLoans
-        v.setViewVisibility(R.id.widget_loans, if (loans) View.VISIBLE else View.GONE)
-        // Най-тесният (3×2) със заемания — само сроковете: в половин ширина датите не се събират до етикетите.
-        val event = !loans || title != Title.LOGO
-        v.setViewVisibility(R.id.widget_event_column, if (event) View.VISIBLE else View.GONE)
-        // Без вход — до събитията покана за вход (в най-тесния събитията са на цялата ширина).
-        val guest = state.signedOut && !loans && title != Title.LOGO
-        v.setViewVisibility(R.id.widget_guest, if (guest) View.VISIBLE else View.GONE)
+        val loans = fit.loans
+        val guest = fit.guestLines
+        v.show(R.id.widget_loans, loans != null)
+        v.show(R.id.widget_event_column, fit.event != null)
+        v.show(R.id.widget_guest, guest != null)
         // Половината от отстъпа между колоните (другата е в съседната колона).
         val half = (6 * context.resources.displayMetrics.density).roundToInt()
-        val gap = if (loans && event) half else 0
-        v.setViewPadding(R.id.widget_event_column, gap, 0, if (guest) half else 0, 0)
+        val gap = if (loans != null && fit.event != null) half else 0
+        v.setViewPadding(R.id.widget_event_column, gap, 0, if (guest != null) half else 0, 0)
         v.setViewPadding(R.id.widget_loans, 0, 0, gap, 0)
-        v.setViewPadding(R.id.widget_guest, if (guest) half else 0, 0, 0, 0)
-        if (guest) {
-            v.setTextViewText(R.id.widget_guest_text, context.getString(R.string.widget_sign_in_hint))
-            v.setTextViewText(R.id.widget_sign_in, context.getString(R.string.login_title))
+        v.setViewPadding(R.id.widget_guest, if (guest != null) half else 0, 0, 0, 0)
+        if (guest != null) {
+            val hint = context.getString(R.string.widget_sign_in_hint)
+            val signIn = context.getString(R.string.login_title)
+            v.show(R.id.widget_guest_text, guest > 0)
+            v.setTextViewText(R.id.widget_guest_text, hint)
+            v.setInt(R.id.widget_guest_text, "setMaxLines", guest.coerceAtLeast(1))
+            v.setTextViewText(R.id.widget_sign_in, signIn)
+            // Остане ли само бутонът, екранният четец пак казва защо е.
+            v.setContentDescription(R.id.widget_sign_in, if (guest == 0) "$signIn. $hint" else null)
             // Цялата колона (поне 48 dp с бутона) — към входа в „Моето“.
             v.setOnClickPendingIntent(R.id.widget_guest, link(context, "login"))
         }
-        if (loans) {
+        if (loans != null) {
+            v.show(R.id.widget_loans_total, loans.total)
             v.setTextViewText(R.id.widget_loans_total, state.loansTotal)
-            val shown = state.groups.take(maxGroups)
             GroupRows.forEachIndexed { i, (row, chip, text) ->
-                val g = shown.getOrNull(i)
-                v.setViewVisibility(row, if (g != null) View.VISIBLE else View.GONE)
-                if (g != null) {
-                    v.setTextViewText(chip, g.countdown)
-                    v.setInt(chip, "setBackgroundResource", chipBackground(g.status, state.dynamic))
-                    v.textColor(context, chip, chipText(g.status, state.dynamic))
-                    v.setTextViewText(text, g.short)
-                }
+                v.show(row, i < loans.lines.size)
+                if (i >= loans.lines.size) return@forEachIndexed
+                val g = state.groups[i]
+                v.setTextViewText(chip, g.countdown)
+                v.textSize(chip, TEXT_SP, loans.lineSize)
+                v.setInt(chip, "setBackgroundResource", chipBackground(g.status, state.dynamic))
+                v.textColor(context, chip, chipText(g.status, state.dynamic))
+                v.due(text, loans.lines[i], g, loans.lineSize)
             }
             v.setOnClickPendingIntent(R.id.widget_loans, link(context, "my/loans"))
         }
-        if (event) events(context, v, state, titleSp = 14f, max = if (tall && !loans) MAX_WIDGET_EVENTS else 1)
+        fit.event?.let { events(context, v, state, it, EVENT_SP) }
         skin(context, v, state.dynamic, small = false)
         return v
+    }
+
+    private fun RemoteViews.show(@IdRes id: Int, visible: Boolean) = setViewVisibility(id, if (visible) View.VISIBLE else View.GONE)
+
+    /** Големината на надпис: [dp], ако е смален за плочката, иначе обичайната [sp] — по размера на шрифта на телефона. */
+    internal fun RemoteViews.textSize(@IdRes id: Int, sp: Float, dp: Float?) =
+        setTextViewTextSize(id, if (dp == null) TypedValue.COMPLEX_UNIT_SP else TypedValue.COMPLEX_UNIT_DIP, dp ?: sp)
+
+    /** Етикет, за който няма място на екрана, екранният четец казва пред надписа: „Следващо събитие: …“. */
+    internal fun RemoteViews.labelled(@IdRes id: Int, text: String, label: String, shown: Boolean) =
+        setContentDescription(id, if (shown) null else "$label: $text")
+
+    /** Датата (и броят) на срок; остане ли само датата, екранният четец пак казва и броя. */
+    private fun RemoteViews.due(@IdRes id: Int, line: String?, group: DueGroup, size: Float?) {
+        show(id, line != null)
+        setTextViewText(id, line.orEmpty())
+        setContentDescription(id, group.line.takeIf { line == group.day })
+        textSize(id, TEXT_SP, size)
     }
 
     /**
      * Постоянните надписи — от кода, на езика на приложението: от `@string` в оформлението
      * ги разчита началният екран със своя (системния) език, а данните са на езика на приложението.
      */
-    private fun labels(context: Context, v: RemoteViews, title: Title) {
+    private fun labels(context: Context, v: RemoteViews, fit: WidgetFit) {
         val name = context.getString(R.string.widget_label)
-        v.setViewVisibility(R.id.widget_title, if (title == Title.LOGO) View.GONE else View.VISIBLE)
-        v.setTextViewText(R.id.widget_title, if (title == Title.FULL) name else context.getString(R.string.widget_label_short))
+        v.show(R.id.widget_title, fit.title != WidgetTitle.LOGO)
+        v.setTextViewText(R.id.widget_title, if (fit.title == WidgetTitle.FULL) name else context.getString(R.string.widget_label_short))
+        v.textSize(R.id.widget_title, TITLE_SP, fit.titleSize)
         // Само емблемата — тя носи името за TalkBack; иначе името е в текста до нея.
-        v.setContentDescription(R.id.widget_logo, if (title == Title.LOGO) name else null)
+        v.setContentDescription(R.id.widget_logo, if (fit.title == WidgetTitle.LOGO) name else null)
         v.setTextViewText(R.id.widget_no_events, context.getString(R.string.widget_no_events))
     }
 
-    /** „Отворено до 16:30“ под името (с цветна точка); [open] `null` — редът е скрит. */
-    private fun openStatus(v: RemoteViews, open: WidgetOpen?) {
-        v.setViewVisibility(R.id.widget_open, if (open != null) View.VISIBLE else View.GONE)
-        if (open == null) return
-        v.setTextViewText(R.id.widget_open_text, open.text)
+    /** „Отворено до 16:30“ под името (с цветна точка); [fit] `null` — редът е скрит. */
+    private fun openStatus(v: RemoteViews, open: WidgetOpen?, fit: OpenFit?) {
+        v.show(R.id.widget_open, open != null && fit != null)
+        if (open == null || fit == null) return
+        v.setTextViewText(R.id.widget_open_text, fit.text)
+        v.textSize(R.id.widget_open_text, LABEL_SP, fit.size)
         // TalkBack: пълният надпис с името („Читалище · …“) — видимият е съкратен.
         v.setContentDescription(R.id.widget_open_text, open.description)
         v.setImageViewResource(R.id.widget_open_dot, open.dot)
     }
 
     /**
-     * До [max] предстоящи събития (докосване — към „Събития“) или „Няма предстоящи събития“;
+     * Предстоящите събития (докосване — към „Събития“) или „Няма предстоящи събития“;
      * още неизвестни (без кеш, теглят се във фон) — нищо.
      */
-    private fun events(context: Context, v: RemoteViews, state: WidgetState, titleSp: Float, max: Int) {
-        val shown = state.events?.take(max).orEmpty()
-        val first = shown.firstOrNull()
+    private fun events(context: Context, v: RemoteViews, state: WidgetState, fit: EventFit, titleSp: Float) {
+        val first = state.events?.firstOrNull()
         // Докосването е на цялата колона, не на всеки ред: вторият ред сам е ~36 dp (под 48 dp), а и
         // двата водят към „Събития“; TalkBack чете събитията заедно. Без събития — като фона (приложението);
         // задава се винаги, защото началният екран може да приложи новия изглед върху стария.
         v.setOnClickPendingIntent(R.id.widget_event_column, if (first != null) link(context, "events") else openApp(context))
-        v.setViewVisibility(R.id.widget_event, if (first != null) View.VISIBLE else View.GONE)
-        v.setViewVisibility(R.id.widget_no_events, if (state.events?.isEmpty() == true) View.VISIBLE else View.GONE)
-        val second = shown.getOrNull(1)
-        v.setViewVisibility(R.id.widget_event2, if (second != null) View.VISIBLE else View.GONE)
-        if (first == null) return
-        val label = if (second != null) R.string.widget_upcoming_events else R.string.widget_next_event
-        v.setTextViewText(R.id.widget_next_event_label, context.getString(label))
-        v.setTextViewText(R.id.widget_event_title, first.title)
-        v.setTextViewTextSize(R.id.widget_event_title, TypedValue.COMPLEX_UNIT_SP, titleSp)
-        v.date(R.id.widget_event_date, first.date)
-        if (second == null) return
-        v.setTextViewText(R.id.widget_event2_title, second.title)
-        v.date(R.id.widget_event2_date, second.date)
+        v.show(R.id.widget_event, first != null)
+        v.show(R.id.widget_no_events, state.events?.isEmpty() == true)
+        v.textSize(R.id.widget_no_events, NO_EVENTS_SP, fit.none?.size)
+        v.setInt(R.id.widget_no_events, "setMaxLines", fit.none?.lines ?: 1)
+        val second = state.events?.getOrNull(1)?.takeIf { fit.second != null }
+        v.show(R.id.widget_event2, second != null)
+        if (first == null || fit.first == null) return
+        val label = context.getString(if (second != null) R.string.widget_upcoming_events else R.string.widget_next_event)
+        v.show(R.id.widget_next_event_label, fit.first.label)
+        v.setTextViewText(R.id.widget_next_event_label, label)
+        v.textSize(R.id.widget_next_event_label, LABEL_SP, fit.first.labelSize)
+        v.event(R.id.widget_event_title, R.id.widget_event_date, first, fit.first, titleSp)
+        v.labelled(R.id.widget_event_title, first.title, label, shown = fit.first.label)
+        if (second != null && fit.second != null) v.event(R.id.widget_event2_title, R.id.widget_event2_date, second, fit.second, EVENT_SP)
     }
 
-    private fun RemoteViews.date(@IdRes id: Int, date: String?) {
-        setViewVisibility(id, if (date != null) View.VISIBLE else View.GONE)
-        setTextViewText(id, date.orEmpty())
+    private fun RemoteViews.event(@IdRes title: Int, @IdRes date: Int, event: WidgetEvent, fit: TitleFit, titleSp: Float) {
+        setTextViewText(title, event.title)
+        textSize(title, titleSp, fit.titleSize)
+        setInt(title, "setMaxLines", fit.titleLines)
+        show(date, event.date != null)
+        setTextViewText(date, event.date.orEmpty())
+        textSize(date, TEXT_SP, fit.lineSize)
+        setInt(date, "setMaxLines", fit.lineLines.coerceAtLeast(1))
     }
 
     @DrawableRes
@@ -324,4 +339,31 @@ internal object WidgetViews {
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
+}
+
+/** RemoteViews приема до 16 размера. */
+private const val MAX_SIZES = 16
+
+/**
+ * За кои размери да е изгледът на копие с опции [options]: точните, в които го показва началният екран — от Android 12
+ * всичките (изправен, легнал, разгънат), по-рано и при по-стар начален екран — за легнал и за изправен телефон. От
+ * Android 12 след тях са и готовите [ready]: докато точните не са съобщени и докато копието се преоразмерява, системата
+ * взима най-близкия, който се побира. [unknown] — по-рано, докато размерът не е съобщен.
+ */
+internal fun sizesOf(options: Bundle?, ready: List<SizeF>, unknown: SizeF): List<SizeF> {
+    fun dp(key: String): Float = (options?.getInt(key) ?: 0).toFloat()
+    fun SizeF.known() = width > 0 && height > 0
+    val landscape = SizeF(dp(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH), dp(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT))
+    val portrait = SizeF(dp(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH), dp(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT))
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return listOf(landscape, portrait).map { if (it.known()) it else unknown }.distinct()
+    val sizes = options?.let { BundleCompat.getParcelableArrayList(it, AppWidgetManager.OPTION_APPWIDGET_SIZES, SizeF::class.java) }.orEmpty()
+    val exact = sizes.filter { it.known() }.ifEmpty { listOf(landscape, portrait).filter { it.known() } }
+    return (exact + ready).distinct().take(MAX_SIZES)
+}
+
+/** Изгледите за [sizes] (от [sizesOf]) — един RemoteViews, от който системата избира. */
+internal fun sizedViews(sizes: List<SizeF>, build: (SizeF) -> RemoteViews): RemoteViews = when {
+    Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> RemoteViews(sizes.associateWith(build))
+    sizes.size == 1 -> build(sizes.single())
+    else -> RemoteViews(build(sizes[0]), build(sizes[1]))
 }

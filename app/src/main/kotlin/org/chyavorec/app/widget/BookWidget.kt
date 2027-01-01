@@ -113,12 +113,15 @@ internal fun bookWidgetLook(size: SizeF): BookWidgetLook {
 
 /**
  * RemoteViews на уиджета „Книга на деня“ (layout/widget_book). От 3×2 нагоре; съдържанието расте с
- * плочката ([bookWidgetLook]): от Android 12 — карта „размер → изглед“, по-рано — по размера от
- * опциите на копието. Корицата е един Bitmap (с ширината на най-едрата корица) за всички размери —
+ * плочката ([bookWidgetLook]), а колко от надписите се събират и колко едро — по измерения текст ([fitTitle]).
+ * Изгледите са за точните размери на копието ([sizedViews]). Корицата е един Bitmap (с ширината на най-едрата корица) за всички размери —
  * изгледът я смалява (adjustViewBounds + най-голяма ширина/височина).
  */
 internal object BookWidgetViews {
     const val VERTICAL_CHROME_DP = 30f
+
+    /** Полетата отстрани (2 × 14 dp) и отстъпът между корицата и текста (12 dp). */
+    const val HORIZONTAL_CHROME_DP = 40f
     const val MIN_COVER_HEIGHT_DP = 80f
     /** Таван на корицата: битмапът остава под ~0,5 MB и при най-гъстите екрани (RemoteViews се праща между процеси). */
     const val MAX_COVER_HEIGHT_DP = 116f
@@ -127,25 +130,15 @@ internal object BookWidgetViews {
 
     /** Най-малкият размер (widget_book_info: 180 × 110 dp) — и изгледът по подразбиране. */
     val CompactSize = SizeF(180f, 110f)
-    private val Sizes = listOf(CompactSize, SizeF(180f, 150f), SizeF(250f, 150f), SizeF(250f, 200f), SizeF(320f, 240f))
+    internal val Sizes = listOf(CompactSize, SizeF(180f, 150f), SizeF(250f, 150f), SizeF(250f, 200f), SizeF(320f, 240f))
 
     /** Изгледът за копие с опции [options] (AppWidgetManager.getAppWidgetOptions). */
     fun forWidget(context: Context, state: BookWidgetState, options: Bundle?): RemoteViews {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            // Една корица (най-едрата) за всички размери — не по Bitmap за всеки.
-            val cover = cover(context, state, Sizes.maxOf { bookWidgetLook(it).coverWidthDp })
-            return RemoteViews(Sizes.associateWith { build(context, state, it, cover) })
-        }
-        val minW = options?.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH) ?: 0
-        val maxH = options?.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT) ?: 0
-        if (minW <= 0 || maxH <= 0) return build(context, state)
-        // Изправен екран — тясната ширина и високата височина (както при главния уиджет).
-        return build(context, state, pick(SizeF(minW.toFloat(), maxH.toFloat())))
+        val sizes = sizesOf(options, Sizes, unknown = CompactSize)
+        // Една корица (най-едрата) за всички размери — не по Bitmap за всеки.
+        val cover = cover(context, state, sizes.maxOf { bookWidgetLook(it).coverWidthDp })
+        return sizedViews(sizes) { build(context, state, it, cover) }
     }
-
-    /** Най-големият от размерите, който се побира в [available]; ако никой — най-малкият. */
-    internal fun pick(available: SizeF): SizeF =
-        Sizes.filter { it.width <= available.width && it.height <= available.height }.maxByOrNull { it.width * it.height } ?: CompactSize
 
     private fun cover(context: Context, state: BookWidgetState, widthDp: Float): Bitmap? {
         val book = state.book ?: return null
@@ -158,6 +151,11 @@ internal object BookWidgetViews {
         val v = RemoteViews(context.packageName, R.layout.widget_book)
         val dynamic = state.dynamic
         val look = bookWidgetLook(size)
+        val text = WidgetText(context)
+        val label = context.getString(R.string.widget_book_label)
+        // Колоната с текста — до корицата (без нея — на цялата ширина); колко от надписите се събират, решава мереният текст.
+        val column = size.width - HORIZONTAL_CHROME_DP - if (state.book == null) 0f else look.coverWidthDp
+        val height = size.height - VERTICAL_CHROME_DP
         with(WidgetViews) {
             v.setInt(android.R.id.background, "setBackgroundResource", if (dynamic) R.drawable.widget_dyn_background else R.drawable.widget_background)
             v.tone(context, R.id.widget_title, WidgetViews.Tone.TITLE, dynamic)
@@ -165,17 +163,26 @@ internal object BookWidgetViews {
             v.tone(context, R.id.widget_book_author, WidgetViews.Tone.MUTED, dynamic)
             v.tone(context, R.id.widget_book_empty, WidgetViews.Tone.MUTED, dynamic)
         }
-        v.setViewVisibility(R.id.widget_title, View.VISIBLE)
-        v.setTextViewText(R.id.widget_title, context.getString(R.string.widget_book_label))
-        v.setTextViewTextSize(R.id.widget_title, TypedValue.COMPLEX_UNIT_SP, look.labelSp)
+        v.setTextViewText(R.id.widget_title, label)
         val book = state.book
         if (book == null) {
             v.setViewVisibility(R.id.widget_book_cover, View.GONE)
             v.setViewVisibility(R.id.widget_book_title, View.GONE)
             v.setViewVisibility(R.id.widget_book_author, View.GONE)
             v.setViewVisibility(R.id.widget_book_empty, View.VISIBLE)
-            v.setTextViewText(R.id.widget_book_empty, context.getString(R.string.widget_book_empty))
-            v.setTextViewTextSize(R.id.widget_book_empty, TypedValue.COMPLEX_UNIT_SP, look.authorSp + 1f)
+            val note = context.getString(R.string.widget_book_empty)
+            val noteSp = look.authorSp + 1f
+            val labelSize = text.oneLine(label, text.size(look.labelSp), column)
+            // Бележката — цяла; името на уиджета остава, ако и под него (с отстъпа между тях) тя е едра.
+            val below = text.fitNote(note, noteSp, column, height - text.height(labelSize) - 4, to = text.readable)
+            val fit = below ?: text.fitNote(note, noteSp, column, height) ?: NoteFit(WidgetText.MIN_SIZE, 5, height)
+            v.setViewVisibility(R.id.widget_title, if (below != null) View.VISIBLE else View.GONE)
+            v.setTextViewText(R.id.widget_book_empty, note)
+            with(WidgetViews) {
+                v.textSize(R.id.widget_title, look.labelSp, labelSize.takeIf { it < text.size(look.labelSp) })
+                v.textSize(R.id.widget_book_empty, noteSp, fit.size)
+            }
+            v.setInt(R.id.widget_book_empty, "setMaxLines", fit.lines)
             // Още няма каталог — към каталога в приложението (там се зарежда).
             v.setOnClickPendingIntent(android.R.id.background, WidgetViews.link(context, "catalog"))
             return v
@@ -186,14 +193,25 @@ internal object BookWidgetViews {
         // Корицата — с размера за плочката (битмапът може да е по-едър: смалява се, без да се изкриви).
         v.setInt(R.id.widget_book_cover, "setMaxWidth", (look.coverWidthDp * density).roundToInt())
         v.setInt(R.id.widget_book_cover, "setMaxHeight", (look.coverHeightDp * density).roundToInt())
+        // Заглавието и авторът — цели и колкото може по-едро; дългите — с „…“ в края (2 dp са отстъпът над заглавието).
+        val author = book.author.ifBlank { null }
+        val fit = text.fitTitle(
+            book.title, author, look.titleSp, look.authorSp, column, height - 2, label, look.labelSp, maxLines = look.titleLines + 1, cutLine = true,
+        ) ?: TitleFit.smallest(look.titleLines)
+        v.setViewVisibility(R.id.widget_title, if (fit.label) View.VISIBLE else View.GONE)
         v.setViewVisibility(R.id.widget_book_title, View.VISIBLE)
         v.setTextViewText(R.id.widget_book_title, book.title)
-        v.setTextViewTextSize(R.id.widget_book_title, TypedValue.COMPLEX_UNIT_SP, look.titleSp)
-        v.setInt(R.id.widget_book_title, "setMaxLines", look.titleLines)
+        v.setInt(R.id.widget_book_title, "setMaxLines", fit.titleLines)
         // Оскъден запис — без автор: редът се скрива, а не остава празен.
-        v.setViewVisibility(R.id.widget_book_author, if (book.author.isBlank()) View.GONE else View.VISIBLE)
+        v.setViewVisibility(R.id.widget_book_author, if (author == null) View.GONE else View.VISIBLE)
         v.setTextViewText(R.id.widget_book_author, book.author)
-        v.setTextViewTextSize(R.id.widget_book_author, TypedValue.COMPLEX_UNIT_SP, look.authorSp)
+        v.setInt(R.id.widget_book_author, "setMaxLines", fit.lineLines.coerceAtLeast(1))
+        with(WidgetViews) {
+            v.textSize(R.id.widget_title, look.labelSp, fit.labelSize)
+            v.textSize(R.id.widget_book_title, look.titleSp, fit.titleSize)
+            v.textSize(R.id.widget_book_author, look.authorSp, fit.lineSize)
+            v.labelled(R.id.widget_book_title, book.title, label, shown = fit.label)
+        }
         v.setViewVisibility(R.id.widget_book_empty, View.GONE)
         // Докосването — страницата на книгата над каталога, с надписа „Книга на деня“.
         v.setOnClickPendingIntent(android.R.id.background, WidgetViews.link(context, DeepLinks.bookOfTheDay(book.inv)))
@@ -210,10 +228,8 @@ class BookOfTheDayWidgetReceiver : AppWidgetProvider() {
         inWidgetScope { WidgetUpdater.updateBooks(context, appWidgetIds, fallback = true) }
     }
 
-    /** Под Android 12 изгледът се избира по новия размер (от 12 — системата, от картата с размери). */
+    /** Нов размер на копието — изгледът се прави точно за него ([sizedViews]); от Android 12 дотогава стои най-близкият готов. */
     override fun onAppWidgetOptionsChanged(context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int, newOptions: Bundle) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
-            inWidgetScope { WidgetUpdater.updateBooks(context, intArrayOf(appWidgetId), fallback = true) }
-        }
+        inWidgetScope { WidgetUpdater.updateBooks(context, intArrayOf(appWidgetId), fallback = Build.VERSION.SDK_INT < Build.VERSION_CODES.S) }
     }
 }

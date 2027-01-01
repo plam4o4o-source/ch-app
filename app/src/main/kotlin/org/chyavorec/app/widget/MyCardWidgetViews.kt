@@ -116,7 +116,7 @@ internal object MyCardWidgetViews {
 
     /** Изгледът за размер [size]. */
     fun build(context: Context, state: CardWidgetState, size: SizeF): RemoteViews {
-        val scale = textScale(context)
+        val scale = WidgetText(context).scale
         val cards = listOfNotNull(state.library?.let { library(context, it) }, if (state.member) member(context) else null)
         if (cards.isEmpty()) return guest(context, state.dynamic, size, scale)
         val both = cards.size > 1
@@ -128,12 +128,6 @@ internal object MyCardWidgetViews {
         root.removeAllViews(android.R.id.background)
         cards.forEach { root.addView(android.R.id.background, card(context, it, width, height, scale)) }
         return root
-    }
-
-    /** Колко по-едър от обичайния е шрифтът на телефона (1 — обичаен или по-дребен; от Android 14 — нелинейно). */
-    private fun textScale(context: Context): Float {
-        val metrics = context.resources.displayMetrics
-        return (TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 14f, metrics) / (14f * metrics.density)).coerceAtLeast(1f)
     }
 
     /** Една карта: облик, надписи и накъде води. */

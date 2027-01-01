@@ -1536,6 +1536,7 @@
     <string name="widget_closed_opens_on">Closed · %1$s %2$s</string>
     <string name="widget_closed_opens_today">Closed · today %1$s</string>
     <string name="widget_closed_opens_tomorrow">Closed · tomorrow %1$s</string>
+    <string name="widget_closed_short">Closed</string>
     <string name="widget_closing_at">Closes at %1$s</string>
     <string name="widget_days_short">Mon,Tue,Wed,Thu,Fri,Sat,Sun</string>
     <string name="widget_description">Due dates, the next event and a quick scan</string>
@@ -1547,6 +1548,7 @@
     <string name="widget_next_event">Next event</string>
     <string name="widget_no_due_date">no due date</string>
     <string name="widget_no_events">No upcoming events</string>
+    <string name="widget_open_short">Open</string>
     <string name="widget_preview_books">2 books to return</string>
     <string name="widget_preview_date">15 Oct</string>
     <string name="widget_preview_due">in 3 days</string>

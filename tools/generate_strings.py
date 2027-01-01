@@ -2414,6 +2414,9 @@ _W48_AUDIT = {
 "all_author_books_cd": ("Всички книги от автора", "All books by this author"),
 "book_details_all_cd": ("Всички библиографски данни", "All bibliographic details"),
 "book_details_less_cd": ("По-малко библиографски данни", "Fewer bibliographic details"),
+# Уиджетът, когато целият надпис („Отворено до 16:30“) не се събира до бутоните.
+"widget_open_short": ("Отворено", "Open"),
+"widget_closed_short": ("Затворено", "Closed"),
 }
 S.update(_W48_AUDIT)
 _W48_AUDIT_P = {

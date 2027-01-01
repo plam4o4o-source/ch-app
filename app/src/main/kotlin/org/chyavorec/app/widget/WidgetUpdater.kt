@@ -166,7 +166,12 @@ object WidgetUpdater {
                     shown = true
                 }.logFailure("widget.refresh")
             }
-            if (shown) runCatching { prefs(context).edit { putString(KEY_LANGUAGE, text.getString(R.string.ui_language)) } }
+            if (shown) runCatching {
+                prefs(context).edit {
+                    putString(KEY_LANGUAGE, text.getString(R.string.ui_language))
+                    putString(KEY_TEXT_LOOK, textLook(text))
+                }
+            }
             if (shown) WidgetStatusAlarm.schedule(context.applicationContext ?: context, refreshAt, clockNow())
         }
     }
@@ -199,6 +204,7 @@ object WidgetUpdater {
                     else -> return@withLock
                 }
             }
+            runCatching { prefs(context).edit { putString(KEY_TEXT_LOOK, textLook(text)) } }
             ids.forEach { id ->
                 runCatching { manager.updateAppWidget(id, BookWidgetViews.forWidget(text, state, manager.getAppWidgetOptions(id))) }.logFailure("widget.book")
             }
@@ -277,6 +283,12 @@ object WidgetUpdater {
         runCatching { prefs(context).edit { remove(KEY_CARD_LOOK) } }
     }
 
+    /** Размерът и плътността на системния шрифт, по които е избрано какво се събира ([WidgetText]). */
+    private fun textLook(text: Context): String {
+        val config = text.resources.configuration
+        return "${config.fontScale}|${if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) config.fontWeightAdjustment else 0}"
+    }
+
     /** Езикът, мащабът на шрифта и ден/нощ, с които е направен изгледът — при смяна се прави наново. */
     private fun cardLook(text: Context): String {
         val config = text.resources.configuration
@@ -334,8 +346,10 @@ object WidgetUpdater {
         val shown = runCatching { prefs(app).getString(KEY_LANGUAGE, null) }.getOrNull()
         val cards = runCatching { prefs(app).getString(KEY_CARD_LOOK, null) }.getOrNull()
         if ((shown == null || shown == language) && (cards == null || cards.substringBefore('|') == language)) {
-            // Същият език, но друг размер на шрифта или ден/нощ — „Моята карта“ избира лицето си по тях.
-            if (cards != null && cards != cardLook(text)) refreshCards(app)
+            val measured = runCatching { prefs(app).getString(KEY_TEXT_LOOK, null) }.getOrNull()
+            // Същият език, но друг размер на шрифта — всички уиджети мерят текста си; ден/нощ — само „Моята карта“.
+            if (measured != null && measured != textLook(text)) refresh(app)
+            else if (cards != null && cards != cardLook(text)) refreshCards(app)
             return
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) publishPreview(app)
@@ -345,6 +359,7 @@ object WidgetUpdater {
     private const val PREFS = "widget"
     private const val KEY_LANGUAGE = "language"
     private const val KEY_CARD_LOOK = "card_look"
+    private const val KEY_TEXT_LOOK = "text_look"
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -408,7 +423,7 @@ object WidgetUpdater {
         prefs.edit { putLong(KEY_ATTEMPT, now) }
         val ok = runCatching {
             val manager = manager(context) ?: return false
-            val views = WidgetViews.build(context, previewWidgetState(context), WidgetViews.FullWideSize)
+            val views = WidgetViews.build(context, previewWidgetState(context), WidgetViews.FullWideTallSize)
             val book = BookWidgetViews.build(context, previewBookState(context))
             val category = AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN
             val cards = MyCardWidgetViews.build(context, previewCardState(context), CardPreviewSize)

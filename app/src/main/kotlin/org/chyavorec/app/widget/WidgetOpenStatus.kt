@@ -19,9 +19,10 @@ import java.time.format.DateTimeFormatter
 /**
  * Работното време в уиджета: надписът (както „Отворено сега“ в приложението) и точката пред него;
  * [description] — за TalkBack: пълният надпис с името („Читалище · Затворено · отваря в понеделник
- * в 08:00“), понеже видимият е съкратен и името може да е скрито (най-тесният уиджет).
+ * в 08:00“), понеже видимият е съкратен и името може да е скрито (най-тесният уиджет); [short] — само
+ * „Отворено“ или „Затворено“, където и [text] не се събира.
  */
-internal data class WidgetOpen(val text: String, @DrawableRes val dot: Int, val description: String? = null)
+internal data class WidgetOpen(val text: String, @DrawableRes val dot: Int, val description: String? = null, val short: String? = null)
 
 /**
  * „Отворено до 16:30“ / „Затваря скоро — до 16:30“ / „Затворено · пон. 08:00“ към [now] — правилата
@@ -40,7 +41,8 @@ internal fun widgetOpen(context: Context, hours: OpeningHours, now: Instant): Wi
         else -> R.drawable.widget_dot_closed
     }
     val full = openNowText(context.resources, status, today) ?: text
-    return WidgetOpen(text, dot, context.getString(R.string.open_now_centre, full))
+    val short = context.getString(if (status is OpenStatus.Closed) R.string.widget_closed_short else R.string.widget_open_short)
+    return WidgetOpen(text, dot, context.getString(R.string.open_now_centre, full), short)
 }
 
 private val HOUR_MINUTE: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm")
