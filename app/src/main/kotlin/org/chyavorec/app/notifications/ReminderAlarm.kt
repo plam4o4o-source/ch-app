@@ -50,7 +50,8 @@ object ReminderAlarm {
 
     /**
      * Показва дължимото сега и поставя алармата за следващото. [early] — вика я единствената за деня аларма
-     * ([StandbyBucket.oneAlarmADay]), напр. утринната за празник: излиза всичко за днес — по-рано е по-добре от никога.
+     * ([StandbyBucket.oneAlarmADay]), напр. утринната за празник: излиза всичко за днес, преди 8:00 — без звук. По-рано е
+     * по-добре от никога.
      */
     suspend fun run(context: Context, c: AppContainer, again: Boolean = false, early: Boolean = false) = lock.withLock {
         val app = context.applicationContext
@@ -73,12 +74,17 @@ object ReminderAlarm {
         val times = c.settings.loanReminderTimes().orEmpty()
         if (times.isEmpty()) return true
         val due = LoanReminderTimes.due(LoanReminderTimes.decode(times), c.settings.loanNotificationLog(), c.clock.now(), early)
-        return due.map { LoanNotice.show(context, c, it.loanId, it.dueOn, it.kind, LOANS_TIMEOUT_MS) }.all { it }
+        return due.map { LoanNotice.show(context, c, it.loanId, it.dueOn, it.kind, LOANS_TIMEOUT_MS, early) }.all { it }
     }
 
     private suspend fun bells(context: Context, c: AppContainer, early: Boolean) {
         val now = c.clock.now()
-        val until = if (early && !LoanReminderPlan.isQuiet(now, c.clock.zone())) endOfDay(c, now) else now.toEpochMilli()
+        val until = when {
+            !early -> now.toEpochMilli()
+            // Посред нощ — само звънчето, за което е алармата: и тя излиза до час по-рано.
+            LoanReminderPlan.isQuiet(now, c.clock.zone(), early = true) -> now.toEpochMilli() + DayNoticeWork.IDLE_FUZZ_MS
+            else -> endOfDay(c, now)
+        }
         for (bell in c.database.reminders().all()) {
             if (bell.remindAtMillis <= until) EventBell.ring(context, c, bell.title, bell.eventId, bell.remindAtMillis, IMAGE_TIMEOUT_MS)
         }

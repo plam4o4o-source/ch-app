@@ -45,6 +45,7 @@ import java.time.ZoneId
 import java.util.TimeZone
 import java.util.UUID
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
 
@@ -291,6 +292,50 @@ class ReminderAlarmTest {
         fireAlarm()
         await("напомнянето в 9:10") { loanNotices().size == 1 }
         awaitAlarm("2026-10-20T10:00:00")
+    }
+
+    /**
+     * От Android 12 системата може да изпълни утринната аларма и час по-рано, заедно с чужда. Втора за деня няма — излизат и
+     * срокът, и звънчето за вечерта, без звук, защото за тях още е рано.
+     */
+    @Test @Config(sdk = [30, 36])
+    fun theOnlyAlarmOfTheDayBringsEverythingEvenBeforeEight() = runBlocking<Unit> {
+        borrow(due = "2026-10-18")
+        bell()
+        awaitAlarm("2026-10-16T10:00:00")
+        clockTo("2026-10-16T07:20:00")
+        fireAlarm(DayNoticeWork.ACTION_ALARM)
+        awaitAlarm("2026-10-16T10:00:00")
+        assertTrue(loanNotices().isEmpty() && eventNotices().isEmpty(), "обикновено — в обявения час")
+        bucket(45)
+        fireAlarm(DayNoticeWork.ACTION_ALARM)
+        await("срокът и звънчето в 7:20") { loanNotices().size == 1 && eventNotices().size == 1 }
+        assertTrue(isSilent(loanNotices().single().notification) && isSilent(eventNotices().single()), "в 7:20 — без звук")
+        awaitAlarm("2026-10-18T10:00:00")
+        // В обявените часове нищо не се повтаря.
+        nm.cancelAll()
+        clockTo("2026-10-16T18:00:01")
+        loanTask(LoanReminderKind.BEFORE, due = "2026-10-18")
+        bellTask("2026-10-16T18:00:00")
+        ReminderAlarm.run(app, c, early = true)
+        assertTrue(loanNotices().isEmpty() && eventNotices().isEmpty())
+    }
+
+    /** Ранна екскурзия: звънчето е за 6:00, а единствената аларма за деня е неговата — излязла в 5:10, не го губи. */
+    @Test @Config(sdk = [30, 36])
+    fun aBellBeforeDawnIsNotLostToItsOwnAlarm() = runBlocking<Unit> {
+        clockTo("2026-10-16T20:00:00")
+        bell(time = "08:00")
+        awaitAlarm("2026-10-17T06:00:00")
+        bucket(45)
+        clockTo("2026-10-17T04:30:00")
+        fireAlarm()
+        awaitAlarm("2026-10-17T06:00:00")
+        assertTrue(eventNotices().isEmpty(), "посред нощ — само за каквото е алармата")
+        clockTo("2026-10-17T05:10:00")
+        fireAlarm()
+        await("звънчето в 5:10") { eventNotices().size == 1 }
+        assertFalse(isSilent(eventNotices().single()), "обещаният час е нощем — звъни")
     }
 
     @Test fun unreadableSessionIsTriedOnceMore() = runBlocking<Unit> {

@@ -44,7 +44,7 @@ object DayNoticeWork {
     const val ACTION_ALARM = "org.chyavorec.app.action.DAY_NOTICE"
 
     /** Android 12+: неточната аларма се отлага с 75 % от времето до началото, но най-много с час. */
-    private const val IDLE_FUZZ_MS = 60 * 60 * 1000L
+    internal const val IDLE_FUZZ_MS = 60 * 60 * 1000L
 
     /** Секунда запас след 8:00 — изпълнена миг по-рано, алармата не би показала нищо. */
     internal const val MARGIN_MS = 1_000L

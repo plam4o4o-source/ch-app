@@ -126,23 +126,27 @@ internal object LoanNotice {
     private val lock = Mutex()
 
     /**
-     * Показва го, ако още важи. [fetchTimeoutMs] — колко се чака библиотеката.
+     * Показва го, ако още важи. [fetchTimeoutMs] — колко се чака библиотеката; [early] — вика го единствената за деня аларма.
      * @return false — сесията временно не се чете (Keystore), не е изход: нов опит по-късно, докато е в своя ден.
      */
-    suspend fun show(context: Context, c: AppContainer, loanId: String, dueOn: LocalDate, kind: LoanReminderKind, fetchTimeoutMs: Long): Boolean {
+    suspend fun show(
+        context: Context, c: AppContainer, loanId: String, dueOn: LocalDate, kind: LoanReminderKind, fetchTimeoutMs: Long, early: Boolean = false,
+    ): Boolean {
         LoanReminderScheduler.workerStarted()
         try {
-            return lock.withLock { remind(context, c, loanId, dueOn, kind, fetchTimeoutMs) }
+            return lock.withLock { remind(context, c, loanId, dueOn, kind, fetchTimeoutMs, early) }
         } finally {
             LoanReminderScheduler.workerFinished()
         }
     }
 
-    private suspend fun remind(context: Context, c: AppContainer, loanId: String, dueOn: LocalDate, kind: LoanReminderKind, fetchTimeoutMs: Long): Boolean {
+    private suspend fun remind(
+        context: Context, c: AppContainer, loanId: String, dueOn: LocalDate, kind: LoanReminderKind, fetchTimeoutMs: Long, early: Boolean,
+    ): Boolean {
         if (!c.settings.current().notifyLoans || !Notifier.canNotify(context)) return true
         // Закъснение (Doze/рестарт) до вечерта или до друг ден → без известие.
         val now = c.clock.now()
-        if (!LoanReminderPlan.deliverable(kind, dueOn, now)) return true
+        if (!LoanReminderPlan.deliverable(kind, dueOn, now, early = early)) return true
         c.authRepository.restore()
         when (c.authRepository.state.value) {
             is AuthState.SignedIn -> Unit
@@ -168,7 +172,10 @@ internal object LoanNotice {
         val actions = RenewActionReceiver.actionsFor(context, c, loan, id)
         // Без прекъсване между показването и записа — иначе второто напомняне би го повторило.
         withContext(NonCancellable) {
-            Notifier.show(context, Channel.LOANS, id, title, text, "my/loans", actions = actions, bigText = note?.let { "$text\n$it" })
+            Notifier.show(
+                context, Channel.LOANS, id, title, text, "my/loans", actions = actions, bigText = note?.let { "$text\n$it" },
+                silent = LoanReminderPlan.isQuiet(now),
+            )
             c.settings.addLoanNotification(LoanNotificationLog.entry(loanId, dueOn, kind.name, today), today)
         }
         return true
