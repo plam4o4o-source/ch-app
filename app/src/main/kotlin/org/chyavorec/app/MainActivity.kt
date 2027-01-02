@@ -154,7 +154,12 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        if (LaunchIntents.shouldHandle(intent.flags, restored = false)) consumeDeepLink(intent)
+        when {
+            !LaunchIntents.shouldHandle(intent.flags, restored = false) -> Unit
+            // Няколко известия, събрани от системата под един ред — на „Начало“, не на последния екран.
+            LaunchIntents.isNoticeGroup(intent, referrer, packageName) -> deepLink.value = DeepLinks.HOME
+            else -> consumeDeepLink(intent)
+        }
     }
 
     /**

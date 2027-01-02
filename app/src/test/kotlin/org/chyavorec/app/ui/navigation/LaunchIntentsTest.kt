@@ -80,6 +80,32 @@ class LaunchIntentsTest {
         assertNull(LaunchIntents.linkOf(LaunchIntents.openLink(context, null), base))
     }
 
+    /**
+     * От Android 14 системата събира още две известия под свой ред; докосването му е само обикновеното отваряне
+     * (getLaunchIntentForPackage) — от името на приложението, а до Android 13 — на системата.
+     */
+    @Test fun tapOnTheSystemsOwnGroupIsRecognised() {
+        val open = context.packageManager.getLaunchIntentForPackage(context.packageName)!!
+        // Пуснатото приложение получава копие с флага, че вече го е имало.
+        val delivered = Intent(open).addFlags(Intent.FLAG_ACTIVITY_BROUGHT_TO_FRONT)
+        fun from(name: String?) = name?.let { Uri.Builder().scheme("android-app").authority(it).build() }
+        for (who in listOf(context.packageName, "android")) assertTrue(LaunchIntents.isNoticeGroup(delivered, from(who), context.packageName), who)
+        // Сам по себе си този intent не носи връзка — затова приложението оставаше на последния екран.
+        assertNull(LaunchIntents.linkOf(delivered, base))
+
+        // Магазинът, асистентът и опростените начални екрани отварят със същия intent, но от свое име (или без име).
+        for (who in listOf("com.android.vending", "com.google.android.googlequicksearchbox", "com.bald.uriah.baldphone", "com.android.settings", null))
+            assertFalse(LaunchIntents.isNoticeGroup(delivered, from(who), context.packageName), who)
+        // Иконата на началния екран: без пакет в заявката.
+        val icon = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(open.component)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
+        assertFalse(LaunchIntents.isNoticeGroup(icon, from("com.google.android.apps.nexuslauncher"), context.packageName))
+        // Собственото известие също е от името на приложението — то си отваря своето.
+        assertFalse(LaunchIntents.isNoticeGroup(LaunchIntents.openLink(context, DeepLinks.EVENTS), from(context.packageName), context.packageName))
+        // Уеб страница не се представя за приложение.
+        assertFalse(LaunchIntents.isNoticeGroup(delivered, Uri.parse("https://${context.packageName}/"), context.packageName))
+    }
+
     /** MainActivity е exported: чужд intent с extra „deep_link“ не отваря вход, обновяване или чужд адрес. */
     @Test fun deepLinkExtraFromOtherAppsIsIgnored() {
         for (action in listOf(null, Intent.ACTION_MAIN, Intent.ACTION_VIEW, LaunchIntents.ACTION_OPEN_LINK, LaunchIntents.ACTION_SHORTCUT)) {

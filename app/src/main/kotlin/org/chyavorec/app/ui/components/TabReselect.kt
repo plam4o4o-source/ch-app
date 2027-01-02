@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.onStart
 
 /**
  * Сигнал „докоснат е вече избраният раздел“ от долната лента. Главните екрани
@@ -21,6 +22,15 @@ class TabReselectBus {
 
     fun emit(route: String) {
         events.tryEmit(route)
+    }
+
+    /** Разделът, който още не е показан от началото си (само на главната нишка) — виж [showFromTop]. */
+    internal var waiting: String? = null
+
+    /** [route] да се вижда от началото си: веднага, ако е на екрана, иначе щом се отвори. */
+    fun showFromTop(route: String) {
+        waiting = route
+        emit(route)
     }
 
     /** Колко пъти е показан всеки раздел (само на главната нишка) — виж [visitsElsewhere]. */
@@ -43,7 +53,10 @@ fun TabReselectEffect(route: String, onReselect: suspend () -> Unit) {
     val bus = LocalTabReselect.current ?: return
     val action by rememberUpdatedState(onReselect)
     LaunchedEffect(bus, route) {
-        bus.reselects.filter { it == route }.collectLatest { action() }
+        bus.reselects.onStart { if (bus.waiting == route) emit(route) }.filter { it == route }.collectLatest {
+            bus.waiting = null
+            action()
+        }
     }
 }
 
