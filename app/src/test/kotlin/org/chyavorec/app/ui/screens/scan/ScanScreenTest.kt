@@ -67,7 +67,7 @@ class ScanScreenTest {
 
     @After fun stop() = server.shutdown()
 
-    private fun launch(scanner: BarcodeScanner) {
+    private fun launch(scanner: BarcodeScanner, link: MutableStateFlow<String?> = MutableStateFlow("scan")) {
         val base = server.url("/").toString().trimEnd('/')
         val config = AppConfig(
             siteBaseUrl = base, catalogUrls = listOf("$base/katalog.json"), inflibApiUrl = "",
@@ -79,7 +79,7 @@ class ScanScreenTest {
         )
         compose.setContent {
             ChitalishteTheme(mode = ThemeMode.LIGHT) {
-                ChitalishteRoot(container, AppSettings(onboardingDone = true, introShown = true), MutableStateFlow("scan"), showIntro = false)
+                ChitalishteRoot(container, AppSettings(onboardingDone = true, introShown = true), link, showIntro = false)
             }
         }
     }
@@ -123,6 +123,34 @@ class ScanScreenTest {
         compose.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
         compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
         compose.waitForIdle()
+        compose.onAllNodes(button).onFirst().assertIsEnabled().performClick()
+        compose.waitUntil(5_000) { scanner.calls == 2 }
+    }
+
+    /** Скенерът се отваря сам с влизането: закрил е екрана, преди преходът към него да е свършил — бутонът пак се връща. */
+    @Test fun scannerOverAScreenStillEnteringDoesNotLockTheButton() {
+        val scanner = object : BarcodeScanner {
+            @Volatile var calls = 0
+            override suspend fun scan(activity: Context): ScanOutcome = if (++calls == 1) awaitCancellation() else ScanOutcome.Cancelled
+        }
+        val link = MutableStateFlow<String?>(null)
+        launch(scanner, link)
+        waitFor("Начало")
+        // От „Начало“: в отворено приложение екранът влиза с преход, при студен старт — без.
+        compose.mainClock.autoAdvance = false
+        link.value = "scan"
+        val end = System.currentTimeMillis() + 20_000
+        while (scanner.calls == 0 && System.currentTimeMillis() < end) {
+            compose.mainClock.advanceTimeByFrame()
+            compose.waitForIdle()
+        }
+        assertEquals(1, scanner.calls)
+
+        compose.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
+        compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
+        compose.mainClock.autoAdvance = true
+        waitFor("Сканирай баркода на книгата")
+        val button = hasText("Сканирай баркод") and hasClickAction()
         compose.onAllNodes(button).onFirst().assertIsEnabled().performClick()
         compose.waitUntil(5_000) { scanner.calls == 2 }
     }

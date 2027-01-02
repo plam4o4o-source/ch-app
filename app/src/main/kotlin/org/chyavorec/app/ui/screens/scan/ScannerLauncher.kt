@@ -65,9 +65,13 @@ internal class ScannerLauncher(
     }
 }
 
-/** Казва на [launcher] кога екранът се скрива и кога се вижда отново. */
+/**
+ * Казва на [launcher] кога екранът се скрива и кога се вижда отново. Докато тече преходът към него, екранът още не е
+ * RESUMED: закрит тогава (скенерът се отваря сам с влизането), той не получава ON_PAUSE, а само ON_STOP.
+ */
 @Composable
 internal fun ScannerLifecycle(launcher: ScannerLauncher) {
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { launcher.onHidden() }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { launcher.onHidden() }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { launcher.onShown() }
 }
