@@ -181,6 +181,15 @@ jobs:
             echo "- от \`$GITHUB_REF_NAME\` — само artifact, без commit" >> "$GITHUB_STEP_SUMMARY"
           fi
 
+      # Само в този пробен клон: профилът и в лога — за сравнението на версиите (compare.py) с профил от същия код.
+      - name: Profile in the log
+        run: |
+          cd app/src/main/generated/baselineProfiles
+          sha256sum baseline-prof.txt startup-prof.txt
+          echo "PROFILE-BEGIN"
+          tar --sort=name --owner=0 --group=0 --mtime=@0 -c baseline-prof.txt startup-prof.txt | xz -9e | base64 -w 1000
+          echo "PROFILE-END"
+
       # Профилът за задачата „merge“ (и за преглед) — само ако проверката е минала.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
