@@ -51,7 +51,8 @@ object ReminderAlarm {
     /**
      * Показва дължимото сега и поставя алармата за следващото. [early] — вика я единствената за деня аларма
      * ([StandbyBucket.oneAlarmADay]), напр. утринната за празник: излиза всичко за днес, преди 8:00 — без звук. По-рано е
-     * по-добре от никога.
+     * по-добре от никога. Само отложената от нощта проверка тръгва единствено денем ([isNight]); затова нейната аларма
+     * ([nextMorning]) е такава, че и най-ранното ѝ изпълнение да е ден.
      */
     suspend fun run(context: Context, c: AppContainer, again: Boolean = false, early: Boolean = false) = lock.withLock {
         val app = context.applicationContext
@@ -96,7 +97,7 @@ object ReminderAlarm {
             againAfter?.let { now.toEpochMilli() + it },
             LoanReminderTimes.next(LoanReminderTimes.decode(c.settings.loanReminderTimes().orEmpty()), c.settings.loanNotificationLog(), now),
             orNull("bells") { c.database.reminders().all().map { it.remindAtMillis }.filter { it > now.toEpochMilli() }.minOrNull() },
-            if (c.settings.morningSync()) nextMorning(now) else null,
+            if (c.settings.morningSync()) nextMorning(now).toEpochMilli() else null,
         ).minOrNull()
         setWakeAlarm(
             context, pending(context, REQUEST_WINDOW, againAfter != null), pending(context, REQUEST_IDLE, againAfter != null),
@@ -111,15 +112,19 @@ object ReminderAlarm {
     internal fun isNight(now: Instant): Boolean = LoanReminderPlan.isQuiet(now) || LoanReminderPlan.isQuiet(now, ZoneId.systemDefault())
 
     /** Първата сутрин след [now]. В Америка тя идва, когато в Яворец вече минава обед — затова се гледа и вчерашната дата. */
-    private fun nextMorning(now: Instant): Long {
+    internal fun nextMorning(now: Instant): Instant {
         val today = now.atZone(LoanReminderPlan.ZONE).toLocalDate()
-        return (-1L..1L).map { morningOf(today.plusDays(it)) }.first { it > now }.toEpochMilli()
+        return (-1L..1L).map { morningOf(today.plusDays(it)) }.first { it > now }
     }
 
-    /** 10:00 в Яворец; там, където е още нощ — първият час, в който вече не е. */
+    /**
+     * 10:00 в Яворец; където тогава е още нощ — първият ден час. Алармата може да излезе и час по-рано
+     * ([DayNoticeWork.IDLE_FUZZ_MS]) — и тогава трябва да е ден: единствената за деня не идва втори път.
+     */
     private fun morningOf(day: LocalDate): Instant {
         val morning = day.atTime(MORNING).atZone(LoanReminderPlan.ZONE).toInstant()
-        return (0L..23L).map { morning.plus(it, ChronoUnit.HOURS) }.firstOrNull { !isNight(it) } ?: morning
+        val hours = (0L..23L).map { morning.plus(it, ChronoUnit.HOURS) }.filterNot { isNight(it) }
+        return hours.firstOrNull { !isNight(it.minusMillis(DayNoticeWork.IDLE_FUZZ_MS)) } ?: hours.firstOrNull() ?: morning
     }
 
     private fun endOfDay(c: AppContainer, now: Instant): Long {

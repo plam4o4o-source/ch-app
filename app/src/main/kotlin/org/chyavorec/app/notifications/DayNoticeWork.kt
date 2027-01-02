@@ -76,8 +76,20 @@ object DayNoticeWork {
             }
         }
         val next = DayNoticePlan.next(now, zone, c.settings.dayNoticeShown(), has)
-        schedule(app, next?.let { DayNoticePlan.instantOf(it, zone).plusMillis(MARGIN_MS) }, now)
+        schedule(app, next?.let { alarmFor(app, c, it, zone, now).plusMillis(MARGIN_MS) }, now)
         if (next != c.settings.dayNoticePlanned()) c.settings.setDayNoticePlanned(next)
+    }
+
+    /**
+     * 8:00 в деня [date]. Когато системата дава една аларма за деня ([StandbyBucket.oneAlarmADay]), а от нощта чака отложена
+     * проверка, празникът я изчаква: неговата аларма би била единствената, а в 8:00 (и до час по-рано) проверката не може
+     * да тръгне. Известието се наваксва до [DayNoticePlan.CATCH_UP_UNTIL] — по-късно не се отлага.
+     */
+    private suspend fun alarmFor(context: Context, c: AppContainer, date: LocalDate, zone: ZoneId, now: Instant): Instant {
+        val at = DayNoticePlan.instantOf(date, zone)
+        if (!StandbyBucket.oneAlarmADay(context) || !c.settings.morningSync()) return at
+        val together = ReminderAlarm.nextMorning(now)
+        return if (together > at && together < date.atTime(DayNoticePlan.CATCH_UP_UNTIL).atZone(zone).toInstant()) together else at
     }
 
     /** Известието е избрано (бутон или докосване) — маха се. */
@@ -160,7 +172,8 @@ object DayNoticeWork {
  *
  * От Android 12 системата буди в КРАЯ на прозореца, затова и двата прозореца свършват в [at]
  * ([WidgetStatusAlarm.plan], [DayNoticeWork.idleStart]), а не започват тогава. Изпълнена по-рано (заедно с чужда
- * аларма), никоя не показва нищо — само се пренасрочва по-близо.
+ * аларма), никоя не показва нищо — само се пренасрочва по-близо; освен единствената за деня ([StandbyBucket.oneAlarmADay]),
+ * след която близка няма да има: тя показва дължимото още тогава.
  */
 internal fun setWakeAlarm(context: Context, window: PendingIntent, idle: PendingIntent, at: Instant?, now: Instant, tag: String) {
     val alarms = context.getSystemService(AlarmManager::class.java) ?: return
