@@ -52,6 +52,7 @@ import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.KeepDensity
 import org.chyavorec.app.ui.components.LocalTabReselect
 import org.chyavorec.app.ui.components.SearchShortcutEffect
+import org.chyavorec.app.ui.components.TabReselectEffect
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.screens.search.GlobalSearchContent
@@ -119,6 +120,9 @@ fun HomeSearchBar(
         }
         onPauseOrDispose { }
     }
+
+    // „Начало“ се показва от началото си (докоснат общ ред на известията) — без разгънатото търсене отгоре.
+    TabReselectEffect(Routes.HOME) { if (state.targetValue == SearchBarValue.Expanded) state.animateToCollapsed() }
 
     // Ctrl+F или „/“ от клавиатурата — полето се разгръща и взима фокуса.
     SearchShortcutEffect(Routes.HOME) {

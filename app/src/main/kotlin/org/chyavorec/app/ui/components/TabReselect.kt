@@ -6,11 +6,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.withFrameNanos
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.launch
 
 /**
  * Сигнал „докоснат е вече избраният раздел“ от долната лента. Главните екрани
@@ -27,10 +29,19 @@ class TabReselectBus {
     /** Разделът, който още не е показан от началото си (само на главната нишка) — виж [showFromTop]. */
     internal var waiting: String? = null
 
-    /** [route] да се вижда от началото си: веднага, ако е на екрана, иначе щом се отвори. */
+    /**
+     * [route] да се вижда от началото си: веднага, ако е на екрана, иначе щом се отвори. Брои се и като друго посещение —
+     * оставеното преди него (търсенето зад отворена книга) не се връща.
+     */
     fun showFromTop(route: String) {
+        shown(FROM_TOP)
         waiting = route
         emit(route)
+    }
+
+    /** Екранът се е показал от началото си. */
+    internal fun arrived(route: String) {
+        if (waiting == route) waiting = null
     }
 
     /** Колко пъти е показан всеки раздел (само на главната нишка) — виж [visitsElsewhere]. */
@@ -43,18 +54,30 @@ class TabReselectBus {
 
     /** Показванията на другите раздели — промяна значи, че потребителят е ходил извън [route]. */
     fun visitsElsewhere(route: String): Int = visits.entries.sumOf { (r, n) -> if (r == route) 0 else n }
+
+    private companion object {
+        /** Не е раздел — само брои [showFromTop]. */
+        const val FROM_TOP = ""
+    }
 }
 
 val LocalTabReselect = staticCompositionLocalOf<TabReselectBus?> { null }
 
-/** Изпълнява [onReselect] (напр. превъртане до началото), когато разделът [route] е докоснат повторно. */
+/**
+ * Изпълнява [onReselect] (напр. превъртане до началото), когато разделът [route] е докоснат повторно или трябва да се
+ * покаже от началото си. На един екран може да слушат няколко (списъкът и търсенето на „Начало“).
+ */
 @Composable
 fun TabReselectEffect(route: String, onReselect: suspend () -> Unit) {
     val bus = LocalTabReselect.current ?: return
     val action by rememberUpdatedState(onReselect)
     LaunchedEffect(bus, route) {
         bus.reselects.onStart { if (bus.waiting == route) emit(route) }.filter { it == route }.collectLatest {
-            bus.waiting = null
+            // Чак в следващия кадър: в този тепърва започват да слушат и останалите от екрана.
+            this@LaunchedEffect.launch {
+                withFrameNanos { }
+                bus.arrived(route)
+            }
             action()
         }
     }
