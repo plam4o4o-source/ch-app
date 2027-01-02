@@ -106,6 +106,10 @@ fun HomeSearchBar(
     // За „Търси“ от клавиатурата (запомня търсенето) — ViewModel-ът е само в разгънатото поле.
     val searchVm = remember { mutableStateOf<GlobalSearchViewModel?>(null) }
     val expanded = state.currentValue == SearchBarValue.Expanded
+    fun clear() {
+        if (text.text.isNotEmpty()) text.clearText()
+        searchVm.value?.setScope(SearchScope.ALL)
+    }
 
     LifecycleResumeEffect(Unit) {
         if (reopen) {
@@ -121,8 +125,14 @@ fun HomeSearchBar(
         onPauseOrDispose { }
     }
 
-    // „Начало“ се показва от началото си (докоснат общ ред на известията) — без разгънатото търсене отгоре.
-    TabReselectEffect(Routes.HOME) { if (state.targetValue == SearchBarValue.Expanded) state.animateToCollapsed() }
+    // „Начало“ се показва от началото си (докоснат общ ред на известията): търсенето е приключило — и разгънатото, и
+    // оставеното зад отворен резултат, което тепърва би се върнало отгоре.
+    TabReselectEffect(Routes.HOME) {
+        reopen = false
+        quiet = false
+        if (state.targetValue == SearchBarValue.Expanded) state.animateToCollapsed()
+        clear()
+    }
 
     // Ctrl+F или „/“ от клавиатурата — полето се разгръща и взима фокуса.
     SearchShortcutEffect(Routes.HOME) {
@@ -151,10 +161,7 @@ fun HomeSearchBar(
     // Прибрано („Назад“, жестът, стрелката) — без старото търсене; не и при отворен резултат.
     LaunchedEffect(state) {
         snapshotFlow { state.currentValue }.collect {
-            if (it == SearchBarValue.Collapsed && !reopen) {
-                if (text.text.isNotEmpty()) text.clearText()
-                searchVm.value?.setScope(SearchScope.ALL)
-            }
+            if (it == SearchBarValue.Collapsed && !reopen) clear()
         }
     }
 

@@ -367,7 +367,7 @@ private fun MainScaffold(
     val link by deepLink.collectAsState()
     // Известието за празник/имен ден: листът за деня или честитката му (виж DayLinkHost).
     var dayLink by rememberSaveable { mutableStateOf<String?>(null) }
-    val reselect = remember { TabReselectBus() }
+    val reselect = rememberSaveable(saver = TabReselectBus.Saver) { TabReselectBus() }
     val searchShortcut = remember { SearchShortcutBus() }
     // Таблет (хоризонтално): книгата/статията — отдясно на списъка си (виж ListDetailPane).
     val twoPane by rememberUpdatedState(isTwoPaneWindow())

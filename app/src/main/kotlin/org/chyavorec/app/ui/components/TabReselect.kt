@@ -5,6 +5,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.withFrameNanos
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -18,7 +19,9 @@ import kotlinx.coroutines.launch
  * Сигнал „докоснат е вече избраният раздел“ от долната лента. Главните екрани
  * го слушат с [TabReselectEffect] и превъртат списъка си до началото.
  */
-class TabReselectBus {
+class TabReselectBus private constructor(visits: Map<String, Int>) {
+    constructor() : this(emptyMap())
+
     private val events = MutableSharedFlow<String>(extraBufferCapacity = 1)
     val reselects: SharedFlow<String> = events
 
@@ -29,12 +32,8 @@ class TabReselectBus {
     /** Разделът, който още не е показан от началото си (само на главната нишка) — виж [showFromTop]. */
     internal var waiting: String? = null
 
-    /**
-     * [route] да се вижда от началото си: веднага, ако е на екрана, иначе щом се отвори. Брои се и като друго посещение —
-     * оставеното преди него (търсенето зад отворена книга) не се връща.
-     */
+    /** [route] да се вижда от началото си: веднага, ако е на екрана, иначе щом се отвори. */
     fun showFromTop(route: String) {
-        shown(FROM_TOP)
         waiting = route
         emit(route)
     }
@@ -45,7 +44,7 @@ class TabReselectBus {
     }
 
     /** Колко пъти е показан всеки раздел (само на главната нишка) — виж [visitsElsewhere]. */
-    private val visits = HashMap<String, Int>()
+    private val visits = HashMap(visits)
 
     /** Показан е разделът [route] (при всяка смяна на екрана към него). */
     fun shown(route: String) {
@@ -55,9 +54,9 @@ class TabReselectBus {
     /** Показванията на другите раздели — промяна значи, че потребителят е ходил извън [route]. */
     fun visitsElsewhere(route: String): Int = visits.entries.sumOf { (r, n) -> if (r == route) 0 else n }
 
-    private companion object {
-        /** Не е раздел — само брои [showFromTop]. */
-        const val FROM_TOP = ""
+    companion object {
+        /** Посещенията се броят и през спрян процес: записаното от екраните се сравнява с тях. */
+        val Saver: Saver<TabReselectBus, HashMap<String, Int>> = Saver(save = { HashMap(it.visits) }, restore = { TabReselectBus(it) })
     }
 }
 
