@@ -20,6 +20,7 @@ from emu import *  # noqa: F403
 API = int(sys.argv[1].split(".")[0]) if len(sys.argv) > 1 else 36  # и „37.0“
 CARD = "BP2026"
 SITE = "chyavorec.org"
+SEARCH, BOOKS = ("Search books", "Търси книга"), ("Books", "Книги")
 # Отчетите за сривове и за бързина са само при съгласие, а статистика и реклами няма изобщо.
 # Служебните записи (кога е проверявано, какво е показано) се сменят сами; изборът на човека — не.
 OWN_NOTES = re.compile(r"last_|_at$|_until$|_log$|interval|signature|_code$|_id$|_ids$|push_|digest_(baseline|last|shown)|background_setup|event_bells|"
@@ -81,6 +82,24 @@ def open_catalog_book():
     time.sleep(1.5)
     both = [n for n in screen() if n.pkg == PKG and n.text and n.text in listed]
     return max(both, key=lambda n: n.box[3] - n.box[1]).text if both else ""
+
+
+def open_book_from_search():
+    """Книга от търсенето на „Начало“: при връщане там то се разгръща пак — затова не бива да закрие „Начало“ от известие."""
+    tab(HOME)
+    assert press(SEARCH, 30, part=True), "полето за търсене го няма"
+    time.sleep(2)
+    sh("input text 12")
+    time.sleep(3)
+    chip = press(BOOKS, 10)
+    assert chip, "търсенето не се разгърна"
+    time.sleep(2)
+    row = first_clickable_below(chip.box[3])
+    assert row, "няма намерена книга"
+    tap(row)
+    time.sleep(2)
+    nodes = screen()
+    assert find(BACK, nodes) and not find(BOOKS, nodes), "книгата не се отвори"
 
 
 def set_bells(count=1, title=None):
@@ -600,22 +619,28 @@ def notices_under_one_row():
         report(on_screen() and bool(chosen) and find(BACK, nodes) is None, "събрани известия: общият ред отваря „Начало“, а не последния екран", f"останали в лентата: {notices()}")
         report(bool(scroll_to((title,), 4, part=True)), "събрани известия: проявата се вижда на „Начало“", title)
 
-    now, left = int(sh("date +%s")), [exact, whole_row]
+    # Последният екран е книга — да се види, че не той се показва; втората е отворена от търсенето на „Начало“.
+    now, left = int(sh("date +%s")), [(open_catalog_book, exact), (open_book_from_search, whole_row)]
     sh("settings put global auto_time 0")
     try:
         for title, at in old_bells()[1:]:
             if not left:
                 break
-            # Последният екран е книга — да се види, че не той се показва.
+            leave, check = left[0]
             start()
             wait(HOME, 30)
-            open_catalog_book()
+            try:
+                leave()
+            except AssertionError as e:
+                report(None, "събрани известия: последният екран е друга книга", e)
+                open_catalog_book()
             key("KEYCODE_HOME", 2)
             set_clock(at - 45)
             late = wait_bell(title, at, 120)
             print(f"   {title[:40]}: {late} s; в лентата: {notices()}", flush=True)
             if late is not None and together():
-                left.pop(0)(title[:40])
+                left.pop(0)
+                check(title[:40])
                 report(len(tasks()) == 1, "събрани известия: в същата карта", tasks())
         if left:
             report(None, f"събрани известия: не се събраха още {len(left)} пъти")
