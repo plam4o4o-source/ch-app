@@ -131,14 +131,17 @@ class W48ProcessDeathTest {
     private val field = hasSetTextAction()
     private val title = "12 -те вятъра"
 
+    /** Редът на самата книга — с автора. Само по заглавие може да се улучи подсказката над списъка, а тя попълва полето. */
+    private val book = hasText(title) and hasText("Гарфилд", substring = true) and hasClickAction()
+
     /** Търсене → книга → спрян процес: връща се същата книга, а „Назад“ — към същото търсене. */
     @Test fun bookAndSearchComeBack() {
         open()
         click(hasText("Каталог") and isSelectable())
         await(field)
         compose.onAllNodes(field).onFirst().performTextInput("вятъра")
-        settle()
-        click(hasText(title) and hasClickAction() and !field)
+        await(hasText("2 резултата", substring = true))
+        click(book)
         await(back)
 
         val (saved, _) = kill()
@@ -148,7 +151,8 @@ class W48ProcessDeathTest {
         click(back)
         await(field)
         compose.onAllNodes(field).onFirst().assertTextContains("вятъра")
-        await(hasText(title) and hasClickAction() and !field)
+        await(hasText("2 резултата", substring = true))
+        await(book)
     }
 
     /** Книга от търсенето на „Начало“, а преди него — един друг раздел (посещенията се броят, за да се реши връща ли се търсенето). */
@@ -160,7 +164,7 @@ class W48ProcessDeathTest {
         await(field and isFocused())
         compose.onAllNodes(field and isFocused()).onFirst().performTextInput("вятъра")
         settle()
-        click(hasText(title) and hasClickAction() and !field)
+        click(book)
         await(back)
     }
 
@@ -176,7 +180,7 @@ class W48ProcessDeathTest {
         await(back)
         click(back)
         await(searching)
-        await(hasText(title) and hasClickAction() and !field)
+        await(book)
     }
 
     /** Същото, но е докоснат общият ред на известията — при отварянето или след него: „Начало“, без старото търсене отгоре. */
