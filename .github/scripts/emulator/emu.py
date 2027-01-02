@@ -122,17 +122,18 @@ def size():
     return (h, w) if turned and turned[1] in ("1", "3", "90", "270") else (w, h)
 
 
-def swipe_up(times=1, ms=350):
+def swipe_up(times=1, ms=350, top=None):
+    """[top] — откъде почва списъкът: плъзгане, тръгнало от закованото над него, не мести нищо."""
     w, h = size()
     for _ in range(times):
-        sh(f"input swipe {w // 2} {h * 7 // 10} {w // 2} {h * 3 // 10} {ms}")
+        sh(f"input swipe {w // 2} {h * 7 // 10} {w // 2} {top or h * 3 // 10} {ms}")
         time.sleep(0.9)
 
 
-def swipe_down(times=1, ms=350):
+def swipe_down(times=1, ms=350, top=None):
     w, h = size()
     for _ in range(times):
-        sh(f"input swipe {w // 2} {h * 3 // 10} {w // 2} {h * 7 // 10} {ms}")
+        sh(f"input swipe {w // 2} {top or h * 3 // 10} {w // 2} {h * 7 // 10} {ms}")
         time.sleep(0.9)
 
 

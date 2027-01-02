@@ -33,7 +33,7 @@ METRICS = {
     "pss": ("памет на екрана (PSS)", "MB"), "java": ("  от нея Java", "MB"), "native": ("  от нея native", "MB"),
     "graphics": ("  от нея графика", "MB"), "code": ("  от нея код", "MB"), "back_pss": ("памет на заден план (PSS)", "MB"),
     "screens": (f"живи екрани след {WARM} нови отваряния на приложението", "бр."),
-    "kept": (f"памет (Java), задържана след {BOOKS_OPENED} отворени и затворени книги", "MB"),
+    "kept": (f"обекти (Java), задържани след още {BOOKS_OPENED} отворени и затворени книги", "KB"),
     "first_kb": ("трафик при първото пускане", "KB"), "first_calls": ("връзки при първото пускане", "бр."),
     "next_kb": ("трафик при следващо пускане", "KB"), "next_calls": ("връзки при следващо пускане", "бр."),
     "app_mb": ("инсталирано приложение", "MB"), "data_mb": ("данни и кеш след пускането", "MB"),
@@ -49,16 +49,20 @@ def add(version, name, value):
 
 
 def frames(version, prefix, words):
-    """Осем бързи плъзгания по [words]; кадрите — от самата система (gfxinfo)."""
+    """Седем бързи плъзгания по [words]; кадрите — от самата система (gfxinfo)."""
     tab(words)
     time.sleep(2)
-    if words is CATALOG and not wait(RESULTS, 40):
-        print(f"   {version}: каталогът не се показа", flush=True)
-        return
+    top = None
+    if words is CATALOG:
+        head = wait(RESULTS, 40)
+        if not head:
+            print(f"   {version}: каталогът не се показа", flush=True)
+            return
+        top = head.box[1] + 10  # над списъка са закованите търсене и филтри
     sh(f"dumpsys gfxinfo {PKG} reset")
     cpu = cpu_seconds()
-    swipe_up(4, 130)
-    swipe_down(4, 130)
+    swipe_up(4, 130, top)
+    swipe_down(3, 130, top)  # едно по-малко: най-горе плъзгането надолу опреснява — то не е за тази мярка
     out = sh(f"dumpsys gfxinfo {PKG}")
     for name, pattern in (("p50", r"50th percentile: (\d+)ms"), ("p90", r"90th percentile: (\d+)ms"), ("p99", r"99th percentile: (\d+)ms"), ("jank", r"Janky frames: \d+ \(([\d.]+)%\)")):
         m = re.search(pattern, out)
@@ -67,35 +71,35 @@ def frames(version, prefix, words):
 
 
 def after_cleaning():
-    """Принудително чистене на паметта, после: (живи екрани, памет на Java в MB). Задържан затворен екран би останал в броя."""
+    """Принудително чистене на паметта, после: (живи екрани, заетото от живи обекти в Java, KB). Задържаното остава в тях."""
     for _ in range(2):
         sh(f"kill -10 {pid()}")
         time.sleep(3)
-    m = re.search(r"\bActivities:\s+(\d+)", sh(f"dumpsys meminfo {PKG}"))
-    return m and m[1], memory().get("java")
+    out = sh(f"dumpsys meminfo {PKG}")
+    activities, heap = re.search(r"\bActivities:\s+(\d+)", out), re.search(r"^\s*Dalvik Heap\s+([\d ]+)$", out, re.M)
+    return activities and activities[1], heap and int(heap[1].split()[-2])
 
 
 def books(version):
-    """Една и съща книга — отворена и затворена много пъти: паметта след това трябва да е същата."""
-    # След измерването на плавността списъкът може да е малко под началото си и броят на резултатите да не се вижда.
+    """Една и съща книга — отворена и затворена много пъти: от едно време нататък паметта вече не бива да расте."""
     tab(CATALOG)
-    for _ in range(6):
-        if find(RESULTS):
-            break
-        swipe_down()
+    assert wait(RESULTS, 15), "докосването на отворения раздел не върна каталога в началото"
     assert open_catalog_book(), "няма книга"
     key("KEYCODE_BACK", 2)
     row = find(RESULTS)
     assert row, "каталогът не се върна"
     w, h = size()
-    _, had = after_cleaning()
-    for i in range(BOOKS_OPENED):
-        sh(f"input tap {w // 2} {min(row.box[3] + 70, h - 120)}")
-        time.sleep(1.6)
-        assert i or find(BACK), "докосването не отвори книга"
-        key("KEYCODE_BACK", 1.2)
-    _, left = after_cleaning()
-    add(version, "kept", left - had if had and left else None)
+    seen = []
+    for _ in range(2):  # първият кръг пълни кешовете; мери се вторият
+        for i in range(BOOKS_OPENED):
+            sh(f"input tap {w // 2} {min(row.box[3] + 70, h - 120)}")
+            time.sleep(1.6)
+            assert i or find(BACK), "докосването не отвори книга"
+            key("KEYCODE_BACK", 1.2)
+        assert find(RESULTS), "след затварянето на книгите каталогът не е на екрана"
+        seen.append(after_cleaning()[1])
+    add(version, "kept", seen[1] - seen[0] if all(seen) else None)
+    print(f"   {version}: живи обекти след {BOOKS_OPENED} и {2 * BOOKS_OPENED} книги: {seen} KB", flush=True)
 
 
 def cold(version):
