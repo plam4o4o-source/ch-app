@@ -54,6 +54,7 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -92,6 +93,17 @@ val LocalOnline = compositionLocalOf<Boolean?> { null }
 fun isServerSilent(error: AppError?): Boolean = error == AppError.Network && LocalOnline.current == true
 
 /**
+ * [isServerSilent] за отговора на едно действие (форма, прозорец). Там никой не опитва отново сам, затова причината остава
+ * тази от времето на грешката: без интернет, дори за миг, — не е сървърът, и след като връзката се върне.
+ */
+@Composable
+fun rememberServerSilent(error: AppError?): Boolean {
+    var offline by rememberSaveable(error) { mutableStateOf(false) }
+    if (LocalOnline.current != true) offline = true
+    return error == AppError.Network && !offline
+}
+
+/**
  * [online] за текста на грешките: след върната връзка — чак след [ONLINE_SETTLE_MS]. Дотогава грешката на екрана още е от
  * времето без интернет, а екраните се презареждат сами — текстът не бива да се смени за миг на „сървърът не отговаря“.
  */
@@ -107,10 +119,10 @@ internal fun rememberSettledOnline(online: Boolean): Boolean {
 
 internal const val ONLINE_SETTLE_MS = 10_000L
 
-/** Ясно, нетехническо съобщение за всяка грешка — без stack traces. */
+/** Ясно, нетехническо съобщение за всяка грешка — без stack traces. [silent] — екраните, които опитват отново сами: [isServerSilent]. */
 @Composable
-fun errorMessage(error: AppError, subject: String? = null): String = when (error) {
-    AppError.Network -> stringResource(if (isServerSilent(error)) R.string.error_no_response else R.string.error_network)
+fun errorMessage(error: AppError, subject: String? = null, silent: Boolean = rememberServerSilent(error)): String = when (error) {
+    AppError.Network -> stringResource(if (silent) R.string.error_no_response else R.string.error_network)
     is AppError.Server, is AppError.Parse, is AppError.Unexpected ->
         if (subject != null) stringResource(R.string.error_temporary_subject, subject) else stringResource(R.string.error_temporary)
     AppError.Unauthorized -> stringResource(R.string.error_unauthorized)
@@ -305,7 +317,7 @@ fun ErrorView(error: AppError, onRetry: (() -> Unit)?, modifier: Modifier = Modi
     MessageView(
         icon = icon,
         title = title,
-        message = errorMessage(error, subject),
+        message = errorMessage(error, subject, silent),
         modifier = modifier,
         actionLabel = if (error is AppError.NotAvailable) null else stringResource(R.string.action_retry),
         onAction = onRetry,

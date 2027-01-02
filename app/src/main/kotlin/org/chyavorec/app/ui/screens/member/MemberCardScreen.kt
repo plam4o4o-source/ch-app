@@ -96,6 +96,7 @@ import org.chyavorec.app.ui.components.SecureScreen
 import org.chyavorec.app.ui.components.StatusPill
 import org.chyavorec.app.ui.components.errorMessage
 import org.chyavorec.app.ui.components.isServerSilent
+import org.chyavorec.app.ui.components.rememberServerSilent
 import org.chyavorec.app.ui.components.sharedBoundsKey
 import org.chyavorec.app.ui.components.waitText
 import org.chyavorec.app.ui.navigation.Routes
@@ -333,9 +334,9 @@ internal fun MemberLoginForm(
 
 /** Грешките на моста с думи: 503 — услугата още не е включена; без връзка; останалите — общите. */
 @Composable
-internal fun memberErrorText(error: AppError): String = when (error) {
+internal fun memberErrorText(error: AppError, silent: Boolean = rememberServerSilent(error)): String = when (error) {
     is AppError.Server -> if (error.httpCode == 503) stringResource(R.string.member_error_unavailable) else errorMessage(error)
-    else -> errorMessage(error)
+    else -> errorMessage(error, silent = silent)
 }
 
 /**
@@ -410,7 +411,7 @@ internal fun MemberNotice(ui: MemberUi, onRetry: () -> Unit) {
     if (ui.refreshing) return
     val silent = isServerSilent(err)
     val text = when {
-        err != AppError.Network || ui.card == null -> memberErrorText(err)
+        err != AppError.Network || ui.card == null -> memberErrorText(err, silent)
         else -> stringResource(if (silent) R.string.stale_banner else R.string.member_offline_note)
     }
     InlineNotice(

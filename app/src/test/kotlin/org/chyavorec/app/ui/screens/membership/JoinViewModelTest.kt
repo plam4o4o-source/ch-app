@@ -43,7 +43,8 @@ class JoinViewModelTest {
     @Before fun start() { JoinDraft.clear(); server = MockWebServer().apply { start() } }
     @After fun stop() { JoinDraft.clear(); server.shutdown() }
 
-    private fun vm() = JoinViewModel(MembershipApplicationService(http, server.url("/").toString()))
+    private var online = false
+    private fun vm() = JoinViewModel(MembershipApplicationService(http, server.url("/").toString())) { online }
 
     private fun JoinFormState.fill() {
         name = "Мария Иванова"; place = "с. Яворец"; phone = "0888 123 456"; agree = true
@@ -87,7 +88,7 @@ class JoinViewModelTest {
         vm.state.fill()
         vm.submit()
         vm.state.awaitDone()
-        assertEquals(JoinStatus.Offline, vm.state.status)
+        assertEquals(JoinStatus.Offline(silent = false), vm.state.status)
         assertEquals("Мария Иванова", vm.state.name)
         // Излизане и връщане: същата чернова.
         assertSame(vm.state, vm().state)
@@ -104,6 +105,18 @@ class JoinViewModelTest {
         assertEquals("Мария Иванова", body["name"]!!.jsonPrimitive.content)
         // След успех черновата се забравя — следващото отваряне е с празна форма.
         assertNotSame(vm.state, vm().state)
+    }
+
+    /** Телефонът е с интернет, а сайтът не отговаря — причината се помни от опита. */
+    @Test fun aSilentServerIsNotALostConnection() {
+        online = true
+        server.enqueue(MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AT_START))
+        val vm = vm()
+        vm.state.fill()
+        vm.submit()
+        vm.state.awaitDone()
+        online = false
+        assertEquals(JoinStatus.Offline(silent = true), vm.state.status)
     }
 
     /** „Назад“, докато се изпраща: формулярът не остава заключен, а повторният опит е със същия ключ. */
