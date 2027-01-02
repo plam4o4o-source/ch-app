@@ -2,7 +2,7 @@
 """
 Проверка на истински Android (emulator-check.yml, вход `previous` — предишното издание със същия временен ключ):
 обновяване със запазени данни, спрян процес, малко памет, без интернет, недостъпен сайт, бавна връзка, строг фонов
-режим с напомняне навреме, отказани известия, завъртане и таблет, без отчети без съгласие.
+режим с напомняне навреме, отказани известия, завъртане и таблет, екрани в покой, без отчети без съгласие.
 
 Данните се създават в предишната версия през самите екрани — измислен номер на карта, книга, звънче, тъмна тема.
 Нищо не се изпраща: без вход, без заявления, без въпрос към изкуствен интелект. $1 — версията на Android.
@@ -21,6 +21,7 @@ API = int(sys.argv[1].split(".")[0]) if len(sys.argv) > 1 else 36  # и „37.0�
 CARD = "BP2026"
 SITE = "chyavorec.org"
 SEARCH, BOOKS = ("Search books", "Търси книга"), ("Books", "Книги")
+UPCOMING = ("Upcoming events", "Предстоящи събития")
 # Отчетите за сривове и за бързина са само при съгласие, а статистика и реклами няма изобщо.
 # Служебните записи (кога е проверявано, какво е показано) се сменят сами; изборът на човека — не.
 OWN_NOTES = re.compile(r"last_|_at$|_until$|_log$|interval|signature|_code$|_id$|_ids$|push_|digest_(baseline|last|shown)|background_setup|event_bells|"
@@ -366,6 +367,29 @@ def rotation():
     print(f"   екранът е върнат: {was}", flush=True)
 
 
+def at_rest():
+    """В покой: отворен раздел, който никой не пипа, спира да рисува — иначе харчи батерия, докато телефонът стои"""
+    scales = ("window_animation_scale", "transition_animation_scale", "animator_duration_scale")
+    # В останалите стъпки движенията са изключени; тук са като на обикновен телефон.
+    sh(f"am force-stop {PKG}; " + "; ".join(f"settings put global {name} 1" for name in scales))
+    try:
+        start()
+        wait(HOME, 30)
+        for name, words in (("Начало", HOME), ("Каталог", CATALOG), ("Новини", NEWS), ("Моето", MY), ("Още", MORE)):
+            tab(words)
+            sh(f"dumpsys gfxinfo {PKG} reset")
+            begun, drawn, still = time.time(), None, 0
+            # Десет секунди без нито един нов кадър; самите движения са ограничени до половин минута.
+            while still < 2 and time.time() - begun < 70:
+                time.sleep(5)
+                m = re.search(r"Total frames rendered: (\d+)", sh(f"dumpsys gfxinfo {PKG}"))
+                now = m and int(m[1])
+                drawn, still = now, still + 1 if m and now == drawn else 0
+            report(still == 2, f"в покой: „{name}“ спира да рисува", f"до {max(time.time() - begun - 10, 0):.0f} s, {drawn} кадъра")
+    finally:
+        sh(f"am force-stop {PKG}; " + "; ".join(f"settings put global {name} 0" for name in scales))
+
+
 # ——— Мрежата ———
 
 proxy = Proxy()
@@ -598,6 +622,29 @@ def reminder_in_restricted_mode():
         sh("settings put global auto_time 1")
 
 
+def upcoming_on_home(title, passed):
+    """Ред „Предстоящи събития“ на „Начало“: (картата на [title], картата на вече минала проява)."""
+    head = scroll_to(UPCOMING, 6, part=True)
+    assert head, "на „Начало“ няма „Предстоящи събития“"
+    w, h = size()
+    for _ in range(3):
+        if head.box[3] < h * 0.5:
+            break
+        # Бавно, без засилване: картите под заглавката да се покажат цели.
+        sh(f"input swipe {w // 2} {h * 7 // 10} {w // 2} {h * 45 // 100} 900")
+        time.sleep(1)
+        head = find(UPCOMING, part=True) or head
+    old = find(passed, part=True) if passed else None
+    # Картите са една до друга — на малък телефон се вижда само първата.
+    for _ in range(5):
+        card = find((title,), part=True)
+        if card:
+            return card, old
+        sh(f"input swipe {w * 85 // 100} {head.box[3] + w // 4} {w * 15 // 100} {head.box[3] + w // 4} 400")
+        time.sleep(1.2)
+    return None, old
+
+
 def notices_under_one_row():
     """Няколко известия под общ ред на системата (Android 14+): редът отваря „Начало“, разгънатото — точната проява"""
     if API < 34:
@@ -617,7 +664,11 @@ def notices_under_one_row():
         label = find(HOME, nodes)
         chosen = [n for n in nodes if n.checked and n.pkg == PKG and (n.has(HOME) or label and label.inside(n))]
         report(on_screen() and bool(chosen) and find(BACK, nodes) is None, "събрани известия: общият ред отваря „Начало“, а не последния екран", f"останали в лентата: {notices()}")
-        report(bool(scroll_to((title,), 4, part=True)), "събрани известия: проявата се вижда на „Начало“", title)
+        at = next(hour for name, hour in old_bells() if name.startswith(title))
+        passed = tuple(name[:40] for name, hour in old_bells() if hour < at - 24 * 3600)
+        card, old = upcoming_on_home(title, passed)
+        report(bool(card), "събрани известия: проявата е сред предстоящите на „Начало“", title)
+        report(old is None, "събрани известия: миналата вече я няма там", ", ".join(passed))
 
     # Последният екран е книга — да се види, че не той се показва; втората е отворена от търсенето на „Начало“.
     now, left = int(sh("date +%s")), [(open_catalog_book, exact), (open_book_from_search, whole_row)]
@@ -707,7 +758,7 @@ def prepare():
 
 if __name__ == "__main__":
     prepare()
-    for s in (old_version_data, update_keeps_everything, one_task, process_death, low_memory, rotation, offline, reminder_in_restricted_mode, notices_under_one_row, background_work,
+    for s in (old_version_data, update_keeps_everything, one_task, process_death, low_memory, rotation, at_rest, offline, reminder_in_restricted_mode, notices_under_one_row, background_work,
               denied_notifications, site_down, slow_network, no_reports_without_consent, main_thread_is_free):
         step(s)
     proxy.off()
