@@ -13,6 +13,24 @@
 (без имена на файлове и технически подробности). Новият раздел — най-отгоре.
 -->
 
+## 1.2.69
+
+### bg
+- Напомнянията за книги и събития идват навреме и когато не си отварял приложението от дни.
+- Читателският дневник и годишната ти цел остават, дори входът да изтече.
+- Баркодът на картата се чете по-лесно от скенера в библиотеката.
+- „Искай отключване“ пази вече всички лични екрани.
+- ЯВОРА и търсенето виждат новото от сайта веднага; отговорът може да се спре.
+- По-удобно с едър текст, на легнал телефон и в уиджетите.
+
+### en
+- Reminders for books and events arrive on time even if you haven’t opened the app for days.
+- Your reading diary and yearly goal stay even if your sign-in expires.
+- The barcode on your card is easier for the library scanner to read.
+- “Require unlocking” now protects all personal screens.
+- YAVORA and search see what is new on the website at once; you can stop an answer.
+- More comfortable with large text, in landscape and in the widgets.
+
 ## 1.2.68
 
 ### bg
