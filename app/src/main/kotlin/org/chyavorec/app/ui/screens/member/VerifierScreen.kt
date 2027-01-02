@@ -85,6 +85,7 @@ import org.chyavorec.app.ui.components.SecureScreen
 import org.chyavorec.app.ui.components.errorMessage
 import org.chyavorec.app.ui.components.isServerSilent
 import org.chyavorec.app.ui.components.waitText
+import org.chyavorec.app.ui.screens.scan.ScannerLifecycle
 import org.chyavorec.app.ui.screens.scan.ScannerState
 import org.chyavorec.app.ui.theme.Cormorant
 import org.chyavorec.app.ui.theme.StatusColors
@@ -109,6 +110,7 @@ fun VerifierScreen(onBack: () -> Unit) {
     val ui by vm.ui.collectAsStateWithLifecycle()
     // Прозорецът на скенера се показва над activity-то.
     val activity = LocalActivity.current ?: LocalContext.current
+    ScannerLifecycle(vm.launcher)
     var confirmLogout by rememberSaveable { mutableStateOf(false) }
     Scaffold(topBar = { BackTopBar(stringResource(R.string.verify_title), onBack) }) { padding ->
         val inner = Modifier.padding(padding).consumeWindowInsets(padding)

@@ -123,6 +123,7 @@ fun ScanScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
     var manual by rememberSaveable { mutableStateOf(false) }
     val openManual = { manual = true }
     LaunchedEffect(Unit) { vm.scan(activity, auto = true) }
+    ScannerLifecycle(vm.launcher)
     // Скенерът не е достъпен — ръчното въвеждане се отваря само (веднъж; затвореното остава затворено).
     var offeredManual by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(scanner) {

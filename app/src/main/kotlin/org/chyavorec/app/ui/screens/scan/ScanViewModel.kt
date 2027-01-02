@@ -3,14 +3,12 @@ package org.chyavorec.app.ui.screens.scan
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.chyavorec.app.data.scan.BarcodeScanner
-import org.chyavorec.app.data.scan.ScanOutcome
 import org.chyavorec.app.ui.RefreshOnReconnect
 import org.chyavorec.app.ui.components.ScreenState
 import org.chyavorec.core.AppError
@@ -29,9 +27,6 @@ sealed interface ScanResult {
 /** Каталогът за скенера: зарежда се, готов е или не е достъпен (без мрежа и без кеш). */
 enum class ScanCatalogStatus { LOADING, READY, UNAVAILABLE }
 
-/** Скенерът на Google: затворен, отворен (над приложението) или недостъпен (без Play услуги/модул). */
-enum class ScannerState { IDLE, OPEN, UNAVAILABLE }
-
 /**
  * Скенер на баркодове: скенерът на Google ([BarcodeScanner]) разчита ISBN (EAN-13 с
  * 978/979), инвентарен номер (Code 39/128 етикет на библиотеката) или QR с адрес на
@@ -43,7 +38,7 @@ enum class ScannerState { IDLE, OPEN, UNAVAILABLE }
  * ([RefreshOnReconnect]). Сканираният междувременно код не се губи: последният се пази
  * ([waiting]) и се търси, щом каталогът се зареди. Код, който не е книга, не чака каталога.
  */
-class ScanViewModel(private val repo: CatalogRepository, private val scanner: BarcodeScanner) : ViewModel(), RefreshOnReconnect {
+class ScanViewModel(private val repo: CatalogRepository, scanner: BarcodeScanner) : ViewModel(), RefreshOnReconnect {
     private val _result = MutableStateFlow<ScanResult?>(null)
     val result: StateFlow<ScanResult?> = _result.asStateFlow()
     private val _catalogStatus = MutableStateFlow(ScanCatalogStatus.LOADING)
@@ -53,6 +48,7 @@ class ScanViewModel(private val repo: CatalogRepository, private val scanner: Ba
     val waiting: StateFlow<ScanTarget?> = _waiting.asStateFlow()
     private val _scannerState = MutableStateFlow(ScannerState.IDLE)
     val scannerState: StateFlow<ScannerState> = _scannerState.asStateFlow()
+    internal val launcher = ScannerLauncher(scanner, viewModelScope, onState = { _scannerState.value = it }, onCode = ::onCode)
     /** Скенерът е отварян сам (при първото показване на екрана) — не се отваря сам пак. */
     private var autoStarted = false
 
@@ -109,19 +105,7 @@ class ScanViewModel(private val repo: CatalogRepository, private val scanner: Ba
             if (autoStarted) return
             autoStarted = true
         }
-        if (_scannerState.value == ScannerState.OPEN || busy || _result.value != null) return
-        _scannerState.value = ScannerState.OPEN
-        viewModelScope.launch {
-            val outcome = try {
-                scanner.scan(activity)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                ScanOutcome.Unavailable
-            }
-            _scannerState.value = if (outcome == ScanOutcome.Unavailable) ScannerState.UNAVAILABLE else ScannerState.IDLE
-            if (outcome is ScanOutcome.Code) onCode(outcome.raw)
-        }
+        if (!busy && _result.value == null) launcher.open(activity)
     }
 
     /** Разчетен код (от скенера). */

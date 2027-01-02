@@ -1,14 +1,20 @@
 package org.chyavorec.app.ui.screens.scan
 
 import android.app.Application
+import android.content.Context
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
+import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.MutableStateFlow
 import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.Dispatcher
@@ -20,6 +26,7 @@ import org.chyavorec.app.FakeBarcodeScanner
 import org.chyavorec.app.TestResources
 import org.chyavorec.app.XorTestCipher
 import org.chyavorec.app.data.local.AppSettings
+import org.chyavorec.app.data.scan.BarcodeScanner
 import org.chyavorec.app.data.scan.ScanOutcome
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.ui.ChitalishteRoot
@@ -44,7 +51,7 @@ import kotlin.test.assertTrue
 @RunWith(AndroidJUnit4::class)
 @Config(application = Application::class, qualifiers = "bg-w411dp-h891dp-xxhdpi")
 class ScanScreenTest {
-    @get:Rule val compose = createComposeRule()
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
     private val server = MockWebServer()
 
     @Before fun start() {
@@ -60,7 +67,7 @@ class ScanScreenTest {
 
     @After fun stop() = server.shutdown()
 
-    private fun launch(scanner: FakeBarcodeScanner) {
+    private fun launch(scanner: BarcodeScanner) {
         val base = server.url("/").toString().trimEnd('/')
         val config = AppConfig(
             siteBaseUrl = base, catalogUrls = listOf("$base/katalog.json"), inflibApiUrl = "",
@@ -99,5 +106,24 @@ class ScanScreenTest {
         compose.waitUntil(5_000) { scanner.calls == 2 }
         compose.onAllNodes(hasText("Въведи номера на ръка") and hasClickAction()).onFirst().performClick()
         compose.waitUntil(5_000) { compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    /** Върнал се през картата на приложението, без отговор от скенера (Android 8–10): бутонът пак работи. */
+    @Test fun returningWithoutAnAnswerEnablesTheButtonAgain() {
+        val scanner = object : BarcodeScanner {
+            @Volatile var calls = 0
+            override suspend fun scan(activity: Context): ScanOutcome = if (++calls == 1) awaitCancellation() else ScanOutcome.Cancelled
+        }
+        launch(scanner)
+        waitFor("Сканирай баркода на книгата")
+        val button = hasText("Сканирай баркод") and hasClickAction()
+        compose.waitUntil(5_000) { scanner.calls == 1 }
+        compose.onAllNodes(button).onFirst().assertIsNotEnabled()
+
+        compose.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
+        compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
+        compose.waitForIdle()
+        compose.onAllNodes(button).onFirst().assertIsEnabled().performClick()
+        compose.waitUntil(5_000) { scanner.calls == 2 }
     }
 }
