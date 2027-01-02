@@ -253,10 +253,15 @@ private fun MacrobenchmarkScope.flingUp() {
     settle()
 }
 
+/**
+ * Бързо плъзгане надолу. Тръгва от две пети от екрана: по-горе на малък екран е неподвижната заглавка (търсенето
+ * и филтрите в каталога, разделите в „Моето“), а плъзгане, тръгнало от нея, не мести списъка — измерваше се само
+ * половината превъртане.
+ */
 private fun MacrobenchmarkScope.flingDown() {
     val w = device.displayWidth
     val h = device.displayHeight
-    device.swipe(w / 2, h / 5, w / 2, h * 4 / 5, 4)
+    device.swipe(w / 2, h * 2 / 5, w / 2, h * 4 / 5, 4)
     Thread.sleep(800)
     device.waitForIdle()
     settle()
