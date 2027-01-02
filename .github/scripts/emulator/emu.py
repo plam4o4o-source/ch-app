@@ -23,6 +23,7 @@ SKIP = ("Skip", "Пропусни")
 NOT_NOW = ("Not now", "Не сега")
 DENY = ("Don’t allow", "Don't allow", "Deny", "Не разрешавам")
 HOME, CATALOG, NEWS, MY, MORE = ("Home", "Начало"), ("Catalogue", "Каталог"), ("News", "Новини"), ("My library", "My", "Моето"), ("More", "Още")
+CALENDAR = ("Calendar", "Календар")
 BACK = ("Back", "Назад")
 OFFLINE = ("No internet connection", "Няма интернет връзка", "You’re offline", "Няма връзка")
 RETRY = ("Try again", "Опитай отново")
@@ -45,7 +46,7 @@ def sh(command, timeout=120):
 
 class Node:
     def __init__(self, e):
-        self.text, self.desc = e.get("text", ""), e.get("content-desc", "")
+        self.text, self.desc, self.rid = e.get("text", ""), e.get("content-desc", ""), e.get("resource-id", "")
         self.cls, self.pkg = e.get("class", ""), e.get("package", "")
         self.clickable, self.checked = e.get("clickable") == "true", "true" in (e.get("checked"), e.get("selected"))
         self.box = tuple(int(x) for x in re.findall(r"-?\d+", e.get("bounds", "[0,0][0,0]")))
@@ -60,6 +61,10 @@ class Node:
             return bool(words.search(self.text) or words.search(self.desc))
         low = (self.text.strip().lower(), self.desc.strip().lower())
         return any(w.lower() in low for w in words)
+
+    def inside(self, other):
+        a, b = self.box, other.box
+        return self is not other and a[0] >= b[0] and a[1] >= b[1] and a[2] <= b[2] and a[3] <= b[3]
 
     def contains(self, words):
         return any(w.lower() in (self.text + "\n" + self.desc).lower() for w in words)
@@ -225,6 +230,25 @@ def alarms():
     """Поставените аларми: „вид етикет“."""
     return [" ".join(x) for x in re.findall(
         rf"(RTC_WAKEUP|ELAPSED_WAKEUP|RTC|ELAPSED) #\d+: Alarm\{{[^}}\n]*{re.escape(PKG)}\}}\s*\n?\s*(?:tag=(\S+))?", sh("dumpsys alarm", timeout=60))]
+
+
+def alarm_policies(tag):
+    """Алармите с този етикет, както ги вижда системата: кога ги иска приложението и докога ги задържат групата му, Doze и Battery Saver."""
+    lines, out, head = [x.strip() for x in sh("dumpsys alarm", timeout=60).splitlines()], [], ""
+    for i, line in enumerate(lines):
+        if line.startswith("tag=") and tag in line:
+            out.append(" ".join(x for x in lines[i + 1:i + 4] if x.startswith(("type=", "policyWhenElapsed", "whenElapsed"))))
+        elif line.endswith("history:"):
+            head = line
+        elif line.startswith(f"{PKG}, u"):
+            out.append(f"{head} {line}")
+    return out
+
+
+def system_log(patience=40):
+    """Последното, което системата е записала за приложението: пуснато, замразено, спряно, известия."""
+    words = ("am_proc_start", "am_proc_died", "am_kill", "am_freeze", "am_unfreeze", "notification_enqueue", "notification_cancel")
+    return [x[:230] for x in sh("logcat -b events -d -v time", timeout=60).splitlines() if PKG in x and any(w in x for w in words)][-patience:]
 
 
 def welcome():
