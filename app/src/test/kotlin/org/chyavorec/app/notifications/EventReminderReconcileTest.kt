@@ -10,11 +10,17 @@ import androidx.work.testing.SynchronousExecutor
 import androidx.work.testing.TestListenableWorkerBuilder
 import androidx.work.testing.WorkManagerTestInitHelper
 import androidx.work.workDataOf
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.chyavorec.app.TestBackend
 import org.chyavorec.app.WorkerTestApp
 import org.chyavorec.app.data.local.EventReminderEntity
+import org.chyavorec.app.data.local.RemindersDao
 import org.chyavorec.core.FixedClock
 import org.chyavorec.core.Outcome
 import org.chyavorec.domain.model.Event
@@ -101,6 +107,26 @@ class EventReminderReconcileTest {
         assertTrue(pending(new) > 0)
         assertEquals(millis("2026-11-26T18:00"), app.container.database.reminders().all().single().remindAtMillis)
         assertTrue(nm.activeNotifications.isEmpty(), "без ново известие за преместването")
+    }
+
+    /** Мрежата пада или екранът се затваря точно докато звънчето се мести: старото вече е изтрито, новото не бива да липсва. */
+    @Test fun anInterruptedMoveKeepsTheBell() = runBlocking<Unit> {
+        bellOn20th()
+        val dao = app.container.database.reminders()
+        val deleted = CompletableDeferred<Unit>()
+        val busy = object : RemindersDao by dao {
+            override suspend fun delete(id: String) {
+                dao.delete(id)
+                deleted.complete(Unit)
+                delay(300)
+            }
+        }
+        val moved = Event(id = new, title = title, date = "2026-11-27", time = "18:30", sourceUrl = "https://chyavorec.org/events")
+        val check = launch(Dispatchers.Default) { ReminderScheduler(app, busy, clock).reconcile(listOf(moved), null) }
+        deleted.await()
+        check.cancelAndJoin()
+        assertEquals(listOf(new), bells())
+        assertTrue(pending(new) > 0)
     }
 
     @Test fun removedEventCancelsTheReminder() = runBlocking<Unit> {

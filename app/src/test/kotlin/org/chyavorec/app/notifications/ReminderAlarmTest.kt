@@ -7,6 +7,9 @@ import android.app.usage.UsageStatsManager
 import android.content.Intent
 import android.os.Build
 import androidx.core.app.NotificationCompat
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.work.Configuration
@@ -16,12 +19,15 @@ import androidx.work.testing.SynchronousExecutor
 import androidx.work.testing.TestListenableWorkerBuilder
 import androidx.work.testing.WorkManagerTestInitHelper
 import androidx.work.workDataOf
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.chyavorec.app.TestBackend
 import org.chyavorec.app.WorkerTestApp
+import org.chyavorec.app.data.local.SettingsStore
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.core.FixedClock
 import org.chyavorec.core.Outcome
@@ -117,6 +123,8 @@ class ReminderAlarmTest {
         c.authRepository.signOutLocally()
         await("изходът маха напомнянията") { c.settings.loanReminderTimes().orEmpty().isEmpty() }
         c.database.reminders().all().forEach { c.reminders.cancel(it.eventId) }
+        // Настройките са общи за процеса: наблюдателите на този контейнер не бива да пипат плана на следващия тест.
+        c.appScope.coroutineContext.job.cancelAndJoin()
         backend.shutdown()
         TimeZone.setDefault(zoneBefore)
     }
@@ -189,6 +197,53 @@ class ReminderAlarmTest {
         c.authRepository.signOutLocally()
         await("без аларма след изход") { alarms().isEmpty() }
         assertEquals(emptySet(), c.settings.loanReminderTimes())
+    }
+
+    /**
+     * Натоварен телефон: планът вече е на диска, но отговорът за него идва по-късно. Дотогава следващата промяна
+     * (изходът чисти и списъка със заеманията) прекъсва стъпката точно преди да е преместила алармата. Останалите записи
+     * чакат плана, за да е редът винаги този.
+     */
+    private class LatePlan(private val real: DataStore<Preferences>) : DataStore<Preferences> by real {
+        @Volatile var written = 0
+        override suspend fun updateData(transform: suspend (Preferences) -> Preferences): Preferences {
+            val before = real.data.first()[PLAN]
+            return real.updateData(transform).also {
+                if (it[PLAN] != before) {
+                    written++
+                    delay(1_500)
+                } else while (written == 0) delay(10)
+            }
+        }
+
+        private companion object { val PLAN = stringSetPreferencesKey("loan_reminder_plan") }
+    }
+
+    private fun answerLate(): LatePlan {
+        val field = SettingsStore::class.java.getDeclaredField("store").apply { isAccessible = true }
+        @Suppress("UNCHECKED_CAST")
+        return LatePlan(field.get(c.settings) as DataStore<Preferences>).also { field.set(c.settings, it) }
+    }
+
+    @Test fun signOutRemovesTheAlarmEvenWhenInterrupted() = runBlocking<Unit> {
+        borrow()
+        awaitAlarm("2026-10-18T10:00:00")
+        answerLate()
+        c.authRepository.signOutLocally()
+        await("без аларма след изход") { alarms().isEmpty() }
+    }
+
+    @Test fun aNewDateMovesTheAlarmEvenWhenInterrupted() = runBlocking<Unit> {
+        borrow()
+        awaitAlarm("2026-10-18T10:00:00")
+        val plan = answerLate()
+        backend.loans(loan(due = "2026-11-10"))
+        c.libraryRepository.loans(force = true)
+        await("планът е записан") { plan.written == 1 }
+        // Същият срок — в плана няма какво да се промени, но алармата още не е преместена.
+        backend.loans(loan(due = "2026-11-10").replace("\"canRenew\":false", "\"canRenew\":true"))
+        c.libraryRepository.loans(force = true)
+        awaitAlarm("2026-11-08T10:00:00")
     }
 
     /** Отдавна неотваряно приложение: системата дава една аларма на денонощие — в празник това е утринната. */

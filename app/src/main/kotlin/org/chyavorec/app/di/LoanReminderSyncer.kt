@@ -2,12 +2,14 @@ package org.chyavorec.app.di
 
 import android.content.Context
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.chyavorec.app.data.local.SettingsStore
 import org.chyavorec.app.notifications.LoanReminderScheduler
 import org.chyavorec.app.notifications.ReminderAlarm
@@ -66,11 +68,7 @@ internal class LoanReminderSyncer(private val context: Context, private val c: A
             inside == null -> Unit
             !on || !inside -> {
                 // Празен план = нищо не е планирано; отмяна само ако може да има нещо.
-                if (c.settings.loanReminderPlan()?.isEmpty() != true) {
-                    c.loanReminders.cancelAll()
-                    c.settings.setLoanReminderPlan(emptySet(), c.config.versionCode)
-                    planAlarm()
-                }
+                if (c.settings.loanReminderPlan()?.isEmpty() != true) apply(emptySet(), emptySet()) { c.loanReminders.cancelAll() }
             }
             else -> {
                 val list = loans ?: c.libraryRepository.cachedLoans()?.data ?: return
@@ -86,11 +84,19 @@ internal class LoanReminderSyncer(private val context: Context, private val c: A
                 val sameVersion = c.settings.loanReminderPlanVersion() == c.config.versionCode
                 val changes = if (sameVersion) diff else diff.copy(schedule = list.distinctBy { it.loanId })
                 if (sameVersion && changes.isEmpty && previous != null) return
-                c.loanReminders.applyChanges(changes, hours)
-                c.settings.setLoanReminderPlan(LoanReminderSync.entries(list, hoursKey), c.config.versionCode, LoanReminderTimes.of(list, c.clock.now(), hours))
-                planAlarm()
+                apply(LoanReminderSync.entries(list, hoursKey), LoanReminderTimes.of(list, c.clock.now(), hours)) { c.loanReminders.applyChanges(changes, hours) }
             }
         }
+    }
+
+    /**
+     * Задачите, планът и алармата се сменят заедно. По-нов списък, дошъл веднага след записа, иначе би прекъснал стъпката
+     * преди алармата, а следващата вижда новия план и няма какво да прави — алармата остава за стария срок или след изход.
+     */
+    private suspend fun apply(plan: Set<String>, times: Set<String>, tasks: () -> Unit) = withContext(NonCancellable) {
+        tasks()
+        c.settings.setLoanReminderPlan(plan, c.config.versionCode, times)
+        planAlarm()
     }
 
     /** Напомнянията са се променили — алармата се мести към най-близкото. Отделно: прекъсната промяна не я отменя. */

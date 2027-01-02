@@ -121,7 +121,7 @@ class ReminderScheduler(
             when (val fate = EventBells.decide(r.eventId, r.title, fresh, previous, clock.today())) {
                 EventBells.Fate.Keep -> Unit
                 EventBells.Fate.Drop -> cancel(r.eventId)
-                is EventBells.Fate.Move -> {
+                is EventBells.Fate.Move -> whole {
                     cancel(r.eventId)
                     if (fate.event.id !in bells && schedule(fate.event)) bells += fate.event.id
                 }
@@ -137,13 +137,21 @@ class ReminderScheduler(
     internal suspend fun stillOn(id: String, title: String, cached: List<Event>): Boolean {
         val fate = EventBells.decide(id, title, cached, null, clock.today())
         if (fate == EventBells.Fate.Keep) return true
-        dbWrite { forget(id) }
-        if (fate is EventBells.Fate.Move) {
-            val known = runCatching { dao.all().any { it.eventId == fate.event.id } }.getOrDefault(false)
-            if (!known) schedule(fate.event)
+        whole {
+            dbWrite { forget(id) }
+            if (fate is EventBells.Fate.Move) {
+                val known = runCatching { dao.all().any { it.eventId == fate.event.id } }.getOrDefault(false)
+                if (!known) schedule(fate.event)
+            }
         }
         return false
     }
+
+    /**
+     * Звънчето се мести наведнъж: проверката спира, щом мрежата падне или екранът се затвори, а между „махни старото“ и
+     * „сложи новото“ то би изчезнало завинаги.
+     */
+    private suspend fun whole(move: suspend () -> Unit) = withContext(NonCancellable) { move() }
 
     internal fun tag(id: String) = "event-reminder:" + id.hashCode()
 
@@ -169,10 +177,12 @@ class ReminderScheduler(
         for (r in all.filter { EventKeys.isLegacy(it.eventId) }) {
             val day = Instant.ofEpochMilli(r.remindAtMillis).atZone(clock.zone()).toLocalDate()
             val match = EventKeys.match(r.title, setOf(day, day.plusDays(1)), events)
-            cancel(r.eventId)
-            if (match != null && match.id !in current && schedule(match)) {
-                current += match.id
-                moved++
+            whole {
+                cancel(r.eventId)
+                if (match != null && match.id !in current && schedule(match)) {
+                    current += match.id
+                    moved++
+                }
             }
         }
         return moved
