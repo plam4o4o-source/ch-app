@@ -46,7 +46,8 @@ object WantToReadAlerts {
         result.changed.forEach { (inv, available) -> dao.setAvailable(inv, available) }
         if (!enabled) return@withLock
         val byInv = saved.associateBy { it.inv }
-        result.becameAvailable.forEach { inv -> byInv[inv]?.let { show(context, it) } }
+        val silent = ReminderAlarm.isNight(c.clock.now()) && !inForeground()
+        result.becameAvailable.forEach { inv -> byInv[inv]?.let { show(context, it, silent) } }
     }
 
     /**
@@ -87,7 +88,7 @@ object WantToReadAlerts {
     private fun inForeground(): Boolean =
         runCatching { ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) }.getOrDefault(false)
 
-    private fun show(context: Context, book: WantToReadEntity) {
+    private fun show(context: Context, book: WantToReadEntity, silent: Boolean) {
         Notifier.show(
             context, Channel.LIBRARY, NotificationIds.wantToRead(book.inv),
             context.getString(R.string.notif_want_available, book.title),
@@ -98,6 +99,7 @@ object WantToReadAlerts {
             sensitive = true,
             readerData = false,
             lockScreenTitle = context.getString(R.string.notif_public_want),
+            silent = silent,
         )
     }
 }

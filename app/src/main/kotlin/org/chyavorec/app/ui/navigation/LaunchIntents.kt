@@ -32,6 +32,22 @@ object LaunchIntents {
         Intent(Intent.ACTION_MAIN).setComponent(intent.component)
 
     /**
+     * Докоснат е общият ред, под който самата система събира няколко известия на приложението (от Android 14 — още две):
+     * тя не знае кое от тях да отвори и праща обикновеното отваряне, а известията под реда вече са махнати. Приложението
+     * би излязло на последния екран, без нищо от тях — затова се отваря „Начало“ (денят, събитията, новините).
+     *
+     * Познава се по подателя ([referrer], Activity.getReferrer): заявката е от името на самото приложение (Android 14+)
+     * или на системата (до Android 13). Иконата, магазинът и асистентът се представят със своето име — след тях
+     * приложението остава там, където е било.
+     */
+    fun isNoticeGroup(intent: Intent, referrer: Uri?, packageName: String): Boolean =
+        intent.action == Intent.ACTION_MAIN && intent.`package` == packageName &&
+            referrer?.scheme == "android-app" && (referrer.host == packageName || referrer.host == SYSTEM_PACKAGE)
+
+    /** Самата система (от нейно име са общите редове до Android 13). */
+    private const val SYSTEM_PACKAGE = "android"
+
+    /**
      * Действието на собствените връзки (известия, уиджет) — само през неекспортирания вход
      * [OPEN_LINK_ALIAS] (activity-alias в AndroidManifest.xml). Друго приложение може да
      * стартира MainActivity (тя е exported) с какъвто и да е intent, но не и този вход.

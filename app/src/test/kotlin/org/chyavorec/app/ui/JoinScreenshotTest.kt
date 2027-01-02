@@ -4,6 +4,9 @@ import android.app.Application
 import android.graphics.Bitmap
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -76,10 +79,13 @@ class JoinScreenshotTest {
         const val MINOR_NOTE = "За член до 18 г. заявлението попълва и изпраща родител или настойник."
     }
 
+    private var online by mutableStateOf<Boolean?>(null)
+
     private fun show(state: JoinFormState, mode: ThemeMode = ThemeMode.LIGHT, fontScale: Float = 1f, online: Boolean? = null) {
+        this.online = online
         compose.setContent {
             FontScale(fontScale) {
-                CompositionLocalProvider(LocalReducedMotion provides true, LocalOnline provides online) {
+                CompositionLocalProvider(LocalReducedMotion provides true, LocalOnline provides this.online) {
                     ChitalishteTheme(mode = mode) {
                         JoinContent(
                             state, onBack = {}, onSend = { sends++; state.validate() }, onOpenPrivacy = {}, onOpenContacts = {},
@@ -155,16 +161,33 @@ class JoinScreenshotTest {
     }
 
     @Test fun offlineKeepsTheDraft() {
-        show(filled().apply { status = JoinStatus.Offline })
+        show(filled().apply { status = JoinStatus.Offline(silent = false) })
         compose.onNodeWithText("Няма връзка с интернет. Заявлението е запазено", substring = true).assertExists()
         shot("w27-join-06-offline-light")
     }
 
     /** Сайтът не отговаря, а телефонът е с интернет. */
     @Test fun silentServerKeepsTheDraft() {
-        show(filled().apply { status = JoinStatus.Offline }, online = true)
+        show(filled().apply { status = JoinStatus.Offline(silent = true) }, online = true)
         compose.onNodeWithText("Сървърът не отговаря. Заявлението е запазено — опитай отново след малко.").assertExists()
         compose.onNodeWithText("Няма връзка", substring = true).assertDoesNotExist()
+    }
+
+    private fun assertOffline() = compose.onNodeWithText("Няма връзка с интернет. Заявлението е запазено", substring = true).assertExists()
+
+    /** Връзката се върна, а заявлението още не е пращано отново: сайтът не е виновен — и ако формата е отворена пак, часове по-късно. */
+    @Test fun afterReconnectingTheOldAttemptIsNotBlamedOnTheSite() {
+        show(filled().apply { status = JoinStatus.Offline(silent = false) }, online = true)
+        assertOffline()
+    }
+
+    /** Заявлението е паднало миг преди системата да каже, че връзката я няма — причината е връзката. */
+    @Test fun aLostConnectionNoticedLaterIsTheReason() {
+        show(filled().apply { status = JoinStatus.Offline(silent = true) }, online = true)
+        online = false
+        assertOffline()
+        online = true
+        assertOffline()
     }
 
     @Test fun sendingDisablesTheForm() {

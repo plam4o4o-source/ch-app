@@ -144,7 +144,7 @@ class HomeTabletScreenshotTest {
         }
         compose.waitUntil(15_000) { compose.onAllNodes(hasText("45-ти", substring = true)).fetchSemanticsNodes().isNotEmpty() }
         // Плакатът е изтеглен и декодиран (Coil — извън главната нишка).
-        compose.waitUntil(15_000) { posterRequests.get() > 0 }
+        compose.waitUntil(15_000) { compose.waitForIdle(); posterRequests.get() > 0 }
         repeat(10) {
             Thread.sleep(100)
             compose.mainClock.advanceTimeBy(200)

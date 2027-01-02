@@ -1,10 +1,12 @@
 package org.chyavorec.app.ui.screens.member
 
 import android.app.Application
+import android.content.Context
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.lifecycle.viewModelScope
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -13,6 +15,7 @@ import org.chyavorec.app.FakeBarcodeScanner
 import org.chyavorec.app.FakeMemberBridge
 import org.chyavorec.app.MainDispatcherRule
 import org.chyavorec.app.TestBackend
+import org.chyavorec.app.data.scan.BarcodeScanner
 import org.chyavorec.app.data.scan.ScanOutcome
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.ui.screens.scan.ScannerState
@@ -71,13 +74,13 @@ class VerifierViewModelTest {
         withTimeout(10_000) { while (!done()) { yield(); Thread.sleep(10) } }
     }
 
-    private fun signedOutVm(scanner: FakeBarcodeScanner = FakeBarcodeScanner()): VerifierViewModel {
+    private fun signedOutVm(scanner: BarcodeScanner = FakeBarcodeScanner()): VerifierViewModel {
         val vm = VerifierViewModel(c, scanner)
         until { vm.ui.value.phase == VerifierPhase.SIGNED_OUT }
         return vm
     }
 
-    private fun signedInVm(scanner: FakeBarcodeScanner = FakeBarcodeScanner()): VerifierViewModel {
+    private fun signedInVm(scanner: BarcodeScanner = FakeBarcodeScanner()): VerifierViewModel {
         val vm = signedOutVm(scanner)
         vm.code.setTextAndPlaceCursorAtEnd("7k3m-q9tx 2rwd-hb4p")
         vm.submit()
@@ -218,6 +221,28 @@ class VerifierViewModelTest {
     }
 
     /** „Изход“ и веднага „Назад“: ключовете за проверка не остават на телефона. */
+    /** Android 8–10: връщане през картата на приложението, без отговор от скенера — следващата карта се сканира. */
+    @Test fun aScannerLeftBehindDoesNotBlockTheButton() {
+        val scanner = object : BarcodeScanner {
+            @Volatile var calls = 0
+            override suspend fun scan(activity: Context): ScanOutcome =
+                if (++calls == 1) awaitCancellation() else ScanOutcome.Code(FakeMemberBridge.PASS_QR)
+        }
+        val vm = signedInVm(scanner)
+        vm.launcher.onShown()
+        vm.scan(app)
+        until { scanner.calls == 1 }
+        vm.scan(app)
+        assertEquals(ScannerState.OPEN, vm.ui.value.scanner)
+        vm.launcher.onHidden()
+        vm.launcher.onShown()
+        assertEquals(ScannerState.IDLE, vm.ui.value.scanner)
+        vm.scan(app)
+        until { vm.ui.value.result != null }
+        assertIs<CardCheck.Valid>(vm.ui.value.result)
+        assertEquals(2, scanner.calls)
+    }
+
     @Test fun signOutFinishesEvenIfTheScreenIsClosedAtOnce() {
         val vm = signedInVm()
         assertTrue(sessionFile.exists())

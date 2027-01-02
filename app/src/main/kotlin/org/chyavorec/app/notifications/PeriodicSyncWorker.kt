@@ -228,6 +228,7 @@ class PeriodicSyncWorker(context: Context, params: WorkerParameters) : Coroutine
                 applicationContext.getString(R.string.notif_overdue), loan.title, "my/loans",
                 lockScreenTitle = applicationContext.getString(R.string.notif_public_overdue),
                 actions = RenewActionReceiver.actionsFor(applicationContext, c, loan, id),
+                silent = ReminderAlarm.isNight(now),
             )
             c.settings.addLoanNotification(LoanNotificationLog.entry(loan.loanId, dueOn, LoanNotificationLog.OVERDUE, today), today)
         }

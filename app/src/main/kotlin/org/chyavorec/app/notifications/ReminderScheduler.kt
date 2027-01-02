@@ -27,7 +27,6 @@ import org.chyavorec.core.Outcome
 import org.chyavorec.domain.model.Event
 import org.chyavorec.domain.model.EventBells
 import org.chyavorec.domain.model.EventKeys
-import org.chyavorec.domain.model.LoanReminderPlan
 import org.chyavorec.domain.model.TomorrowReminder
 import java.time.Instant
 import java.time.LocalDate
@@ -49,6 +48,8 @@ class ReminderScheduler(
     private val context: Context,
     private val dao: RemindersDao,
     private val clock: AppClock,
+    /** Звънчето на тази проява се поставя (и пак) — каквото е звъняло за нея досега, вече не важи. */
+    private val onSet: suspend (eventId: String) -> Unit = {},
     /** Звънчетата са се променили — алармата ([ReminderAlarm]) се мести към най-близкото. */
     private val onChanged: () -> Unit = {},
 ) {
@@ -69,6 +70,7 @@ class ReminderScheduler(
     /** @return false, ако събитието вече е минало и напомняне е невъзможно. */
     suspend fun schedule(event: Event): Boolean {
         val at = remindAt(event) ?: return false
+        onSet(event.id)
         val delay = at - clock.now().toEpochMilli()
         val request = OneTimeWorkRequestBuilder<EventReminderWorker>()
             .setInitialDelay(delay, TimeUnit.MILLISECONDS)
@@ -121,7 +123,7 @@ class ReminderScheduler(
             when (val fate = EventBells.decide(r.eventId, r.title, fresh, previous, clock.today())) {
                 EventBells.Fate.Keep -> Unit
                 EventBells.Fate.Drop -> cancel(r.eventId)
-                is EventBells.Fate.Move -> {
+                is EventBells.Fate.Move -> whole {
                     cancel(r.eventId)
                     if (fate.event.id !in bells && schedule(fate.event)) bells += fate.event.id
                 }
@@ -137,13 +139,21 @@ class ReminderScheduler(
     internal suspend fun stillOn(id: String, title: String, cached: List<Event>): Boolean {
         val fate = EventBells.decide(id, title, cached, null, clock.today())
         if (fate == EventBells.Fate.Keep) return true
-        dbWrite { forget(id) }
-        if (fate is EventBells.Fate.Move) {
-            val known = runCatching { dao.all().any { it.eventId == fate.event.id } }.getOrDefault(false)
-            if (!known) schedule(fate.event)
+        whole {
+            dbWrite { forget(id) }
+            if (fate is EventBells.Fate.Move) {
+                val known = runCatching { dao.all().any { it.eventId == fate.event.id } }.getOrDefault(false)
+                if (!known) schedule(fate.event)
+            }
         }
         return false
     }
+
+    /**
+     * Звънчето се мести наведнъж: проверката спира, щом мрежата падне или екранът се затвори, а между „махни старото“ и
+     * „сложи новото“ то би изчезнало завинаги.
+     */
+    private suspend fun whole(move: suspend () -> Unit) = withContext(NonCancellable) { move() }
 
     internal fun tag(id: String) = "event-reminder:" + id.hashCode()
 
@@ -169,10 +179,12 @@ class ReminderScheduler(
         for (r in all.filter { EventKeys.isLegacy(it.eventId) }) {
             val day = Instant.ofEpochMilli(r.remindAtMillis).atZone(clock.zone()).toLocalDate()
             val match = EventKeys.match(r.title, setOf(day, day.plusDays(1)), events)
-            cancel(r.eventId)
-            if (match != null && match.id !in current && schedule(match)) {
-                current += match.id
-                moved++
+            whole {
+                cancel(r.eventId)
+                if (match != null && match.id !in current && schedule(match)) {
+                    current += match.id
+                    moved++
+                }
             }
         }
         return moved
@@ -243,8 +255,9 @@ internal object EventBell {
                 if (id.isNotBlank()) DeepLinks.event(id) else DeepLinks.EVENTS,
                 actions = event?.let { RichNotifications.eventActions(context, it, zone, notificationId) }.orEmpty(),
                 image = image,
-                // Закъсняло до нощта — без звук; сутринта е в лентата. Но ако самият обещан час е нощем (ранна екскурзия) — звъни.
-                silent = LoanReminderPlan.isQuiet(now, zone) && (at == null || !LoanReminderPlan.isQuiet(Instant.ofEpochMilli(at), zone)),
+                // Нощем (закъсняло или донесено от единствената за деня аларма) — без звук; сутринта е в лентата. Но ако самият
+                // обещан час е нощем (ранна екскурзия) — звъни.
+                silent = ReminderAlarm.isNight(now) && (at == null || !ReminderAlarm.isNight(Instant.ofEpochMilli(at))),
             )
             // Напомнянето звънна — звънчето се изключва (живото известие преди началото не зависи от записа).
             if (legacyMatch == null) forget(c, eventId)

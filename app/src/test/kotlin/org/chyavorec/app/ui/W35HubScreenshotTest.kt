@@ -269,7 +269,7 @@ class W35HubScreenshotTest {
         val before = backend.count(loans) to backend.count(profile)
         compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)).onFirst()
             .performTouchInput { swipeDown(startY = top + 10f, endY = bottom, durationMillis = 600) }
-        compose.waitUntil(15_000) { backend.count(loans) > before.first && backend.count(profile) > before.second }
+        compose.waitUntil(15_000) { compose.waitForIdle(); backend.count(loans) > before.first && backend.count(profile) > before.second }
     }
 
     // ── Гост ──────────────────────────────────────────────────────────────

@@ -36,7 +36,8 @@ enum class Channel(val id: String, val nameRes: Int, val descRes: Int, val impor
     /*
      * HIGH остава: всички известия за срокове вече са само през деня — напомнянията
      * в 10:00 (и наваксване до 20:00), просрочието от фоновата задача не и в 21:00–08:00
-     * (LoanReminderPlan.isQuiet/deliverable), затова звукът не може да събуди нощем.
+     * (LoanReminderPlan.isQuiet/deliverable). Каквото все пак дойде преди 8:00 (единствената за деня аларма) или
+     * докато на телефона е нощ (читател в чужбина), е без звук (ReminderAlarm.isNight) — той не може да събуди нощем.
      */
     LOANS("loans", R.string.channel_loans, R.string.channel_loans_desc, NotificationManager.IMPORTANCE_HIGH, ChannelGroup.MY_LIBRARY),
     EVENTS("events", R.string.channel_events, R.string.channel_events_desc, NotificationManager.IMPORTANCE_DEFAULT, ChannelGroup.CENTRE),

@@ -102,7 +102,7 @@ class BrokenPhotoTest {
         compose.waitUntil(10_000) { hasDescription(app.getString(R.string.photo_unavailable_named, "Сцена")) }
         assertTrue(requests.get() >= 1, "снимката е поискана от сайта")
         // Записана е като липсваща — галерията и албумът я махат от мрежата и от броя.
-        compose.waitUntil(5_000) { url in PhotoMisses.active() }
+        compose.waitUntil(5_000) { compose.waitForIdle(); url in PhotoMisses.active() }
     }
 
     @Test fun offlineThumbnailIsNotMissingAndRetriesWhenTheConnectionReturns() {

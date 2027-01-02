@@ -13,6 +13,7 @@ import org.chyavorec.core.Diagnostics
 import org.chyavorec.domain.model.LoanReminderPlan
 import org.chyavorec.domain.model.LoanReminderTimes
 import java.time.Instant
+import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
@@ -49,7 +50,9 @@ object ReminderAlarm {
 
     /**
      * Показва дължимото сега и поставя алармата за следващото. [early] — вика я единствената за деня аларма
-     * ([StandbyBucket.oneAlarmADay]), напр. утринната за празник: излиза всичко за днес — по-рано е по-добре от никога.
+     * ([StandbyBucket.oneAlarmADay]), напр. утринната за празник: излиза всичко за днес, преди 8:00 — без звук. По-рано е
+     * по-добре от никога. Само отложената от нощта проверка тръгва единствено денем ([isNight]); затова нейната аларма
+     * ([morningCheck]) е такава, че и най-ранното ѝ изпълнение да е ден.
      */
     suspend fun run(context: Context, c: AppContainer, again: Boolean = false, early: Boolean = false) = lock.withLock {
         val app = context.applicationContext
@@ -72,12 +75,17 @@ object ReminderAlarm {
         val times = c.settings.loanReminderTimes().orEmpty()
         if (times.isEmpty()) return true
         val due = LoanReminderTimes.due(LoanReminderTimes.decode(times), c.settings.loanNotificationLog(), c.clock.now(), early)
-        return due.map { LoanNotice.show(context, c, it.loanId, it.dueOn, it.kind, LOANS_TIMEOUT_MS) }.all { it }
+        return due.map { LoanNotice.show(context, c, it.loanId, it.dueOn, it.kind, LOANS_TIMEOUT_MS, early) }.all { it }
     }
 
     private suspend fun bells(context: Context, c: AppContainer, early: Boolean) {
         val now = c.clock.now()
-        val until = if (early && !LoanReminderPlan.isQuiet(now, c.clock.zone())) endOfDay(c, now) else now.toEpochMilli()
+        val until = when {
+            !early -> now.toEpochMilli()
+            // Посред нощ — само звънчето, за което е алармата: и тя излиза до час по-рано.
+            LoanReminderPlan.isQuiet(now, c.clock.zone(), early = true) -> now.toEpochMilli() + DayNoticeWork.IDLE_FUZZ_MS
+            else -> endOfDay(c, now)
+        }
         for (bell in c.database.reminders().all()) {
             if (bell.remindAtMillis <= until) EventBell.ring(context, c, bell.title, bell.eventId, bell.remindAtMillis, IMAGE_TIMEOUT_MS)
         }
@@ -89,7 +97,7 @@ object ReminderAlarm {
             againAfter?.let { now.toEpochMilli() + it },
             LoanReminderTimes.next(LoanReminderTimes.decode(c.settings.loanReminderTimes().orEmpty()), c.settings.loanNotificationLog(), now),
             orNull("bells") { c.database.reminders().all().map { it.remindAtMillis }.filter { it > now.toEpochMilli() }.minOrNull() },
-            if (c.settings.morningSync()) nextMorning(now) else null,
+            if (c.settings.morningSync()) morningCheck(context, c, now).toEpochMilli() else null,
         ).minOrNull()
         setWakeAlarm(
             context, pending(context, REQUEST_WINDOW, againAfter != null), pending(context, REQUEST_IDLE, againAfter != null),
@@ -98,16 +106,44 @@ object ReminderAlarm {
     }
 
     /**
-     * Нощ — в Яворец или там, където е телефонът: едни известия гледат първото, други второто. В България съвпадат;
-     * за читател в чужбина отложеното чака да е ден и на двете места.
+     * Нощ — в Яворец или там, където е телефонът. В България съвпадат. За читател в чужбина отложеното от нощта чака да е
+     * ден и на двете места, а личното известие, дошло в часа си по българско време, докато там е нощ, е без звук.
      */
     internal fun isNight(now: Instant): Boolean = LoanReminderPlan.isQuiet(now) || LoanReminderPlan.isQuiet(now, ZoneId.systemDefault())
 
-    private fun nextMorning(now: Instant): Long {
-        val local = now.atZone(LoanReminderPlan.ZONE)
-        val day = if (local.toLocalTime() < MORNING) local.toLocalDate() else local.toLocalDate().plusDays(1)
+    /**
+     * Кога тръгва отложената от нощта проверка: на следващата сутрин. Отдавна неотварявано, приложението получава една аларма
+     * на 24 часа ([StandbyBucket.oneAlarmADay]) — поставена за по-рано, системата сама я мести на 24-тия час след последната.
+     * В чужбина той може да е нощем (срокът е за 10:00 в Яворец, 3:00 в Ню Йорк) и проверката не би тръгнала никога;
+     * затова тогава е за първата сутрин след него.
+     */
+    internal suspend fun morningCheck(context: Context, c: AppContainer, now: Instant): Instant {
+        val morning = nextMorning(now)
+        if (!StandbyBucket.oneAlarmADay(context)) return morning
+        // По-късна от сега — часовникът е върнат назад: не се знае кога е била.
+        val last = c.settings.lastWakeAlarm()?.let(Instant::ofEpochMilli)?.takeIf { it <= now } ?: return morning
+        val allowed = last.plus(24, ChronoUnit.HOURS)
+        return when {
+            allowed <= morning -> morning
+            isNight(allowed) -> nextMorning(allowed)
+            else -> allowed
+        }
+    }
+
+    /** Първата сутрин след [now]. В Америка тя идва, когато в Яворец вече минава обед — затова се гледа и вчерашната дата. */
+    internal fun nextMorning(now: Instant): Instant {
+        val today = now.atZone(LoanReminderPlan.ZONE).toLocalDate()
+        return (-1L..1L).map { morningOf(today.plusDays(it)) }.first { it > now }
+    }
+
+    /**
+     * 10:00 в Яворец; където тогава е още нощ — първият ден час. Алармата може да излезе и час по-рано
+     * ([DayNoticeWork.IDLE_FUZZ_MS]) — и тогава трябва да е ден: единствената за деня не идва втори път.
+     */
+    private fun morningOf(day: LocalDate): Instant {
         val morning = day.atTime(MORNING).atZone(LoanReminderPlan.ZONE).toInstant()
-        return (0L..23L).map { morning.plus(it, ChronoUnit.HOURS) }.firstOrNull { !isNight(it) }.let { it ?: morning }.toEpochMilli()
+        val hours = (0L..23L).map { morning.plus(it, ChronoUnit.HOURS) }.filterNot { isNight(it) }
+        return hours.firstOrNull { !isNight(it.minusMillis(DayNoticeWork.IDLE_FUZZ_MS)) } ?: hours.firstOrNull() ?: morning
     }
 
     private fun endOfDay(c: AppContainer, now: Instant): Long {

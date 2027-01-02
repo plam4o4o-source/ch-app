@@ -5,7 +5,6 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -13,9 +12,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.chyavorec.app.data.scan.BarcodeScanner
-import org.chyavorec.app.data.scan.ScanOutcome
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.ui.components.limitedInput
+import org.chyavorec.app.ui.screens.scan.ScannerLauncher
 import org.chyavorec.app.ui.screens.scan.ScannerState
 import org.chyavorec.core.AppError
 import org.chyavorec.core.Outcome
@@ -55,7 +54,7 @@ data class VerifierUi(
  */
 class VerifierViewModel(
     private val c: AppContainer,
-    private val scanner: BarcodeScanner = c.scanner,
+    scanner: BarcodeScanner = c.scanner,
 ) : ViewModel() {
     private val repo: MemberVerifierRepository = c.memberVerifierRepository
     private val _ui = MutableStateFlow(VerifierUi())
@@ -66,6 +65,7 @@ class VerifierViewModel(
     val codeInput = limitedInput(MAX_CODE_INPUT, map = Char::uppercaseChar, keep = { it in 'A'..'Z' || it in '0'..'9' || it == '-' || it == ' ' }, onEdit = ::onEdit)
 
     private var checkJob: Job? = null
+    internal val launcher = ScannerLauncher(scanner, viewModelScope, onState = { s -> _ui.update { it.copy(scanner = s) } }, onCode = ::check)
 
     init {
         viewModelScope.launch {
@@ -124,20 +124,7 @@ class VerifierViewModel(
 
     /** Отваря скенера ([activity] — екранът, над който се показва) и проверява разчетения код. */
     fun scan(activity: Context) {
-        val s = _ui.value
-        if (s.phase != VerifierPhase.SIGNED_IN || s.scanner == ScannerState.OPEN || s.checking) return
-        _ui.update { it.copy(scanner = ScannerState.OPEN) }
-        viewModelScope.launch {
-            val outcome = try {
-                scanner.scan(activity)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                ScanOutcome.Unavailable
-            }
-            _ui.update { it.copy(scanner = if (outcome == ScanOutcome.Unavailable) ScannerState.UNAVAILABLE else ScannerState.IDLE) }
-            if (outcome is ScanOutcome.Code) check(outcome.raw)
-        }
+        if (_ui.value.phase == VerifierPhase.SIGNED_IN && !_ui.value.checking) launcher.open(activity)
     }
 
     /** Проверка на разчетен код (от скенера). */

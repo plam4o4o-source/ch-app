@@ -38,12 +38,14 @@ sealed interface LinkTarget {
  * - `catalog/book/<инв. №>` — книга от публичния каталог (над каталога; динамичният пряк път);
  * - `book-of-the-day/<инв. №>` — същата книга, но от уиджета „Книга на деня“ (само от него);
  * - `day/<ГГГГ-ММ-ДД>` и `day/<ГГГГ-ММ-ДД>/greeting` — листът за деня и честитката му (само от известието);
- * - `events`, `messages`, `catalog`, `scan`, `login`, `my`, `my/loans`, `my/card`, `my/history`,
+ * - `home`, `events`, `messages`, `catalog`, `scan`, `login`, `my`, `my/loans`, `my/card`, `my/history`,
  *   `my/membership`, `my/want-to-read`, `update`;
  * - `https://chyavorec.org/...` — адрес от сайта (App Links), виж [forUrl].
  * Идентификаторите се кодират ([Uri.encode]), както в [Routes].
  */
 object DeepLinks {
+    /** „Начало“, от началото си — само от общия ред на събраните от системата известия ([LaunchIntents.isNoticeGroup]). */
+    const val HOME = "home"
     const val EVENTS = "events"
     const val MESSAGES = "messages"
     const val UPDATE = "update"
@@ -115,6 +117,7 @@ object DeepLinks {
         }
         return when {
             link == "login" -> LinkTarget.Screen(Routes.MY, listOf(Routes.LOGIN))
+            link == HOME -> LinkTarget.Screen(Routes.HOME)
             link == MY -> LinkTarget.Screen(Routes.MY)
             link == "my/loans" -> LinkTarget.Screen(Routes.MY, listOf(Routes.LOANS))
             link == "my/card" -> LinkTarget.Screen(Routes.MY, listOf(Routes.CARD))

@@ -52,6 +52,7 @@ import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.KeepDensity
 import org.chyavorec.app.ui.components.LocalTabReselect
 import org.chyavorec.app.ui.components.SearchShortcutEffect
+import org.chyavorec.app.ui.components.TabReselectEffect
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.screens.search.GlobalSearchContent
@@ -105,6 +106,10 @@ fun HomeSearchBar(
     // За „Търси“ от клавиатурата (запомня търсенето) — ViewModel-ът е само в разгънатото поле.
     val searchVm = remember { mutableStateOf<GlobalSearchViewModel?>(null) }
     val expanded = state.currentValue == SearchBarValue.Expanded
+    fun clear() {
+        if (text.text.isNotEmpty()) text.clearText()
+        searchVm.value?.setScope(SearchScope.ALL)
+    }
 
     LifecycleResumeEffect(Unit) {
         if (reopen) {
@@ -118,6 +123,15 @@ fun HomeSearchBar(
             }
         }
         onPauseOrDispose { }
+    }
+
+    // „Начало“ се показва от началото си (докоснат общ ред на известията): търсенето е приключило — и разгънатото, и
+    // оставеното зад отворен резултат, което тепърва би се върнало отгоре.
+    TabReselectEffect(Routes.HOME) {
+        reopen = false
+        quiet = false
+        if (state.targetValue == SearchBarValue.Expanded) state.animateToCollapsed()
+        clear()
     }
 
     // Ctrl+F или „/“ от клавиатурата — полето се разгръща и взима фокуса.
@@ -147,10 +161,7 @@ fun HomeSearchBar(
     // Прибрано („Назад“, жестът, стрелката) — без старото търсене; не и при отворен резултат.
     LaunchedEffect(state) {
         snapshotFlow { state.currentValue }.collect {
-            if (it == SearchBarValue.Collapsed && !reopen) {
-                if (text.text.isNotEmpty()) text.clearText()
-                searchVm.value?.setScope(SearchScope.ALL)
-            }
+            if (it == SearchBarValue.Collapsed && !reopen) clear()
         }
     }
 

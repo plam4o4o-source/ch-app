@@ -149,6 +149,31 @@ class YavoraQuestionsTest {
         }
     }
 
+    /** Месец или брой с две години е толкова дълъг, колкото телефон („05.1989 – 1990“), а ISBN с година — колкото карта. */
+    @Test fun issuesPeriodsAndIsbnWithAYearAreNotNumbers() {
+        for (q in listOf(
+            "вестник от 05.1989 – 1990", "сп. „Пламък“, бр. 02, 1950, 1951", "том 03, 1922, 1944", "бр. 07 (1950, 1951)",
+            "хорът от 09.1944 до 2026 и от 05.1950 – 1951 г.", "„Под игото“, ISBN 978-954-528-011-5 (2008)",
+        )) assertFalse(YavoraRules.isPersonal(q), q)
+        for (month in 1..12) for (year in 1_878..2_027) {
+            val m = "%02d".format(month)
+            for (q in listOf("$m.$year – ${year + 1}", "$m/$year-${year + 1}", "бр. $m, $year, ${year + 2}", "$m $year, $year")) {
+                assertFalse(YavoraPersonalData.isIn(q), q)
+            }
+        }
+        val random = Random(978)
+        repeat(4_000) {
+            val start = (if (it % 2 == 0) "978954" else "979888") + List(6) { random.nextInt(10) }.joinToString("")
+            val isbn = start + (10 - start.withIndex().sumOf { (i, c) -> (c - '0') * (if (i % 2 == 0) 1 else 3) } % 10) % 10
+            val year = random.nextInt(1_950, 2_028)
+            for (q in listOf("$isbn, $year", "ISBN ${isbn.take(3)}-${isbn.drop(3).take(3)}-${isbn.drop(6).take(2)}-${isbn.drop(8).take(4)}-${isbn.takeLast(1)} ($year)")) {
+                assertFalse(YavoraPersonalData.isIn(q), q)
+            }
+        }
+        // Номер, пред който стои само кодът на селището, пак е номер.
+        for (q in listOf("02 981 1950", "(02) 9811 950", "05 2 600 1950", "0888 1950 11")) assertTrue(YavoraPersonalData.isIn(q), q)
+    }
+
     /** Дати, часове, години, инвентарни номера и ISBN не са лични данни. */
     @Test fun ordinaryNumbersAreNotPersonal() {
         for (q in listOf(

@@ -12,7 +12,9 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.isSelectable
+import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
@@ -26,6 +28,7 @@ import org.chyavorec.app.TestBackend
 import org.chyavorec.app.TestResources
 import org.chyavorec.app.WorkerTestApp
 import org.chyavorec.app.data.local.AppSettings
+import org.chyavorec.app.ui.navigation.DeepLinks
 import org.chyavorec.app.ui.screens.yavora.YAVORA_LIST_TAG
 import org.chyavorec.app.ui.theme.ChitalishteTheme
 import org.chyavorec.app.ui.theme.ThemeMode
@@ -56,6 +59,9 @@ class W48ProcessDeathTest {
     private val clock = FixedClock(Instant.parse("2026-09-26T10:00:00Z"))
     private lateinit var activity: ActivityController<ComponentActivity>
 
+    /** Връзката, която отвореното приложение получава (известие). */
+    private lateinit var links: MutableStateFlow<String?>
+
     @Before fun start() {
         backend.start()
         TestBackend.allowNotificationsAndNetwork(app)
@@ -71,11 +77,12 @@ class W48ProcessDeathTest {
 
     /** Нов процес: нов контейнер и нова активност със запазеното от предишната ([saved]). */
     private fun open(saved: Bundle? = null, link: String? = null) {
+        val links = MutableStateFlow(link).also { links = it }
         app.container = backend.container(app, clock)
         activity = Robolectric.buildActivity(ComponentActivity::class.java).create(saved)
         activity.get().setContent {
             ChitalishteTheme(mode = ThemeMode.LIGHT) {
-                ChitalishteRoot(app.container, AppSettings(onboardingDone = true, introShown = true), MutableStateFlow(link), showIntro = false)
+                ChitalishteRoot(app.container, AppSettings(onboardingDone = true, introShown = true), links, showIntro = false)
             }
         }
         activity.start()
@@ -84,11 +91,11 @@ class W48ProcessDeathTest {
         settle()
     }
 
-    /** Системата записва състоянието и спира процеса. */
+    /** Системата записва състоянието и чак после спира процеса — унищожената активност сама го изпразва. */
     private fun kill(): Pair<Bundle, ByteArray> {
         settle()
         val saved = Bundle()
-        activity.pause().stop().saveInstanceState(saved).destroy()
+        activity.pause().stop().saveInstanceState(saved)
         val parcel = Parcel.obtain()
         try {
             parcel.writeBundle(saved)
@@ -96,6 +103,7 @@ class W48ProcessDeathTest {
             parcel.setDataPosition(0)
             return parcel.readBundle(javaClass.classLoader)!! to bytes
         } finally {
+            activity.destroy()
             parcel.recycle()
         }
     }
@@ -123,14 +131,17 @@ class W48ProcessDeathTest {
     private val field = hasSetTextAction()
     private val title = "12 -те вятъра"
 
+    /** Редът на самата книга — с автора. Само по заглавие може да се улучи подсказката над списъка, а тя попълва полето. */
+    private val book = hasText(title) and hasText("Гарфилд", substring = true) and hasClickAction()
+
     /** Търсене → книга → спрян процес: връща се същата книга, а „Назад“ — към същото търсене. */
     @Test fun bookAndSearchComeBack() {
         open()
         click(hasText("Каталог") and isSelectable())
         await(field)
         compose.onAllNodes(field).onFirst().performTextInput("вятъра")
-        settle()
-        click(hasText(title) and hasClickAction() and !field)
+        await(hasText("2 резултата", substring = true))
+        click(book)
         await(back)
 
         val (saved, _) = kill()
@@ -140,7 +151,54 @@ class W48ProcessDeathTest {
         click(back)
         await(field)
         compose.onAllNodes(field).onFirst().assertTextContains("вятъра")
-        await(hasText(title) and hasClickAction() and !field)
+        await(hasText("2 резултата", substring = true))
+        await(book)
+    }
+
+    /** Книга от търсенето на „Начало“, а преди него — един друг раздел (посещенията се броят, за да се реши връща ли се търсенето). */
+    private fun openBookFromHomeSearch() {
+        open()
+        click(hasText("Каталог") and isSelectable())
+        click(hasText("Начало") and isSelectable())
+        click(field)
+        await(field and isFocused())
+        compose.onAllNodes(field and isFocused()).onFirst().performTextInput("вятъра")
+        settle()
+        click(book)
+        await(back)
+    }
+
+    /** „Изчисти“ има само разгънатото поле. */
+    private val searching = hasContentDescription("Изчисти")
+
+    /** Спрян процес на книга от търсенето: „Назад“ връща и него, както без спиране. */
+    @Test fun theHomeSearchBehindABookComesBack() {
+        openBookFromHomeSearch()
+        val (saved, bytes) = kill()
+        assertTrue(bytes.holds("вятъра"), "търсеното го няма в записаното — проверките за лични данни по-долу биха минали винаги")
+        open(saved)
+        await(back)
+        click(back)
+        await(searching)
+        await(book)
+    }
+
+    /** Същото, но е докоснат общият ред на известията — при отварянето или след него: „Начало“, без старото търсене отгоре. */
+    @Test fun theOldSearchDoesNotCoverHomeOpenedFromTheNotices() {
+        for (later in listOf(false, true)) {
+            openBookFromHomeSearch()
+            open(kill().first, link = DeepLinks.HOME.takeIf { !later })
+            if (later) {
+                await(back)
+                links.value = DeepLinks.HOME
+                settle()
+            }
+            await(hasText("Начало") and isSelectable() and isSelected())
+            settle()
+            assertTrue(nodes(searching).isEmpty(), "търсенето се е разгърнало над „Начало“ (след отварянето: $later)")
+            assertTrue(nodes(hasText("вятъра", substring = true)).isEmpty(), "старото търсене е в полето (след отварянето: $later)")
+            if (!later) activity.pause().stop().destroy()
+        }
     }
 
     /** Неизпратеният ПИН не се записва никъде: след връщането полето е празно. */

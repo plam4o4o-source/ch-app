@@ -223,7 +223,7 @@ class W48PersonalLockScreenshotTest {
         app.container = container
         signIn()
         launch(route = "my/membership")
-        compose.waitUntil(15_000) { refusing.calls == 1 }
+        compose.waitUntil(15_000) { compose.waitForIdle(); refusing.calls == 1 }
         waitFor("Личните екрани са заключени")
         assertNothingPersonal("след отказ")
     }
@@ -244,7 +244,7 @@ class W48PersonalLockScreenshotTest {
         assertEquals(1, unlock.calls, "отключеното важи и тук")
         leaveForAMinute()
         // Екранът пита сам — като картата; до отговора (тук — веднага „да“) данните ги няма.
-        compose.waitUntil(15_000) { unlock.calls == 2 }
+        compose.waitUntil(15_000) { compose.waitForIdle(); unlock.calls == 2 }
         waitFor("maria@example.bg")
     }
 

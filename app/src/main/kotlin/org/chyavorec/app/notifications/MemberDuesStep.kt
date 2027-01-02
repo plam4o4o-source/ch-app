@@ -45,6 +45,7 @@ object MemberDuesStep {
             readerData = false,
             lockScreenTitle = context.getString(R.string.notif_public_member),
             category = androidx.core.app.NotificationCompat.CATEGORY_REMINDER,
+            silent = ReminderAlarm.isNight(c.clock.now()),
         )
     }
 }

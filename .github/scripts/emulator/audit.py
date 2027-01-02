@@ -20,6 +20,7 @@ from emu import *  # noqa: F403
 API = int(sys.argv[1].split(".")[0]) if len(sys.argv) > 1 else 36  # и „37.0“
 CARD = "BP2026"
 SITE = "chyavorec.org"
+SEARCH, BOOKS = ("Search books", "Търси книга"), ("Books", "Книги")
 # Отчетите за сривове и за бързина са само при съгласие, а статистика и реклами няма изобщо.
 # Служебните записи (кога е проверявано, какво е показано) се сменят сами; изборът на човека — не.
 OWN_NOTES = re.compile(r"last_|_at$|_until$|_log$|interval|signature|_code$|_id$|_ids$|push_|digest_(baseline|last|shown)|background_setup|event_bells|"
@@ -57,50 +58,78 @@ def step(f):
         report(False, f.__name__, repr(e))
 
 
-def first_clickable_below(y):
-    """Първата широка докосваема част под [y] (ред на книга, проява)."""
+def rows_below(y, nodes=None):
+    """Широките докосваеми части под [y] (редове на книги, прояви), отгоре надолу."""
     w, h = size()
-    rows = [n for n in screen() if n.clickable and n.pkg == PKG and n.box[1] >= y and n.box[3] <= h * 0.93 and n.box[2] - n.box[0] > w * 0.5 and n.box[3] - n.box[1] > 60]
-    return min(rows, key=lambda n: n.box[1]) if rows else None
+    rows = [n for n in nodes or screen() if n.clickable and n.pkg == PKG and n.box[1] >= y and n.box[3] <= h * 0.93 and n.box[2] - n.box[0] > w * 0.5 and n.box[3] - n.box[1] > 60]
+    return sorted(rows, key=lambda n: n.box[1])
+
+
+def first_clickable_below(y):
+    return next(iter(rows_below(y)), None)
 
 
 def open_catalog_book():
+    """Отваря първата книга в каталога и връща заглавието ѝ — надписа, който го има и в реда, и на страницата ѝ."""
     tab(CATALOG)
     head = wait(RESULTS, 60)
     assert head, "каталогът не се зареди"
     row = first_clickable_below(head.box[3])
     assert row, "няма книга под заглавката"
+    listed = {row.text} | {n.text for n in screen() if n.pkg == PKG and n.inside(row)}
     tap(row)
     assert wait(BACK, 15), "страницата на книгата не се отвори"
     time.sleep(1.5)
+    both = [n for n in screen() if n.pkg == PKG and n.text and n.text in listed]
+    return max(both, key=lambda n: n.box[3] - n.box[1]).text if both else ""
 
 
-def book_title():
-    """Най-едрият надпис под лентата на страницата на книгата."""
-    texts = [n for n in screen() if n.text and n.pkg == PKG and len(n.text) > 2]
-    return max(texts, key=lambda n: (n.box[3] - n.box[1]) * min(len(n.text), 40)).text if texts else ""
+def open_book_from_search():
+    """Книга от търсенето на „Начало“: при връщане там то се разгръща пак — затова не бива да закрие „Начало“ от известие."""
+    tab(HOME)
+    assert press(SEARCH, 30, part=True), "полето за търсене го няма"
+    time.sleep(2)
+    sh("input text 12")
+    time.sleep(3)
+    chip = press(BOOKS, 10)
+    assert chip, "търсенето не се разгърна"
+    time.sleep(2)
+    row = first_clickable_below(chip.box[3])
+    assert row, "няма намерена книга"
+    tap(row)
+    time.sleep(2)
+    nodes = screen()
+    assert find(BACK, nodes) and not find(BOOKS, nodes), "книгата не се отвори"
 
 
-def set_bell():
-    """Звънче на първата бъдеща проява, която го предлага."""
+def set_bells(count=1, title=None):
+    """Звънче на първите [count] прояви, които го предлагат; [title] — само на тази. Връща колко са сложени."""
     tab(NEWS)
-    if not press(("Calendar", "Календар"), 20):
-        return False
+    if not press(CALENDAR, 20):
+        return 0
     time.sleep(4)
-    for _ in range(5):
-        row = first_clickable_below(find(("Calendar", "Календар")).box[3] + 20)
-        if row:
+    done, seen = 0, set()
+    for _ in range(8):
+        nodes = screen()
+        head = find(CALENDAR, nodes)
+        for row in rows_below(head.box[3] + 20, nodes) if head else []:
+            label = " ".join([row.text, row.desc] + [n.text for n in nodes if n.inside(row)]).strip()
+            if label in seen or title and title not in label:
+                continue
+            seen.add(label)
             tap(row)
-            bell = scroll_to(("Remind me", "Напомни ми"), 2) if wait(BACK, 8) else None
+            if not wait(BACK, 8):
+                continue
+            bell = scroll_to(("Remind me", "Напомни ми"), 2)
             if bell:
                 tap(bell)
                 time.sleep(1.5)
-                done = bool(find(("Remove reminder", "Премахни напомнянето")))
-                key("KEYCODE_BACK")
+                done += bool(find(("Remove reminder", "Премахни напомнянето")))
+            key("KEYCODE_BACK", 1.5)
+            if done == count or title:
                 return done
-            key("KEYCODE_BACK")
         swipe_up()
-    return False
+    return done
 
 
 # ——— Обновяване от предишната версия ———
@@ -145,7 +174,9 @@ def old_version_data():
     tap(want)
     time.sleep(1.5)
     key("KEYCODE_BACK")
-    report(set_bell() or None, "предишна версия: звънчето е сложено")
+    # Първото е за строгия фонов режим, останалите — за известията, които системата събира под общ ред.
+    bells = set_bells(4)
+    report(bells > 0 or None, "предишна версия: звънчето е сложено", bells)
     # Тъмна тема.
     tab(MORE)
     settings = scroll_to(("Settings", "Настройки"), 6)
@@ -240,10 +271,10 @@ def one_task():
     one("спряно приложение и иконата: пак една карта")
     # Проява → връзката в края ѝ (публикацията в приложението или сайтът в браузъра) → назад → същата проява.
     tab(NEWS)
-    if not press(("Calendar", "Календар"), 20):
+    if not press(CALENDAR, 20):
         return report(None, "проява → връзката ѝ: няма „Календар“")
     time.sleep(4)
-    row = first_clickable_below(find(("Calendar", "Календар")).box[3] + 20)
+    row = first_clickable_below(find(CALENDAR).box[3] + 20)
     if not row:
         return report(None, "проява → връзката ѝ: няма прояви")
     tap(row)
@@ -270,8 +301,8 @@ def process_death():
     """Android спира приложението на заден план"""
     start()
     wait(HOME, 30)
-    open_catalog_book()
-    title, old = book_title(), pid()
+    title, old = open_catalog_book(), pid()
+    assert title, "заглавието на книгата не се намери"
     key("KEYCODE_HOME", 6)
     sh(f"am kill {PKG}")
     time.sleep(2)
@@ -282,7 +313,9 @@ def process_death():
     gone = pid() != old
     start()
     time.sleep(5)
-    report(gone and bool(wait((title,), 20, part=True)) and pid() != old, "спрян процес: връща се същата книга", f"„{title}“")
+    # „Назад“ го има само на страницата на книгата — на „Начало“ и в каталога го няма.
+    same = bool(wait((title,), 20)) and find(BACK) is not None
+    report(gone and same and pid() != old, "спрян процес: връща се същата книга", f"„{title}“")
     alive("спрян процес: без срив")
 
 
@@ -492,14 +525,58 @@ def wait_bell(title, at, patience):
         time.sleep(5)
 
 
+def old_bells():
+    """Звънчетата от предишната версия по реда на часа им: (заглавие, час)."""
+    rows = before.get("tables", {}).get("event_reminders")
+    return sorted([(r["title"], r["remindAtMillis"] // 1000) for r in rows], key=lambda b: b[1]) if isinstance(rows, list) else []
+
+
+def together():
+    """Android 14+ събира още две известия на приложението под общ ред; по-старите — чак четири."""
+    return API >= 34 and len(notices()) > 1
+
+
+def notice_row(title):
+    """Отваря лентата и намира известието с този текст."""
+    for _ in range(3):
+        sh("cmd statusbar expand-notifications")
+        time.sleep(2)
+        for _ in range(2):
+            item = find((title,), part=True)
+            if item:
+                return item
+            swipe_up()
+    return None
+
+
+def open_notice(title):
+    """Докосва точно това известие — събраното под общ ред първо се разгъва със стрелката му. Отвори ли се самата проява?"""
+    for _ in range(3):
+        item = notice_row(title)
+        if item and together():
+            arrows = [n for n in screen() if (n.rid.endswith("expand_button") or n.has(("Expand", "Разгъване"))) and not n.has(("Collapse", "Свиване")) and n.box[1] <= item.box[3]]
+            if arrows:
+                tap(arrows[-1])
+                time.sleep(2)
+                shot("group-open")
+                item = find((title,), part=True) or item
+        if item:
+            tap(item)
+            time.sleep(4)
+        if on_screen() and find(BACK):
+            break
+    sh("cmd statusbar collapse")
+    return on_screen() and bool(find(BACK)) and bool(wait((title,), 8, part=True))
+
+
 def reminder_in_restricted_mode():
     """Звънче, строг фонов режим и заспал телефон: напомнянето идва, макар алармата за деня да е само една"""
-    rows = before.get("tables", {}).get("event_reminders", [])
-    if not rows:
+    bells = old_bells()
+    if not bells:
         return report(None, "напомняне: няма звънче")
     report(any("REMINDER" in a for a in alarms()), "напомняне: има своя аларма в системата", alarms())
-    title, at, now = rows[0]["title"], rows[0]["remindAtMillis"] // 1000, int(sh("date +%s"))
-    print(f"   звънче за „{title[:60]}“ след {(at - now) / 3600:.1f} ч.", flush=True)
+    (title, at), now = bells[0], int(sh("date +%s"))
+    print(f"   звънче за „{title[:60]}“ след {(at - now) / 3600:.1f} ч.; всички: {len(bells)}", flush=True)
     state = fall_asleep()
     # Часът се мести до минута преди напомнянето (телефонът „преспива“ дните дотогава). Алармите от дните между тях
     # излизат наведнъж — в строгия режим това е единствената възможност на приложението за денонощието.
@@ -515,22 +592,59 @@ def reminder_in_restricted_mode():
     report(late is not None and -60 <= late <= 60, "напомняне: идва навреме и при строг фонов режим, Doze и Battery Saver", f"{late:+d} s" if late is not None else "не дойде")
     # Докосването на известието отваря самата проява, в същата карта.
     if late is not None:
-        title = rows[0]["title"][:40]
-        for _ in range(3):
-            sh("cmd statusbar expand-notifications")
-            time.sleep(2)
-            item = find((title,), part=True)
-            if not item:
-                swipe_up()
-                item = find((title,), part=True)
-            if item:
-                tap(item)  # първото докосване на група само я разгъва
-                time.sleep(4)
-            if on_screen() and find(BACK):
-                break
-        sh("cmd statusbar collapse")
-        report(on_screen() and bool(find(BACK)) and bool(wait((title,), 8, part=True)), "напомняне: докосването отваря самата проява")
+        report(open_notice(title[:40]), "напомняне: докосването отваря самата проява")
         report(len(tasks()) == 1, "напомняне: в същата карта", tasks())
+        set_clock(now + 900)
+        sh("settings put global auto_time 1")
+
+
+def notices_under_one_row():
+    """Няколко известия под общ ред на системата (Android 14+): редът отваря „Начало“, разгънатото — точната проява"""
+    if API < 34:
+        return print("   до Android 13 системата събира чак от четири известия нагоре", flush=True)
+
+    def exact(title):
+        report(open_notice(title), "събрани известия: разгънатото отваря точната проява", title)
+
+    def whole_row(title):
+        item = notice_row(title)
+        assert item, "известието го няма в лентата"
+        shot("group")
+        tap(item)
+        time.sleep(5)
+        sh("cmd statusbar collapse")
+        nodes = screen()
+        label = find(HOME, nodes)
+        chosen = [n for n in nodes if n.checked and n.pkg == PKG and (n.has(HOME) or label and label.inside(n))]
+        report(on_screen() and bool(chosen) and find(BACK, nodes) is None, "събрани известия: общият ред отваря „Начало“, а не последния екран", f"останали в лентата: {notices()}")
+        report(bool(scroll_to((title,), 4, part=True)), "събрани известия: проявата се вижда на „Начало“", title)
+
+    # Последният екран е книга — да се види, че не той се показва; втората е отворена от търсенето на „Начало“.
+    now, left = int(sh("date +%s")), [(open_catalog_book, exact), (open_book_from_search, whole_row)]
+    sh("settings put global auto_time 0")
+    try:
+        for title, at in old_bells()[1:]:
+            if not left:
+                break
+            leave, check = left[0]
+            start()
+            wait(HOME, 30)
+            try:
+                leave()
+            except AssertionError as e:
+                report(None, "събрани известия: последният екран е друга книга", e)
+                open_catalog_book()
+            key("KEYCODE_HOME", 2)
+            set_clock(at - 45)
+            late = wait_bell(title, at, 120)
+            print(f"   {title[:40]}: {late} s; в лентата: {notices()}", flush=True)
+            if late is not None and together():
+                left.pop(0)
+                check(title[:40])
+                report(len(tasks()) == 1, "събрани известия: в същата карта", tasks())
+        if left:
+            report(None, f"събрани известия: не се събраха още {len(left)} пъти")
+    finally:
         set_clock(now + 900)
         sh("settings put global auto_time 1")
 
@@ -555,7 +669,7 @@ def main_thread_is_free():
         start()
         assert welcome(), "началният екран не се показа"
         places = {"старт и „Начало“": None, "каталог": CATALOG, "новини": NEWS, "Моето": MY, "Още": MORE}
-        ours, total = {}, 0
+        ours, total, read = {}, 0, set()
         for place, words in places.items():
             if words:
                 tab(words)
@@ -565,8 +679,11 @@ def main_thread_is_free():
             sh("logcat -c")
             for one in re.split(r"(?=[^\n]*StrictMode policy violation)", log):
                 kind = re.search(r"(?:strictmode\.|StrictMode\$StrictMode)(\w+)Violation", one)  # Android 9+ и Android 8
-                if not kind:
+                # „logcat -c“ не чисти винаги (Android 11): вече прочетеното не се брои втори път.
+                first = one.split("\n", 1)[0]
+                if not kind or first in read:
                     continue
+                read.add(first)
                 total += 1
                 mine = re.search(r"at (org\.chyavorec\.[\w.$]+)\(([\w.]+:\d+|[^)]*)\)", one)
                 if mine:
@@ -590,7 +707,7 @@ def prepare():
 
 if __name__ == "__main__":
     prepare()
-    for s in (old_version_data, update_keeps_everything, one_task, process_death, low_memory, rotation, offline, reminder_in_restricted_mode, background_work,
+    for s in (old_version_data, update_keeps_everything, one_task, process_death, low_memory, rotation, offline, reminder_in_restricted_mode, notices_under_one_row, background_work,
               denied_notifications, site_down, slow_network, no_reports_without_consent, main_thread_is_free):
         step(s)
     proxy.off()

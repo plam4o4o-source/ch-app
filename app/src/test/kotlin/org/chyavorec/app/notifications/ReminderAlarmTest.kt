@@ -7,6 +7,9 @@ import android.app.usage.UsageStatsManager
 import android.content.Intent
 import android.os.Build
 import androidx.core.app.NotificationCompat
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.work.Configuration
@@ -16,12 +19,15 @@ import androidx.work.testing.SynchronousExecutor
 import androidx.work.testing.TestListenableWorkerBuilder
 import androidx.work.testing.WorkManagerTestInitHelper
 import androidx.work.workDataOf
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.chyavorec.app.TestBackend
 import org.chyavorec.app.WorkerTestApp
+import org.chyavorec.app.data.local.SettingsStore
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.core.FixedClock
 import org.chyavorec.core.Outcome
@@ -33,12 +39,14 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowAlarmManager
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.util.TimeZone
 import java.util.UUID
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
 
@@ -115,8 +123,11 @@ class ReminderAlarmTest {
 
     @After fun tearDown() = runBlocking<Unit> {
         c.authRepository.signOutLocally()
-        await("изходът маха напомнянията") { c.settings.loanReminderTimes().orEmpty().isEmpty() }
+        // Следите се забравят последни — докрай, иначе остават за следващия тест.
+        await("изходът маха напомнянията") { c.settings.loanReminderTimes().orEmpty().isEmpty() && !c.settings.readerTraces() }
         c.database.reminders().all().forEach { c.reminders.cancel(it.eventId) }
+        // Настройките са общи за процеса: наблюдателите на този контейнер не бива да пипат плана на следващия тест.
+        c.appScope.coroutineContext.job.cancelAndJoin()
         backend.shutdown()
         TimeZone.setDefault(zoneBefore)
     }
@@ -191,6 +202,53 @@ class ReminderAlarmTest {
         assertEquals(emptySet(), c.settings.loanReminderTimes())
     }
 
+    /**
+     * Натоварен телефон: планът вече е на диска, но отговорът за него идва по-късно. Дотогава следващата промяна
+     * (изходът чисти и списъка със заеманията) прекъсва стъпката точно преди да е преместила алармата. Останалите записи
+     * чакат плана, за да е редът винаги този.
+     */
+    private class LatePlan(private val real: DataStore<Preferences>) : DataStore<Preferences> by real {
+        @Volatile var written = 0
+        override suspend fun updateData(transform: suspend (Preferences) -> Preferences): Preferences {
+            val before = real.data.first()[PLAN]
+            return real.updateData(transform).also {
+                if (it[PLAN] != before) {
+                    written++
+                    delay(1_500)
+                } else while (written == 0) delay(10)
+            }
+        }
+
+        private companion object { val PLAN = stringSetPreferencesKey("loan_reminder_plan") }
+    }
+
+    private fun answerLate(): LatePlan {
+        val field = SettingsStore::class.java.getDeclaredField("store").apply { isAccessible = true }
+        @Suppress("UNCHECKED_CAST")
+        return LatePlan(field.get(c.settings) as DataStore<Preferences>).also { field.set(c.settings, it) }
+    }
+
+    @Test fun signOutRemovesTheAlarmEvenWhenInterrupted() = runBlocking<Unit> {
+        borrow()
+        awaitAlarm("2026-10-18T10:00:00")
+        answerLate()
+        c.authRepository.signOutLocally()
+        await("без аларма след изход") { alarms().isEmpty() }
+    }
+
+    @Test fun aNewDateMovesTheAlarmEvenWhenInterrupted() = runBlocking<Unit> {
+        borrow()
+        awaitAlarm("2026-10-18T10:00:00")
+        val plan = answerLate()
+        backend.loans(loan(due = "2026-11-10"))
+        c.libraryRepository.loans(force = true)
+        await("планът е записан") { plan.written == 1 }
+        // Същият срок — в плана няма какво да се промени, но алармата още не е преместена.
+        backend.loans(loan(due = "2026-11-10").replace("\"canRenew\":false", "\"canRenew\":true"))
+        c.libraryRepository.loans(force = true)
+        awaitAlarm("2026-11-08T10:00:00")
+    }
+
     /** Отдавна неотваряно приложение: системата дава една аларма на денонощие — в празник това е утринната. */
     @Test @Config(sdk = [30, 36])
     fun theOnlyAlarmOfTheDayShowsEverythingForToday() = runBlocking<Unit> {
@@ -236,6 +294,71 @@ class ReminderAlarmTest {
         fireAlarm()
         await("напомнянето в 9:10") { loanNotices().size == 1 }
         awaitAlarm("2026-10-20T10:00:00")
+    }
+
+    /**
+     * От Android 12 системата може да изпълни утринната аларма и час по-рано, заедно с чужда. Втора за деня няма — излизат и
+     * срокът, и звънчето за вечерта, без звук, защото за тях още е рано.
+     */
+    @Test @Config(sdk = [30, 36])
+    fun theOnlyAlarmOfTheDayBringsEverythingEvenBeforeEight() = runBlocking<Unit> {
+        borrow(due = "2026-10-18")
+        bell()
+        awaitAlarm("2026-10-16T10:00:00")
+        clockTo("2026-10-16T07:20:00")
+        fireAlarm(DayNoticeWork.ACTION_ALARM)
+        awaitAlarm("2026-10-16T10:00:00")
+        assertTrue(loanNotices().isEmpty() && eventNotices().isEmpty(), "обикновено — в обявения час")
+        bucket(45)
+        fireAlarm(DayNoticeWork.ACTION_ALARM)
+        await("срокът и звънчето в 7:20") { loanNotices().size == 1 && eventNotices().size == 1 }
+        assertTrue(isSilent(loanNotices().single().notification) && isSilent(eventNotices().single()), "в 7:20 — без звук")
+        awaitAlarm("2026-10-18T10:00:00")
+        // В обявените часове нищо не се повтаря.
+        nm.cancelAll()
+        clockTo("2026-10-16T18:00:01")
+        loanTask(LoanReminderKind.BEFORE, due = "2026-10-18")
+        bellTask("2026-10-16T18:00:00")
+        ReminderAlarm.run(app, c, early = true)
+        assertTrue(loanNotices().isEmpty() && eventNotices().isEmpty())
+    }
+
+    /** Ранна екскурзия: звънчето е за 6:00, а единствената аларма за деня е неговата — излязла в 5:10, не го губи. */
+    @Test @Config(sdk = [30, 36])
+    fun aBellBeforeDawnIsNotLostToItsOwnAlarm() = runBlocking<Unit> {
+        clockTo("2026-10-16T20:00:00")
+        bell(time = "08:00")
+        awaitAlarm("2026-10-17T06:00:00")
+        bucket(45)
+        clockTo("2026-10-17T04:30:00")
+        fireAlarm()
+        awaitAlarm("2026-10-17T06:00:00")
+        assertTrue(eventNotices().isEmpty(), "посред нощ — само за каквото е алармата")
+        clockTo("2026-10-17T05:10:00")
+        fireAlarm()
+        await("звънчето в 5:10") { eventNotices().size == 1 }
+        assertFalse(isSilent(eventNotices().single()), "обещаният час е нощем — звъни")
+    }
+
+    /** Напомнено сутринта, а човекът слага звънчето пак: екранът му обещава 18:00 — и то звъни тогава. */
+    @Test fun aBellSetAgainAfterItsEarlyReminderRingsAtItsHour() = runBlocking<Unit> {
+        bell()
+        awaitAlarm("2026-10-16T18:00:00")
+        bucket(45)
+        clockTo("2026-10-16T09:00:00")
+        fireAlarm(DayNoticeWork.ACTION_ALARM)
+        await("звънчето с утринната аларма") { eventNotices().size == 1 && c.reminders.reminderIds.first().isEmpty() }
+        nm.cancelAll()
+
+        bucket(UsageStatsManager.STANDBY_BUCKET_ACTIVE)
+        bell()
+        awaitAlarm("2026-10-16T18:00:00")
+        clockTo("2026-10-16T18:00:01")
+        fireAlarm()
+        await("звънчето в обещания час") { eventNotices().size == 1 }
+        nm.cancelAll()
+        bellTask("2026-10-16T18:00:00")
+        assertTrue(eventNotices().isEmpty(), "веднъж")
     }
 
     @Test fun unreadableSessionIsTriedOnceMore() = runBlocking<Unit> {
@@ -359,21 +482,143 @@ class ReminderAlarmTest {
         assertTrue(!c.settings.morningSync(), "денем няма какво да чака")
     }
 
+    /** Алармите, които будят телефона — и утринната за празника. */
+    private fun wakeAlarms() = shadowOf(app.getSystemService(AlarmManager::class.java)).scheduledAlarms
+        .filter { shadowOf(it.operation).savedIntent.action in setOf(ReminderAlarm.ACTION, DayNoticeWork.ACTION_ALARM) }
+
+    /** Системата изпълнява най-близката аларма в най-ранния миг, в който може: от Android 12 — заедно с чужда, до час по-рано. */
+    private suspend fun fireAsEarlyAsPossible(among: List<ShadowAlarmManager.ScheduledAlarm> = wakeAlarms()) {
+        val first = among.minBy { it.triggerAtMs }
+        clock.advanceSeconds((first.triggerAtMs - clock.now().toEpochMilli()) / 1000)
+        fireAlarm(shadowOf(first.operation).savedIntent.action!!)
+    }
+
+    /** Празник, просрочена книга от нощната проверка и само една аларма за деня — когато и да излезе, носи и двете. */
+    @Test @Config(sdk = [30, 36])
+    fun theOnlyAlarmOfAHolidayBringsWhatTheNightPutOff() = runBlocking<Unit> {
+        c.settings.setNoticeHolidays(true)
+        c.settings.setNoticeNameDays(true)
+        c.settings.setNoticeOnlyMine(false)
+        c.settings.forgetDayNotices()
+        borrow(due = "2026-10-25")
+        bucket(45)
+        clockTo("2026-10-26T02:00:00") // Димитровден
+        sync()
+        await("и двете аларми") { wakeAlarms().size == 4 }
+        fireAsEarlyAsPossible()
+        await("празникът") { nm.activeNotifications.any { it.id == NotificationIds.DAY_NOTICE } }
+        await("сутрешната проверка") { morningTasks() == 1 }
+        sync()
+        assertEquals(1, nm.activeNotifications.count { it.id == NotificationIds.overdue(loanId) })
+    }
+
+    /** 10:00 в Яворец е 3:00 в Ню Йорк: напомнянето и просрочието идват в деня си, но не будят никого. */
+    @Test fun whereItIsNightOnThePhoneNothingRings() = runBlocking<Unit> {
+        borrow()
+        awaitAlarm("2026-10-18T10:00:00")
+        TimeZone.setDefault(TimeZone.getTimeZone("America/New_York"))
+        clockTo("2026-10-18T10:00:01")
+        fireAlarm()
+        await("напомнянето") { loanNotices().size == 1 }
+        assertTrue(isSilent(loanNotices().single().notification), "там е 3:00")
+        clockTo("2026-10-20T15:00:01")
+        loanTask(LoanReminderKind.DUE_DAY)
+        assertFalse(isSilent(loanNotices().single().notification), "там вече е 8:00")
+        val overdue = { nm.activeNotifications.single { it.id == NotificationIds.overdue(loanId) }.notification }
+        clockTo("2026-10-21T10:00:01")
+        sync()
+        assertTrue(isSilent(overdue()), "там е 3:00")
+    }
+
+    /** Ню Йорк, една аларма на денонощие: срокът е за 3:00 там и носи и вечерното звънче — обещано за 11:00, то не буди. */
+    @Test @Config(sdk = [30, 36])
+    fun theOnlyAlarmOfTheDayBringsTheBellQuietlyWhereItIsNight() = runBlocking<Unit> {
+        borrow(due = "2026-10-18")
+        bell()
+        awaitAlarm("2026-10-16T10:00:00")
+        TimeZone.setDefault(TimeZone.getTimeZone("America/New_York"))
+        bucket(45)
+        clockTo("2026-10-16T10:00:01")
+        fireAlarm()
+        await("срокът и звънчето") { loanNotices().size == 1 && eventNotices().size == 1 }
+        assertTrue(isSilent(loanNotices().single().notification) && isSilent(eventNotices().single()), "там е 3:00")
+    }
+
+    /** Звънчето в обещания си час звъни — и където той е нощем. */
+    @Test fun aBellAtItsPromisedHourRingsEvenWhereItIsNight() = runBlocking<Unit> {
+        bell()
+        awaitAlarm("2026-10-16T18:00:00")
+        TimeZone.setDefault(TimeZone.getTimeZone("Asia/Tokyo"))
+        clockTo("2026-10-16T18:00:01")
+        fireAlarm()
+        await("звънчето") { eventNotices().size == 1 }
+        assertFalse(isSilent(eventNotices().single()), "там е полунощ, но часът е избран от човека")
+    }
+
+    /**
+     * Отдавна неотваряно приложение: след всяка аларма системата мести следващата поне 24 часа по-късно. [last] — кога е
+     * излязла предишната (по българско време).
+     */
+    private suspend fun fireWhenTheSystemAllows(last: String) {
+        val first = alarms().minBy { it.triggerAtMs }
+        val time = maxOf(first.triggerAtMs, at(last).toEpochMilli() + 24 * 60 * 60 * 1000L)
+        clock.advanceSeconds((time - clock.now().toEpochMilli()) / 1000 + 1)
+        fireAlarm()
+    }
+
+    /**
+     * Ню Йорк: алармата за деня е отишла за напомнянето в 3:00, а нощната задача след нея намира просрочена книга.
+     * Поставена за 9:00 същия ден, системата би преместила проверката за 3:00 на следващия — пак нощ, и така всеки ден.
+     */
+    @Test @Config(sdk = [30, 36])
+    fun theMorningCheckIsNotLostWhenTheOnlyAlarmComesAtNight() = runBlocking<Unit> {
+        borrow()
+        awaitAlarm("2026-10-18T10:00:00")
+        TimeZone.setDefault(TimeZone.getTimeZone("America/New_York"))
+        bucket(45)
+        clockTo("2026-10-18T10:00:01")
+        fireAlarm()
+        await("напомнянето") { loanNotices().size == 1 }
+        clockTo("2026-10-18T11:00:00")
+        sync()
+        assertTrue(c.settings.morningSync(), "там е 4:00 — чака се денят")
+        fireWhenTheSystemAllows(last = "2026-10-18T10:00:01")
+        await("проверката денем, а е ${clock.now()}") { morningTasks() == 1 }
+    }
+
+    /** В България 24-те часа изтичат в същия утринен час — проверката не се отлага за по-следващия ден. */
+    @Test @Config(sdk = [30, 36])
+    fun inBulgariaTheMorningCheckComesTheSameMorning() = runBlocking<Unit> {
+        borrow()
+        awaitAlarm("2026-10-18T10:00:00")
+        bucket(45)
+        clockTo("2026-10-18T10:00:01")
+        fireAlarm()
+        await("напомнянето") { loanNotices().size == 1 }
+        clockTo("2026-10-19T02:00:00")
+        sync()
+        fireWhenTheSystemAllows(last = "2026-10-18T10:00:01")
+        await("проверката") { morningTasks() == 1 }
+        assertTrue(clock.now() < at("2026-10-19T10:05:00"), "същата сутрин, а е ${clock.now()}")
+    }
+
     /** Извън България нощта на телефона и тази на читалището се разминават: отложеното чака да е ден и на двете места. */
     @Test fun outsideBulgariaTheMorningCheckWaitsForTheDayOnThePhone() = runBlocking<Unit> {
         borrow(due = "2026-10-30")
         bucket(UsageStatsManager.STANDBY_BUCKET_RARE)
         for ((zone, night, morning) in listOf(
             Triple("Europe/Berlin", "2026-10-17T08:20:00", "2026-10-17T10:00:00"), // там е 7:20
-            Triple("America/New_York", "2026-10-18T09:30:00", "2026-10-18T15:00:00"), // там е 2:30; 10:00 в София е 3:00
+            Triple("Europe/London", "2026-10-18T09:20:00", "2026-10-18T11:00:00"), // там е 7:20; 10:00 в София е 8:00, а алармата излиза и час по-рано
+            Triple("America/New_York", "2026-10-19T09:30:00", "2026-10-19T16:00:00"), // там е 2:30; 10:00 в София е 3:00
+            Triple("America/New_York", "2026-10-20T10:30:00", "2026-10-20T16:00:00"), // там е 3:30, а в София вече минава 10
+            Triple("America/Los_Angeles", "2026-10-21T17:20:00", "2026-10-21T19:00:00"), // там е 7:20
         )) {
             TimeZone.setDefault(TimeZone.getTimeZone(zone))
             clockTo(night)
             sync()
             awaitAlarm(morning)
             assertEquals(0, morningTasks(), "$zone: там още е нощ")
-            clockTo(morning.replace(":00:00", ":00:01"))
-            fireAlarm()
+            fireAsEarlyAsPossible(alarms())
             await("сутрешната проверка, $zone") { morningTasks() == 1 }
             sync()
             assertTrue(!c.settings.morningSync(), zone)

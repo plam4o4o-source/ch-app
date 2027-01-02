@@ -367,7 +367,7 @@ private fun MainScaffold(
     val link by deepLink.collectAsState()
     // Известието за празник/имен ден: листът за деня или честитката му (виж DayLinkHost).
     var dayLink by rememberSaveable { mutableStateOf<String?>(null) }
-    val reselect = remember { TabReselectBus() }
+    val reselect = rememberSaveable(saver = TabReselectBus.Saver) { TabReselectBus() }
     val searchShortcut = remember { SearchShortcutBus() }
     // Таблет (хоризонтално): книгата/статията — отдясно на списъка си (виж ListDetailPane).
     val twoPane by rememberUpdatedState(isTwoPaneWindow())
@@ -386,7 +386,11 @@ private fun MainScaffold(
         when (val t = DeepLinks.target(target, container.config.siteBaseUrl)) {
             // Без стария подстек на раздела (иначе екранът би се повторил) — виж openLinkTarget.
             // Неуспешна навигация не срива приложението — причината остава в локалния дневник.
-            is LinkTarget.Screen -> runCatching { nav.openLinkTarget(t, twoPane) }.logFailure("deeplink")
+            is LinkTarget.Screen -> {
+                runCatching { nav.openLinkTarget(t, twoPane) }.logFailure("deeplink")
+                // Оставеното превъртяно „Начало“ не показва нищо от известията — от началото му.
+                if (target == DeepLinks.HOME) reselect.showFromTop(Routes.HOME)
+            }
             LinkTarget.UpdatePrompt -> container.updater.showPrompt()
             // Листът за деня — над текущия екран; остаряла връзка само отваря приложението.
             is LinkTarget.Day -> if (t.isCurrent(container.clock.today())) dayLink = target

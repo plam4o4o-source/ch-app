@@ -25,7 +25,8 @@ data class LoanReminder(val kind: LoanReminderKind, val at: Instant)
  * - [DAYS_BEFORE] дни преди срока и в деня на срока, в [REMIND_AT] българско време;
  * - минал момент се пропуска; ако обаче денят на напомнянето е днес и вече е след
  *   [REMIND_AT], но преди [CATCH_UP_UNTIL] — известие [SOON] след сега;
- * - никога в тихите часове ([QUIET_FROM]–[QUIET_UNTIL]);
+ * - никога в тихите часове ([QUIET_FROM]–[QUIET_UNTIL]); само единствената за деня аларма го показва и до час преди
+ *   края им — без звук ([isQuiet]);
  * - при известно работно време ([OpeningHours]) — докато библиотеката е отворена или
  *   сутринта преди да отвори ([remindTime]); без него — както досега.
  */
@@ -37,6 +38,9 @@ object LoanReminderPlan {
     val CATCH_UP_UNTIL: LocalTime = LocalTime.of(20, 0)
     val QUIET_FROM: LocalTime = LocalTime.of(21, 0)
     val QUIET_UNTIL: LocalTime = LocalTime.of(8, 0)
+
+    /** Единствената за деня аларма може да излезе до час по-рано ([isQuiet]). */
+    private val EARLY_UNTIL: LocalTime = QUIET_UNTIL.minusHours(1)
     val SOON: Duration = Duration.ofMinutes(1)
 
     /** Денят, в който се показва напомнянето от вида [kind]. */
@@ -94,18 +98,21 @@ object LoanReminderPlan {
         return result?.takeUnless { isQuiet(it, zone) }
     }
 
-    /** 21:00–08:00 местно време — без известия. */
-    fun isQuiet(instant: Instant, zone: ZoneId = ZONE): Boolean {
+    /**
+     * 21:00–08:00 местно време — без известия. [early] — телефонът няма да даде друга възможност днес: до 7:00, а
+     * показаното между 7:00 и 8:00 е без звук.
+     */
+    fun isQuiet(instant: Instant, zone: ZoneId = ZONE, early: Boolean = false): Boolean {
         val t = instant.atZone(zone).toLocalTime()
-        return t >= QUIET_FROM || t < QUIET_UNTIL
+        return t >= QUIET_FROM || t < (if (early) EARLY_UNTIL else QUIET_UNTIL)
     }
 
     /**
      * Проверка в момента на показване: WorkManager може да закъснее (Doze, рестарт),
-     * затова известие само в деня на напомнянето и извън тихите часове.
+     * затова известие само в деня на напомнянето и извън тихите часове ([early] — вж. [isQuiet]).
      */
-    fun deliverable(kind: LoanReminderKind, dueOn: LocalDate, now: Instant, zone: ZoneId = ZONE): Boolean =
-        !isQuiet(now, zone) && now.atZone(zone).toLocalDate() == dayOf(kind, dueOn)
+    fun deliverable(kind: LoanReminderKind, dueOn: LocalDate, now: Instant, zone: ZoneId = ZONE, early: Boolean = false): Boolean =
+        !isQuiet(now, zone, early) && now.atZone(zone).toLocalDate() == dayOf(kind, dueOn)
 
     /**
      * Срокът е в почивен ден на библиотеката: [dueDay] — денят на срока; [returnBy] — последното
@@ -168,7 +175,7 @@ object LoanReminderTimes {
      * [early] — без да се чака часът (телефонът може да не даде друга възможност днес).
      */
     fun due(entries: List<Entry>, log: Set<String>, now: Instant, early: Boolean = false): List<Entry> = entries.filter {
-        (early || it.at <= now.toEpochMilli()) && LoanReminderPlan.deliverable(it.kind, it.dueOn, now) &&
+        (early || it.at <= now.toEpochMilli()) && LoanReminderPlan.deliverable(it.kind, it.dueOn, now, early = early) &&
             !LoanNotificationLog.wasSent(log, it.loanId, it.dueOn, it.kind.name)
     }
 

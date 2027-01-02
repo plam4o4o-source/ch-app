@@ -48,6 +48,7 @@ import org.chyavorec.app.data.local.SettingsStore
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.notifications.Channel
 import org.chyavorec.app.notifications.Notifier
+import org.chyavorec.app.notifications.ReminderAlarm
 import org.chyavorec.app.ui.components.UpdateDialog
 import org.chyavorec.app.ui.components.UpdateReadyCard
 import org.chyavorec.app.ui.components.updateStatusText
@@ -281,7 +282,7 @@ class AppUpdater(
     /**
      * Автоматично обновяване (PeriodicSyncWorker): проверка → изтегляне (само по Wi-Fi/неограничена
      * мрежа) → тихо инсталиране, ако системата го позволява и приложението не се използва в момента;
-     * иначе — едно известие за версията.
+     * иначе — едно известие за версията (нощем — без звук).
      */
     override suspend fun checkInBackground() {
         if (!enabled) return
@@ -297,6 +298,7 @@ class AppUpdater(
                 context, Channel.UPDATES, UpdateInstallReceiver.NOTIFICATION_ID,
                 context.getString(title, info.versionName),
                 context.getString(R.string.notif_update_text), UpdateInstallReceiver.DEEP_LINK,
+                silent = ReminderAlarm.isNight(clock.now()),
             )
             settings.setNotifiedUpdateCode(info.versionCode)
         }

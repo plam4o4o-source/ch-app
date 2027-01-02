@@ -23,6 +23,7 @@ SKIP = ("Skip", "Пропусни")
 NOT_NOW = ("Not now", "Не сега")
 DENY = ("Don’t allow", "Don't allow", "Deny", "Не разрешавам")
 HOME, CATALOG, NEWS, MY, MORE = ("Home", "Начало"), ("Catalogue", "Каталог"), ("News", "Новини"), ("My library", "My", "Моето"), ("More", "Още")
+CALENDAR = ("Calendar", "Календар")
 BACK = ("Back", "Назад")
 OFFLINE = ("No internet connection", "Няма интернет връзка", "You’re offline", "Няма връзка")
 RETRY = ("Try again", "Опитай отново")
@@ -45,7 +46,7 @@ def sh(command, timeout=120):
 
 class Node:
     def __init__(self, e):
-        self.text, self.desc = e.get("text", ""), e.get("content-desc", "")
+        self.text, self.desc, self.rid = e.get("text", ""), e.get("content-desc", ""), e.get("resource-id", "")
         self.cls, self.pkg = e.get("class", ""), e.get("package", "")
         self.clickable, self.checked = e.get("clickable") == "true", "true" in (e.get("checked"), e.get("selected"))
         self.box = tuple(int(x) for x in re.findall(r"-?\d+", e.get("bounds", "[0,0][0,0]")))

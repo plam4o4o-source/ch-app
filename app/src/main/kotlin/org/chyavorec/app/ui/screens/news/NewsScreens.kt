@@ -167,6 +167,8 @@ fun NewsListScreen(navigate: (String) -> Unit, segmentState: SavedStateHandle? =
     val listState = rememberLazyListState()
     // Мрежата с карти на таблет (виж NewsGrid) — със същите записи; мястото се пренася (KeepNewsPlace).
     val gridState = rememberLazyGridState()
+    // Над сегментите: новината може да дойде и докато е избран „Календар“, а списъкът помни мястото си.
+    StayAtTop(ui.visible.firstOrNull()?.id, listState, gridState)
     // Смяна на раздел: в първия кадър — лентата, сегментите, търсенето и филтрите, новините — в следващия
     // (виж rememberTabContentReady; списъкът помни мястото си — състоянието му е тук, над отлагането).
     val listReady = rememberTabContentReady()
@@ -275,7 +277,6 @@ fun NewsListScreen(navigate: (String) -> Unit, segmentState: SavedStateHandle? =
                     BoxWithConstraints(Modifier.fillMaxSize()) {
                         val columns = listColumns(maxWidth, windowWidth(), windowHeight())
                         KeepNewsPlace(columns > 1, listState, gridState)
-                        StayAtTop(list.firstOrNull()?.id, listState, gridState)
                         if (columns > 1) {
                             NewsGrid(
                                 list, featured, favoriteIds, columns, maxWidth, gridState,

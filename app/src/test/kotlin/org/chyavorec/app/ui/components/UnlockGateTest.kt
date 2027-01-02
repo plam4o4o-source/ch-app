@@ -138,7 +138,7 @@ class UnlockGateTest {
             ShadowSystemClock.advanceBy(Duration.ofSeconds(61))
             personal.onForeground()
         }
-        compose.waitUntil(15_000) { unlock.calls == 2 }
+        compose.waitUntil(15_000) { compose.waitForIdle(); unlock.calls == 2 }
         waitFor(app.getString(R.string.card_number_label))
         assertTrue(personal.unlocked.value)
     }

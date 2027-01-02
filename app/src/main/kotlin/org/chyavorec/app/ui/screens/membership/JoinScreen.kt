@@ -98,11 +98,11 @@ import org.chyavorec.app.ui.components.FolkMotif
 import org.chyavorec.app.ui.components.GroupLabel
 import org.chyavorec.app.ui.components.HapticSignature
 import org.chyavorec.app.ui.components.InlineNotice
-import org.chyavorec.app.ui.components.LocalOnline
 import org.chyavorec.app.ui.components.PageEndMark
 import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.SecureScreen
 import org.chyavorec.app.ui.components.appFilterChipColors
+import org.chyavorec.app.ui.components.rememberServerSilent
 import org.chyavorec.app.ui.components.rememberSuccessFeedback
 import org.chyavorec.app.ui.components.AppLottie
 import org.chyavorec.app.ui.components.LottieSpec
@@ -110,6 +110,7 @@ import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.util.Intents
+import org.chyavorec.core.AppError
 import org.chyavorec.data.site.MembershipApplicationService
 import org.chyavorec.domain.model.MembershipField
 import org.chyavorec.domain.model.MembershipInterest
@@ -128,7 +129,7 @@ fun JoinScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
     SecureScreen()
     val context = LocalContext.current
     val container = LocalAppContainer.current
-    val vm = appViewModel { c -> JoinViewModel(MembershipApplicationService(c.http, c.config.siteBaseUrl)) }
+    val vm = appViewModel { c -> JoinViewModel(MembershipApplicationService(c.http, c.config.siteBaseUrl), c.connectivity::isOnline) }
     val state = vm.state
     val today = remember { container.clock.today().format(DateTimeFormatter.ofPattern("dd.MM.yyyy")) }
     val to = container.fallbackContacts.emails.firstOrNull().orEmpty()
@@ -377,8 +378,9 @@ private fun ReadyHeart(state: JoinFormState) {
 private fun StatusNotice(status: JoinStatus, onRetry: () -> Unit, onEmail: () -> Unit, onOpenSite: () -> Unit) {
     val modifier = Modifier.padding(start = ScreenGutter, end = ScreenGutter, top = 12.dp)
     when (status) {
-        JoinStatus.Offline -> {
-            val silent = LocalOnline.current == true
+        is JoinStatus.Offline -> {
+            // Черновата се отваря и часове по-късно — причината е тази от опита, а не сегашната връзка.
+            val silent = rememberServerSilent(AppError.Network) && status.silent
             InlineNotice(
                 if (silent) Icons.Outlined.ErrorOutline else FolkIcons.Offline,
                 stringResource(if (silent) R.string.join_no_response else R.string.join_offline), modifier,

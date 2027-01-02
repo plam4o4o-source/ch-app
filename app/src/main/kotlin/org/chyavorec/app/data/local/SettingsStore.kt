@@ -236,6 +236,7 @@ class SettingsStore(
         val loanReminderTimes = stringSetPreferencesKey("loan_reminder_times")
         val eventBellsRung = stringPreferencesKey("event_bells_rung")
         val morningSync = booleanPreferencesKey("morning_sync")
+        val lastWakeAlarm = longPreferencesKey("last_wake_alarm")
         val returnStampKnown = stringSetPreferencesKey("return_stamp_known")
         val returnStampPending = stringSetPreferencesKey("return_stamp_pending")
         val returnStampDone = stringSetPreferencesKey("return_stamp_done")
@@ -560,6 +561,10 @@ class SettingsStore(
         if (morningSync() != waiting) save(tell = false) { if (waiting) it[Keys.morningSync] = true else it.remove(Keys.morningSync) }
     }
 
+    /** Кога (ms) за последно е излязла аларма на приложението: отдавна неотварявано, следващата получава чак 24 часа след нея. */
+    suspend fun lastWakeAlarm(): Long? = store.data.first()[Keys.lastWakeAlarm]
+    suspend fun setLastWakeAlarm(at: Long) { save(tell = false) { it[Keys.lastWakeAlarm] = at } }
+
     /**
      * Звънчето на проявата [eventId] за момента [at] вече е звъняло: алармата и резервната задача са за един и същ
      * момент. Без [at] (задача от стара версия) — ако е звъняло през последните дни.
@@ -567,8 +572,14 @@ class SettingsStore(
     suspend fun eventBellRung(eventId: String, at: Long?): Boolean = bells(store.data.first()).any { it.second == eventId && (at == null || it.first == at) }
 
     suspend fun addEventBellRung(eventId: String, at: Long, now: Long) = store.edit { p ->
-        val recent = bells(p).filter { now - it.first < BELL_MEMORY_MS }
-        p[Keys.eventBellsRung] = (recent + (at to eventId)).takeLast(MAX_BELLS).joinToString("\n") { "${it.first} ${it.second}" }
+        setBells(p, (bells(p).filter { now - it.first < BELL_MEMORY_MS } + (at to eventId)).takeLast(MAX_BELLS))
+    }
+
+    /** Звънчето на [eventId] е поставено пак: напомнило е по-рано днес (единствената аларма за деня), но в часа си ще звънне отново. */
+    suspend fun forgetEventBellRung(eventId: String) = save(tell = false) { p -> setBells(p, bells(p).filter { it.second != eventId }) }
+
+    private fun setBells(p: MutablePreferences, bells: List<Pair<Long, String>>) {
+        if (bells.isEmpty()) p.remove(Keys.eventBellsRung) else p[Keys.eventBellsRung] = bells.joinToString("\n") { "${it.first} ${it.second}" }
     }
 
     /** Записите „момент проява“, най-старият — първи. */

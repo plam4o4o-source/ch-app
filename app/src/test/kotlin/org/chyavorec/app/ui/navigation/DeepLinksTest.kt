@@ -63,6 +63,9 @@ class DeepLinksTest {
         assertEquals(LinkTarget.Screen(Routes.NEWS, segment = Routes.SEGMENT_NEWS), target("news/12345"))
         assertEquals(LinkTarget.Screen(Routes.NEWS, segment = Routes.SEGMENT_NEWS), target("news"))
         assertEquals(LinkTarget.Screen(Routes.NEWS, segment = Routes.SEGMENT_CALENDAR), target("events"))
+        // „Начало“ — само от общия ред на известията; не е пряк път и не се закача.
+        assertEquals(LinkTarget.Screen(Routes.HOME), target(DeepLinks.HOME))
+        assertFalse(LaunchIntents.isShortcutLink(DeepLinks.HOME) || LaunchIntents.isPinnedLink(DeepLinks.HOME))
         assertEquals(LinkTarget.Screen(Routes.MY), target(DeepLinks.MY))
         assertEquals(LinkTarget.Screen(Routes.MY, listOf(Routes.LOANS)), target("my/loans"))
         assertEquals(LinkTarget.Screen(Routes.MY, listOf(Routes.CARD)), target("my/card"))

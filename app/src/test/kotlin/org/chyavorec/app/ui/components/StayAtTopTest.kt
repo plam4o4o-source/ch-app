@@ -7,10 +7,12 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import androidx.lifecycle.Lifecycle
@@ -100,6 +102,23 @@ class StayAtTopTest {
     @Test @Config(qualifiers = "bg-w1280dp-h800dp-xhdpi")
     fun theNewestIsShownInTheTabletGridToo() = assertNewestIsOnTop()
 
+    private fun segment(label: String) {
+        compose.onAllNodes(hasText(label) and hasClickAction()).onFirst().performClick()
+        compose.waitForIdle()
+    }
+
+    /** Новината излиза, докато е избран „Календар“ — списъкът тогава не е на екрана, но при връщане тя пак е отгоре. */
+    @Test fun theNewestIsShownAfterTheCalendarWasOpen() {
+        showNews()
+        segment("Календар")
+        assertTrue(!shown("Новина номер 1"))
+        returnLater()
+        repeat(20) { Thread.sleep(50); compose.waitForIdle() }
+        segment("Новини")
+        await("Новина номер 2")
+        compose.onAllNodes(hasText("Новина номер 0")).onFirst().assertIsDisplayed()
+    }
+
     @Test fun theReadersPlaceIsKept() {
         showNews()
         compose.onRoot().performTouchInput {
@@ -135,6 +154,27 @@ class StayAtTopTest {
         clock.advanceSeconds(6 * 60) // индексът на сайта се помни 5 минути
         vm.refresh()
         await("Нова проява")
+        compose.onAllNodes(hasText("Нова проява")).onFirst().assertIsDisplayed()
+    }
+
+    /** Същото, когато новата проява дойде, докато се гледа месецът в календара. */
+    @Test fun anEventAddedWhileTheMonthIsShownIsOnTopInTheList() {
+        val november = (10..25).map { event(it, 11, "Проява номер $it") }.toTypedArray()
+        site(*november)
+        lateinit var vm: EventsViewModel
+        show { c ->
+            vm = remember { EventsViewModel(c.eventsRepository, c.reminders, c.clock) }
+            EventsContent(vm, navigate = {})
+        }
+        await("Проява номер 10")
+        vm.setCalendarMode(true)
+        compose.waitForIdle()
+        site(event(20, 10, "Нова проява"), *november)
+        clock.advanceSeconds(6 * 60)
+        vm.refresh()
+        compose.waitUntil(15_000) { compose.waitForIdle(); vm.ui.value.state.data.orEmpty().any { it.title == "Нова проява" } }
+        vm.setCalendarMode(false)
+        await("Проява номер 11")
         compose.onAllNodes(hasText("Нова проява")).onFirst().assertIsDisplayed()
     }
 }

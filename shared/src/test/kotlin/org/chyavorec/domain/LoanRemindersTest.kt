@@ -141,9 +141,10 @@ class LoanRemindersTest {
         assertTrue(due(sofia(day, 21)).isEmpty(), "нощем — не")
         assertTrue(due(sofia(day.plusDays(1), 10)).isEmpty(), "само в своя ден")
         assertTrue(due(sofia(day, 10), log = setOf(LoanNotificationLog.entry("L1", this.due, BEFORE.name, day))).isEmpty(), "вече показано")
-        // Една аларма на ден (отдавна неотваряно приложение): от 8:00, без да се чака часът — но не нощем и не друг ден.
-        assertEquals(listOf(BEFORE), due(sofia(day, 8), early = true))
-        assertTrue(due(sofia(day, 7, 59), early = true).isEmpty())
+        // Една аларма на ден (отдавна неотваряно приложение): от 7:00, без да се чака часът — но не нощем и не друг ден.
+        assertEquals(listOf(BEFORE), due(sofia(day, 7), early = true))
+        assertTrue(due(sofia(day, 6, 59), early = true).isEmpty())
+        assertTrue(due(sofia(day, 21), early = true).isEmpty())
         assertTrue(due(sofia(day.minusDays(1), 12), early = true).isEmpty())
     }
 

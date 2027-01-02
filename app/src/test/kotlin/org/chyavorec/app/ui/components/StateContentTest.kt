@@ -10,7 +10,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -162,6 +164,36 @@ class StateContentTest {
         assertEquals(true, after(2_000))
         online.value = false
         assertEquals(false, after(200))
+    }
+
+    /**
+     * Формите и прозорците с отговор не опитват сами отново: грешка от времето без интернет остава такава и след върната
+     * връзка — „сървърът не отговаря“ би обвинил сайта за нещо, което не е питан.
+     */
+    @Test fun anActionsErrorKeepsItsOwnReason() {
+        var online by mutableStateOf<Boolean?>(false)
+        var error by mutableStateOf<AppError?>(AppError.Network)
+        compose.setContent {
+            CompositionLocalProvider(LocalOnline provides online) { ChitalishteTheme { error?.let { Text(errorMessage(it)) } } }
+        }
+        fun shown(change: () -> Unit = {}): List<String> {
+            change()
+            compose.waitForIdle()
+            return texts()
+        }
+        fun tryAgain() {
+            shown { error = null }
+            shown { error = AppError.Network }
+        }
+        val offline = listOf("Провери интернет връзката си и опитай отново.")
+        val silent = listOf("Телефонът е с интернет, но сървърът не отговаря. Опитай отново след малко.")
+        assertEquals(offline, shown())
+        assertEquals(offline, shown { online = true }, "връзката се върна, но нов опит още няма")
+        tryAgain()
+        assertEquals(silent, shown(), "новият опит е с интернет")
+        // Заявката е паднала миг преди системата да каже, че връзката я няма — причината е връзката.
+        assertEquals(offline, shown { online = false })
+        assertEquals(offline, shown { online = true })
     }
 
     /** „Новини“ на малък телефон (320–360×640 dp): под филтрите остават около 310 dp — „Опитай отново“ се вижда веднага. */

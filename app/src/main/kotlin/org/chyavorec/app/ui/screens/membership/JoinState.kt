@@ -25,8 +25,8 @@ sealed interface JoinStatus {
     data object Sending : JoinStatus
     /** Изпратено: [firstName] и [email] — за благодарността. */
     data class Sent(val firstName: String, val email: String) : JoinStatus
-    /** Без връзка — черновата остава, „Опитай отново“. */
-    data object Offline : JoinStatus
+    /** Без отговор — черновата остава, „Опитай отново“. [silent] — телефонът е бил с интернет, не е отговорил сайтът. */
+    data class Offline(val silent: Boolean) : JoinStatus
     /** Сървърът поиска ново натискане (400 без поле, напр. „прекалено бързо“). */
     data object TryAgain : JoinStatus
     /** Твърде много заявления от тази мрежа (429). */
@@ -106,7 +106,7 @@ object JoinDraft {
     fun clear() { current = null }
 }
 
-class JoinViewModel(private val service: MembershipApplicationService) : ViewModel() {
+class JoinViewModel(private val service: MembershipApplicationService, private val isOnline: () -> Boolean) : ViewModel() {
     val state: JoinFormState = JoinDraft.get()
 
     val pageUrl: String get() = service.pageUrl
@@ -135,7 +135,7 @@ class JoinViewModel(private val service: MembershipApplicationService) : ViewMod
                     }
                     is MembershipSubmitResult.RateLimited -> JoinStatus.RateLimited
                     is MembershipSubmitResult.Unavailable -> JoinStatus.Unavailable
-                    MembershipSubmitResult.Offline -> JoinStatus.Offline
+                    MembershipSubmitResult.Offline -> JoinStatus.Offline(silent = isOnline())
                 }
             } finally {
                 // „Назад“, преди да дойде отговорът: черновата остава за целия процес и не бива да остане заключена в

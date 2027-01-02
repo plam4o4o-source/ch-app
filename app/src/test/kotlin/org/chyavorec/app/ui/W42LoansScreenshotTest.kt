@@ -225,7 +225,7 @@ class W42LoansScreenshotTest {
         waitFor("Напомняне 30 и 7 дни преди читателската карта да изтече")
         shot("14-settings-light")
         compose.onNodeWithText("Напомняне 30 и 7 дни", substring = true).performClick()
-        compose.waitUntil(10_000) { runBlocking { !c.settings.current().notifyReaderCard } }
+        compose.waitUntil(10_000) { compose.waitForIdle(); runBlocking { !c.settings.current().notifyReaderCard } }
         runBlocking { c.settings.setNotifyReaderCard(true) }
     }
 }

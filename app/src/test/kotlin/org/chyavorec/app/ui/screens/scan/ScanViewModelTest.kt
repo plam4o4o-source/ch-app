@@ -4,9 +4,12 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
+import android.content.Context
 import android.content.ContextWrapper
+import kotlinx.coroutines.CompletableDeferred
 import org.chyavorec.app.FakeBarcodeScanner
 import org.chyavorec.app.MainDispatcherRule
+import org.chyavorec.app.data.scan.BarcodeScanner
 import org.chyavorec.app.data.scan.ScanOutcome
 import org.chyavorec.app.TestResources
 import org.chyavorec.app.ui.RefreshOnReconnect
@@ -213,6 +216,56 @@ class ScanViewModelTest {
         assertNull(vm.result.value)
         // Ръчното въвеждане работи и без скенер.
         vm.onManual("399666")
+        advanceUntilIdle()
+        assertEquals(399666L, assertIs<ScanResult.Hit>(vm.result.value).book.inv)
+    }
+
+    /** Скенер, който не отговаря на първото отваряне ([left]), а на следващите — с книгата. */
+    private class LeftBehindScanner : BarcodeScanner {
+        val left = CompletableDeferred<ScanOutcome>()
+        var calls = 0
+        override suspend fun scan(activity: Context): ScanOutcome = if (calls++ == 0) left.await() else ScanOutcome.Code("399666")
+    }
+
+    /**
+     * Android 8–10: скенерът е отделна задача — човекът отива в друго приложение и се връща през нашата карта, без
+     * отговор от него. „Сканирай баркод“ пак работи и отваря нов, а изоставеният вече не отговаря.
+     */
+    @Test fun aScannerLeftBehindDoesNotBlockTheButton() = runTest(dispatcher) {
+        val scanner = LeftBehindScanner()
+        val vm = ScanViewModel(repo(Service().apply { online = true }), scanner)
+        advanceUntilIdle()
+        vm.launcher.onShown()
+        vm.scan(activity, auto = true)
+        vm.scan(activity)
+        advanceUntilIdle()
+        assertEquals(ScannerState.OPEN, vm.scannerState.value)
+        assertEquals(1, scanner.calls, "докато скенерът се отваря, второ докосване не отваря друг")
+
+        vm.launcher.onHidden()
+        vm.launcher.onShown()
+        assertEquals(ScannerState.IDLE, vm.scannerState.value)
+        vm.scan(activity)
+        advanceUntilIdle()
+        assertEquals(2, scanner.calls)
+        assertEquals(399666L, assertIs<ScanResult.Hit>(vm.result.value).book.inv)
+        vm.dismiss()
+        scanner.left.complete(ScanOutcome.Code("12345678"))
+        advanceUntilIdle()
+        assertNull(vm.result.value)
+        assertEquals(ScannerState.IDLE, vm.scannerState.value)
+    }
+
+    /** Обикновеното затваряне: екранът се показва миг преди отговора — кодът пак се търси. */
+    @Test fun theAnswerMayComeAfterTheScreenIsBack() = runTest(dispatcher) {
+        val scanner = LeftBehindScanner()
+        val vm = ScanViewModel(repo(Service().apply { online = true }), scanner)
+        advanceUntilIdle()
+        vm.scan(activity, auto = true)
+        advanceUntilIdle()
+        vm.launcher.onHidden()
+        vm.launcher.onShown()
+        scanner.left.complete(ScanOutcome.Code("399666"))
         advanceUntilIdle()
         assertEquals(399666L, assertIs<ScanResult.Hit>(vm.result.value).book.inv)
     }
