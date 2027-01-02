@@ -3,7 +3,10 @@ package org.chyavorec.app.update
 import android.Manifest
 import android.app.Notification
 import android.app.NotificationManager
+import android.content.Intent
+import android.content.pm.PackageInstaller
 import android.os.Looper
+import androidx.core.app.NotificationCompat
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.work.Data
@@ -100,7 +103,7 @@ class UpdateDownloadWorkerTest {
         runCatching { server.shutdown() }
     }
 
-    private fun container(): AppContainer {
+    private fun container(now: String = "2026-11-01T10:00:00Z"): AppContainer {
         val config = AppConfig(
             siteBaseUrl = server.url("/").toString().trimEnd('/'),
             catalogUrls = emptyList(),
@@ -113,7 +116,7 @@ class UpdateDownloadWorkerTest {
             selfUpdate = true,
             buildType = "release",
         )
-        return AppContainer(app, config, FixedClock(Instant.parse("2026-11-01T10:00:00Z")), XorTestCipher(), OkHttpClient())
+        return AppContainer(app, config, FixedClock(Instant.parse(now)), XorTestCipher(), OkHttpClient())
     }
 
     private val updater get() = app.container.appUpdater
@@ -140,9 +143,13 @@ class UpdateDownloadWorkerTest {
     ): ListenableWorker.Result {
         val worker = TestListenableWorkerBuilder<UpdateDownloadWorker>(app).setInputData(input)
             .apply { if (foreground != null) setForegroundUpdater(foreground) }.build()
+        return offMain(whileRunning) { worker.doWork() }
+    }
+
+    private fun <T> offMain(whileRunning: () -> Unit = {}, block: suspend () -> T): T {
         val executor = Executors.newSingleThreadExecutor()
         try {
-            val result = executor.submit<ListenableWorker.Result> { runBlocking { worker.doWork() } }
+            val result = executor.submit<T> { runBlocking { block() } }
             val deadline = System.currentTimeMillis() + 20_000
             while (!result.isDone) {
                 check(System.currentTimeMillis() < deadline) { "задачата не приключи" }
@@ -226,6 +233,34 @@ class UpdateDownloadWorkerTest {
         assertEquals(app.getString(R.string.notif_update_ready, "1.1.0"), n.title())
         assertEquals(app.getString(R.string.notif_update_downloaded_text), n.text())
         assertNotNull(n.contentIntent)
+    }
+
+    /**
+     * Фоновата проверка върви и нощем. Версията е намерена или вече инсталирана в 3:00 — известието е там за сутринта, но
+     * без звук; денем — със звук, както досега.
+     */
+    @Test fun nothingAboutANewVersionRingsAtNight() {
+        throttle = false
+        val silent = listOf("2026-11-01T10:00:00Z", "2026-11-02T01:00:00Z").map { now ->
+            app.container = container(now)
+            acceptApk()
+            fun installer(status: Int) = UpdateInstallReceiver().onReceive(
+                app, Intent().putExtra(PackageInstaller.EXTRA_STATUS, status).putExtra(UpdateInstallReceiver.EXTRA_BACKGROUND, true),
+            )
+            val posted = listOf<suspend () -> Unit>(
+                { app.container.settings.setNotifiedUpdateCode(0); updater.checkInBackground() },
+                { installer(PackageInstaller.STATUS_PENDING_USER_ACTION) },
+                { TestListenableWorkerBuilder<UpdateDownloadWorker>(app).build().doWork() },
+                { installer(PackageInstaller.STATUS_SUCCESS) },
+            )
+            posted.map { post ->
+                nm.cancelAll()
+                offMain { post() }
+                val n = assertNotNull(shown(NotificationIds.UPDATE))
+                NotificationCompat.getGroupAlertBehavior(n) == NotificationCompat.GROUP_ALERT_SUMMARY
+            }
+        }
+        assertEquals(listOf(List(4) { false }, List(4) { true }), silent)
     }
 
     @Test fun withoutNotificationPermissionProgressIsOnlyInTheDialog() {

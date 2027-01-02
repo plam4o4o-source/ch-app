@@ -6,12 +6,12 @@ import android.content.Intent
 import android.content.pm.PackageInstaller
 import androidx.core.content.IntentCompat
 import org.chyavorec.app.BuildConfig
-import org.chyavorec.app.ChitalishteApp
 import org.chyavorec.app.R
 import org.chyavorec.app.di.AppContainerOwner
 import org.chyavorec.app.notifications.Channel
 import org.chyavorec.app.notifications.NotificationIds
 import org.chyavorec.app.notifications.Notifier
+import org.chyavorec.app.notifications.ReminderAlarm
 import org.chyavorec.core.Diagnostics
 
 /**
@@ -21,12 +21,14 @@ import org.chyavorec.core.Diagnostics
  */
 class UpdateInstallReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        val c = (context.applicationContext as? AppContainerOwner)?.appContainer ?: return
+        val updater = c.appUpdater
         if (intent.action == ACTION_CANCEL_DOWNLOAD) {
-            (context.applicationContext as? AppContainerOwner)?.appContainer?.appUpdater?.cancelDownload()
+            updater.cancelDownload()
             return
         }
-        val app = context.applicationContext as? ChitalishteApp ?: return
-        val updater = app.container.appUpdater
+        // Тихото обновяване върви от фоновата проверка — и нощем, когато не бива да звъни.
+        val silent = ReminderAlarm.isNight(c.clock.now())
         when (val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)) {
             PackageInstaller.STATUS_PENDING_USER_ACTION -> {
                 val background = intent.getBooleanExtra(EXTRA_BACKGROUND, false)
@@ -41,7 +43,7 @@ class UpdateInstallReceiver : BroadcastReceiver() {
                         Notifier.show(
                             context, Channel.UPDATES, NOTIFICATION_ID,
                             context.getString(R.string.notif_update_ready, info.versionName),
-                            context.getString(R.string.notif_update_text), DEEP_LINK,
+                            context.getString(R.string.notif_update_text), DEEP_LINK, silent = silent,
                         )
                     }
                 } else {
@@ -56,7 +58,7 @@ class UpdateInstallReceiver : BroadcastReceiver() {
                 Notifier.show(
                     context, Channel.UPDATES, NOTIFICATION_ID,
                     context.getString(R.string.notif_updated, BuildConfig.VERSION_NAME),
-                    context.getString(R.string.notif_updated_text), null,
+                    context.getString(R.string.notif_updated_text), null, silent = silent,
                 )
             }
             else -> {

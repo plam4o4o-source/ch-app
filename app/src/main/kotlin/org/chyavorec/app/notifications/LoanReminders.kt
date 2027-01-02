@@ -174,7 +174,7 @@ internal object LoanNotice {
         withContext(NonCancellable) {
             Notifier.show(
                 context, Channel.LOANS, id, title, text, "my/loans", actions = actions, bigText = note?.let { "$text\n$it" },
-                silent = LoanReminderPlan.isQuiet(now),
+                silent = ReminderAlarm.isNight(now),
             )
             c.settings.addLoanNotification(LoanNotificationLog.entry(loanId, dueOn, kind.name, today), today)
         }

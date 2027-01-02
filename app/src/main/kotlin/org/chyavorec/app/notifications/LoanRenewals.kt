@@ -57,7 +57,7 @@ object RenewOutcomeNotifier {
         val now = RenewOutcomes.diff(watch, notified, loans)
         val defer = enabled && now.outcomes.isNotEmpty() && LoanReminderPlan.isQuiet(c.clock.now()) && !inForeground()
         val result = if (defer) RenewOutcomes.diff(watch, notified, loans, defer = true) else now
-        if (enabled) result.outcomes.forEach { show(context, it) }
+        if (enabled) result.outcomes.forEach { show(context, it, silent = ReminderAlarm.isNight(c.clock.now()) && !inForeground()) }
         settings.setRenewState(result.watch, result.notified)
         !defer
     }
@@ -65,7 +65,7 @@ object RenewOutcomeNotifier {
     private fun inForeground(): Boolean =
         runCatching { ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) }.getOrDefault(false)
 
-    private fun show(context: Context, outcome: RenewOutcomes.Outcome) {
+    private fun show(context: Context, outcome: RenewOutcomes.Outcome, silent: Boolean) {
         val loan = outcome.loan
         val (title, text) = when (outcome.kind) {
             RenewOutcomes.Kind.APPROVED -> context.getString(R.string.notif_renew_done_title) to
@@ -87,6 +87,7 @@ object RenewOutcomeNotifier {
             context, Channel.LOANS, NotificationIds.renew(loan.loanId), title, text, "my/loans",
             lockScreenTitle = context.getString(R.string.notif_public_renew),
             category = NotificationCompat.CATEGORY_STATUS,
+            silent = silent,
         )
     }
 }

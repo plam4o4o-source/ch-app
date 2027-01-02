@@ -511,6 +511,24 @@ class ReminderAlarmTest {
         assertEquals(1, nm.activeNotifications.count { it.id == NotificationIds.overdue(loanId) })
     }
 
+    /** 10:00 в Яворец е 3:00 в Ню Йорк: напомнянето и просрочието идват в деня си, но не будят никого. */
+    @Test fun whereItIsNightOnThePhoneNothingRings() = runBlocking<Unit> {
+        borrow()
+        awaitAlarm("2026-10-18T10:00:00")
+        TimeZone.setDefault(TimeZone.getTimeZone("America/New_York"))
+        clockTo("2026-10-18T10:00:01")
+        fireAlarm()
+        await("напомнянето") { loanNotices().size == 1 }
+        assertTrue(isSilent(loanNotices().single().notification), "там е 3:00")
+        clockTo("2026-10-20T15:00:01")
+        loanTask(LoanReminderKind.DUE_DAY)
+        assertFalse(isSilent(loanNotices().single().notification), "там вече е 8:00")
+        val overdue = { nm.activeNotifications.single { it.id == NotificationIds.overdue(loanId) }.notification }
+        clockTo("2026-10-21T10:00:01")
+        sync()
+        assertTrue(isSilent(overdue()), "там е 3:00")
+    }
+
     /** Извън България нощта на телефона и тази на читалището се разминават: отложеното чака да е ден и на двете места. */
     @Test fun outsideBulgariaTheMorningCheckWaitsForTheDayOnThePhone() = runBlocking<Unit> {
         borrow(due = "2026-10-30")

@@ -158,6 +158,7 @@ object WeeklyDigestStep {
                 context, Channel.EVENTS, NotificationIds.tomorrow(e.id),
                 TomorrowReminder.title(e, lang), TomorrowReminder.text(e, lang), DeepLinks.event(e.id),
                 category = NotificationCompat.CATEGORY_EVENT,
+                silent = ReminderAlarm.isNight(now),
             )
         }
     }

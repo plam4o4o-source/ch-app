@@ -28,11 +28,13 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.chyavorec.app.R
+import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.di.AppContainerOwner
 import org.chyavorec.app.notifications.Channel
 import org.chyavorec.app.notifications.LiveUpdates
 import org.chyavorec.app.notifications.NotificationIds
 import org.chyavorec.app.notifications.Notifier
+import org.chyavorec.app.notifications.ReminderAlarm
 import org.chyavorec.app.ui.navigation.LaunchIntents
 import org.chyavorec.core.Diagnostics
 import org.chyavorec.data.update.UpdateInfo
@@ -90,11 +92,11 @@ class UpdateDownloadWorker(context: Context, params: WorkerParameters) : Corouti
             file != null -> if (updater.appInForeground()) {
                 updater.install(background = false)
             } else {
-                show(done, R.string.notif_update_ready, R.string.notif_update_downloaded_text)
+                show(c, done, R.string.notif_update_ready, R.string.notif_update_downloaded_text)
             }
             // Неуспех — причината е в диалога; извън приложението — известие (отказът е без известие).
             updater.state.value is UpdateState.Failed && !updater.appInForeground() ->
-                show(done, R.string.notif_update_failed, R.string.notif_update_failed_text)
+                show(c, done, R.string.notif_update_failed, R.string.notif_update_failed_text)
         }
         return Result.success()
     }
@@ -142,9 +144,10 @@ class UpdateDownloadWorker(context: Context, params: WorkerParameters) : Corouti
         runCatching { NotificationManagerCompat.from(applicationContext).notify(NotificationIds.UPDATE_PROGRESS, n) }
     }
 
-    private fun show(info: UpdateInfo, title: Int, text: Int) = Notifier.show(
+    private fun show(c: AppContainer, info: UpdateInfo, title: Int, text: Int) = Notifier.show(
         applicationContext, Channel.UPDATES, UpdateInstallReceiver.NOTIFICATION_ID,
         applicationContext.getString(title, info.versionName), applicationContext.getString(text), UpdateInstallReceiver.DEEP_LINK,
+        silent = ReminderAlarm.isNight(c.clock.now()),
     )
 
     /**

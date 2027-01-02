@@ -49,6 +49,7 @@ object CardExpiryStep {
             lockScreenTitle = context.getString(R.string.notif_public_reader_card),
             category = NotificationCompat.CATEGORY_REMINDER,
             timeoutAfter = (end.toEpochMilli() - now.toEpochMilli()).coerceAtLeast(1),
+            silent = ReminderAlarm.isNight(now),
         )
     }
 
