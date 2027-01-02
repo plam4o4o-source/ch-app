@@ -339,6 +339,27 @@ class ReminderAlarmTest {
         assertFalse(isSilent(eventNotices().single()), "обещаният час е нощем — звъни")
     }
 
+    /** Напомнено сутринта, а човекът слага звънчето пак: екранът му обещава 18:00 — и то звъни тогава. */
+    @Test fun aBellSetAgainAfterItsEarlyReminderRingsAtItsHour() = runBlocking<Unit> {
+        bell()
+        awaitAlarm("2026-10-16T18:00:00")
+        bucket(45)
+        clockTo("2026-10-16T09:00:00")
+        fireAlarm(DayNoticeWork.ACTION_ALARM)
+        await("звънчето с утринната аларма") { eventNotices().size == 1 && c.reminders.reminderIds.first().isEmpty() }
+        nm.cancelAll()
+
+        bucket(UsageStatsManager.STANDBY_BUCKET_ACTIVE)
+        bell()
+        awaitAlarm("2026-10-16T18:00:00")
+        clockTo("2026-10-16T18:00:01")
+        fireAlarm()
+        await("звънчето в обещания час") { eventNotices().size == 1 }
+        nm.cancelAll()
+        bellTask("2026-10-16T18:00:00")
+        assertTrue(eventNotices().isEmpty(), "веднъж")
+    }
+
     @Test fun unreadableSessionIsTriedOnceMore() = runBlocking<Unit> {
         backend.loans(loan())
         val cipher = backend.unreadableSession(app, clock)

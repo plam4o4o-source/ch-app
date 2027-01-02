@@ -460,7 +460,13 @@ class AppContainer(
     /** Самообновяване от GitHub Releases; в Google Play build-а — празно (виж [SelfUpdate]). */
     val updater: SelfUpdate by lazy { SelfUpdates.create(context, okHttp, http, config, settings, clock) }
 
-    val reminders by lazy { ReminderScheduler(context, database.reminders(), clock, onChanged = { loanReminderSync.planAlarm() }) }
+    val reminders by lazy {
+        ReminderScheduler(
+            context, database.reminders(), clock,
+            onSet = { settings.forgetEventBellRung(it) },
+            onChanged = { loanReminderSync.planAlarm() },
+        )
+    }
     val loanReminders by lazy { LoanReminderScheduler(context, clock) }
 
     /** Последно записаните в кеша заемания (`null` = още няма запис в този процес). */

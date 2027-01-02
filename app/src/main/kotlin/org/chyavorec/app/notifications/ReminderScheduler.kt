@@ -49,6 +49,8 @@ class ReminderScheduler(
     private val context: Context,
     private val dao: RemindersDao,
     private val clock: AppClock,
+    /** Звънчето на тази проява се поставя (и пак) — каквото е звъняло за нея досега, вече не важи. */
+    private val onSet: suspend (eventId: String) -> Unit = {},
     /** Звънчетата са се променили — алармата ([ReminderAlarm]) се мести към най-близкото. */
     private val onChanged: () -> Unit = {},
 ) {
@@ -69,6 +71,7 @@ class ReminderScheduler(
     /** @return false, ако събитието вече е минало и напомняне е невъзможно. */
     suspend fun schedule(event: Event): Boolean {
         val at = remindAt(event) ?: return false
+        onSet(event.id)
         val delay = at - clock.now().toEpochMilli()
         val request = OneTimeWorkRequestBuilder<EventReminderWorker>()
             .setInitialDelay(delay, TimeUnit.MILLISECONDS)
