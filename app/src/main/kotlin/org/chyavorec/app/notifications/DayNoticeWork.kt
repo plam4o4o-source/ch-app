@@ -88,7 +88,7 @@ object DayNoticeWork {
     private suspend fun alarmFor(context: Context, c: AppContainer, date: LocalDate, zone: ZoneId, now: Instant): Instant {
         val at = DayNoticePlan.instantOf(date, zone)
         if (!StandbyBucket.oneAlarmADay(context) || !c.settings.morningSync()) return at
-        val together = ReminderAlarm.nextMorning(now)
+        val together = ReminderAlarm.morningCheck(context, c, now)
         return if (together > at && together < date.atTime(DayNoticePlan.CATCH_UP_UNTIL).atZone(zone).toInstant()) together else at
     }
 
@@ -202,9 +202,11 @@ class DayNoticeReceiver : BroadcastReceiver() {
         if (intent.action !in ACTIONS) return
         val app = context.applicationContext
         val c = (app as? AppContainerOwner)?.appContainer ?: return
+        val alarm = intent.action in ALARMS
         // Единствената аларма за деня носи всичко за него, която и от двете да е.
-        val only = intent.action in ALARMS && StandbyBucket.oneAlarmADay(app)
+        val only = alarm && StandbyBucket.oneAlarmADay(app)
         inWidgetScope {
+            if (alarm) runCatching { c.settings.setLastWakeAlarm(c.clock.now().toEpochMilli()) }.logFailure("reminder.alarm")
             if (only || intent.action != ReminderAlarm.ACTION) runCatching { DayNoticeWork.run(app, c, early = only) }.logFailure("day-notice")
             runCatching { ReminderAlarm.run(app, c, intent.getBooleanExtra(ReminderAlarm.EXTRA_AGAIN, false), early = only) }.logFailure("reminder")
         }

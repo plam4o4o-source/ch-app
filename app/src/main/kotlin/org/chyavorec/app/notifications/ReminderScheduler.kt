@@ -27,7 +27,6 @@ import org.chyavorec.core.Outcome
 import org.chyavorec.domain.model.Event
 import org.chyavorec.domain.model.EventBells
 import org.chyavorec.domain.model.EventKeys
-import org.chyavorec.domain.model.LoanReminderPlan
 import org.chyavorec.domain.model.TomorrowReminder
 import java.time.Instant
 import java.time.LocalDate
@@ -256,8 +255,9 @@ internal object EventBell {
                 if (id.isNotBlank()) DeepLinks.event(id) else DeepLinks.EVENTS,
                 actions = event?.let { RichNotifications.eventActions(context, it, zone, notificationId) }.orEmpty(),
                 image = image,
-                // Закъсняло до нощта — без звук; сутринта е в лентата. Но ако самият обещан час е нощем (ранна екскурзия) — звъни.
-                silent = LoanReminderPlan.isQuiet(now, zone) && (at == null || !LoanReminderPlan.isQuiet(Instant.ofEpochMilli(at), zone)),
+                // Нощем (закъсняло или донесено от единствената за деня аларма) — без звук; сутринта е в лентата. Но ако самият
+                // обещан час е нощем (ранна екскурзия) — звъни.
+                silent = ReminderAlarm.isNight(now) && (at == null || !ReminderAlarm.isNight(Instant.ofEpochMilli(at))),
             )
             // Напомнянето звънна — звънчето се изключва (живото известие преди началото не зависи от записа).
             if (legacyMatch == null) forget(c, eventId)

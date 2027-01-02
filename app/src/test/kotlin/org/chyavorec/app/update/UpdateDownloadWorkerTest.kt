@@ -42,6 +42,7 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.io.File
 import java.time.Instant
+import java.util.TimeZone
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.Executor
 import java.util.concurrent.Executors
@@ -74,7 +75,10 @@ class UpdateDownloadWorkerTest {
     @Volatile private var manifestDelayMs = 0L
     private val apkRequests = AtomicInteger()
 
+    private val zoneBefore: TimeZone = TimeZone.getDefault()
+
     @Before fun setUp() {
+        TimeZone.setDefault(TimeZone.getTimeZone("Europe/Sofia")) // телефонът е в България, където и да върви тестът
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse = when (request.path) {
                 "/update.json" -> MockResponse().setBody(
@@ -101,6 +105,7 @@ class UpdateDownloadWorkerTest {
     @After fun tearDown() {
         manifestDelayMs = 0
         runCatching { server.shutdown() }
+        TimeZone.setDefault(zoneBefore)
     }
 
     private fun container(now: String = "2026-11-01T10:00:00Z"): AppContainer {

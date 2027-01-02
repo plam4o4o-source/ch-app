@@ -123,7 +123,8 @@ class ReminderAlarmTest {
 
     @After fun tearDown() = runBlocking<Unit> {
         c.authRepository.signOutLocally()
-        await("изходът маха напомнянията") { c.settings.loanReminderTimes().orEmpty().isEmpty() }
+        // Следите се забравят последни — докрай, иначе остават за следващия тест.
+        await("изходът маха напомнянията") { c.settings.loanReminderTimes().orEmpty().isEmpty() && !c.settings.readerTraces() }
         c.database.reminders().all().forEach { c.reminders.cancel(it.eventId) }
         // Настройките са общи за процеса: наблюдателите на този контейнер не бива да пипат плана на следващия тест.
         c.appScope.coroutineContext.job.cancelAndJoin()
@@ -527,6 +528,78 @@ class ReminderAlarmTest {
         clockTo("2026-10-21T10:00:01")
         sync()
         assertTrue(isSilent(overdue()), "там е 3:00")
+    }
+
+    /** Ню Йорк, една аларма на денонощие: срокът е за 3:00 там и носи и вечерното звънче — обещано за 11:00, то не буди. */
+    @Test @Config(sdk = [30, 36])
+    fun theOnlyAlarmOfTheDayBringsTheBellQuietlyWhereItIsNight() = runBlocking<Unit> {
+        borrow(due = "2026-10-18")
+        bell()
+        awaitAlarm("2026-10-16T10:00:00")
+        TimeZone.setDefault(TimeZone.getTimeZone("America/New_York"))
+        bucket(45)
+        clockTo("2026-10-16T10:00:01")
+        fireAlarm()
+        await("срокът и звънчето") { loanNotices().size == 1 && eventNotices().size == 1 }
+        assertTrue(isSilent(loanNotices().single().notification) && isSilent(eventNotices().single()), "там е 3:00")
+    }
+
+    /** Звънчето в обещания си час звъни — и където той е нощем. */
+    @Test fun aBellAtItsPromisedHourRingsEvenWhereItIsNight() = runBlocking<Unit> {
+        bell()
+        awaitAlarm("2026-10-16T18:00:00")
+        TimeZone.setDefault(TimeZone.getTimeZone("Asia/Tokyo"))
+        clockTo("2026-10-16T18:00:01")
+        fireAlarm()
+        await("звънчето") { eventNotices().size == 1 }
+        assertFalse(isSilent(eventNotices().single()), "там е полунощ, но часът е избран от човека")
+    }
+
+    /**
+     * Отдавна неотваряно приложение: след всяка аларма системата мести следващата поне 24 часа по-късно. [last] — кога е
+     * излязла предишната (по българско време).
+     */
+    private suspend fun fireWhenTheSystemAllows(last: String) {
+        val first = alarms().minBy { it.triggerAtMs }
+        val time = maxOf(first.triggerAtMs, at(last).toEpochMilli() + 24 * 60 * 60 * 1000L)
+        clock.advanceSeconds((time - clock.now().toEpochMilli()) / 1000 + 1)
+        fireAlarm()
+    }
+
+    /**
+     * Ню Йорк: алармата за деня е отишла за напомнянето в 3:00, а нощната задача след нея намира просрочена книга.
+     * Поставена за 9:00 същия ден, системата би преместила проверката за 3:00 на следващия — пак нощ, и така всеки ден.
+     */
+    @Test @Config(sdk = [30, 36])
+    fun theMorningCheckIsNotLostWhenTheOnlyAlarmComesAtNight() = runBlocking<Unit> {
+        borrow()
+        awaitAlarm("2026-10-18T10:00:00")
+        TimeZone.setDefault(TimeZone.getTimeZone("America/New_York"))
+        bucket(45)
+        clockTo("2026-10-18T10:00:01")
+        fireAlarm()
+        await("напомнянето") { loanNotices().size == 1 }
+        clockTo("2026-10-18T11:00:00")
+        sync()
+        assertTrue(c.settings.morningSync(), "там е 4:00 — чака се денят")
+        fireWhenTheSystemAllows(last = "2026-10-18T10:00:01")
+        await("проверката денем, а е ${clock.now()}") { morningTasks() == 1 }
+    }
+
+    /** В България 24-те часа изтичат в същия утринен час — проверката не се отлага за по-следващия ден. */
+    @Test @Config(sdk = [30, 36])
+    fun inBulgariaTheMorningCheckComesTheSameMorning() = runBlocking<Unit> {
+        borrow()
+        awaitAlarm("2026-10-18T10:00:00")
+        bucket(45)
+        clockTo("2026-10-18T10:00:01")
+        fireAlarm()
+        await("напомнянето") { loanNotices().size == 1 }
+        clockTo("2026-10-19T02:00:00")
+        sync()
+        fireWhenTheSystemAllows(last = "2026-10-18T10:00:01")
+        await("проверката") { morningTasks() == 1 }
+        assertTrue(clock.now() < at("2026-10-19T10:05:00"), "същата сутрин, а е ${clock.now()}")
     }
 
     /** Извън България нощта на телефона и тази на читалището се разминават: отложеното чака да е ден и на двете места. */

@@ -236,6 +236,7 @@ class SettingsStore(
         val loanReminderTimes = stringSetPreferencesKey("loan_reminder_times")
         val eventBellsRung = stringPreferencesKey("event_bells_rung")
         val morningSync = booleanPreferencesKey("morning_sync")
+        val lastWakeAlarm = longPreferencesKey("last_wake_alarm")
         val returnStampKnown = stringSetPreferencesKey("return_stamp_known")
         val returnStampPending = stringSetPreferencesKey("return_stamp_pending")
         val returnStampDone = stringSetPreferencesKey("return_stamp_done")
@@ -559,6 +560,10 @@ class SettingsStore(
     suspend fun setMorningSync(waiting: Boolean) {
         if (morningSync() != waiting) save(tell = false) { if (waiting) it[Keys.morningSync] = true else it.remove(Keys.morningSync) }
     }
+
+    /** Кога (ms) за последно е излязла аларма на приложението: отдавна неотварявано, следващата получава чак 24 часа след нея. */
+    suspend fun lastWakeAlarm(): Long? = store.data.first()[Keys.lastWakeAlarm]
+    suspend fun setLastWakeAlarm(at: Long) { save(tell = false) { it[Keys.lastWakeAlarm] = at } }
 
     /**
      * Звънчето на проявата [eventId] за момента [at] вече е звъняло: алармата и резервната задача са за един и същ

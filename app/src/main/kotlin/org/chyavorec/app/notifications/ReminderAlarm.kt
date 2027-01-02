@@ -52,7 +52,7 @@ object ReminderAlarm {
      * Показва дължимото сега и поставя алармата за следващото. [early] — вика я единствената за деня аларма
      * ([StandbyBucket.oneAlarmADay]), напр. утринната за празник: излиза всичко за днес, преди 8:00 — без звук. По-рано е
      * по-добре от никога. Само отложената от нощта проверка тръгва единствено денем ([isNight]); затова нейната аларма
-     * ([nextMorning]) е такава, че и най-ранното ѝ изпълнение да е ден.
+     * ([morningCheck]) е такава, че и най-ранното ѝ изпълнение да е ден.
      */
     suspend fun run(context: Context, c: AppContainer, again: Boolean = false, early: Boolean = false) = lock.withLock {
         val app = context.applicationContext
@@ -97,7 +97,7 @@ object ReminderAlarm {
             againAfter?.let { now.toEpochMilli() + it },
             LoanReminderTimes.next(LoanReminderTimes.decode(c.settings.loanReminderTimes().orEmpty()), c.settings.loanNotificationLog(), now),
             orNull("bells") { c.database.reminders().all().map { it.remindAtMillis }.filter { it > now.toEpochMilli() }.minOrNull() },
-            if (c.settings.morningSync()) nextMorning(now).toEpochMilli() else null,
+            if (c.settings.morningSync()) morningCheck(context, c, now).toEpochMilli() else null,
         ).minOrNull()
         setWakeAlarm(
             context, pending(context, REQUEST_WINDOW, againAfter != null), pending(context, REQUEST_IDLE, againAfter != null),
@@ -110,6 +110,25 @@ object ReminderAlarm {
      * ден и на двете места, а личното известие, дошло в часа си по българско време, докато там е нощ, е без звук.
      */
     internal fun isNight(now: Instant): Boolean = LoanReminderPlan.isQuiet(now) || LoanReminderPlan.isQuiet(now, ZoneId.systemDefault())
+
+    /**
+     * Кога тръгва отложената от нощта проверка: на следващата сутрин. Отдавна неотварявано, приложението получава една аларма
+     * на 24 часа ([StandbyBucket.oneAlarmADay]) — поставена за по-рано, системата сама я мести на 24-тия час след последната.
+     * В чужбина той може да е нощем (срокът е за 10:00 в Яворец, 3:00 в Ню Йорк) и проверката не би тръгнала никога;
+     * затова тогава е за първата сутрин след него.
+     */
+    internal suspend fun morningCheck(context: Context, c: AppContainer, now: Instant): Instant {
+        val morning = nextMorning(now)
+        if (!StandbyBucket.oneAlarmADay(context)) return morning
+        // По-късна от сега — часовникът е върнат назад: не се знае кога е била.
+        val last = c.settings.lastWakeAlarm()?.let(Instant::ofEpochMilli)?.takeIf { it <= now } ?: return morning
+        val allowed = last.plus(24, ChronoUnit.HOURS)
+        return when {
+            allowed <= morning -> morning
+            isNight(allowed) -> nextMorning(allowed)
+            else -> allowed
+        }
+    }
 
     /** Първата сутрин след [now]. В Америка тя идва, когато в Яворец вече минава обед — затова се гледа и вчерашната дата. */
     internal fun nextMorning(now: Instant): Instant {
