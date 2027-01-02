@@ -4,8 +4,9 @@
 горещ старт, плавност при превъртане, памет и затворени екрани, които остават в нея, процесор (на екрана, в покой и на
 заден план), трафик и място на телефона.
 
-Двете се редуват (предишна, нова, нова, предишна): иначе разликата може да е от загряването на емулатора. Двете са
-сглобени на една машина, с един ключ и с профила си (speed-profile, както след инсталиране от Google Play).
+Първото минаване само загрява емулатора и не се брои (в него всичко е по-бавно). После двете се редуват — предишна,
+нова, нова, предишна: постепенната промяна в бързината на машината се пада по равно. Сглобени са на една машина, с един
+ключ и с профила си (speed-profile, както след инсталиране от Google Play).
 Числата са за сравнение помежду им — на истински телефон са други. $1 — версията на Android.
 """
 import json
@@ -19,7 +20,7 @@ from emu import *  # noqa: F403
 
 API = int(sys.argv[1].split(".")[0]) if len(sys.argv) > 1 else 36  # и „37.0“
 ROUNDS = ("previous", "new", "new", "previous")
-COLD, WARM, HOT, IDLE, BOOKS_OPENED = 10, 8, 8, 20, 15
+COLD, WARM, HOT, IDLE, BOOKS_OPENED = 16, 10, 10, 20, 15
 # Име → (надпис, единица, по-малкото е по-добро)
 METRICS = {
     "cold": ("студен старт до първия кадър", "ms"), "full": ("студен старт до пълното съдържание", "ms"),
@@ -28,10 +29,10 @@ METRICS = {
     "home_jank": ("„Начало“, накъсани кадри", "%"),
     "cat_p50": ("каталог, кадър: медиана", "ms"), "cat_p90": ("каталог, кадър: 90 %", "ms"), "cat_p99": ("каталог, кадър: 99 %", "ms"),
     "cat_jank": ("каталог, накъсани кадри", "%"),
-    "scroll_cpu": ("процесор за превъртанията", "s"), "idle_cpu": (f"процесор в покой на „Начало“ за {IDLE} s", "s"),
+    "scroll_cpu": ("процесор за превъртанията", "s"), "frame_cpu": ("процесор за един нарисуван кадър", "ms"), "idle_cpu": (f"процесор в покой на „Начало“ за {IDLE} s", "s"),
     "idle_frames": (f"кадри в покой на „Начало“ за {IDLE} s", "бр."), "back_cpu": (f"процесор на заден план за {IDLE} s", "s"),
-    "pss": ("памет на екрана (PSS)", "MB"), "java": ("  от нея Java", "MB"), "native": ("  от нея native", "MB"),
-    "graphics": ("  от нея графика", "MB"), "code": ("  от нея код", "MB"), "back_pss": ("памет на заден план (PSS)", "MB"),
+    "pss": ("памет на екрана (PSS, след чистене)", "MB"), "java": ("  от нея Java", "MB"), "native": ("  от нея native", "MB"),
+    "graphics": ("  от нея графика", "MB"), "code": ("  от нея код", "MB"), "back_pss": ("памет на заден план (PSS, след чистене)", "MB"),
     "screens": (f"живи екрани след {WARM} нови отваряния на приложението", "бр."),
     "kept": (f"обекти (Java), задържани след още {BOOKS_OPENED} отворени и затворени книги", "KB"),
     "first_kb": ("трафик при първото пускане", "KB"), "first_calls": ("връзки при първото пускане", "бр."),
@@ -49,7 +50,7 @@ def add(version, name, value):
 
 
 def frames(version, prefix, words):
-    """Седем бързи плъзгания по [words]; кадрите — от самата система (gfxinfo)."""
+    """Седем бързи плъзгания по [words]; кадрите — от самата система (gfxinfo). Връща (процесор, нарисувани кадри)."""
     tab(words)
     time.sleep(2)
     top = None
@@ -67,14 +68,20 @@ def frames(version, prefix, words):
     for name, pattern in (("p50", r"50th percentile: (\d+)ms"), ("p90", r"90th percentile: (\d+)ms"), ("p99", r"99th percentile: (\d+)ms"), ("jank", r"Janky frames: \d+ \(([\d.]+)%\)")):
         m = re.search(pattern, out)
         add(version, f"{prefix}_{name}", m and m[1])
-    return cpu_seconds() - cpu
+    m = re.search(r"Total frames rendered: (\d+)", out)
+    return cpu_seconds() - cpu, int(m[1]) if m else 0
 
 
-def after_cleaning():
-    """Принудително чистене на паметта, после: (живи екрани, заетото от живи обекти в Java, KB). Задържаното остава в тях."""
+def clean():
+    """Принудително чистене на паметта: без него частта на Java зависи от това кога системата е чистила последно."""
     for _ in range(2):
         sh(f"kill -10 {pid()}")
         time.sleep(3)
+
+
+def after_cleaning():
+    """Чистене, после: (живи екрани, заетото от живи обекти в Java, KB). Задържаното остава в тях."""
+    clean()
     out = sh(f"dumpsys meminfo {PKG}")
     activities, heap = re.search(r"\bActivities:\s+(\d+)", out), re.search(r"^\s*Dalvik Heap\s+([\d ]+)$", out, re.M)
     return activities and activities[1], heap and int(heap[1].split()[-2])
@@ -115,7 +122,8 @@ def cold(version):
         time.sleep(0.5)
 
 
-def one(version, proxy):
+def one(version, proxy, brief=False):
+    """Едно минаване; [brief] — без паметта и покоя (за загряването)."""
     run("adb", "uninstall", PKG)
     install(version, "-g")
     # Първо пускане: всичко се тегли за пръв път.
@@ -167,7 +175,14 @@ def one(version, proxy):
         time.sleep(1)
     # Плавност, процесор, памет.
     used = [x for x in (frames(version, "home", HOME), frames(version, "cat", CATALOG)) if x is not None]
-    add(version, "scroll_cpu", sum(used) if len(used) == 2 else None)
+    if len(used) == 2:
+        # Повече процесор може да значи и повече нарисувани кадри (по-плавно) — затова и на кадър.
+        cpu, drawn = map(sum, zip(*used))
+        add(version, "scroll_cpu", cpu)
+        add(version, "frame_cpu", cpu / drawn * 1000 if drawn else None)
+    if brief:
+        return True
+    clean()
     now = memory()
     for part in ("pss", "java", "native", "graphics", "code"):
         add(version, part, now.get(part))
@@ -185,6 +200,7 @@ def one(version, proxy):
     cpu = cpu_seconds()
     time.sleep(IDLE)
     add(version, "back_cpu", cpu_seconds() - cpu)
+    clean()
     add(version, "back_pss", memory()["pss"])
     bad = crashes()
     print(f"   {version}: {'без срив' if not bad else bad[0]}", flush=True)
@@ -197,10 +213,13 @@ for scale in ("window_animation_scale", "transition_animation_scale", "animator_
     sh(f"settings put global {scale} 1")
 sh("settings put secure immersive_mode_confirmations confirmed; settings put system screen_off_timeout 1800000; svc power stayon true; logcat -G 16M")
 ok = True
-for n, version in enumerate(ROUNDS, 1):
-    print(f"== {n}/{len(ROUNDS)}: {version}", flush=True)
+for n, version in enumerate((ROUNDS[0], *ROUNDS)):
+    print(f"== {n}/{len(ROUNDS)}: {version}{'' if n else ' (загряване, не се брои)'}", flush=True)
     try:
-        ok &= one(version, proxy)
+        ok &= one(version, proxy, brief=n == 0)
+        if n == 0:
+            for values in got[version].values():
+                values.clear()
     except Exception as e:  # noqa: BLE001
         ok = False
         print(f"FAIL {version}: {e!r}\n   на екрана: {' | '.join(t for t in (x.text or x.desc for x in screen()) if t)[:600]}", flush=True)
