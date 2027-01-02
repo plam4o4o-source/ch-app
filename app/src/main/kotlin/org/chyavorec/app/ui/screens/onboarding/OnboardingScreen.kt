@@ -137,8 +137,14 @@ fun OnboardingScreen(onFinish: (link: String?) -> Unit) {
                 ) { Text(stringResource(R.string.onb_skip)) }
             }
             HorizontalPager(pager, modifier = Modifier.weight(1f)) { page ->
-                val offset = ((pager.currentPage - page) + pager.currentPageOffsetFraction).absoluteValue
-                BoxWithConstraints(Modifier.fillMaxSize().graphicsLayer { alpha = 1f - offset.coerceIn(0f, 1f) * 0.6f; translationX = offset * 60f }) {
+                BoxWithConstraints(
+                    Modifier.fillMaxSize().graphicsLayer {
+                        // Чете се чак при рисуването: плъзгането движи готовата страница, без да я сглобява наново на всеки кадър.
+                        val offset = ((pager.currentPage - page) + pager.currentPageOffsetFraction).absoluteValue
+                        alpha = 1f - offset.coerceIn(0f, 1f) * 0.6f
+                        translationX = offset * 60f
+                    },
+                ) {
                     Column(
                         // Поне височината на страницата (съдържанието е центрирано), а ако не се събира — превърта се.
                         Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = maxHeight)
