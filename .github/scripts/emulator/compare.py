@@ -77,6 +77,12 @@ def after_cleaning():
 
 def books(version):
     """Една и съща книга — отворена и затворена много пъти: паметта след това трябва да е същата."""
+    # След измерването на плавността списъкът може да е малко под началото си и броят на резултатите да не се вижда.
+    tab(CATALOG)
+    for _ in range(6):
+        if find(RESULTS):
+            break
+        swipe_down()
     assert open_catalog_book(), "няма книга"
     key("KEYCODE_BACK", 2)
     row = find(RESULTS)
