@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Предишната и новата версия една до друга на един емулатор (emulator-check.yml, вход `previous`): студен, топъл и
-горещ старт, плавност при превъртане, памет, процесор (на екрана, в покой и на заден план), трафик и място на телефона.
+горещ старт, плавност при превъртане, памет и затворени екрани, които остават в нея, процесор (на екрана, в покой и на
+заден план), трафик и място на телефона.
 
 Двете се редуват (предишна, нова, нова, предишна): иначе разликата може да е от загряването на емулатора. Двете са
 сглобени на една машина, с един ключ и с профила си (speed-profile, както след инсталиране от Google Play).
@@ -13,11 +14,12 @@ import statistics
 import sys
 import time
 
+from audit import open_catalog_book, proxy
 from emu import *  # noqa: F403
 
 API = int(sys.argv[1].split(".")[0]) if len(sys.argv) > 1 else 36  # и „37.0“
 ROUNDS = ("previous", "new", "new", "previous")
-COLD, WARM, HOT, IDLE = 10, 8, 8, 20
+COLD, WARM, HOT, IDLE, BOOKS_OPENED = 10, 8, 8, 20, 15
 # Име → (надпис, единица, по-малкото е по-добро)
 METRICS = {
     "cold": ("студен старт до първия кадър", "ms"), "full": ("студен старт до пълното съдържание", "ms"),
@@ -30,6 +32,8 @@ METRICS = {
     "idle_frames": (f"кадри в покой на „Начало“ за {IDLE} s", "бр."), "back_cpu": (f"процесор на заден план за {IDLE} s", "s"),
     "pss": ("памет на екрана (PSS)", "MB"), "java": ("  от нея Java", "MB"), "native": ("  от нея native", "MB"),
     "graphics": ("  от нея графика", "MB"), "code": ("  от нея код", "MB"), "back_pss": ("памет на заден план (PSS)", "MB"),
+    "screens": (f"живи екрани след {WARM} нови отваряния на приложението", "бр."),
+    "kept": (f"памет (Java), задържана след {BOOKS_OPENED} отворени и затворени книги", "MB"),
     "first_kb": ("трафик при първото пускане", "KB"), "first_calls": ("връзки при първото пускане", "бр."),
     "next_kb": ("трафик при следващо пускане", "KB"), "next_calls": ("връзки при следващо пускане", "бр."),
     "app_mb": ("инсталирано приложение", "MB"), "data_mb": ("данни и кеш след пускането", "MB"),
@@ -60,6 +64,32 @@ def frames(version, prefix, words):
         m = re.search(pattern, out)
         add(version, f"{prefix}_{name}", m and m[1])
     return cpu_seconds() - cpu
+
+
+def after_cleaning():
+    """Принудително чистене на паметта, после: (живи екрани, памет на Java в MB). Задържан затворен екран би останал в броя."""
+    for _ in range(2):
+        sh(f"kill -10 {pid()}")
+        time.sleep(3)
+    m = re.search(r"\bActivities:\s+(\d+)", sh(f"dumpsys meminfo {PKG}"))
+    return m and m[1], memory().get("java")
+
+
+def books(version):
+    """Една и съща книга — отворена и затворена много пъти: паметта след това трябва да е същата."""
+    assert open_catalog_book(), "няма книга"
+    key("KEYCODE_BACK", 2)
+    row = find(RESULTS)
+    assert row, "каталогът не се върна"
+    w, h = size()
+    _, had = after_cleaning()
+    for i in range(BOOKS_OPENED):
+        sh(f"input tap {w // 2} {min(row.box[3] + 70, h - 120)}")
+        time.sleep(1.6)
+        assert i or find(BACK), "докосването не отвори книга"
+        key("KEYCODE_BACK", 1.2)
+    _, left = after_cleaning()
+    add(version, "kept", left - had if had and left else None)
 
 
 def cold(version):
@@ -120,6 +150,7 @@ def one(version, proxy):
         m = re.search(r"TotalTime: (\d+)", sh(f"am start -W --activity-clear-task -n {component}", timeout=60))
         add(version, "warm", m and m[1])
         time.sleep(2)
+    add(version, "screens", after_cleaning()[0])
     for _ in range(HOT):
         key("KEYCODE_HOME", 1.5)
         add(version, "hot", start())
@@ -130,6 +161,7 @@ def one(version, proxy):
     now = memory()
     for part in ("pss", "java", "native", "graphics", "code"):
         add(version, part, now.get(part))
+    books(version)
     tab(HOME)
     swipe_down(2)
     time.sleep(6)
@@ -154,7 +186,6 @@ print(f"=== Android {sh('getprop ro.build.version.release').strip()} (API {API})
 for scale in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
     sh(f"settings put global {scale} 1")
 sh("settings put secure immersive_mode_confirmations confirmed; settings put system screen_off_timeout 1800000; svc power stayon true; logcat -G 16M")
-proxy = Proxy()
 ok = True
 for n, version in enumerate(ROUNDS, 1):
     print(f"== {n}/{len(ROUNDS)}: {version}", flush=True)
