@@ -366,6 +366,8 @@ class ReminderAlarmTest {
         for ((zone, night, morning) in listOf(
             Triple("Europe/Berlin", "2026-10-17T08:20:00", "2026-10-17T10:00:00"), // там е 7:20
             Triple("America/New_York", "2026-10-18T09:30:00", "2026-10-18T15:00:00"), // там е 2:30; 10:00 в София е 3:00
+            Triple("America/New_York", "2026-10-19T10:30:00", "2026-10-19T15:00:00"), // там е 3:30, а в София вече минава 10
+            Triple("America/Los_Angeles", "2026-10-20T17:20:00", "2026-10-20T18:00:00"), // там е 7:20
         )) {
             TimeZone.setDefault(TimeZone.getTimeZone(zone))
             clockTo(night)

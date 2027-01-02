@@ -13,6 +13,7 @@ import org.chyavorec.core.Diagnostics
 import org.chyavorec.domain.model.LoanReminderPlan
 import org.chyavorec.domain.model.LoanReminderTimes
 import java.time.Instant
+import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
@@ -103,11 +104,16 @@ object ReminderAlarm {
      */
     internal fun isNight(now: Instant): Boolean = LoanReminderPlan.isQuiet(now) || LoanReminderPlan.isQuiet(now, ZoneId.systemDefault())
 
+    /** Първата сутрин след [now]. В Америка тя идва, когато в Яворец вече минава обед — затова се гледа и вчерашната дата. */
     private fun nextMorning(now: Instant): Long {
-        val local = now.atZone(LoanReminderPlan.ZONE)
-        val day = if (local.toLocalTime() < MORNING) local.toLocalDate() else local.toLocalDate().plusDays(1)
+        val today = now.atZone(LoanReminderPlan.ZONE).toLocalDate()
+        return (-1L..1L).map { morningOf(today.plusDays(it)) }.first { it > now }.toEpochMilli()
+    }
+
+    /** 10:00 в Яворец; там, където е още нощ — първият час, в който вече не е. */
+    private fun morningOf(day: LocalDate): Instant {
         val morning = day.atTime(MORNING).atZone(LoanReminderPlan.ZONE).toInstant()
-        return (0L..23L).map { morning.plus(it, ChronoUnit.HOURS) }.firstOrNull { !isNight(it) }.let { it ?: morning }.toEpochMilli()
+        return (0L..23L).map { morning.plus(it, ChronoUnit.HOURS) }.firstOrNull { !isNight(it) } ?: morning
     }
 
     private fun endOfDay(c: AppContainer, now: Instant): Long {
