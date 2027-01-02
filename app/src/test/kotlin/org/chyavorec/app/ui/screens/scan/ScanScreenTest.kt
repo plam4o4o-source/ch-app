@@ -103,7 +103,7 @@ class ScanScreenTest {
         assertTrue(compose.onAllNodes(hasText("Отвори книгата")).fetchSemanticsNodes().isEmpty())
         assertTrue(compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isEmpty())
         compose.onAllNodes(hasText("Сканирай баркод") and hasClickAction()).onFirst().performClick()
-        compose.waitUntil(5_000) { scanner.calls == 2 }
+        compose.waitUntil(5_000) { compose.waitForIdle(); scanner.calls == 2 }
         compose.onAllNodes(hasText("Въведи номера на ръка") and hasClickAction()).onFirst().performClick()
         compose.waitUntil(5_000) { compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
     }
@@ -117,14 +117,14 @@ class ScanScreenTest {
         launch(scanner)
         waitFor("Сканирай баркода на книгата")
         val button = hasText("Сканирай баркод") and hasClickAction()
-        compose.waitUntil(5_000) { scanner.calls == 1 }
+        compose.waitUntil(5_000) { compose.waitForIdle(); scanner.calls == 1 }
         compose.onAllNodes(button).onFirst().assertIsNotEnabled()
 
         compose.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
         compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
         compose.waitForIdle()
         compose.onAllNodes(button).onFirst().assertIsEnabled().performClick()
-        compose.waitUntil(5_000) { scanner.calls == 2 }
+        compose.waitUntil(5_000) { compose.waitForIdle(); scanner.calls == 2 }
     }
 
     /** Скенерът се отваря сам с влизането: закрил е екрана, преди преходът към него да е свършил — бутонът пак се връща. */
@@ -152,6 +152,6 @@ class ScanScreenTest {
         waitFor("Сканирай баркода на книгата")
         val button = hasText("Сканирай баркод") and hasClickAction()
         compose.onAllNodes(button).onFirst().assertIsEnabled().performClick()
-        compose.waitUntil(5_000) { scanner.calls == 2 }
+        compose.waitUntil(5_000) { compose.waitForIdle(); scanner.calls == 2 }
     }
 }

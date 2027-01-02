@@ -181,7 +181,7 @@ class MainFlowsUiTest {
     @Test fun publicBookBecomesTheLastBookShortcut() {
         launch(deepLink = server.url("/").toString().trimEnd('/') + "/elektronen-katalog#zapis=624")
         waitForText("Сигнатура")
-        compose.waitUntil(10_000) { lastBookShortcut().isNotEmpty() }
+        compose.waitUntil(10_000) { compose.waitForIdle(); lastBookShortcut().isNotEmpty() }
         assertEquals(DeepLinks.catalogBook(624), LaunchIntents.linkOf(lastBookShortcut().single().intent, "https://chyavorec.org"))
     }
 
@@ -397,21 +397,21 @@ class MainFlowsUiTest {
         compose.onAllNodesWithText("Пропусни").onFirst().assertExists()
         compose.onAllNodesWithText("Разреши известията").onFirst().assertExists()
         clickText("Голям")
-        compose.waitUntil(10_000) { storedSettings().textScale == TextScale.LARGE }
+        compose.waitUntil(10_000) { compose.waitForIdle(); storedSettings().textScale == TextScale.LARGE }
         clickText("Напред")
         // Без адрес на InvLib онлайн входът не е включен — дигиталната карта вместо вход.
         waitForText("Добави читателска карта")
         compose.onAllNodesWithText("Пропусни").onFirst().assertExists()
         check(compose.onAllNodes(hasText("Напред") and hasClickAction()).fetchSemanticsNodes().isEmpty()) { "„Напред“ на последната страница" }
         clickText("Продължи")
-        compose.waitUntil(10_000) { storedSettings().onboardingDone }
+        compose.waitUntil(10_000) { compose.waitForIdle(); storedSettings().onboardingDone }
     }
 
     /** „Пропусни“ още от първия екран приключва въведението (без вход). */
     @Test fun onboardingSkipFromTheFirstPage() {
         launch(settings = AppSettings(onboardingDone = false, introShown = true))
         clickText("Пропусни")
-        compose.waitUntil(10_000) { storedSettings().onboardingDone }
+        compose.waitUntil(10_000) { compose.waitForIdle(); storedSettings().onboardingDone }
     }
 
     @Test fun guestSeesPublicMessagesButNotMembersOnly() {

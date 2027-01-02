@@ -63,7 +63,7 @@ class ShareReportsSettingTest {
         crashes.assertIsOff()
         switch(R.string.settings_share_performance).assertIsOff()
         crashes.performClick()
-        compose.waitUntil(10_000) { runBlocking { container.settings.current().shareCrashes } }
+        compose.waitUntil(10_000) { compose.waitForIdle(); runBlocking { container.settings.current().shareCrashes } }
         // Записаното стига до екрана отделно (Flow от DataStore) — изчаква се и самият превключвател.
         val shown = hasText(app.getString(R.string.settings_share_crashes)) and isToggleable() and isOn()
         compose.waitUntil(10_000) { compose.onAllNodes(shown).fetchSemanticsNodes().isNotEmpty() }

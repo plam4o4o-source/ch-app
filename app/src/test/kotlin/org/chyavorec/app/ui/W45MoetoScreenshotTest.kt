@@ -324,9 +324,10 @@ class W45MoetoScreenshotTest {
         waitUntil { nodes(hasText("Профил") and isSelectable()) == 0 }
         // С членската карта „Моето“ остава пълно, но без раздели: за тях „изход“ е само читателският.
         if (member) waitFor("Докосни за QR кода")
-        // Извън главната нишка: изходът още може да довършва на нея, а двата чакат един и същ запис.
+        // Извън главната нишка: изходът още може да довършва на нея, а двата чакат една и съща сесия. Чакането я движи —
+        // само с „isCompleted“ тя стои, държи сесията и входът никога не свършва.
         val login = CoroutineScope(Dispatchers.IO).async { container.authRepository.login("0042", "1234".toCharArray(), remember = false) }
-        waitUntil { login.isCompleted }
+        waitUntil { compose.waitForIdle(); login.isCompleted }
         assertIs<Outcome.Success<Unit>>(runBlocking { login.await() })
         waitUntil { nodes(hasText("Профил") and isSelectable()) > 0 }
         compose.onAllNodes(hasText("Днес") and isSelectable()).onFirst().assertIsSelected()

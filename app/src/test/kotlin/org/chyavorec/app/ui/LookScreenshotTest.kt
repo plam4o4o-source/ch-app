@@ -189,9 +189,9 @@ class LookScreenshotTest {
         waitFor("45-ти")
         waitFor("Йоан Богослов")
         compose.waitUntil(15_000) { compose.onAllNodes(hasText("Нови постъпления")).fetchSemanticsNodes().isNotEmpty() }
-        // Плакатът е даден от сървъра и Coil е имал време да го декодира и покаже (главната нишка
-        // се изпълнява, докато waitUntil чака).
+        // Плакатът е даден от сървъра и Coil е имал време да го декодира и покаже (waitUntil сам не пуска главната нишка).
         compose.waitUntil(20_000) {
+            compose.waitForIdle()
             val at = posterServedAt.get()
             at != 0L && System.nanoTime() - at > 2_000_000_000L
         }

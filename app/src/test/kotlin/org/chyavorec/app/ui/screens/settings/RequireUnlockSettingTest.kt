@@ -79,7 +79,7 @@ class RequireUnlockSettingTest {
         val c = launch(unlock, on = false)
         compose.waitUntil(10_000) { compose.onAllNodes(hasText(app.getString(R.string.settings_require_unlock))).fetchSemanticsNodes().isNotEmpty() }
         item().assertIsEnabled().performClick()
-        compose.waitUntil(10_000) { requireUnlock(c) }
+        compose.waitUntil(10_000) { compose.waitForIdle(); requireUnlock(c) }
         assertEquals(1, unlock.calls)
         assertTrue(c.personalUnlock.unlocked.value)
     }
@@ -90,7 +90,7 @@ class RequireUnlockSettingTest {
         val c = launch(unlock, on = true)
         compose.waitUntil(10_000) { compose.onAllNodes(hasText(app.getString(R.string.settings_require_unlock))).fetchSemanticsNodes().isNotEmpty() }
         item().performClick()
-        compose.waitUntil(10_000) { unlock.calls == 1 }
+        compose.waitUntil(10_000) { compose.waitForIdle(); unlock.calls == 1 }
         compose.waitForIdle()
         assertTrue(requireUnlock(c))
     }

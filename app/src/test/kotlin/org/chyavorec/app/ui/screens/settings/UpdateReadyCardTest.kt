@@ -113,9 +113,9 @@ class UpdateReadyCardTest {
             .outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
 
         install.performClick()
-        compose.waitUntil(5_000) { c.appUpdater.prompt.value }
+        compose.waitUntil(5_000) { compose.waitForIdle(); c.appUpdater.prompt.value }
         // Инсталирането е започнало (тук — без разрешение за инсталиране: диалогът води до него).
-        compose.waitUntil(5_000) { c.appUpdater.state.value !is UpdateState.Ready }
+        compose.waitUntil(5_000) { compose.waitForIdle(); c.appUpdater.state.value !is UpdateState.Ready }
     }
 
     /** Картата в двете теми — и „Налична е версия“ (още не е изтеглена). */
